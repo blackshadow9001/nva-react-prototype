@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Syrup · ACME – Meet your pet</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/shad/tokens.css">
+<link rel="stylesheet" href="ds/shad/components/bundle.css">
+<script src="ds/shad/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--card)}
+a:not([data-slot]){color:inherit;text-decoration:none}
+a:not([data-slot]):hover{color:inherit;text-decoration:none}
+.ap{--ink:var(--foreground);--brand:var(--primary);--forest:var(--primary);--lime:var(--accent-3);--lime-soft:var(--secondary);--cream:var(--muted);--sand:var(--accent-4);--paper:var(--background);--line:var(--border);--spring:cubic-bezier(.34,1.3,.64,1);--ease-out:cubic-bezier(.2,.8,.2,1);font-family:var(--font-ui);-webkit-font-smoothing:antialiased;background:var(--cream);color:var(--ink)}
+.ap h1,.ap-h{font-weight:600;letter-spacing:-.025em}
+.ap h1,.ap h2,.ap h3,.ap .h2,.ap .h3,.ap .h4,.ap .ap-eyebrow,.ap label,.ap strong{text-wrap:balance}
+.ap p,.ap .body,.ap .ui,.ap .small,.ap span{text-wrap:pretty}
+.ap-eyebrow{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--forest)}
+.ap-hero{position:relative;flex-shrink:0;overflow:hidden;background:var(--lime-soft)}
+.ap-forest{background:var(--primary);color:var(--primary-foreground)}
+.ap-flute{background-image:repeating-linear-gradient(90deg,color-mix(in oklch, var(--card) 7%, transparent) 0 14px,transparent 14px 30px,color-mix(in oklch, var(--foreground) 5%, transparent) 30px 34px)}
+.ap-glass{background:linear-gradient(135deg,color-mix(in oklch, var(--card) 16%, transparent),color-mix(in oklch, var(--card) 6%, transparent));border:1px solid color-mix(in oklch, var(--card) 20%, transparent);box-shadow:inset 0 1px 0 color-mix(in oklch, var(--card) 18%, transparent);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}
+.ap-sheet{position:relative;z-index:1;flex:1;min-height:0;margin-top:0;display:flex;flex-direction:column;background:var(--paper);border-radius:0;border-top:1px solid var(--line)}
+.ap-scroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:calc(var(--spacing) * 5.5);padding:calc(var(--spacing) * 7.5) calc(var(--spacing) * 5) calc(var(--spacing) * 4)}
+.ap-scroll>*{flex-shrink:0}
+.ap-foot{flex-shrink:0;display:flex;flex-direction:column;gap:calc(var(--spacing) * 2.5);padding:calc(var(--spacing) * 2.5) calc(var(--spacing) * 5) calc(var(--spacing) * 4);background:var(--paper)}
+.ap-cta{display:flex;align-items:center;justify-content:center;gap:calc(var(--spacing) * 2);width:100%;height:54px;border:0;border-radius:9999px;background:var(--brand);color:var(--primary-foreground);font:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:background-color .25s var(--ease-out),transform .4s var(--spring)}
+a.ap-cta,a.ap-cta:hover,a.ap-cta:visited{color:var(--primary-foreground)!important}
+.ap-cta:hover{background:var(--primary);transform:translateY(-1px)}.ap-cta:active{transform:scale(.97);transition-duration:.12s}
+.ap-cta svg{color:var(--lime);transition:transform .4s var(--spring)}.ap-cta:hover svg{transform:translateX(3px)}
+.ap-ghost{display:flex;align-items:center;justify-content:center;gap:calc(var(--spacing) * 2);height:48px;padding:0 calc(var(--spacing) * 4.5);border:0;border-radius:9999px;background:var(--muted);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .2s ease,transform .4s var(--spring)}
+.ap-ghost:hover{background:var(--muted)}.ap-ghost:active{transform:scale(.96);transition-duration:.12s}
+.ap-icon{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:9999px;background:var(--card);color:var(--brand);border:1px solid color-mix(in oklch, var(--foreground) 8%, transparent);transition:transform .4s var(--spring)}
+a.ap-icon,a.ap-icon:hover,a.ap-icon:visited,a.ap-icon:active,span.ap-icon{color:var(--brand)!important}.ap-icon svg{color:var(--brand);stroke:var(--brand)}
+a.ap-icon:active{transform:scale(.92);transition-duration:.12s}
+.ap-pill{position:relative;display:flex;align-items:center;justify-content:center;gap:calc(var(--spacing) * 2);width:100%;box-sizing:border-box;min-height:52px;padding:calc(var(--spacing) * 3) calc(var(--spacing) * 5);border-radius:9999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .25s var(--ease-out),border-color .25s var(--ease-out),color .2s ease,transform .4s var(--spring)}
+.ap-pill:hover{border-color:color-mix(in oklch, var(--foreground) 30%, transparent)}.ap-pill:active{transform:scale(.97);transition-duration:.12s}
+.ap-pill .ap-ck{display:flex;width:0;overflow:hidden;opacity:0;transition:width .3s var(--spring),opacity .2s ease}
+.ap-pill[aria-checked="true"],.ap-pill[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--primary-foreground);animation:apsettle .45s var(--spring)}
+.ap-pill[aria-checked="true"] .ap-ck,.ap-pill[aria-pressed="true"] .ap-ck{width:16px;opacity:1;color:var(--lime)}
+.ap-chip{display:inline-flex;align-items:center;gap:calc(var(--spacing) * 1.5);height:36px;padding:0 calc(var(--spacing) * 3.5);border-radius:9999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background-color .2s ease,transform .4s var(--spring)}
+.ap-chip:active{transform:scale(.95);transition-duration:.12s}
+.ap-chip[aria-checked="true"]{background:var(--lime);border-color:var(--lime);color:var(--ink);animation:apsettle .45s var(--spring)}
+.ap-card{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--radius) * 1.4)}
+.ap-row{display:flex;align-items:center;gap:calc(var(--spacing) * 3.5);width:100%;box-sizing:border-box;padding:calc(var(--spacing) * 3.5) calc(var(--spacing) * 4);border:0;background:transparent;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.ap-field{width:100%;box-sizing:border-box;height:52px;padding:0 calc(var(--spacing) * 4);border:1.5px solid var(--line);border-radius:var(--radius);background:var(--card);color:var(--ink);font:inherit;font-size:17px;font-weight:600;outline:none;transition:border-color .25s var(--ease-out),box-shadow .3s var(--ease-out)}
+.ap-field:focus{border-color:var(--ink);box-shadow:0 0 0 4px color-mix(in oklch, var(--accent-3) 60%, transparent)}
+.ap-cta:focus-visible,.ap-ghost:focus-visible,.ap-pill:focus-visible,.ap-chip:focus-visible,.ap-row:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ap-tog{position:relative;width:46px;height:28px;flex-shrink:0;border:0;border-radius:9999px;background:color-mix(in oklch, var(--foreground) 18%, transparent);cursor:pointer;transition:background-color .25s var(--ease-out)}
+.ap-tog::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:9999px;background:var(--card);box-shadow:0 1px 2px color-mix(in oklch, var(--foreground) 15%, transparent);transition:transform .4s var(--spring)}
+.ap-tog[aria-checked="true"]{background:var(--brand)}.ap-tog[aria-checked="true"]::after{transform:translateX(18px);background:var(--lime)}
+.ap-photo{position:relative;overflow:hidden;background:radial-gradient(70% 60% at 50% 38%,var(--accent-4) 0%,var(--accent-4) 45%,var(--accent-4) 80%,var(--accent-4) 100%)}
+.ap-photo::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,color-mix(in oklch, var(--card) 5%, transparent) 0 2px,transparent 2px 6px)}
+.ap-rise>*{animation:aprise .6s var(--spring) both}
+.ap-rise>*:nth-child(2){animation-delay:.06s}.ap-rise>*:nth-child(3){animation-delay:.12s}.ap-rise>*:nth-child(4){animation-delay:.18s}.ap-rise>*:nth-child(5){animation-delay:.24s}.ap-rise>*:nth-child(6){animation-delay:.3s}.ap-rise>*:nth-child(n+7){animation-delay:.36s}
+.ap-seq>*{animation:aprise .5s var(--spring) both}
+.ap-float{animation:apfloat 5s ease-in-out infinite}
+.ap-breathe{animation:apbreathe 3.6s ease-in-out infinite}
+.pp-eyes{transform-box:fill-box;transform-origin:center;animation:ppblink 5.5s infinite}
+.pp-earL,.pp-earR{transform-box:fill-box;transform-origin:50% 8%}
+.pp-earL{animation:ppearL 4.2s ease-in-out infinite}.pp-earR{animation:ppearR 4.2s ease-in-out infinite}
+.pp-tail{transform-box:fill-box;transform-origin:0 100%;animation:pptail .5s ease-in-out infinite alternate}
+.ap-pop{animation:appop .8s var(--spring) both}
+.ap-spark{position:absolute;width:6px;height:6px;border-radius:9999px;opacity:0;animation:apspark 1.4s var(--ease-out) both}
+.ap-scan{position:absolute;left:0;right:0;height:90px;background:linear-gradient(180deg,transparent,color-mix(in oklch, var(--accent-3) 35%, transparent) 85%,var(--accent-3));border-bottom:2px solid var(--accent-3);animation:apscan 2.2s cubic-bezier(.45,0,.55,1) infinite}
+.ap-tag{position:absolute;display:inline-flex;align-items:center;gap:calc(var(--spacing) * 1.5);height:32px;padding:0 calc(var(--spacing) * 3);border-radius:9999px;background:color-mix(in oklch, var(--card) 92%, transparent);color:var(--ink);font-size:13px;font-weight:600;box-shadow:0 2px 10px -4px color-mix(in oklch, var(--foreground) 25%, transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:appop .6s var(--spring) both}
+.ap-dot{width:6px;height:6px;border-radius:9999px;background:var(--lime);box-shadow:0 0 0 3px color-mix(in oklch, var(--accent-3) 35%, transparent)}
+.ap-wave i{display:block;width:3px;border-radius:calc(var(--radius) * 0.6);background:var(--ink);animation:apwave 1s ease-in-out infinite}
+.ap-orbit{position:absolute;inset:0;animation:aporbit 18s linear infinite}
+.ap-orbit>span{position:absolute;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:9999px;background:var(--card);color:var(--forest);box-shadow:0 2px 10px -6px color-mix(in oklch, var(--foreground) 30%, transparent);animation:aporbit 18s linear infinite reverse}
+.ap-lift{transition:transform .4s var(--spring)}.ap-lift:hover{transform:translateY(-2px)}.ap-lift:active{transform:scale(.985);transition-duration:.12s}
+.ap-ring{stroke-dasharray:289;stroke-dashoffset:289;animation:apring 1.6s .3s var(--ease-out) forwards}
+@keyframes aprise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes apsettle{0%{transform:scale(.97)}55%{transform:scale(1.015)}100%{transform:scale(1)}}
+@keyframes apfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes apbreathe{0%,100%{transform:scale(.94);opacity:.6}50%{transform:scale(1.04);opacity:1}}
+@keyframes ppblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes ppearL{0%,100%{transform:rotate(0)}45%{transform:rotate(0)}52%{transform:rotate(-8deg)}60%{transform:rotate(2deg)}66%{transform:rotate(0)}}
+@keyframes ppearR{0%,100%{transform:rotate(0)}45%{transform:rotate(0)}54%{transform:rotate(8deg)}62%{transform:rotate(-2deg)}68%{transform:rotate(0)}}
+@keyframes pptail{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
+@keyframes appop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
+@keyframes apspark{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scale(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(-120px) scale(.3)}}
+@keyframes apscan{0%{top:-90px}100%{top:100%}}
+@keyframes apwave{0%,100%{height:6px}50%{height:22px}}
+@keyframes aporbit{to{transform:rotate(360deg)}}
+@keyframes apring{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){.ap *,.ap{animation:none!important;transition:none!important}.ap-spark,.ap-scan{display:none}.ap-ring{stroke-dashoffset:0}}
+
+/* Aligned to VS05b (Post visit) style: light brand band, bold brand headings, soft tiles, pill buttons */
+.ap{background:var(--background)!important}
+.ap-sheet{border-top:0}
+.ap-hero.ap-forest{background:var(--secondary);color:var(--secondary-foreground);border-radius:0 0 calc(var(--radius) * 5) calc(var(--radius) * 5);--lime:var(--primary);--accent-3:var(--primary)}
+.ap-hero.ap-forest .ap-flute,.ap-hero.ap-forest>svg[aria-hidden="true"]{display:none}
+.ap-hero.ap-forest [style*="primary-foreground"]{color:var(--secondary-foreground)!important}
+.ap-hero.ap-forest h1,.ap-hero.ap-forest .h2,.ap-hero.ap-forest .h3{color:var(--surface-brand)!important}
+.ap:has(.ap-hero.ap-forest)>div[aria-hidden="true"]:first-child{color:var(--secondary-foreground)!important}
+.ap-glass{background:var(--card)!important;border:0!important;border-radius:calc(var(--radius) * 3)!important;box-shadow:0 20px 44px -28px color-mix(in oklch, var(--primary) 55%, transparent)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.ap h1.h3{font-weight:700;letter-spacing:-.025em;color:var(--surface-brand)!important}
+.ap-eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em}
+.ap-card{background:var(--muted);border-color:transparent!important;border-radius:calc(var(--radius) * 3)!important}
+.ap [data-slot="button"]{border-radius:9999px}
+.ap-hero.ap-forest [style*="background: var(--lime)"]{color:var(--primary-foreground)!important}
+.ap-glass .ap-glass{background:var(--muted)!important;box-shadow:none!important;border-radius:9999px!important;color:var(--foreground)!important}
+.ap-glass.ap-round{border-radius:9999px!important}
+.pk-row{display:flex;gap:calc(var(--spacing) * 2);margin:0 calc(var(--spacing) * -5);padding:2px calc(var(--spacing) * 5);overflow-x:auto;scrollbar-width:none}
+.pk-row::-webkit-scrollbar{display:none}
+.pk-tile{position:relative;flex:0 0 auto;width:80px;height:80px;padding:0;border-radius:18px;overflow:hidden;cursor:pointer;background:var(--card);border:1px solid var(--border);transition:transform .4s var(--spring),box-shadow .2s ease}
+.pk-tile:active{transform:scale(.95);transition-duration:.12s}
+.pk-tile[aria-checked="true"]{box-shadow:0 0 0 3px var(--primary)}
+.pk-cam{display:flex;align-items:center;justify-content:center;color:var(--foreground)}
+.pk-sel{position:absolute;top:6px;right:6px;display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:9999px;border:1.5px solid var(--color-white);background:color-mix(in oklch, var(--color-black) 18%, transparent);color:var(--primary-foreground);transition:background-color .2s ease,transform .35s var(--spring)}
+.pk-tile[aria-checked="true"] .pk-sel{background:var(--primary);border-color:var(--primary);transform:scale(1.05)}
+.pk-fav{position:absolute;left:6px;bottom:6px;display:flex;color:var(--color-white);filter:drop-shadow(0 1px 2px color-mix(in oklch, var(--color-black) 45%, transparent))}
+</style>
+</helmet>
+<x-import component-from-global-scope="Shad.Root">
+<div class="ap" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: var(--cream)">
+  <div aria-hidden="true" style="position: relative; z-index: 2; flex-shrink: 0; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 calc(var(--spacing) * 5.5) 0 calc(var(--spacing) * 8); font-size: 15px; font-weight: 600; color: var(--primary-foreground)"><span>9:41</span><span style="display: flex; align-items: center; gap: calc(var(--spacing) * 1.5)"><x-import component-from-global-scope="Shad.Icon" name="Signal" size="{{sz}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="Wifi" size="{{sz}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="BatteryFull" size="{{bz}}"></x-import></span></div>
+  <section class="ap-hero ap-forest" style="height: 318px; margin-top: calc(var(--spacing) * -11); padding-top: calc(var(--spacing) * 11); box-sizing: border-box">
+    <div style="position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: calc(var(--spacing) * 1) calc(var(--spacing) * 5) 0"><x-import component-from-global-scope="Shad.Button" variant="outline" size="icon" href="LPv3-F3-Home-Mobile.dc.html" aria-label="Back" style="width: 44px; height: 44px"><x-import component-from-global-scope="Shad.Icon" name="ChevronLeft" size="{{s20}}"></x-import></x-import><span style="display: flex; align-items: center; gap: calc(var(--spacing) * 2); font-size: 14px; font-weight: 600; letter-spacing: .18em; color: var(--primary-foreground)">ACME</span><span style="width: 44px"></span></div>
+    <div style="position: relative; display: flex; justify-content: center; margin-top: calc(var(--spacing) * 5.5)"><span class="ap-breathe" aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: 200px; height: 200px; margin: calc(var(--spacing) * -25); border-radius: 9999px; border: 1.5px dashed color-mix(in oklch, var(--accent-3) 50%, transparent)"></span><span class="ap-glass ap-round" style="position: relative; display: flex; align-items: center; justify-content: center; width: 150px; height: 150px; border-radius: 9999px; color: var(--lime)"><x-import component-from-global-scope="Shad.Icon" name="Camera" size="{{s40}}"></x-import></span></div>
+  </section>
+  <section class="ap-sheet">
+    <div class="ap-scroll ap-rise">
+      <div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 2.5)">
+        <h1 class="h3" style="margin: 0; color: var(--foreground)">We'd love to meet your pet.</h1>
+        <p class="body" style="margin: 0; color: var(--muted-foreground)">Add a photo and we'll take it from there. No long forms.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 3)">
+        <span style="display: flex; align-items: center; justify-content: space-between"><span class="ui" style="font-weight: 600; color: var(--foreground)">Photos &amp; Videos</span><x-import component-from-global-scope="Shad.Button" variant="link" size="sm">View Library</x-import></span>
+        <div class="pk-row" role="radiogroup" aria-label="Choose a photo">
+          <button type="button" class="pk-tile pk-cam" aria-label="Take a photo"><x-import component-from-global-scope="Shad.Icon" name="Camera" size="{{s24}}"></x-import></button>
+          <sc-for list="{{photos}}" as="p" hint-placeholder-count="3">
+            <button type="button" role="radio" class="pk-tile" aria-checked="{{p.on}}" aria-label="{{p.label}}" onClick="{{p.pick}}"><img src="{{p.src}}" alt="{{p.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{p.pos}}"><span class="pk-sel" aria-hidden="true"><sc-if value="{{p.on}}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="Shad.Icon" name="Check" size="{{s14}}"></x-import></sc-if></span></button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    <div class="ap-foot">
+      <x-import component-from-global-scope="Shad.Button" size="lg" full-width="{{yes}}" href="IG02-Reading.dc.html">Use this photo<x-import component-from-global-scope="Shad.Icon" name="ArrowRight" size="{{s18}}"></x-import></x-import>
+      <x-import component-from-global-scope="Shad.Button" variant="ghost" size="lg" full-width="{{yes}}" href="IG02-Reading.dc.html">Add details manually</x-import>
+    </div>
+  </section>
+  <div aria-hidden="true" style="flex-shrink: 0; display: flex; flex-direction: column; gap: calc(var(--spacing) * 1.5); padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3) calc(var(--spacing) * 4.5); position: relative; z-index: 4; background: var(--card); border-top: 1px solid color-mix(in oklch, var(--foreground) 8%, transparent); color: var(--ink)">
+    <div style="display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 calc(var(--spacing) * 3); border-radius: var(--radius); background: color-mix(in oklch, var(--foreground) 6%, transparent)"><x-import component-from-global-scope="Shad.Icon" name="Type" size="{{sz}}"></x-import><span class="body" style="display: flex; align-items: center; gap: calc(var(--spacing) * 1.25); color: var(--foreground)"><x-import component-from-global-scope="Shad.Icon" name="Lock" size="{{lz}}"></x-import>acme.com</span><x-import component-from-global-scope="Shad.Icon" name="RotateCw" size="{{sz}}"></x-import></div>
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 calc(var(--spacing) * 3); height: 36px; opacity: .85"><x-import component-from-global-scope="Shad.Icon" name="ChevronLeft" size="{{bz}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="ChevronRight" size="{{bz}}" style="opacity: .4"></x-import><x-import component-from-global-scope="Shad.Icon" name="Share" size="{{bz}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="BookOpen" size="{{bz}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="Copy" size="{{bz}}"></x-import></div>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+state = { sel: 0 };
+renderVals() {
+const sel = this.state.sel;
+const pics = [['img/ebe71e8ed7a8651fc9f975773ebc04bd.jpg', '50% 30%', 'Golden Retriever puppy sitting in the snow'], ['img/aff0110415a6e16cb1e6524ab016de1c.jpg', '70% 82%', 'Golden Retriever puppy asleep in a patch of sun on a wood floor'], ['img/c87be68f272edee4c5a5905de5279475.jpg', '50% 62%', 'Golden Retriever puppy resting its head on its paws']];
+const photos = [0, 1, 2].map((i) => ({ label: 'Photo ' + (i + 1) + ': ' + pics[i][2], src: pics[i][0], pos: pics[i][1], alt: '', on: sel === i, fav: i === 1, pick: () => this.setState({ sel: sel === i ? -1 : i }), style: 'position: relative; height: 112px; padding: 0; border-radius: 20px; overflow: hidden; cursor: pointer; border: ' + (sel === i ? '3px solid var(--foreground)' : '1px solid color-mix(in oklch, var(--foreground) 12%, transparent)') + '; background: none;' }));
+return { photos, yes: true, sz: 18, bz: 22, lz: 13, s12: 12, s14: 14, s16: 16, s18: 18, s20: 20, s22: 22, s24: 24, s28: 28, s32: 32, s40: 40 };
+}
+}
+</script>
+</body>
+</html>

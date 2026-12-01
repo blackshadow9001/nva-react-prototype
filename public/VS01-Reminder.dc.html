@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ACME – Visit reminder</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/shad/tokens.css">
+<link rel="stylesheet" href="ds/shad/components/bundle.css">
+<script src="ds/shad/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--card)}
+a:not([data-slot]){color:inherit;text-decoration:none}
+a:not([data-slot]):hover{color:inherit;text-decoration:none}
+.ap{--ink:var(--foreground);--brand:var(--primary);--forest:var(--primary);--lime:var(--accent-3);--lime-soft:var(--secondary);--cream:var(--muted);--sand:var(--accent-4);--paper:var(--background);--line:var(--border);--spring:cubic-bezier(.34,1.3,.64,1);--ease-out:cubic-bezier(.2,.8,.2,1);font-family:var(--font-ui);-webkit-font-smoothing:antialiased;background:var(--cream);color:var(--ink)}
+.ap h1,.ap-h{font-weight:600;letter-spacing:-.025em}
+.ap-eyebrow{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--forest)}
+.ap-hero{position:relative;flex-shrink:0;overflow:hidden;background:var(--lime-soft)}
+.ap-forest{background:var(--primary);color:var(--primary-foreground)}
+.ap-flute{background-image:repeating-linear-gradient(90deg,color-mix(in oklch, var(--card) 7%, transparent) 0 14px,transparent 14px 30px,color-mix(in oklch, var(--foreground) 5%, transparent) 30px 34px)}
+.ap-glass{background:linear-gradient(135deg,color-mix(in oklch, var(--card) 16%, transparent),color-mix(in oklch, var(--card) 6%, transparent));border:1px solid color-mix(in oklch, var(--card) 20%, transparent);box-shadow:inset 0 1px 0 color-mix(in oklch, var(--card) 18%, transparent);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}
+.ap-sheet{position:relative;z-index:1;flex:1;min-height:0;margin-top:0;display:flex;flex-direction:column;background:var(--paper);border-radius:0;border-top:1px solid var(--line)}
+.ap-scroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:calc(var(--spacing) * 5.5);padding:calc(var(--spacing) * 7.5) calc(var(--spacing) * 5) calc(var(--spacing) * 4)}
+.ap-scroll>*{flex-shrink:0}
+.ap-foot{flex-shrink:0;display:flex;flex-direction:column;gap:calc(var(--spacing) * 2.5);padding:calc(var(--spacing) * 2.5) calc(var(--spacing) * 5) calc(var(--spacing) * 4);background:var(--paper)}
+.ap-cta{display:flex;align-items:center;justify-content:center;gap:calc(var(--spacing) * 2);width:100%;height:54px;border:0;border-radius:9999px;background:var(--brand);color:var(--primary-foreground);font:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:background-color .25s var(--ease-out),transform .4s var(--spring)}
+a.ap-cta,a.ap-cta:hover,a.ap-cta:visited{color:var(--primary-foreground)!important}
+.ap-cta:hover{background:var(--primary);transform:translateY(-1px)}.ap-cta:active{transform:scale(.97);transition-duration:.12s}
+.ap-cta svg{color:var(--lime);transition:transform .4s var(--spring)}.ap-cta:hover svg{transform:translateX(3px)}
+.ap-ghost{display:flex;align-items:center;justify-content:center;gap:calc(var(--spacing) * 2);height:48px;padding:0 calc(var(--spacing) * 4.5);border:0;border-radius:9999px;background:var(--muted);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .2s ease,transform .4s var(--spring)}
+.ap-ghost:hover{background:var(--muted)}.ap-ghost:active{transform:scale(.96);transition-duration:.12s}
+.ap-icon{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:9999px;background:var(--card);color:var(--brand);border:1px solid color-mix(in oklch, var(--foreground) 8%, transparent);transition:transform .4s var(--spring)}
+a.ap-icon,a.ap-icon:hover,a.ap-icon:visited,a.ap-icon:active,span.ap-icon{color:var(--brand)!important}.ap-icon svg{color:var(--brand);stroke:var(--brand)}
+a.ap-icon:active{transform:scale(.92);transition-duration:.12s}
+.ap-pill{position:relative;display:flex;align-items:center;justify-content:center;gap:calc(var(--spacing) * 2);width:100%;box-sizing:border-box;min-height:52px;padding:calc(var(--spacing) * 3) calc(var(--spacing) * 5);border-radius:9999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .25s var(--ease-out),border-color .25s var(--ease-out),color .2s ease,transform .4s var(--spring)}
+.ap-pill:hover{border-color:color-mix(in oklch, var(--foreground) 30%, transparent)}.ap-pill:active{transform:scale(.97);transition-duration:.12s}
+.ap-pill .ap-ck{display:flex;width:0;overflow:hidden;opacity:0;transition:width .3s var(--spring),opacity .2s ease}
+.ap-pill[aria-checked="true"],.ap-pill[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--primary-foreground);animation:apsettle .45s var(--spring)}
+.ap-pill[aria-checked="true"] .ap-ck,.ap-pill[aria-pressed="true"] .ap-ck{width:16px;opacity:1;color:var(--lime)}
+.ap-chip{display:inline-flex;align-items:center;gap:calc(var(--spacing) * 1.5);height:36px;padding:0 calc(var(--spacing) * 3.5);border-radius:9999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background-color .2s ease,transform .4s var(--spring)}
+.ap-chip:active{transform:scale(.95);transition-duration:.12s}
+.ap-chip[aria-checked="true"]{background:var(--lime);border-color:var(--lime);color:var(--ink);animation:apsettle .45s var(--spring)}
+.ap-card{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--radius) * 1.4)}
+.ap-row{display:flex;align-items:center;gap:calc(var(--spacing) * 3.5);width:100%;box-sizing:border-box;padding:calc(var(--spacing) * 3.5) calc(var(--spacing) * 4);border:0;background:transparent;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.ap-field{width:100%;box-sizing:border-box;height:52px;padding:0 calc(var(--spacing) * 4);border:1.5px solid var(--line);border-radius:var(--radius);background:var(--card);color:var(--ink);font:inherit;font-size:17px;font-weight:600;outline:none;transition:border-color .25s var(--ease-out),box-shadow .3s var(--ease-out)}
+.ap-field:focus{border-color:var(--ink);box-shadow:0 0 0 4px color-mix(in oklch, var(--accent-3) 60%, transparent)}
+.ap-cta:focus-visible,.ap-ghost:focus-visible,.ap-pill:focus-visible,.ap-chip:focus-visible,.ap-row:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ap-tog{position:relative;width:46px;height:28px;flex-shrink:0;border:0;border-radius:9999px;background:color-mix(in oklch, var(--foreground) 18%, transparent);cursor:pointer;transition:background-color .25s var(--ease-out)}
+.ap-tog::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:9999px;background:var(--card);box-shadow:0 1px 2px color-mix(in oklch, var(--foreground) 15%, transparent);transition:transform .4s var(--spring)}
+.ap-tog[aria-checked="true"]{background:var(--brand)}.ap-tog[aria-checked="true"]::after{transform:translateX(18px);background:var(--lime)}
+.ap-photo{position:relative;overflow:hidden;background:radial-gradient(70% 60% at 50% 38%,var(--accent-4) 0%,var(--accent-4) 45%,var(--accent-4) 80%,var(--accent-4) 100%)}
+.ap-photo::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,color-mix(in oklch, var(--card) 5%, transparent) 0 2px,transparent 2px 6px)}
+.ap-rise>*{animation:aprise .6s var(--spring) both}
+.ap-rise>*:nth-child(2){animation-delay:.06s}.ap-rise>*:nth-child(3){animation-delay:.12s}.ap-rise>*:nth-child(4){animation-delay:.18s}.ap-rise>*:nth-child(5){animation-delay:.24s}.ap-rise>*:nth-child(6){animation-delay:.3s}.ap-rise>*:nth-child(n+7){animation-delay:.36s}
+.ap-seq>*{animation:aprise .5s var(--spring) both}
+.ap-float{animation:apfloat 5s ease-in-out infinite}
+.ap-breathe{animation:apbreathe 3.6s ease-in-out infinite}
+.pp-eyes{transform-box:fill-box;transform-origin:center;animation:ppblink 5.5s infinite}
+.pp-earL,.pp-earR{transform-box:fill-box;transform-origin:50% 8%}
+.pp-earL{animation:ppearL 4.2s ease-in-out infinite}.pp-earR{animation:ppearR 4.2s ease-in-out infinite}
+.pp-tail{transform-box:fill-box;transform-origin:0 100%;animation:pptail .5s ease-in-out infinite alternate}
+.ap-pop{animation:appop .8s var(--spring) both}
+.ap-spark{position:absolute;width:6px;height:6px;border-radius:9999px;opacity:0;animation:apspark 1.4s var(--ease-out) both}
+.ap-scan{position:absolute;left:0;right:0;height:90px;background:linear-gradient(180deg,transparent,color-mix(in oklch, var(--accent-3) 35%, transparent) 85%,var(--accent-3));border-bottom:2px solid var(--accent-3);animation:apscan 2.2s cubic-bezier(.45,0,.55,1) infinite}
+.ap-tag{position:absolute;display:inline-flex;align-items:center;gap:calc(var(--spacing) * 1.5);height:32px;padding:0 calc(var(--spacing) * 3);border-radius:9999px;background:color-mix(in oklch, var(--card) 92%, transparent);color:var(--ink);font-size:13px;font-weight:600;box-shadow:0 2px 10px -4px color-mix(in oklch, var(--foreground) 25%, transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:appop .6s var(--spring) both}
+.ap-dot{width:6px;height:6px;border-radius:9999px;background:var(--lime);box-shadow:0 0 0 3px color-mix(in oklch, var(--accent-3) 35%, transparent)}
+.ap-wave i{display:block;width:3px;border-radius:calc(var(--radius) * 0.6);background:var(--ink);animation:apwave 1s ease-in-out infinite}
+.ap-orbit{position:absolute;inset:0;animation:aporbit 18s linear infinite}
+.ap-orbit>span{position:absolute;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:9999px;background:var(--card);color:var(--forest);box-shadow:0 2px 10px -6px color-mix(in oklch, var(--foreground) 30%, transparent);animation:aporbit 18s linear infinite reverse}
+.ap-lift{transition:transform .4s var(--spring)}.ap-lift:hover{transform:translateY(-2px)}.ap-lift:active{transform:scale(.985);transition-duration:.12s}
+.ap-ring{stroke-dasharray:289;stroke-dashoffset:289;animation:apring 1.6s .3s var(--ease-out) forwards}
+@keyframes aprise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes apsettle{0%{transform:scale(.97)}55%{transform:scale(1.015)}100%{transform:scale(1)}}
+@keyframes apfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes apbreathe{0%,100%{transform:scale(.94);opacity:.6}50%{transform:scale(1.04);opacity:1}}
+@keyframes ppblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes ppearL{0%,100%{transform:rotate(0)}45%{transform:rotate(0)}52%{transform:rotate(-8deg)}60%{transform:rotate(2deg)}66%{transform:rotate(0)}}
+@keyframes ppearR{0%,100%{transform:rotate(0)}45%{transform:rotate(0)}54%{transform:rotate(8deg)}62%{transform:rotate(-2deg)}68%{transform:rotate(0)}}
+@keyframes pptail{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
+@keyframes appop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
+@keyframes apspark{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scale(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(-120px) scale(.3)}}
+@keyframes apscan{0%{top:-90px}100%{top:100%}}
+@keyframes apwave{0%,100%{height:6px}50%{height:22px}}
+@keyframes aporbit{to{transform:rotate(360deg)}}
+@keyframes apring{to{stroke-dashoffset:0}}
+.vp-notif{display:flex;flex-direction:column;gap:calc(var(--spacing) * 1.5);width:100%;box-sizing:border-box;padding:calc(var(--spacing) * 3.5) calc(var(--spacing) * 4);border:0;border-radius:calc(var(--radius) * 1.4);text-align:left;font:inherit;color:var(--ink);cursor:pointer;background:color-mix(in oklch, var(--card) 78%, transparent);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:0 10px 30px -14px color-mix(in oklch, var(--foreground) 50%, transparent);animation:vpdrop .7s var(--spring) both;animation-delay:.4s;transition:transform .4s var(--spring)}
+.vp-notif:active{transform:scale(.97);transition-duration:.12s}
+.vp-check{display:flex;align-items:center;gap:calc(var(--spacing) * 3);width:100%;box-sizing:border-box;min-height:52px;padding:calc(var(--spacing) * 2.5) calc(var(--spacing) * 3.5);border:0;border-bottom:1px solid var(--line);background:transparent;font:inherit;font-size:15px;color:var(--ink);text-align:left;cursor:pointer}
+.vp-box{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:calc(var(--radius) * 0.6);flex-shrink:0;border:1.5px solid color-mix(in oklch, var(--foreground) 30%, transparent);color:transparent;transition:background-color .2s ease,border-color .2s ease}
+.vp-check[aria-checked="true"] .vp-box{background:var(--brand);border-color:var(--brand);color:var(--lime);animation:appop .35s var(--spring)}
+.vp-check[aria-checked="true"] .vp-lbl{color:var(--muted-foreground);text-decoration:line-through;text-decoration-color:color-mix(in oklch, var(--foreground) 30%, transparent)}
+.vp-sec{display:flex;flex-direction:column;gap:calc(var(--spacing) * 2.5)}
+.vp-h{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--forest)}
+.vp-ok{display:inline-flex;align-items:center;gap:calc(var(--spacing) * 1.25);height:36px;padding:0 calc(var(--spacing) * 3);border-radius:9999px;border:1.5px solid var(--line);background:var(--card);font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;flex-shrink:0;transition:background-color .2s ease,transform .4s var(--spring)}
+.vp-ok[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);animation:apsettle .45s var(--spring)}
+.vp-route{stroke-dasharray:420;stroke-dashoffset:420;animation:vproute 2s .4s var(--ease-out) forwards}
+.vp-pulse{animation:vppulse 2s ease-out infinite}
+@keyframes vpdrop{from{opacity:0;transform:translateY(-24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes vproute{to{stroke-dashoffset:0}}
+@keyframes vppulse{0%{transform:scale(.6);opacity:.8}100%{transform:scale(2.2);opacity:0}}
+@media (prefers-reduced-motion: reduce){.ap *,.ap{animation:none!important;transition:none!important}.ap-spark,.ap-scan{display:none}.vp-route{stroke-dashoffset:0}.ap-ring{stroke-dashoffset:0}}
+:where(.syc){all:revert}
+.ap .sy-list{display:flex!important;flex-direction:column!important;overflow:hidden!important;gap:0!important;padding:0!important}
+</style>
+</helmet>
+<x-import component-from-global-scope="Shad.Root">
+<div class="ap" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: var(--cream);">
+  <div aria-hidden="true" style="position: relative; z-index: 2; flex-shrink: 0; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 calc(var(--spacing) * 5.5) 0 calc(var(--spacing) * 8); font-size: 15px; font-weight: 600; color: var(--primary-foreground);"><span>{{clock}}</span><span style="display: flex; align-items: center; gap: calc(var(--spacing) * 1.5);"><x-import component-from-global-scope="Shad.Icon" name="Signal" size="{{sz}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="Wifi" size="{{sz}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="BatteryFull" size="{{bz}}"></x-import></span></div>
+  <sc-if value="{{notif}}" hint-placeholder-val="{{ true }}">
+  <section style="position: absolute; inset: 0; z-index: 1; overflow: hidden;">
+    <img src="img/ebe71e8ed7a8651fc9f975773ebc04bd.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: saturate(.9);">
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in oklch, var(--foreground) 55%, transparent) 0%, color-mix(in oklch, var(--foreground) 15%, transparent) 40%, color-mix(in oklch, var(--foreground) 55%, transparent) 100%);"></div>
+    <div style="position: relative; display: flex; flex-direction: column; align-items: center; padding-top: calc(var(--spacing) * 18.5); color: var(--primary-foreground); text-align: center;"><span style="display: flex; align-items: center; gap: calc(var(--spacing) * 1.5); font-size: 15px; font-weight: 600; opacity: .9;"><x-import component-from-global-scope="Shad.Icon" name="Lock" size="{{s14}}"></x-import>Monday, November 16</span><span style="font-size: 92px; line-height: 96px; font-weight: 600; letter-spacing: -.04em;">6:00</span></div>
+    <div style="position: absolute; left: 12px; right: 12px; top: 320px; display: flex; flex-direction: column; gap: calc(var(--spacing) * 2.5);">
+      <button type="button" class="vp-notif" onClick="{{open}}" aria-label="Open notification from ACME">
+        <span style="display: flex; align-items: center; gap: calc(var(--spacing) * 2.5); width: 100%;"><span style="display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: var(--radius); background: var(--primary); color: var(--lime); flex-shrink: 0;"><svg aria-hidden="true" width="18" height="21" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" style="flex-shrink: 0;"><path d="M2 2h22v13c0 6.5-4.8 10.8-11 13C6.8 25.8 2 21.5 2 15V2z"></path><path d="M6.5 16.5L13 5.5l6.5 11"></path><path d="M6.5 16.5v3M19.5 16.5v3"></path></svg></span><span style="display: flex; flex-direction: column; flex-grow: 1; min-width: 0;"><span style="display: flex; justify-content: space-between; font-size: 13px; color: var(--muted-foreground);"><strong style="font-weight: 600; color: var(--ink);">ACME</strong>now</span><span style="font-size: 15px; font-weight: 600; line-height: 20px;">Waffles' visit is Tuesday at 6 PM</span></span></span>
+        <span style="font-size: 14px; line-height: 20px; padding-left: calc(var(--spacing) * 12);">Her checklist is ready, and her form needs 2 quick checks.</span>
+      </button>
+      <span style="align-self: center; display: inline-flex; align-items: center; gap: calc(var(--spacing) * 1.5); padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 3); border-radius: 9999px; background: color-mix(in oklch, var(--foreground) 35%, transparent); color: color-mix(in oklch, var(--primary-foreground) 92%, transparent); font-size: 12px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);"><x-import component-from-global-scope="Shad.Icon" name="Globe" size="{{s12}}"></x-import>From ACME on your Home Screen · web notification</span>
+    </div>
+    <div style="position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center;"><span style="width: 134px; height: 5px; border-radius: calc(var(--radius) * 0.6); background: color-mix(in oklch, var(--card) 85%, transparent);"></span></div>
+  </section>
+  </sc-if>
+  <sc-if value="{{opened}}" hint-placeholder-val="{{ false }}">
+  <section class="ap-hero ap-forest" style="margin-top: calc(var(--spacing) * -11); padding-top: calc(var(--spacing) * 11); padding-bottom: calc(var(--spacing) * 6); box-sizing: border-box;">
+    <div aria-hidden="true" class="ap-flute" style="position: absolute; inset: 0; opacity: .7; mask-image: linear-gradient(200deg, var(--foreground), transparent 70%); -webkit-mask-image: linear-gradient(200deg, var(--foreground), transparent 70%);"></div>
+    <div style="position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: calc(var(--spacing) * 1) calc(var(--spacing) * 5) 0;"><x-import component-from-global-scope="Shad.Button" variant="secondary" size="icon" href="VS00c-Expect-Carousel.dc.html" aria-label="Back" style="width: 44px; height: 44px;"><x-import component-from-global-scope="Shad.Icon" name="ChevronLeft" size="{{s20}}"></x-import></x-import><span style="display: flex; align-items: center; gap: calc(var(--spacing) * 2); font-size: 14px; font-weight: 600; letter-spacing: .18em; color: var(--primary-foreground);">ACME</span><span style="width: 44px;"></span></div>
+    <div class="ap-rise" style="position: relative; display: flex; align-items: center; gap: calc(var(--spacing) * 4); margin-top: calc(var(--spacing) * 4.5); padding: 0 calc(var(--spacing) * 5);">
+      <div style="position: relative; width: 72px; height: 72px; flex-shrink: 0;"><span style="position: absolute; inset: 0; border-radius: 9999px; overflow: hidden; box-shadow: 0 0 0 4px color-mix(in oklch, var(--accent-3) 35%, transparent);"><img src="img/32c1ad020677c60278a59d6062d953f6.jpg" alt="Waffles' avatar" style="width: 100%; height: 100%; object-fit: cover;"></span></div>
+      <div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 1); min-width: 0;"><span style="font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--lime);">Visit in 36 hours</span><h1 class="h3" style="margin: 0; color: var(--primary-foreground);">Tuesday, 6:00 PM</h1><span style="font-size: 14px; color: color-mix(in oklch, var(--primary-foreground) 85%, transparent);">Thorndale · Dr. Anjali Desai</span></div>
+    </div>
+  </section>
+  <section class="ap-sheet">
+    <div class="ap-scroll ap-rise">
+      <div class="vp-sec"><span class="vp-h">Her form · 2 quick checks</span>
+        <x-import component-from-global-scope="Shad.Card" class="ap-card syc sy-list">
+          <sc-for list="{{guesses}}" as="g" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: calc(var(--spacing) * 3); padding: calc(var(--spacing) * 3.5) calc(var(--spacing) * 4); border-bottom: 1px solid var(--line);"><span style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5); flex-grow: 1; min-width: 0;"><span style="font-size: 12px; color: var(--muted-foreground);">{{g.label}}</span><span style="font-size: 15px; font-weight: 600;">{{g.val}}</span><span style="font-size: 12px; line-height: 16px; color: var(--muted-foreground);">{{g.why}}</span></span><x-import component-from-global-scope="Shad.Button" size="sm" variant="{{g.variant}}" aria-pressed="{{g.on}}" on-click="{{g.tap}}"><x-import component-from-global-scope="Shad.Icon" name="Check" size="{{s14}}"></x-import>{{g.btn}}</x-import></div></sc-for>
+          <div style="display: flex; align-items: center; gap: calc(var(--spacing) * 2); padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4); font-size: 13px; color: var(--muted-foreground);"><x-import component-from-global-scope="Shad.Icon" name="FileCheck2" size="{{s14}}" style="color: var(--forest);"></x-import>Everything else came from Waffles' profile</div>
+        </x-import>
+      </div>
+      <div class="vp-sec"><span style="display: flex; justify-content: space-between; align-items: baseline;"><span class="vp-h">What to bring</span><span style="font-size: 12px; color: var(--muted-foreground);">{{packedText}}</span></span>
+      <x-import component-from-global-scope="Shad.Card" class="ap-card syc sy-list">
+        <sc-for list="{{items}}" as="it" hint-placeholder-count="6"><label class="vp-check" aria-checked="{{it.on}}"><x-import component-from-global-scope="Shad.Checkbox" checked="{{it.on}}" on-checked-change="{{it.tap}}" aria-label="{{it.label}}"></x-import><span style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.25); flex-grow: 1; min-width: 0;"><span class="vp-lbl" style="font-weight: 600;">{{it.label}}</span><span style="font-size: 12px; line-height: 16px; color: var(--muted-foreground);">{{it.note}}</span></span></label></sc-for>
+      </x-import>
+      </div>
+      <x-import component-from-global-scope="Shad.Alert" variant="info"><x-import component-from-global-scope="Shad.Icon" name="CloudRain" size="{{s16}}"></x-import><x-import component-from-global-scope="Shad.AlertTitle">Rain likely Tuesday evening in Fremont.</x-import><x-import component-from-global-scope="Shad.AlertDescription">We moved the towel up your list.</x-import></x-import>
+    </div>
+    <div class="ap-foot">
+      <x-import component-from-global-scope="Shad.Button" size="lg" full-width="{{yes}}" href="VS02-DayOf.dc.html">Confirm Waffles is set<x-import component-from-global-scope="Shad.Icon" name="ArrowRight" size="{{s18}}"></x-import></x-import>
+      <x-import component-from-global-scope="Shad.Button" variant="outline" size="lg" full-width="{{yes}}"><x-import component-from-global-scope="Shad.Icon" name="CalendarClock" size="{{s16}}"></x-import>Reschedule</x-import>
+    </div>
+  </section>
+  </sc-if>
+  <sc-if value="{{opened}}" hint-placeholder-val="{{ false }}">
+  <div aria-hidden="true" style="flex-shrink: 0; display: flex; flex-direction: column; gap: calc(var(--spacing) * 1.5); padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3) calc(var(--spacing) * 4.5); position: relative; z-index: 4; background: var(--card); border-top: 1px solid color-mix(in oklch, var(--foreground) 8%, transparent); color: var(--ink);">
+    <div style="display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 calc(var(--spacing) * 3); border-radius: var(--radius); background: color-mix(in oklch, var(--foreground) 6%, transparent);"><x-import component-from-global-scope="Shad.Icon" name="Type" size="{{sz}}"></x-import><span style="display: flex; align-items: center; gap: calc(var(--spacing) * 1.25); font-size: 15px;"><x-import component-from-global-scope="Shad.Icon" name="Lock" size="{{lz}}"></x-import>acme.com</span><x-import component-from-global-scope="Shad.Icon" name="RotateCw" size="{{sz}}"></x-import></div>
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 calc(var(--spacing) * 3); height: 36px; opacity: .85;"><x-import component-from-global-scope="Shad.Icon" name="ChevronLeft" size="{{bz}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="ChevronRight" size="{{bz}}" style="opacity: .4;"></x-import><x-import component-from-global-scope="Shad.Icon" name="Share" size="{{bz}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="BookOpen" size="{{bz}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="Copy" size="{{bz}}"></x-import></div>
+  </div>
+  </sc-if>
+  <a href="VS02-DayOf.dc.html" aria-label="Continue to the next screen" style="position: absolute; inset: 0; z-index: 60;"></a>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}, "view": {"editor": "enum", "options": ["Notification", "Opened"], "default": "Notification", "section": "Screen"}}'>
+class Component extends DCLogic {
+state = { view: null, packed: ['Leash and collar'], ok: [] };
+renderVals() {
+const view = this.state.view || (this.props.view ?? 'Notification');
+const notif = view === 'Notification';
+const opened = !notif;
+const open = () => this.setState({ view: 'Opened' });
+const clock = notif ? '6:00' : '6:01';
+const packed = this.state.packed;
+const items = [["Towel or blanket", "Rain is likely Tuesday evening"], ["Adoption or breeder papers", "Any records that came home with her"], ["Leash and collar", "Her lime collar is perfect"], ["Small soft treats", "Helps her stay relaxed during the exam"], ["A favorite toy", "Something that smells like home"], ["What she eats and how much", "Snap her food bag and we'll log it"]].map(([label, note]) => { const on = packed.includes(label); return { label, note, on, tap: () => this.setState({ packed: on ? packed.filter((x) => x !== label) : [...packed, label] }) }; });
+const packedText = packed.length + ' of ' + items.length + ' ready';
+const ok = this.state.ok;
+const gdefs = [['spay', 'Spayed', 'Not yet', 'Puppies her age usually aren\'t', 'Confirm'], ['home', 'Lives with', 'Just you, no other pets', 'From your profile', 'Confirm']];
+const guesses = gdefs.map(([id, label, val, why, btn]) => { const on = ok.includes(id); return { label, val, why, btn: on ? 'Confirmed' : btn, on, variant: on ? 'default' : 'outline', tap: () => this.setState({ ok: on ? ok.filter((x) => x !== id) : [...ok, id] }) }; });
+return { notif, opened, open, clock, items, packedText, guesses, yes: true, sz: 18, bz: 22, lz: 13, s12: 12, s14: 14, s16: 16, s18: 18, s20: 20, s22: 22, s24: 24, s28: 28, s32: 32, s40: 40 };
+}
+}
+</script>
+</body>
+</html>
