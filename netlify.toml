@@ -4,3 +4,88 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# The prototype screens' runtime, Syrup bundle and images never change between deploys of the same
+# presentation, so let browsers reuse them instead of re-checking each one every time a screen loads.
+[[headers]]
+  for = "/ds/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=604800"
+[[headers]]
+  for = "/support.js"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=604800"
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+[[headers]]
+  for = "/thumbs/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# The 15 prototype screens: reuse for 5 minutes, so a prefetched screen opens without another round trip.
+[[headers]]
+  for = "/IG01-Meet.dc.html"
+  [headers.values]
+    Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
+[[headers]]
+  for = "/IG02-Reading.dc.html"
+  [headers.values]
+    Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
+[[headers]]
+  for = "/IG05-Chat.dc.html"
+  [headers.values]
+    Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
+[[headers]]
+  for = "/IG06-Booked.dc.html"
+  [headers.values]
+    Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
+[[headers]]
+  for = "/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7.dc.html"
+  [headers.values]
+    Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
+[[headers]]
+  for = "/LPv3-F1-Home-Desktop-nfp2-aglr-i53k.dc.html"
+  [headers.values]
+    Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
+[[headers]]
+  for = "/LPv3-F3-Home-Mobile.dc.html"
+  [headers.values]
+    Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
+[[headers]]
+  for = "/VS00c-Expect-Carousel.dc.html"
+  [headers.values]
+    Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
+[[headers]]
+  for = "/VS01-Reminder.dc.html"
+  [headers.values]
+    Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
+[[headers]]
+  for = "/VS02-DayOf.dc.html"
+  [headers.values]
+    Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
+[[headers]]
+  for = "/VS03-Arrival.dc.html"
+  [headers.values]
+    Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
+[[headers]]
+  for = "/VS04-Summary.dc.html"
+  [headers.values]
+    Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
+[[headers]]
+  for = "/VS05c-PostVisit-Desktop.dc.html"
+  [headers.values]
+    Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
+[[headers]]
+  for = "/VS06-Concierge-Tablet.dc.html"
+  [headers.values]
+    Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
+[[headers]]
+  for = "/VS06b-Concierge-Benefits.dc.html"
+  [headers.values]
+    Cache-Control = "public, max-age=300, stale-while-revalidate=86400"

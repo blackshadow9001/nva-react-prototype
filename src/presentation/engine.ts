@@ -11,7 +11,10 @@ type Dev = {
   w: number; h: number; vw: number; vh: number; shown: boolean; inAt: number; frames: HTMLIFrameElement[];
   front: HTMLIFrameElement | null; file: string | null; loading: object | null; scale?: number;
   wakeT?: number; restT?: number; pillTarget?: Element | null; hintEl?: HTMLElement | null;
+  pre?: Pre | null; swapAt?: number;
 };
+/* A screen being rendered ahead of time in a device's hidden back frame. */
+type Pre = { file: string; frame: HTMLIFrameElement; ready: boolean; live: boolean; onReady?: () => void };
 
 export function startPresentation(): () => void {
   const $ = (id: string) => document.getElementById(id) as HTMLElement;
@@ -31,6 +34,33 @@ export function startPresentation(): () => void {
   let toastT: number | undefined;
   function toast(t: string) { const e = $('toast'); e.textContent = t; e.classList.add('on'); cancel(toastT); toastT = later(() => e.classList.remove('on'), 2200); }
   function store(k: string, v?: string): string | null { try { if (v === undefined) return localStorage.getItem('wf2.' + k); localStorage.setItem('wf2.' + k, v); } catch (e) { return null; } return null; }
+
+  /* ---------- Screen links ----------
+     A screen link may arrive as "X.dc.html", "./X.dc.html?r=1", an absolute URL, or "X.dc" when the host
+     rewrites links to drop ".html" (Netlify's Pretty URLs). All of them resolve to the same screen key "X.dc". */
+  function screenKey(href: string | null | undefined): string | null {
+    if (!href) return null;
+    let p = href.split(/[?#]/)[0];
+    p = p.slice(p.lastIndexOf('/') + 1);
+    try { p = decodeURIComponent(p); } catch (e) { /* keep as is */ }
+    p = p.replace(/\.html$/, '');
+    return /\.dc$/.test(p) ? p : null;
+  }
+  const FILE_BY_KEY: Record<string, string> = {};
+  STEPS.forEach((s) => { if (s.file) FILE_BY_KEY[screenKey(s.file)!] = s.file; });
+  Object.keys(ALIAS).forEach((a) => { FILE_BY_KEY[screenKey(a)!] = ALIAS[a]; });
+  /* The walkthrough file a link points at, or the key itself for a screen outside the walkthrough. */
+  const canonical = (key: string) => FILE_BY_KEY[key] || key;
+  /* Which screen a frame is showing right now, by its own location (null for about:blank or unreadable). */
+  function frameKey(f: HTMLIFrameElement): string | null {
+    try { return screenKey(f.contentWindow!.location.pathname); } catch (e) { return null; }
+  }
+
+  /* Devices show no desktop scrollbars: a phone or a Mac trackpad scrolls with no bar. Scrolling still works.
+     Also stops a sub-pixel viewport (the device is scaled to fit the window) from adding a stray horizontal scroll. */
+  const FRAME_CSS = '*{scrollbar-width:none!important;-ms-overflow-style:none!important}' +
+    '*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}' +
+    'html{overflow-x:hidden!important}';
 
   document.querySelectorAll<HTMLElement>('[data-img]').forEach((e) => { e.style.backgroundImage = 'url("' + IMG[e.dataset.img as ImgKey] + '")'; });
 
@@ -57,7 +87,29 @@ export function startPresentation(): () => void {
   (['phone', 'mac'] as Device[]).forEach((k) => {
     const d = DEV[k];
     on(d.pill, 'click', () => { if (d.pillTarget) d.pillTarget.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    // Safety net: if the screen on show navigates by itself (a script, a redirect, a link the presentation
+    // missed), follow it so the progress bar, caption and device always match what is on screen.
+    d.frames.forEach((f) => on(f, 'load', () => {
+      if (d.loading || f !== d.front) return;
+      const key = frameKey(f);
+      if (!key || key === screenKey(d.file)) return;
+      selfNav(d, f, key);
+    }));
   });
+  function selfNav(d: Dev, f: HTMLIFrameElement, key: string) {
+    attach(f);
+    const file = canonical(key);
+    const idx = STEPS.findIndex((s) => s.file === file);
+    if (idx < 0) {
+      toast('That screen sits outside this walkthrough');
+      const s = STEPS[cur];
+      if (s && s.kind === 'screen' && s.device === d.key) load(d.key, s.file!, true);
+      return;
+    }
+    if (STEPS[idx].device === d.key) d.file = file; // already showing the right screen: no reload
+    else { d.file = null; f.classList.remove('on'); } // wrong device: hide it, reload when this device is next needed
+    route(file);
+  }
 
   function layout() {
     const W = innerWidth, H = innerHeight;
@@ -139,53 +191,112 @@ export function startPresentation(): () => void {
     clearHint(d);
   }
 
-  /* Load a screen into the device's back frame, then cross-fade when it has rendered. */
-  function load(k: Device, file: string, force: boolean, done?: () => void) {
-    const d = DEV[k];
-    if (d.file === file && !force) { if (done) done(); return; }
-    const back = d.frames[0] === d.front ? d.frames[1] : d.frames[0], front = d.front, token = {};
-    d.loading = token; d.file = file;
-    back.classList.remove('on');
-    back.onload = function () {
-      if (d.loading !== token) return;
-      attach(back);
+  /* Render `file` in `frame` and call `cb` once it has really rendered (root painted, fonts in).
+     `alive()` says whether this render is still wanted. */
+  function render(frame: HTMLIFrameElement, file: string, alive: () => boolean, cb: () => void) {
+    frame.onload = function () {
+      if (!alive()) return;
+      attach(frame);
       let t0 = Date.now();
       (function wait(): void {
-        if (d.loading !== token) return;
-        let doc: Document | null; try { doc = back.contentDocument; } catch (e) { doc = null; }
+        if (!alive()) return;
+        let doc: Document | null; try { doc = frame.contentDocument; } catch (e) { doc = null; }
         const root = doc && doc.getElementById('dc-root');
         const fontsOk = !(doc && doc.fonts) || doc.fonts.status === 'loaded';
         const ready = root && root.children.length && doc!.readyState === 'complete' && fontsOk;
         if (!ready) {
           // Keep the screen asleep (dark) rather than reveal a blank page; reload once if it stalls.
-          if (Date.now() - t0 > 9000 && !(back as any).__retried) { (back as any).__retried = true; t0 = Date.now(); back.src = file + (file.indexOf('?') < 0 ? '?r=' : '&r=') + Date.now(); return; }
-          later(wait, 60); return;
+          if (Date.now() - t0 > 9000 && !(frame as any).__retried) { (frame as any).__retried = true; t0 = Date.now(); frame.src = file + (file.indexOf('?') < 0 ? '?r=' : '&r=') + Date.now(); return; }
+          later(wait, 16); return;
         }
-        (back as any).__retried = false;
-        later(() => {
-          if (d.loading !== token) return;
-          back.classList.add('on'); if (front) front.classList.remove('on');
-          d.front = back; d.loading = null; wake(d);
-          if (front) later(() => { if (d.front !== front) front.src = 'about:blank'; }, 600);
-          if (done) done();
-        }, 140);
+        (frame as any).__retried = false;
+        cb();
       })();
     };
-    back.src = file;
+    frame.src = file;
+  }
+  const backFrame = (d: Dev) => (d.frames[0] === d.front ? d.frames[1] : d.frames[0]);
+  function swap(d: Dev, back: HTMLIFrameElement, front: HTMLIFrameElement | null, done?: () => void) {
+    back.classList.add('on'); if (front) front.classList.remove('on');
+    d.front = back; d.loading = null; d.swapAt = Date.now(); wake(d);
+    if (front) later(() => { if (d.front !== front && !(d.pre && d.pre.frame === front)) front.src = 'about:blank'; }, 600);
+    if (done) done();
+  }
+
+  /* Load a screen into the device's back frame, then cross-fade when it has rendered.
+     If that screen was already prepared in the back frame (see prepare), just cross-fade. */
+  function load(k: Device, file: string, force: boolean, done?: () => void) {
+    const d = DEV[k];
+    if (d.file === file && !force) { if (done) done(); return; }
+    const front = d.front, token = {}, pre = d.pre;
+    d.pre = null; d.loading = token; d.file = file;
+    if (pre) {
+      if (!force && pre.file === file) {
+        const show = () => { if (d.loading === token) swap(d, pre.frame, front, done); };
+        if (pre.ready) show(); else pre.onReady = show;
+        return;
+      }
+      pre.live = false;
+    }
+    const back = backFrame(d);
+    back.classList.remove('on');
+    render(back, file, () => d.loading === token, () => later(() => { if (d.loading === token) swap(d, back, front, done); }, 40));
+  }
+
+  /* Start rendering the screen the viewer is about to open (pointer on its link, or pressing the action that
+     leads to it) in the hidden back frame, so the tap only has to cross-fade. Starting on intent, not earlier,
+     keeps each screen's own entrance animations in step with when it appears. */
+  function prepare(k: Device, file: string) {
+    const d = DEV[k];
+    if (d.loading || d.file === file || (d.pre && d.pre.file === file)) return;
+    if (d.swapAt && Date.now() - d.swapAt < 650) return; // the back frame is still fading out
+    if (d.pre) d.pre.live = false;
+    const back = backFrame(d);
+    const pre: Pre = { file, frame: back, ready: false, live: true };
+    d.pre = pre;
+    back.classList.remove('on');
+    render(back, file, () => pre.live, () => { pre.ready = true; if (pre.onReady) later(pre.onReady, 40); });
+  }
+  /* The screen that directly follows the current one on the same device, if any (a card in between hides the device). */
+  function directNext(): Step | null {
+    const s = STEPS[cur], n = STEPS[cur + 1];
+    return s && n && s.kind === 'screen' && n.kind === 'screen' && n.device === s.device ? n : null;
+  }
+  function intent(t: any, pressed: boolean) {
+    const n = directNext(), s = STEPS[cur]; if (!n || !t || !t.closest) return;
+    const a = t.closest('a[href]');
+    if (a) {
+      const key = screenKey(a.getAttribute('href'));
+      if ((key && canonical(key) === n.file) || (s.adv && a.matches(s.adv))) prepare(n.device!, n.file!);
+      return;
+    }
+    if (!pressed) return;
+    // Actions that lead on after an in-screen step, e.g. IG02 "Confirm details" or a lock-screen notification.
+    const el = t.closest('a,button,[role="button"],[data-slot="button"],.vp-notif'); if (!el) return;
+    const text = (el.textContent || '').replace(/\s+/g, ' ').trim(), last = s.hints && s.hints[s.hints.length - 1];
+    if (el.classList.contains('vp-notif') || (last && last.text && text.indexOf(last.text) === 0)) prepare(n.device!, n.file!);
   }
 
   /* Inside each prototype screen: route links through the presentation, and keep keyboard shortcuts working. */
   function attach(frame: HTMLIFrameElement) {
-    let doc: any; try { doc = frame.contentDocument; } catch (e) { return; }
-    if (!doc || doc.__wf) return; doc.__wf = true;
-    doc.addEventListener('click', (e: MouseEvent) => {
-      const a = (e.target as any).closest && (e.target as Element).closest('a[href]'); if (!a) return;
+    let doc: any, win: any; try { doc = frame.contentDocument; win = frame.contentWindow; } catch (e) { return; }
+    if (!doc || !win || doc.__wf) return; doc.__wf = true;
+    if (!doc.getElementById('wf-frame-css')) { const st = doc.createElement('style'); st.id = 'wf-frame-css'; st.textContent = FRAME_CSS; (doc.head || doc.documentElement).appendChild(st); }
+    // Listen on the frame's window in the capture phase: it runs before any handler inside the screen,
+    // including programmatic clicks on hidden links (IG02 "Confirm details").
+    win.addEventListener('click', (e: MouseEvent) => {
+      const t = e.target as any;
+      const a = t && t.closest ? t.closest('a[href]') : null; if (!a) return;
       const href = a.getAttribute('href') || '', s = STEPS[cur];
       if (s && s.adv && a.matches(s.adv)) { e.preventDefault(); e.stopPropagation(); later(() => go(cur + 1), 120); return; }
-      if (!/\.dc\.html(\?|#|$)/.test(href)) return;
+      const key = screenKey(href); if (!key) return;
       e.preventDefault(); e.stopPropagation();
-      route(href.split(/[?#]/)[0]);
+      route(canonical(key));
     }, true);
+    win.addEventListener('pointerover', (e: PointerEvent) => intent(e.target, false), true);
+    win.addEventListener('pointerdown', (e: PointerEvent) => intent(e.target, true), true);
+    // Forms must not navigate the device on their own either.
+    win.addEventListener('submit', (e: Event) => { e.preventDefault(); }, true);
     doc.addEventListener('keydown', (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       const tag = (t.tagName || '').toLowerCase();
@@ -254,7 +365,8 @@ export function startPresentation(): () => void {
     let target: HTMLElement | null = null;
     const nx = nextScreen();
     if (nx) {
-      const links = Array.prototype.filter.call(doc.querySelectorAll('a[href="' + nx.file + '"]'), (a: Element) => usable(a, d)) as HTMLElement[];
+      const want = screenKey(nx.file);
+      const links = Array.prototype.filter.call(doc.querySelectorAll('a[href]'), (a: Element) => screenKey(a.getAttribute('href')) === want && usable(a, d)) as HTMLElement[];
       if (s.pick) links.sort((a, b) => Number((b.textContent || '').indexOf(s.pick!) >= 0) - Number((a.textContent || '').indexOf(s.pick!) >= 0));
       target = links[0] || null;
     }
@@ -284,7 +396,7 @@ export function startPresentation(): () => void {
     if (inView) {
       const hit = doc.elementFromPoint(Math.max(1, Math.min(d.vw - 1, cx)), Math.max(1, Math.min(d.vh - 1, cy)));
       const via = hit && hit.closest && hit.closest('a[href]');
-      if (hit && hit !== target && !target.contains(hit) && !hit.contains(target) && !(via && /\.dc\.html/.test(via.getAttribute('href') || ''))) inView = false;
+      if (hit && hit !== target && !target.contains(hit) && !hit.contains(target) && !(via && screenKey(via.getAttribute('href')))) inView = false;
     }
     if (!inView) {
       d.pillTarget = target;
@@ -372,6 +484,7 @@ export function startPresentation(): () => void {
       load(dev, s.file!, false);
       later(() => { if (cur === i) devIn(dev); }, delay);
       warmOther(i, other);
+      prefetchAhead(i);
       caption(s);
     } else {
       devOut('phone'); devOut('mac');
@@ -380,6 +493,7 @@ export function startPresentation(): () => void {
       if (s.kind === 'cut') fillCut(s);
       if (s.kind === 'scene') fillScene(s);
       showCard(s.kind);
+      decodeAhead(i);
       // warm up the next screen's device while the card is showing
       const nx = STEPS[i + 1];
       if (nx && nx.kind === 'screen') later(() => { if (cur === i) load(nx.device!, nx.file!, false); }, 900);
@@ -387,6 +501,40 @@ export function startPresentation(): () => void {
     renderChrome(); renderNotes();
     try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) { /* sandboxed */ }
   }
+  /* Prefetch the next screens' HTML and images into the browser cache while this one is on show,
+     so a tap only has to render the next screen, not download it. */
+  const prefetched = new Set<string>();
+  function prefetchUrl(url: string, as: string) {
+    if (prefetched.has(url)) return; prefetched.add(url);
+    const l = document.createElement('link'); l.rel = 'prefetch'; l.href = url; l.as = as; document.head.appendChild(l);
+  }
+  /* Decode the next steps' ambient, chapter and scene photos ahead of time, so switching the
+     blurred background (or showing a card) does not stall on decoding a large image. */
+  const decoded = new Set<string>();
+  const keep: HTMLImageElement[] = [];
+  function decodeAhead(i: number) {
+    for (let j = i + 1; j <= i + 3 && j < STEPS.length; j++) {
+      const s = STEPS[j];
+      [s.bg, s.img, ...(s.shots || []).map((x) => x[0])].forEach((src) => {
+        if (!src || decoded.has(src)) return; decoded.add(src);
+        const im = new Image(); im.src = src; keep.push(im); im.decode().catch(() => {});
+      });
+    }
+  }
+  function prefetchAhead(i: number) {
+    decodeAhead(i);
+    let n = 0;
+    for (let j = i + 1; j < STEPS.length && n < 2; j++) {
+      const s = STEPS[j]; if (s.kind !== 'screen' || !s.file || prefetched.has(s.file)) { if (s.kind === 'screen') n++; continue; }
+      n++;
+      const file = s.file;
+      prefetched.add(file);
+      fetch(file).then((r) => r.text()).then((html) => {
+        (html.match(/(?:src|href)="(img\/[^"]+)"/g) || []).forEach((m) => prefetchUrl(m.replace(/^(?:src|href)="|"$/g, ''), 'image'));
+      }).catch(() => {});
+    }
+  }
+
   /* Load the other device's next screen in the background so it is ready before its entrance. */
   function warmOther(i: number, k: Device) {
     for (let j = i + 1; j < STEPS.length; j++) {
