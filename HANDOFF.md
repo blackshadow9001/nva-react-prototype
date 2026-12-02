@@ -48,7 +48,7 @@ The lime-green notes under each screen on the canvas *NVA 2103 - Waffles 2.0 (Pr
 | 6 | IG05 Chat | Waffles needs a vet → Puppy Shots → Find a time → Confirm Visit | → IG06 |
 | 7 | IG06 Booked | Can click anywhere | any click → chapter two |
 | 9 | LPv3-F1 Home (laptop) | To click: See what to expect | → VS00c |
-| 10 | VS00c What to expect | Can click anywhere | any click → “The day before” |
+| 10 | VS00c What to expect | Can click anywhere (exception agreed in review) | fully interactive: carousel arrows, checklist ticks, add/remove questions; “Add to calendar” → “The day before” |
 | 12 | VS01 Reminder | Can click anywhere | any click → chapter three |
 | 14 | VS02 Day of | Can click anywhere | any click → VS03 |
 | 15 | VS03 Arrival | Can click anywhere | any click → clinic scene |

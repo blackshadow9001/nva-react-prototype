@@ -117,7 +117,7 @@ export const STEPS: Step[] = [
     notes: ['Personalised home: greeting, weather and the upcoming visit.', 'Scroll to “Coming up for Waffles” and choose “See what to expect”.'] },
   { kind: 'screen', ch: 1, device: 'mac', file: 'VS00c-Expect-Carousel.dc.html', bg: IMG.sun, clock: 'Wed Nov 11  9:44 AM', url: 'acme.com/visits/waffles-first-visit',
     eye: 'What to expect', t: 'No surprises on the day', p: 'Days left, her care team and a step-by-step look at the visit, from check-in to checkout.',
-    next: 'Click anywhere', tap: 'anywhere',
+    next: 'Add to calendar', pick: 'Add to calendar',
     notes: ['Her profile is already shared with Dr. Desai.', 'The “What to expect” carousel walks through the visit.', 'Adding it to her calendar sets up the reminders that follow.'] },
 
   { kind: 'cut', ch: 1, img: IMG.sun, bg: IMG.sun, k: 'The day before', from: 'mac', to: 'phone',
