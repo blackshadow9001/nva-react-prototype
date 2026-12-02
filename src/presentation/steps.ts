@@ -72,6 +72,8 @@ export interface Step {
   tap?: 'anywhere';
   /* From the canvas annotations: after pressing this action, move on once the screen's own animation has played. */
   after?: { text: string; delay: number };
+  /* When this action appears inside a scrolling chat but is cut off, glide the chat so it is in view. */
+  reveal?: string;
 }
 
 /* kind: title | chapter | screen | cut | scene | end
@@ -164,9 +166,8 @@ export const STEPS: Step[] = [
     notes: ['The assistant opens over the summary and answers on its own.', 'Costs are estimates, and the screen says so.', 'Choose “See benefits”.'] },
   { kind: 'screen', ch: 3, device: 'mac', file: 'VS06b-Concierge-Benefits.dc.html', bg: IMG.desk, clock: 'Tue Nov 17  8:29 PM', url: 'acme.com/care/waffles/visit-summary',
     eye: 'PawPlans', t: 'A plan that fits Waffles', p: 'PawPlans covers her wellness exams, vaccines and lab work. Lucy signs up and pays without leaving the chat.',
-    next: 'Confirm and pay', hints: [{ text: 'I agree to the PawPlans' }, { text: 'Confirm and pay' }, { text: 'Confirm appointment' }],
-    after: { text: 'Confirm appointment', delay: 2800 },
-    notes: ['Why the plan fits Waffles specifically.', 'Monthly or yearly; agree to the terms and pay in the chat.', 'Then “Confirm appointment”.'] },
+    next: 'Confirm and pay', hints: [{ text: 'I agree to the PawPlans' }, { text: 'Confirm and pay' }, { text: 'Confirm appointment' }, { text: 'Go to Waffles' }], reveal: 'Go to Waffles',
+    notes: ['Why the plan fits Waffles specifically.', 'Monthly or yearly; agree to the terms and pay in the chat.', 'Then “Confirm appointment” and “Go to Waffles’ home”.'] },
   { kind: 'screen', ch: 3, device: 'mac', file: 'LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7.dc.html', bg: IMG.snow, clock: 'Thu Dec 3  9:41 AM', url: 'acme.com',
     eye: 'Weeks later', t: 'Care that keeps up', p: 'Home now leads with her second shots and the tips that matter at this age. ACME keeps pace as Waffles grows.',
     notes: ['Home adapts to what has happened: plan active, second shots booked.', 'End of the Stage 1 Vet Finder flow.'] },
