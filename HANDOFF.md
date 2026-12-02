@@ -36,16 +36,40 @@
 - Screenshots of the original artifact and this build at 1440×900 match pixel-for-pixel on title, chapter, cut, scene, phone and laptop steps, the overview and the notes panel. The only difference was in-screen chat animation timing on step 20.
 - Begin, next/prev, in-screen links routing to the next step, overview jump, notes, device finish (saved to localStorage), full screen (button and F), Home/End and resize all work, with zero page errors.
 
+## What is clickable (from the canvas annotations)
+
+The lime-green notes under each screen on the canvas *NVA 2103 - Waffles 2.0 (Prototypes & Explorations)*, page "Stage 1: Vet Finder", set how each screen moves on. They are encoded in `src/presentation/steps.ts` (`tap`, `after`, `hints`, `next`).
+
+| Step | Screen | Canvas annotation | In the presentation |
+| --- | --- | --- | --- |
+| 3 | LPv3-F3 Home (mobile) | To click: Add your pet's photo | “Add a photo of my pet” → IG01 |
+| 4 | IG01 Meet | To click: Use this photo | → IG02 |
+| 5 | IG02 Reading | To click: name field, Confirm details | after the screen's loading state (~1.8 s) → IG05, with a 2.4 s fallback |
+| 6 | IG05 Chat | Waffles needs a vet → Puppy Shots → Find a time → Confirm Visit | → IG06 |
+| 7 | IG06 Booked | Can click anywhere | any click → chapter two |
+| 9 | LPv3-F1 Home (laptop) | To click: See what to expect | → VS00c |
+| 10 | VS00c What to expect | Can click anywhere | any click → “The day before” |
+| 12 | VS01 Reminder | Can click anywhere | any click → chapter three |
+| 14 | VS02 Day of | Can click anywhere | any click → VS03 |
+| 15 | VS03 Arrival | Can click anywhere | any click → clinic scene |
+| 17 | VS04 Summary | Can click anywhere | any click → chapter four |
+| 19 | VS05c Post-visit | To click: Open financial assistant | → VS06 |
+| 20 | VS06 Financial assistant | To click: See benefits (scroll the chat) | → VS06b |
+| 21 | VS06b Benefits | “I agree…” checkbox → Confirm and pay → Confirm appointment | after the confirmation plays (2.8 s) → final home |
+| 22 | LPv3-F1 Home (weeks later) | Flow ends here | |
+
+Links to screens outside the walkthrough no longer show a message; they are ignored (noted in the browser console).
+
 ## Changes on top of the artifact (round 1 review)
 
 - **Screen links are matched by name, with or without `.html`.** Netlify's Pretty URLs rewrites `X.dc.html` links to `X.dc`; the presentation no longer misses them. Clicks are caught on each screen's window in the capture phase, so programmatic clicks (IG02 "Confirm details") are always routed through the presentation.
 - **Safety net:** if a screen ever navigates by itself, the presentation follows it, so the progress bar, caption and device always match the screen. A laptop screen that lands on the phone is moved to the laptop (with the chapter card in between).
 - **No scrollbars inside the devices.** The iPhone and Mac screens hide scrollbars (scrolling still works), as on the real devices. This also hides the 1px overflow that appears when the device is scaled to fit the window, which drew both scrollbars on Windows.
+- **Screens rendered ahead replay their entrance.** When a pre-rendered screen appears, its CSS animations (IG06's typing dots and messages) are rewound so they play as it fades in.
 - **Faster screen changes.** When the pointer reaches a link to the next screen (or presses the action that leads there), that screen starts rendering in the device's hidden second frame, so the tap only cross-fades: the fade now starts ~0 ms after a click instead of 250–450 ms. Upcoming screens' HTML and images are prefetched, background photos are decoded ahead, and `netlify.toml` lets browsers reuse the screen runtime and images instead of re-checking them on every screen.
 
 ## Carried over as-is (same as the artifact)
 
-- The benefits screen (VS06b) has no "Go to Waffles' home" button even though the presenter notes mention one; the dock arrow moves on to the last screen.
 
 - The End card (“Waffles is in good hands.”) is in the markup but no step points to it, so “Finish” on the last screen does not advance. Adding `{ kind: 'end', bg: IMG.desk }` to `STEPS` would make it reachable.
 - Tap hints exist in the engine but are off (no control turns them on).

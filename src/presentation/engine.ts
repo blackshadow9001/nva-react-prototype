@@ -39,16 +39,20 @@ export function startPresentation(): () => void {
      A screen link may arrive as "X.dc.html", "./X.dc.html?r=1", an absolute URL, or "X.dc" when the host
      rewrites links to drop ".html" (Netlify's Pretty URLs). All of them resolve to the same screen key "X.dc". */
   function screenKey(href: string | null | undefined): string | null {
-    if (!href) return null;
-    let p = href.split(/[?#]/)[0];
+    if (!href || /^(#|about:|javascript:|mailto:|tel:)/i.test(href)) return null;
+    let p = href.split(/[?#]/)[0].replace(/\/+$/, '');
     p = p.slice(p.lastIndexOf('/') + 1);
     try { p = decodeURIComponent(p); } catch (e) { /* keep as is */ }
-    p = p.replace(/\.html$/, '');
-    return /\.dc$/.test(p) ? p : null;
+    p = p.toLowerCase().replace(/\.html?$/, '');
+    const dc = /\.dc$/.test(p);
+    p = p.replace(/\.dc$/, '');
+    // A screen link: ends in .dc / .dc.html, or names a walkthrough screen exactly (host rewrote the extension away).
+    return p && (dc || FILE_BY_KEY[p]) ? p : null;
   }
   const FILE_BY_KEY: Record<string, string> = {};
-  STEPS.forEach((s) => { if (s.file) FILE_BY_KEY[screenKey(s.file)!] = s.file; });
-  Object.keys(ALIAS).forEach((a) => { FILE_BY_KEY[screenKey(a)!] = ALIAS[a]; });
+  const stem = (f: string) => f.toLowerCase().replace(/\.html?$/, '').replace(/\.dc$/, '');
+  STEPS.forEach((s) => { if (s.file) FILE_BY_KEY[stem(s.file)] = s.file; });
+  Object.keys(ALIAS).forEach((a) => { FILE_BY_KEY[stem(a)] = ALIAS[a]; });
   /* The walkthrough file a link points at, or the key itself for a screen outside the walkthrough. */
   const canonical = (key: string) => FILE_BY_KEY[key] || key;
   /* Which screen a frame is showing right now, by its own location (null for about:blank or unreadable). */
@@ -101,7 +105,7 @@ export function startPresentation(): () => void {
     const file = canonical(key);
     const idx = STEPS.findIndex((s) => s.file === file);
     if (idx < 0) {
-      toast('That screen sits outside this walkthrough');
+      console.info('[presentation] screen left the walkthrough:', key);
       const s = STEPS[cur];
       if (s && s.kind === 'screen' && s.device === d.key) load(d.key, s.file!, true);
       return;
@@ -215,6 +219,14 @@ export function startPresentation(): () => void {
     };
     frame.src = file;
   }
+  /* A screen rendered ahead of time has already played its CSS entrance animations (typing dots, messages
+     rising in) while hidden. Rewind them so they play as the screen appears, as on a fresh load. */
+  function restartAnimations(f: HTMLIFrameElement) {
+    try {
+      const doc = f.contentDocument as any;
+      (doc && doc.getAnimations ? doc.getAnimations() : []).forEach((a: any) => { try { a.currentTime = 0; } catch (e) { /* ignore */ } });
+    } catch (e) { /* cross-origin */ }
+  }
   const backFrame = (d: Dev) => (d.frames[0] === d.front ? d.frames[1] : d.frames[0]);
   function swap(d: Dev, back: HTMLIFrameElement, front: HTMLIFrameElement | null, done?: () => void) {
     back.classList.add('on'); if (front) front.classList.remove('on');
@@ -232,7 +244,7 @@ export function startPresentation(): () => void {
     d.pre = null; d.loading = token; d.file = file;
     if (pre) {
       if (!force && pre.file === file) {
-        const show = () => { if (d.loading === token) swap(d, pre.frame, front, done); };
+        const show = () => { if (d.loading === token) { restartAnimations(pre.frame); swap(d, pre.frame, front, done); } };
         if (pre.ready) show(); else pre.onReady = show;
         return;
       }
@@ -271,6 +283,7 @@ export function startPresentation(): () => void {
       return;
     }
     if (!pressed) return;
+    if (s.tap === 'anywhere') { prepare(n.device!, n.file!); return; }
     // Actions that lead on after an in-screen step, e.g. IG02 "Confirm details" or a lock-screen notification.
     const el = t.closest('a,button,[role="button"],[data-slot="button"],.vp-notif'); if (!el) return;
     const text = (el.textContent || '').replace(/\s+/g, ' ').trim(), last = s.hints && s.hints[s.hints.length - 1];
@@ -278,6 +291,7 @@ export function startPresentation(): () => void {
   }
 
   /* Inside each prototype screen: route links through the presentation, and keep keyboard shortcuts working. */
+  let afterPending = -1;
   function attach(frame: HTMLIFrameElement) {
     let doc: any, win: any; try { doc = frame.contentDocument; win = frame.contentWindow; } catch (e) { return; }
     if (!doc || !win || doc.__wf) return; doc.__wf = true;
@@ -285,9 +299,21 @@ export function startPresentation(): () => void {
     // Listen on the frame's window in the capture phase: it runs before any handler inside the screen,
     // including programmatic clicks on hidden links (IG02 "Confirm details").
     win.addEventListener('click', (e: MouseEvent) => {
-      const t = e.target as any;
+      const t = e.target as any, s = STEPS[cur];
+      const onShow = !!s && s.kind === 'screen' && DEV[s.device!].front === frame;
+      // Canvas annotation "Can click anywhere on this": any click carries the story forward.
+      if (onShow && s.tap === 'anywhere') { e.preventDefault(); e.stopPropagation(); const at = cur; later(() => { if (cur === at) next(); }, 60); return; }
+      // Canvas annotation: after this action, move on once the screen has played its response.
+      if (onShow && s.after && t && t.closest) {
+        const el = t.closest('a,button,[role="button"],[data-slot="button"]');
+        const text = el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : '';
+        if (el && text.indexOf(s.after.text) === 0 && !(el as any).disabled) { const at = cur; afterPending = at; later(() => { if (cur === at) next(); }, s.after.delay); }
+      }
       const a = t && t.closest ? t.closest('a[href]') : null; if (!a) return;
-      const href = a.getAttribute('href') || '', s = STEPS[cur];
+      // While an "after" move is pending, the screen's own way onward (IG02's hidden link) just advances now,
+      // whatever form its href arrives in.
+      if (onShow && afterPending === cur && !/^#/.test(a.getAttribute('href') || '')) { e.preventDefault(); e.stopPropagation(); afterPending = -1; next(); return; }
+      const href = a.getAttribute('href') || '';
       if (s && s.adv && a.matches(s.adv)) { e.preventDefault(); e.stopPropagation(); later(() => go(cur + 1), 120); return; }
       const key = screenKey(href); if (!key) return;
       e.preventDefault(); e.stopPropagation();
@@ -309,7 +335,7 @@ export function startPresentation(): () => void {
     file = ALIAS[file] || file;
     let idx = -1;
     for (let i = 0; i < STEPS.length; i++) if (STEPS[i].file === file) { idx = i; break; }
-    if (idx < 0) { toast('That screen sits outside this walkthrough'); return; }
+    if (idx < 0) { console.info('[presentation] link to a screen outside this walkthrough:', file); return; }
     if (idx === cur) return;
     if (idx > cur) {
       for (let j = cur + 1; j < idx; j++) if (STEPS[j].kind !== 'screen') { go(j); return; }
@@ -363,7 +389,7 @@ export function startPresentation(): () => void {
     try { doc = f && f.contentDocument; } catch (e) { doc = null; }
     if (!doc || !doc.body || d.loading) return;
     let target: HTMLElement | null = null;
-    const nx = nextScreen();
+    const nx = s.tap === 'anywhere' ? null : nextScreen();
     if (nx) {
       const want = screenKey(nx.file);
       const links = Array.prototype.filter.call(doc.querySelectorAll('a[href]'), (a: Element) => screenKey(a.getAttribute('href')) === want && usable(a, d)) as HTMLElement[];
@@ -375,7 +401,7 @@ export function startPresentation(): () => void {
       const h = s.hints[i], el = h.sel ? doc.querySelector(h.sel) : findText(doc, h.text!);
       if (usable(el, d)) target = el;
     }
-    if (!target) { const nf = doc.querySelector('.vp-notif'); if (usable(nf, d)) target = nf; }
+    if (!target && s.tap !== 'anywhere') { const nf = doc.querySelector('.vp-notif'); if (usable(nf, d)) target = nf; }
 
     const nxEl = $('nx'), last = cur === lastScreen();
     if (target) {

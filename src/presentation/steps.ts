@@ -68,6 +68,10 @@ export interface Step {
   clock?: string;
   url?: string;
   notes?: string[];
+  /* From the canvas annotations ("Can click anywhere on this"): any click on the screen moves the story on. */
+  tap?: 'anywhere';
+  /* From the canvas annotations: after pressing this action, move on once the screen's own animation has played. */
+  after?: { text: string; delay: number };
 }
 
 /* kind: title | chapter | screen | cut | scene | end
@@ -82,23 +86,23 @@ export const STEPS: Step[] = [
 
   { kind: 'screen', ch: 0, device: 'phone', file: 'LPv3-F3-Home-Mobile.dc.html', bg: IMG.home,
     eye: 'Home', t: 'One question to start', p: 'Lucy opens ACME on her phone. No menus to learn: she starts with what is on her mind.',
-    next: 'I just brought home a puppy',
-    notes: ['Entry point for someone who is not signed in.', 'Suggested prompts lower the effort of a first question.', 'Tap “I just brought home a puppy”.'] },
+    next: 'Add a photo of my pet', pick: 'Add a photo of my pet',
+    notes: ['Entry point for someone who is not signed in.', 'Suggested prompts lower the effort of a first question.', 'Tap “Add a photo of my pet”.'] },
   { kind: 'screen', ch: 0, device: 'phone', file: 'IG01-Meet.dc.html', bg: IMG.sun,
     eye: 'Meet your pet', t: 'A photo instead of a form', p: 'Instead of a long intake, Lucy picks a photo of Waffles. ACME takes it from there.',
     next: 'Use this photo', pick: 'Use this photo',
     notes: ['Photo-first intake replaces a multi-field form.', 'Photos stay on the device.', 'Tap “Use this photo”.'] },
   { kind: 'screen', ch: 0, device: 'phone', file: 'IG02-Reading.dc.html', bg: IMG.snow,
     eye: 'AI reads the photo', t: 'Here’s what we can tell', p: 'Breed, age, size and location come straight from the photo. Lucy adds a name and confirms.',
-    next: 'Add her name, then confirm', hints: [{ sel: 'input' }, { text: 'Confirm details' }],
+    next: 'Add her name, then confirm', hints: [{ sel: 'input' }, { text: 'Confirm details' }], after: { text: 'Confirm details', delay: 2400 },
     notes: ['Each detail shows how sure ACME is: “Sure” or “Best guess”.', 'Any row can be corrected with one tap.', 'Tap the name field, then “Confirm details”.'] },
   { kind: 'screen', ch: 0, device: 'phone', file: 'IG05-Chat.dc.html', bg: IMG.home,
     eye: 'Chat', t: 'From profile to vet in one conversation', p: 'Lucy asks for a vet. ACME checks what matters to her, finds a good match nearby and holds a time.',
-    next: 'Waffles needs a vet', hints: [{ text: 'Waffles needs a vet' }, { text: 'Next' }, { text: 'Find a time' }],
-    notes: ['The assistant asks two quick questions instead of sending Lucy to a search page.', 'It holds a slot so she can confirm in one tap.', 'Tap “Waffles needs a vet”, “Next”, “Find a time”, then “Confirm visit”.'] },
+    next: 'Waffles needs a vet', hints: [{ text: 'Waffles needs a vet' }, { text: 'Puppy shots' }, { text: 'Find a time' }, { text: 'Confirm visit' }],
+    notes: ['The assistant asks two quick questions instead of sending Lucy to a search page.', 'It holds a slot so she can confirm in one tap.', 'Tap “Waffles needs a vet”, “Puppy shots”, “Find a time”, then “Confirm visit”.'] },
   { kind: 'screen', ch: 0, device: 'phone', file: 'IG06-Booked.dc.html', bg: IMG.home,
     eye: 'Booked', t: 'Booked, right in the chat', p: 'Tuesday, Nov 17 at 6:00 PM with Dr. Anjali Desai at Thorndale. Marcus from the clinic will be in touch to help her prepare.',
-    next: 'Create account',
+    next: 'Tap anywhere', tap: 'anywhere',
     notes: ['Booking confirmed without leaving the conversation.', 'Creating an account keeps everything in one place for later.'] },
 
   { kind: 'cut', ch: 1, img: IMG.home, bg: IMG.home, k: 'Chapter two · Getting ready', from: 'phone', to: 'mac',
@@ -111,7 +115,7 @@ export const STEPS: Step[] = [
     notes: ['Personalised home: greeting, weather and the upcoming visit.', 'Scroll to “Coming up for Waffles” and choose “See what to expect”.'] },
   { kind: 'screen', ch: 1, device: 'mac', file: 'VS00c-Expect-Carousel.dc.html', bg: IMG.sun, clock: 'Wed Nov 11  9:44 AM', url: 'acme.com/visits/waffles-first-visit',
     eye: 'What to expect', t: 'No surprises on the day', p: 'Days left, her care team and a step-by-step look at the visit, from check-in to checkout.',
-    next: 'Add to calendar',
+    next: 'Click anywhere', tap: 'anywhere',
     notes: ['Her profile is already shared with Dr. Desai.', 'The “What to expect” carousel walks through the visit.', 'Adding it to her calendar sets up the reminders that follow.'] },
 
   { kind: 'cut', ch: 1, img: IMG.sun, bg: IMG.sun, k: 'The day before', from: 'mac', to: 'phone',
@@ -120,7 +124,7 @@ export const STEPS: Step[] = [
 
   { kind: 'screen', ch: 1, device: 'phone', file: 'VS01-Reminder.dc.html', bg: IMG.sun,
     eye: '36 hours before', t: 'A reminder with a checklist', p: 'What to bring and two quick checks on her form, sent at a time Lucy can act on it.',
-    next: 'Tap the notification',
+    next: 'Tap anywhere', tap: 'anywhere',
     notes: ['Lock-screen notification, 36 hours out.', 'Tap the notification to open it.'] },
 
   { kind: 'cut', ch: 2, img: IMG.leaving, bg: IMG.leaving, k: 'Chapter three · The first visit', from: 'phone', to: 'phone',
@@ -129,11 +133,11 @@ export const STEPS: Step[] = [
 
   { kind: 'screen', ch: 2, device: 'phone', file: 'VS02-DayOf.dc.html', bg: IMG.pup,
     eye: 'Day of', t: 'Leave by 5:45', p: 'Marcus sends a leave-by time based on traffic, plus a short list of what to pack.',
-    next: 'Tap the notification',
+    next: 'Tap anywhere', tap: 'anywhere',
     notes: ['Leave-by time accounts for traffic and rain.', 'Personal message from Marcus, the vet tech.'] },
   { kind: 'screen', ch: 2, device: 'phone', file: 'VS03-Arrival.dc.html', bg: IMG.greet,
     eye: 'Arrival', t: 'Checked in as they pull up', p: 'No queue at the front desk. Waffles is checked in on arrival, and Lucy chooses to wait in the car or come inside.',
-    next: 'I’ll come inside', pick: 'come inside',
+    next: 'Tap anywhere', tap: 'anywhere',
     notes: ['Automatic check-in on arrival.', 'The clinic is running five minutes late and says so.'] },
 
   { kind: 'scene', ch: 2, bg: IMG.exam, k: 'At Thorndale', t: 'Waffles’ first visit',
@@ -143,7 +147,7 @@ export const STEPS: Step[] = [
 
   { kind: 'screen', ch: 2, device: 'phone', file: 'VS04-Summary.dc.html', bg: IMG.desk,
     eye: 'Leaving the clinic', t: '“Waffles did great today”', p: 'As Lucy heads out, Dr. Desai sends a personal note. The visit summary and care plan are ready.',
-    next: 'Tap the notification',
+    next: 'Tap anywhere', tap: 'anywhere',
     notes: ['A note from the vet, not a system message.', 'Tap the notification to open the summary.'] },
 
   { kind: 'cut', ch: 3, img: IMG.evening, bg: IMG.evening, k: 'Chapter four · After the visit', from: 'phone', to: 'mac',
@@ -160,8 +164,9 @@ export const STEPS: Step[] = [
     notes: ['The assistant opens over the summary and answers on its own.', 'Costs are estimates, and the screen says so.', 'Choose “See benefits”.'] },
   { kind: 'screen', ch: 3, device: 'mac', file: 'VS06b-Concierge-Benefits.dc.html', bg: IMG.desk, clock: 'Tue Nov 17  8:29 PM', url: 'acme.com/care/waffles/visit-summary',
     eye: 'PawPlans', t: 'A plan that fits Waffles', p: 'PawPlans covers her wellness exams, vaccines and lab work. Lucy signs up and pays without leaving the chat.',
-    next: 'Confirm and pay', hints: [{ text: 'I agree to the PawPlans' }, { text: 'Confirm and pay' }],
-    notes: ['Why the plan fits Waffles specifically.', 'Monthly or yearly; agree to the terms and pay in the chat.', 'Then “Go to Waffles’ home”.'] },
+    next: 'Confirm and pay', hints: [{ text: 'I agree to the PawPlans' }, { text: 'Confirm and pay' }, { text: 'Confirm appointment' }],
+    after: { text: 'Confirm appointment', delay: 2800 },
+    notes: ['Why the plan fits Waffles specifically.', 'Monthly or yearly; agree to the terms and pay in the chat.', 'Then “Confirm appointment”.'] },
   { kind: 'screen', ch: 3, device: 'mac', file: 'LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7.dc.html', bg: IMG.snow, clock: 'Thu Dec 3  9:41 AM', url: 'acme.com',
     eye: 'Weeks later', t: 'Care that keeps up', p: 'Home now leads with her second shots and the tips that matter at this age. ACME keeps pace as Waffles grows.',
     notes: ['Home adapts to what has happened: plan active, second shots booked.', 'End of the Stage 1 Vet Finder flow.'] },
