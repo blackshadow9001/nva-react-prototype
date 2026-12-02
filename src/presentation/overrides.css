@@ -1,0 +1,8 @@
+/* Deliberate changes on top of the artifact's stylesheet (presentation.css stays byte-for-byte).
+
+   Solid black backdrop (review, Dec 2026): the blurred ambient photo, its brand glow and the veil
+   behind the devices and the narrative cards are replaced with plain black. Cards, photos inside
+   them, devices, type and everything else are unchanged. */
+html,body{background:#000}
+.amb{background:#000}
+.amb-l,.amb-glow,.amb-veil{display:none}

@@ -48,7 +48,7 @@ The lime-green notes under each screen on the canvas *NVA 2103 - Waffles 2.0 (Pr
 | 6 | IG05 Chat | Waffles needs a vet → Puppy Shots → Find a time → Confirm Visit | → IG06 |
 | 7 | IG06 Booked | Can click anywhere | any click → chapter two |
 | 9 | LPv3-F1 Home (laptop) | To click: See what to expect | → VS00c |
-| 10 | VS00c What to expect | Can click anywhere (exception agreed in review) | fully interactive: carousel arrows, checklist ticks, add/remove questions; “Add to calendar” → “The day before” |
+| 10 | VS00c What to expect | Can click anywhere (exception agreed in review) | fully interactive: carousel arrows, checklist ticks, add/remove questions; “Open financial assistant” is clickable but does nothing here; “Add to calendar” → “The day before” |
 | 12 | VS01 Reminder | Can click anywhere | any click → chapter three |
 | 14 | VS02 Day of | Can click anywhere | any click → VS03 |
 | 15 | VS03 Arrival | Can click anywhere | any click → clinic scene |
@@ -67,6 +67,8 @@ Links to screens outside the walkthrough no longer show a message; they are igno
 - **No scrollbars inside the devices.** The iPhone and Mac screens hide scrollbars (scrolling still works), as on the real devices. This also hides the 1px overflow that appears when the device is scaled to fit the window, which drew both scrollbars on Windows.
 - **Screens rendered ahead replay their entrance.** When a pre-rendered screen appears, its CSS animations (IG06's typing dots and messages) are rewound so they play as it fades in.
 - **Faster screen changes.** When the pointer reaches a link to the next screen (or presses the action that leads there), that screen starts rendering in the device's hidden second frame, so the tap only cross-fades: the fade now starts ~0 ms after a click instead of 250–450 ms. Upcoming screens' HTML and images are prefetched, background photos are decoded ahead, and `netlify.toml` lets browsers reuse the screen runtime and images instead of re-checking them on every screen.
+
+- **Solid black backdrop.** The blurred ambient photo behind the devices and narrative cards is replaced with black (`src/presentation/overrides.css`; `presentation.css` stays byte-for-byte). The photos inside the cards and the clinic scene are unchanged.
 
 ## Carried over as-is (same as the artifact)
 
