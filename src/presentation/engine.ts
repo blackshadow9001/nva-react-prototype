@@ -388,6 +388,7 @@ export function startPresentation(): () => void {
     let doc: Document | null;
     try { doc = f && f.contentDocument; } catch (e) { doc = null; }
     if (!doc || !doc.body || d.loading) return;
+    revealTick(s, d, doc);
     let target: HTMLElement | null = null;
     const nx = s.tap === 'anywhere' ? null : nextScreen();
     if (nx) {
@@ -435,6 +436,24 @@ export function startPresentation(): () => void {
     d.pillTarget = null;
     markHint(d, target);
     d.hl.classList.remove('off'); d.hl.classList.add('on');
+  }
+  /* Bring a step's closing action into view once it has appeared and settled, if a scrolling chat cuts it off
+     (VS06b: "Go to Waffles' home" lands just below the chat as the booking card finishes animating in). */
+  let revealedAt = -1;
+  function revealTick(s: Step, d: Dev, doc: Document) {
+    if (!s.reveal || revealedAt === cur) return;
+    const found = findText(doc, s.reveal);
+    if (!found || !usable(found, d)) return;
+    const el = found as HTMLElement & { __wfSeen?: number };
+    if (!el.__wfSeen) { el.__wfSeen = Date.now(); return; }
+    if (Date.now() - el.__wfSeen < 900) return;
+    revealedAt = cur;
+    const w = doc.defaultView!;
+    let c = el.parentElement;
+    while (c && !(/(auto|scroll)/.test(w.getComputedStyle(c).overflowY) && c.scrollHeight > c.clientHeight)) c = c.parentElement;
+    if (!c) return;
+    const below = el.getBoundingClientRect().bottom + 20 - c.getBoundingClientRect().bottom;
+    if (below > 0) c.scrollBy({ top: below, behavior: reduce ? 'auto' : 'smooth' });
   }
   function lastScreen() { for (let i = STEPS.length - 1; i >= 0; i--) if (STEPS[i].kind === 'screen') return i; return -1; }
 

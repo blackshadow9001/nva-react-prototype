@@ -55,7 +55,7 @@ The lime-green notes under each screen on the canvas *NVA 2103 - Waffles 2.0 (Pr
 | 17 | VS04 Summary | Can click anywhere | any click → chapter four |
 | 19 | VS05c Post-visit | To click: Open financial assistant | → VS06 |
 | 20 | VS06 Financial assistant | To click: See benefits (scroll the chat) | → VS06b |
-| 21 | VS06b Benefits | “I agree…” checkbox → Confirm and pay → Confirm appointment | after the confirmation plays (2.8 s) → final home |
+| 21 | VS06b Benefits | “I agree…” checkbox → Confirm and pay → Confirm appointment | the assistant confirms in chat; “Go to Waffles' home” → final home |
 | 22 | LPv3-F1 Home (weeks later) | Flow ends here | |
 
 Links to screens outside the walkthrough no longer show a message; they are ignored (noted in the browser console).
