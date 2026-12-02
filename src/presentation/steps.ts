@@ -98,7 +98,7 @@ export const STEPS: Step[] = [
     notes: ['Photo-first intake replaces a multi-field form.', 'Photos stay on the device.', 'Tap “Use this photo”.'] },
   { kind: 'screen', ch: 0, device: 'phone', file: 'IG02-Reading.dc.html', bg: IMG.snow,
     eye: 'AI reads the photo', t: 'Here’s what we can tell', p: 'Breed, age, size and location come straight from the photo. Lucy adds a name and confirms.',
-    next: 'Add her name, then confirm', hints: [{ sel: 'input' }, { text: 'Confirm details' }], after: { text: 'Confirm details', delay: 2400 },
+    next: 'Add her name, then confirm', hints: [{ sel: 'input[aria-label="Pet name"]' }, { text: 'Confirm details' }], after: { text: 'Confirm details', delay: 2400 },
     notes: ['Each detail shows how sure ACME is: “Sure” or “Best guess”.', 'Any row can be corrected with one tap.', 'Tap the name field, then “Confirm details”.'] },
   { kind: 'screen', ch: 0, device: 'phone', file: 'IG05-Chat.dc.html', bg: IMG.home,
     eye: 'Chat', t: 'From profile to vet in one conversation', p: 'Lucy asks for a vet. ACME checks what matters to her, finds a good match nearby and holds a time.',
