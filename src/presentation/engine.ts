@@ -69,7 +69,10 @@ export function startPresentation(): () => void {
   document.querySelectorAll<HTMLElement>('[data-img]').forEach((e) => { e.style.backgroundImage = 'url("' + IMG[e.dataset.img as ImgKey] + '")'; });
 
   /* ---------- Ambient ---------- */
+  /* The backdrop is solid black (overrides.css), so the blurred ambient photos are no longer loaded. */
+  const AMBIENT = false;
   function setAmb(src: string, gx: string) {
+    if (!AMBIENT) return;
     const a = $(ambFlip ? 'ambA' : 'ambB'), b = $(ambFlip ? 'ambB' : 'ambA');
     if (b.dataset.src === src) { $('glow').style.setProperty('--gx', gx); return; }
     a.style.backgroundImage = 'url("' + src + '")'; a.dataset.src = src;
@@ -310,6 +313,8 @@ export function startPresentation(): () => void {
         if (el && text.indexOf(s.after.text) === 0 && !(el as any).disabled) { const at = cur; afterPending = at; later(() => { if (cur === at) next(); }, s.after.delay); }
       }
       const a = t && t.closest ? t.closest('a[href]') : null; if (!a) return;
+      // Links that belong to a later part of the story stay clickable but do nothing here.
+      if (onShow && s.inert) { const k = screenKey(a.getAttribute('href')); if (k && s.inert.some((f) => stem(f) === k)) { e.preventDefault(); e.stopPropagation(); return; } }
       // While an "after" move is pending, the screen's own way onward (IG02's hidden link) just advances now,
       // whatever form its href arrives in.
       if (onShow && afterPending === cur && !/^#/.test(a.getAttribute('href') || '')) { e.preventDefault(); e.stopPropagation(); afterPending = -1; next(); return; }
@@ -560,7 +565,7 @@ export function startPresentation(): () => void {
   function decodeAhead(i: number) {
     for (let j = i + 1; j <= i + 3 && j < STEPS.length; j++) {
       const s = STEPS[j];
-      [s.bg, s.img, ...(s.shots || []).map((x) => x[0])].forEach((src) => {
+      [AMBIENT ? s.bg : '', s.img, ...(s.shots || []).map((x) => x[0])].forEach((src) => {
         if (!src || decoded.has(src)) return; decoded.add(src);
         const im = new Image(); im.src = src; keep.push(im); im.decode().catch(() => {});
       });
