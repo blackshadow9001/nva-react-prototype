@@ -72,6 +72,8 @@ Links to screens outside the walkthrough no longer show a message; they are igno
 
 - **IG02 updated from the canvas** (version `1796253328-4306`): adds “Birthday, if you know it” and “Is Waffles a good boy or good girl?” (Good girl / Good boy / Not sure), keeping the loading-state photo as before (96 px circle with its ring, at review request). Image references converted from `/_blob/<id>` to `img/<id>.jpg`; recorded in `source.json` → `updatedFromCanvas`.
 
+- **New site footer** from the presentation artifact (version `1796315532-9c75`) on LPv3-F3 (mobile home), LPv3-F1 (laptop home), VS00c, VS05c, VS06, VS06b and the final home screen: three link groups (ACME corporate, ACME clinics, My pet care) instead of one "About ACME" list. Only the footer is taken; the artifact's other changes to VS06 and the final screen are not included.
+
 ## Carried over as-is (same as the artifact)
 
 
