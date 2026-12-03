@@ -12,17 +12,17 @@
     "IG02-Reading.dc.html": "445eb7de233ad0c16a5f60ea1e18bef38788b14b8dd97226ab5e1738c1e82c8a",
     "IG05-Chat.dc.html": "51984b607ca2c7f92c2a576ac58c7b4c0d55aef8662f7f6e7399cde8fb5bb4b6",
     "IG06-Booked.dc.html": "535fc8813e380f39e121049922bc87ffad4d24ef4115cc55697a8f2be5d1fbae",
-    "LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7.dc.html": "b7c879a0b36521f493c18ac6f9133890ef79690584ccc6a1ec8f1cbc6bba9c3e",
-    "LPv3-F1-Home-Desktop-nfp2-aglr-i53k.dc.html": "53124e294ae04998ac256f556f2a6ce17d539ab5e4fdedcf2c1fe9fbbfcd02c1",
-    "LPv3-F3-Home-Mobile.dc.html": "526b5a3f4e9f44ef1eec42a488e4cb694cd649dcae4da6cb5322715a85181f8c",
-    "VS00c-Expect-Carousel.dc.html": "3554501b74f40417b9581397451c4b816ba302340b6cf01292a8478d81f84343",
+    "LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7.dc.html": "4c3f27984d26dc74fb61183fa94b0a5dcfa0fa43ab9b8864c81b1a0fd2c200bf",
+    "LPv3-F1-Home-Desktop-nfp2-aglr-i53k.dc.html": "395164774051318b3bf33130eb0e874a0ce6fcc5632a1165e606aa018281620d",
+    "LPv3-F3-Home-Mobile.dc.html": "1be7d63b210212aa349af3caa09596dcfa5d0f9ab8405db956bfff5a54e0d12c",
+    "VS00c-Expect-Carousel.dc.html": "3a79a45d1ba10d2e5f4e08b542b46edf75aea5ccc7be4d863cbc4110312805d4",
     "VS01-Reminder.dc.html": "377ceafb771df497770394b4d39f6dc94b4d74d6026b82176c764dd50df6d6f3",
     "VS02-DayOf.dc.html": "0ff8cba990a57a40b36d12e0fe604d7e15f60f6264444a2ecdfd7cd7a9c6a3c7",
     "VS03-Arrival.dc.html": "1ee7b01304ea50c1d476a2df33cb03e3b4998ae4e99853cb6740891f9275e589",
     "VS04-Summary.dc.html": "54099e7f84bbaa1a152fc3d4115c028e18d5d0e74b1259830729f06e0405b3b8",
-    "VS05c-PostVisit-Desktop.dc.html": "dbdd71953d6d7a7c932888bfb50a036f7b71313271473e6a40515443449d9773",
-    "VS06-Concierge-Tablet.dc.html": "fa24fdfae9bb1cb3a10f74e29cec2a7742134b8c2ec29742e6ec9f043055f9f1",
-    "VS06b-Concierge-Benefits.dc.html": "911157e72f3d27e57001365210c677ae2f171aef68d722a96de2642f7a9aee55",
+    "VS05c-PostVisit-Desktop.dc.html": "605ed88b78302cf065b48c261c7bb60266df017224809d5b53a7f115751611ee",
+    "VS06-Concierge-Tablet.dc.html": "7cc6e8d321ad9f305125ea562c1ef27f4d631ecba710a90e8f9668c98a96bb2b",
+    "VS06b-Concierge-Benefits.dc.html": "e7eb7fa5e94d5c66e29eeb48083f2ff90e0cd2bd4cc93aff390bb9c05a0ce6f5",
     "ds/shad/components/bundle.css": "455a38e0a4a206801ccf88ccbadd8c9e80ed4a99c1c550e417f6df18a0a81b18",
     "ds/shad/components/bundle.js": "8c0e715636223e7bbd199d25648cb1f7dfe831ac50dfd4c1be4a0628c5db491f",
     "ds/shad/components/custom.js": "b12b16803cbbe29e04b2819af756140c234d96093352f25aa97ef90691981291",
@@ -77,6 +77,22 @@
       "path": "project/IG02-Reading.dc.html",
       "canvasSha256": "0133a240dc3ab50b0c89425ef5107454466ee62ab0ed02e5bf7b44845ea77524",
       "note": "/_blob/<id> image references rewritten to img/<id>.jpg; loading-state photo kept as before the canvas update (96 px circle with its ring), at review request"
+    }
+  },
+  "updatedFromPresentation": {
+    "siteFooter": {
+      "artifact": "https://claude.ai/artifact/Sv8nq9VzsU3476DTEEK7n2",
+      "artifactVersion": "1796315532-9c75",
+      "screens": [
+        "LPv3-F3-Home-Mobile.dc.html",
+        "LPv3-F1-Home-Desktop-nfp2-aglr-i53k.dc.html",
+        "VS00c-Expect-Carousel.dc.html",
+        "VS05c-PostVisit-Desktop.dc.html",
+        "VS06b-Concierge-Benefits.dc.html",
+        "VS06-Concierge-Tablet.dc.html",
+        "LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7.dc.html"
+      ],
+      "note": "Only the site footer is taken (Custom.SiteFooter replaced by the artifact's inline three-column footer). On VS06 and the final home screen the artifact's other changes are not included."
     }
   }
 }
