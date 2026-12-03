@@ -9,7 +9,7 @@
   },
   "files": {
     "IG01-Meet.dc.html": "c444297a167befbc9e9579a74d16502dd67f1bff6376eef74a38260f35d565c6",
-    "IG02-Reading.dc.html": "beb2ce7bff027652ed3bc9909a198690ae9209b9d80cf84b1a6eb59b2f98518b",
+    "IG02-Reading.dc.html": "445eb7de233ad0c16a5f60ea1e18bef38788b14b8dd97226ab5e1738c1e82c8a",
     "IG05-Chat.dc.html": "51984b607ca2c7f92c2a576ac58c7b4c0d55aef8662f7f6e7399cde8fb5bb4b6",
     "IG06-Booked.dc.html": "535fc8813e380f39e121049922bc87ffad4d24ef4115cc55697a8f2be5d1fbae",
     "LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7.dc.html": "b7c879a0b36521f493c18ac6f9133890ef79690584ccc6a1ec8f1cbc6bba9c3e",
@@ -76,7 +76,7 @@
       "canvasVersion": "1796253328-4306",
       "path": "project/IG02-Reading.dc.html",
       "canvasSha256": "0133a240dc3ab50b0c89425ef5107454466ee62ab0ed02e5bf7b44845ea77524",
-      "note": "/_blob/<id> image references rewritten to img/<id>.jpg"
+      "note": "/_blob/<id> image references rewritten to img/<id>.jpg; loading-state photo kept as before the canvas update (96 px circle with its ring), at review request"
     }
   }
 }
