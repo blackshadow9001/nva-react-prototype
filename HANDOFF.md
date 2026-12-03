@@ -70,6 +70,8 @@ Links to screens outside the walkthrough no longer show a message; they are igno
 
 - **Solid black backdrop.** The blurred ambient photo behind the devices and narrative cards is replaced with black (`src/presentation/overrides.css`; `presentation.css` stays byte-for-byte). The photos inside the cards and the clinic scene are unchanged.
 
+- **IG02 updated from the canvas** (version `1796253328-4306`): adds “Birthday, if you know it” and “Is Waffles a good boy or good girl?” (Good girl / Good boy / Not sure), and a larger rounded photo on the loading state. Image references converted from `/_blob/<id>` to `img/<id>.jpg`; recorded in `source.json` → `updatedFromCanvas`.
+
 ## Carried over as-is (same as the artifact)
 
 

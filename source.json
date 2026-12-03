@@ -1,6 +1,6 @@
 {
   "artifact": "https://claude.ai/artifact/Sv8nq9VzsU3476DTEEK7n2",
-  "title": "Waffles 2.0 · Stage 1 Vet Finder",
+  "title": "Waffles 2.0 \u00b7 Stage 1 Vet Finder",
   "artifactVersion": "1796134340-9619",
   "exportedAt": "2026-12-01T17:26:10.195Z",
   "shell": {
@@ -9,7 +9,7 @@
   },
   "files": {
     "IG01-Meet.dc.html": "c444297a167befbc9e9579a74d16502dd67f1bff6376eef74a38260f35d565c6",
-    "IG02-Reading.dc.html": "f152f54d982a592d28b3015740a41998770250e32ce8dff62ffcc09f6f8b392c",
+    "IG02-Reading.dc.html": "beb2ce7bff027652ed3bc9909a198690ae9209b9d80cf84b1a6eb59b2f98518b",
     "IG05-Chat.dc.html": "51984b607ca2c7f92c2a576ac58c7b4c0d55aef8662f7f6e7399cde8fb5bb4b6",
     "IG06-Booked.dc.html": "535fc8813e380f39e121049922bc87ffad4d24ef4115cc55697a8f2be5d1fbae",
     "LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7.dc.html": "b7c879a0b36521f493c18ac6f9133890ef79690584ccc6a1ec8f1cbc6bba9c3e",
@@ -69,5 +69,14 @@
     "thumbs/VS05c-PostVisit-Desktop.jpg": "6e1d529a280b90f89db239d623ba09fbf4c4c752aeade0339b6ed08aa7298a35",
     "thumbs/VS06-Concierge-Tablet.jpg": "fe999b996f3a19fd38e9529aaddf09f02d6161e9618690974bd001299f1aa601",
     "thumbs/VS06b-Concierge-Benefits.jpg": "9c0977df0679b84753f1e980140d47566ad6b343f7d2e598b56c6f39f7fdace8"
+  },
+  "updatedFromCanvas": {
+    "IG02-Reading.dc.html": {
+      "canvas": "https://claude.ai/artifact/VjesSs3noRcWGs1TQh892E",
+      "canvasVersion": "1796253328-4306",
+      "path": "project/IG02-Reading.dc.html",
+      "canvasSha256": "0133a240dc3ab50b0c89425ef5107454466ee62ab0ed02e5bf7b44845ea77524",
+      "note": "/_blob/<id> image references rewritten to img/<id>.jpg"
+    }
   }
 }
