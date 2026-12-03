@@ -117,8 +117,7 @@ a.ap-icon:active{transform:scale(.92);transition-duration:.12s}
 @media (prefers-reduced-motion: reduce){.ig-typing{display:none}}
 .ig-load{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--spacing) * 5);padding:calc(var(--spacing) * 8);background:color-mix(in oklch, var(--background) 92%, transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:igfadein .3s ease-out both;text-align:center}
 .ig-load-ph{position:relative;width:112px;height:112px}
-.ig-load-ph img{position:absolute;inset:0;width:112px;height:112px;border-radius:var(--radius);object-fit:cover;object-position:50% 28%;box-shadow:var(--shadow-lg)}
-.ig-load-ph::before{display:none}
+.ig-load-ph img{position:absolute;inset:8px;width:96px;height:96px;border-radius:9999px;object-fit:cover;object-position:50% 28%}
 .ig-load-ph::before{content:'';position:absolute;inset:0;border-radius:9999px;background:conic-gradient(from var(--ig-a),var(--color-brand-400),var(--accent-3),var(--color-cyan-300),transparent 70%,var(--color-brand-400));-webkit-mask:radial-gradient(circle,transparent 52px,#000 53px);mask:radial-gradient(circle,transparent 52px,#000 53px);animation:igspin 1.2s linear infinite}
 .ig-conf{display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1}
 /* AI read: aurora edge, dot-matrix ripple and a feature mesh; all stop when the last reading lands (8.4s) */
