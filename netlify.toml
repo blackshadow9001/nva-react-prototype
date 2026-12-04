@@ -93,3 +93,21 @@
   for = "/VS06b-Concierge-Benefits.dc.html"
   [headers.values]
     Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
+
+# Flow 2 · Continuum of Care: its own copy of the canvas runtime, Syrup and images under /coc/.
+[[headers]]
+  for = "/coc/ds/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=604800"
+[[headers]]
+  for = "/coc/support.js"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=604800"
+[[headers]]
+  for = "/coc/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+[[headers]]
+  for = "/coc/*.dc.html"
+  [headers.values]
+    Cache-Control = "public, max-age=300, stale-while-revalidate=86400"

@@ -50,7 +50,7 @@ export function startPresentation(): () => void {
     return p && (dc || FILE_BY_KEY[p]) ? p : null;
   }
   const FILE_BY_KEY: Record<string, string> = {};
-  const stem = (f: string) => f.toLowerCase().replace(/\.html?$/, '').replace(/\.dc$/, '');
+  const stem = (f: string) => f.slice(f.lastIndexOf('/') + 1).toLowerCase().replace(/\.html?$/, '').replace(/\.dc$/, '');
   STEPS.forEach((s) => { if (s.file) FILE_BY_KEY[stem(s.file)] = s.file; });
   Object.keys(ALIAS).forEach((a) => { FILE_BY_KEY[stem(a)] = ALIAS[a]; });
   /* The walkthrough file a link points at, or the key itself for a screen outside the walkthrough. */
@@ -278,7 +278,15 @@ export function startPresentation(): () => void {
     return s && n && s.kind === 'screen' && n.kind === 'screen' && n.device === s.device ? n : null;
   }
   function intent(t: any, pressed: boolean) {
-    const n = directNext(), s = STEPS[cur]; if (!n || !t || !t.closest) return;
+    const n = directNext(), s = STEPS[cur]; if (!t || !t.closest || !s) return;
+    if (s.go) {
+      const el = t.closest('a,button,[role="tab"],[role="button"],[data-slot="button"]');
+      const text = el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : '';
+      const rule = el && s.go.find((r) => text.indexOf(r.text) === 0);
+      const target = rule && STEPS.find((x) => x.file === rule.to);
+      if (target && target.device === s.device && rule.to !== s.file) { prepare(s.device!, rule.to); return; }
+    }
+    if (!n) return;
     const a = t.closest('a[href]');
     if (a) {
       const key = screenKey(a.getAttribute('href'));
@@ -304,6 +312,13 @@ export function startPresentation(): () => void {
     win.addEventListener('click', (e: MouseEvent) => {
       const t = e.target as any, s = STEPS[cur];
       const onShow = !!s && s.kind === 'screen' && DEV[s.device!].front === frame;
+      // Canvas annotation: in-screen controls that move to another screen of the flow (the care record's tabs).
+      if (onShow && s.go && t && t.closest) {
+        const el = t.closest('a,button,[role="tab"],[role="button"],[data-slot="button"]');
+        const text = el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : '';
+        const rule = el && s.go.find((r) => text.indexOf(r.text) === 0);
+        if (rule && rule.to !== s.file) { e.preventDefault(); e.stopPropagation(); route(rule.to); return; }
+      }
       // Canvas annotation "Can click anywhere on this": any click carries the story forward.
       if (onShow && s.tap === 'anywhere') { e.preventDefault(); e.stopPropagation(); const at = cur; later(() => { if (cur === at) next(); }, 60); return; }
       // Canvas annotation: after this action, move on once the screen has played its response.
@@ -580,7 +595,8 @@ export function startPresentation(): () => void {
       const file = s.file;
       prefetched.add(file);
       fetch(file).then((r) => r.text()).then((html) => {
-        (html.match(/(?:src|href)="(img\/[^"]+)"/g) || []).forEach((m) => prefetchUrl(m.replace(/^(?:src|href)="|"$/g, ''), 'image'));
+        const dir = file.slice(0, file.lastIndexOf('/') + 1);
+        (html.match(/(?:src|href)="(img\/[^"]+)"/g) || []).forEach((m) => prefetchUrl(dir + m.replace(/^(?:src|href)="|"$/g, ''), 'image'));
       }).catch(() => {});
     }
   }

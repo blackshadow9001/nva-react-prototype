@@ -39,6 +39,8 @@ export const CH = [
   { n: '02', t: 'Getting ready', img: IMG.fewDays },
   { n: '03', t: 'The first visit', img: IMG.firstVisit },
   { n: '04', t: 'After the visit', img: IMG.evening },
+  /* Flow 2 · Continuum of Care (canvas "Master Prototype" page) */
+  { n: '01', t: 'Continuum of Care', img: IMG.smile },
 ];
 
 /* Flows in the "All screens" overview. Flow 2 onwards add a new entry here, listing their chapters.
@@ -47,12 +49,13 @@ export type DraftChapter = { t: string; img: string; items: Device[] };
 export type Flow = { n: string; draft?: boolean; ch: (number | DraftChapter)[] };
 export const FLOWS: Flow[] = [
   { n: 'Vet Finder', ch: [0, 1, 2, 3] },
+  { n: 'Continuum of Care', ch: [4] },
 ];
 
 /* Miniature screens for the overview (pre-rendered in public/mini at 2x their on-screen size).
    d: p = iPhone, m = MacBook. For a phone with a scrolling middle: t/h/b = top, scroll area and bottom heights,
    mh = full height of the scrolling part. For a MacBook: H = full page height. */
-export const MINI: Record<string, { d: 'p' | 'm'; t?: number; h?: number; b?: number; mh?: number; H?: number }> = {"LPv3-F3-Home-Mobile":{"d":"p","t":44,"h":691,"b":109,"mh":3029},"IG01-Meet":{"d":"p"},"IG02-Reading":{"d":"p","t":320,"h":348,"b":176,"mh":727},"IG05-Chat":{"d":"p"},"IG06-Booked":{"d":"p","t":164,"h":509,"b":171,"mh":669},"VS01-Reminder":{"d":"p"},"VS02-DayOf":{"d":"p"},"VS03-Arrival":{"d":"p"},"VS04-Summary":{"d":"p"},"LPv3-F1-Home-Desktop-nfp2-aglr-i53k":{"d":"m","H":2862},"VS00c-Expect-Carousel":{"d":"m","H":2926},"VS05c-PostVisit-Desktop":{"d":"m","H":2428},"VS06-Concierge-Tablet":{"d":"m","H":852},"VS06b-Concierge-Benefits":{"d":"m","H":852},"LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr":{"d":"m","H":2411}};
+export const MINI: Record<string, { d: 'p' | 'm'; t?: number; h?: number; b?: number; mh?: number; H?: number }> = {"LPv3-F3-Home-Mobile":{"d":"p","t":44,"h":691,"b":109,"mh":3029},"IG01-Meet":{"d":"p"},"IG02-Reading":{"d":"p","t":320,"h":348,"b":176,"mh":727},"IG05-Chat":{"d":"p"},"IG06-Booked":{"d":"p","t":164,"h":509,"b":171,"mh":669},"VS01-Reminder":{"d":"p"},"VS02-DayOf":{"d":"p"},"VS03-Arrival":{"d":"p"},"VS04-Summary":{"d":"p"},"LPv3-F1-Home-Desktop-nfp2-aglr-i53k":{"d":"m","H":2862},"VS00c-Expect-Carousel":{"d":"m","H":2926},"VS05c-PostVisit-Desktop":{"d":"m","H":2428},"VS06-Concierge-Tablet":{"d":"m","H":852},"VS06b-Concierge-Benefits":{"d":"m","H":852},"LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr":{"d":"m","H":2411},"coc/CH-T3-01-28rz":{"d":"m","H":3842},"coc/CH-T3-02-kqbv":{"d":"m","H":3685},"coc/CH-T2-02-sodq-iyhb-hm4k":{"d":"m","H":2985}};
 
 export type Device = 'phone' | 'mac';
 export type Hint = { sel?: string; text?: string };
@@ -94,6 +97,8 @@ export interface Step {
   reveal?: string;
   /* Links to these screens stay clickable but do nothing on this step (they belong later in the story). */
   inert?: string[];
+  /* In-screen controls (by their label) that move to another screen of the flow, e.g. the care record's tabs. */
+  go?: { text: string; to: string }[];
 }
 
 /* kind: title | chapter | screen | cut | scene | end
@@ -191,8 +196,30 @@ export const STEPS: Step[] = [
   { kind: 'screen', ch: 3, device: 'mac', file: 'LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.dc.html', bg: IMG.snow, clock: 'Thu Dec 3  9:41 AM', url: 'acme.com',
     eye: 'Weeks later', t: 'Care that keeps up', p: 'Home now leads with her second shots and the tips that matter at this age. ACME keeps pace as Waffles grows.',
     notes: ['Home adapts to what has happened: plan active, second shots booked.', 'End of the Stage 1 Vet Finder flow.'] },
-];
 
+  /* ---------- Flow 2 · Continuum of Care ----------
+     From the canvas "Master Prototype" page: START = CH-T3-01-28rz, END = CH-T2-02-sodq-iyhb-hm4k.
+     Lime-green annotations: each tab (Wellbeing, Resources) and "Manage" on the first screen; data type and data
+     time toggles on the second; "Pet fit quiz" (leads to another flow, not built yet) on the last. */
+  { kind: 'chapter', ch: 4, img: IMG.smile, bg: IMG.smile, k: 'Flow 2 · Continuum of Care',
+    meta: [['laptop', 'MacBook Air']],
+    notes: ['Flow 2 starts here: Waffles’ care record, on Lucy’s laptop.'] },
+  { kind: 'screen', ch: 4, device: 'mac', file: 'coc/CH-T3-01-28rz.dc.html', bg: IMG.smile, clock: 'Thu Dec 3  9:41 AM', url: 'acme.com/care/waffles',
+    eye: 'Care record', t: 'Health and treatments', p: '',
+    next: 'Wellbeing', hints: [{ text: 'Wellbeing' }],
+    go: [{ text: 'Wellbeing', to: 'coc/CH-T3-02-kqbv.dc.html' }, { text: 'Resources', to: 'coc/CH-T2-02-sodq-iyhb-hm4k.dc.html' }],
+    notes: ['Start of the Continuum of Care flow.', 'Interaction points: each tab (Wellbeing, Resources) and the “Manage” button.'] },
+  { kind: 'screen', ch: 4, device: 'mac', file: 'coc/CH-T3-02-kqbv.dc.html', bg: IMG.smile, clock: 'Thu Dec 3  9:41 AM', url: 'acme.com/care/waffles',
+    eye: 'Care record', t: 'Wellbeing', p: '',
+    next: 'Resources', hints: [{ text: 'Resources' }],
+    go: [{ text: 'Health and appointments', to: 'coc/CH-T3-01-28rz.dc.html' }, { text: 'Resources', to: 'coc/CH-T2-02-sodq-iyhb-hm4k.dc.html' }],
+    notes: ['Interaction points: data type toggles and data time toggles.'] },
+  { kind: 'screen', ch: 4, device: 'mac', file: 'coc/CH-T2-02-sodq-iyhb-hm4k.dc.html', bg: IMG.smile, clock: 'Thu Dec 3  9:41 AM', url: 'acme.com/care/waffles',
+    eye: 'Care record', t: 'Activity and enrichment', p: '',
+    go: [{ text: 'Health and appointments', to: 'coc/CH-T3-01-28rz.dc.html' }, { text: 'Wellbeing', to: 'coc/CH-T3-02-kqbv.dc.html' }],
+    inert: ['LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge.dc.html'],
+    notes: ['Interaction points: “Pet fit quiz” leads to another flow, not built yet, so it does nothing here.', 'End of the Continuum of Care flow.'] },
+];
 /* Links in a screen that point at an older copy of a screen. */
 export const ALIAS: Record<string, string> = {
   'LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu.dc.html': 'LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.dc.html',
