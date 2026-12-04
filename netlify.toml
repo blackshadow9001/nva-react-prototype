@@ -20,6 +20,10 @@
   [headers.values]
     Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
 [[headers]]
+  for = "/mini/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+[[headers]]
   for = "/thumbs/*"
   [headers.values]
     Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
@@ -46,7 +50,7 @@
   [headers.values]
     Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
 [[headers]]
-  for = "/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7.dc.html"
+  for = "/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.dc.html"
   [headers.values]
     Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
 [[headers]]

@@ -15,6 +15,11 @@ export const IMG = {
   desk: 'img/7712c8d9fe99920ef0a5fb5f498c7acb.jpg',
   leaving: 'img/lucy-leaving-home.jpg',
   evening: 'img/lucy-home-evening.jpg',
+  meet: 'img/story-meet-waffles.jpg',
+  findVet: 'img/story-finding-a-vet.jpg',
+  fewDays: 'img/story-few-days-pass.jpg',
+  dayBefore: 'img/story-day-before.jpg',
+  firstVisit: 'img/story-first-visit.jpg',
 } as const;
 
 export type ImgKey = keyof typeof IMG;
@@ -30,11 +35,24 @@ export const ICON = {
 export type IconKey = keyof typeof ICON;
 
 export const CH = [
-  { n: '01', t: 'Finding a vet' },
-  { n: '02', t: 'Getting ready' },
-  { n: '03', t: 'The first visit' },
-  { n: '04', t: 'After the visit' },
+  { n: '01', t: 'Finding a vet', img: IMG.findVet },
+  { n: '02', t: 'Getting ready', img: IMG.fewDays },
+  { n: '03', t: 'The first visit', img: IMG.firstVisit },
+  { n: '04', t: 'After the visit', img: IMG.evening },
 ];
+
+/* Flows in the "All screens" overview. Flow 2 onwards add a new entry here, listing their chapters.
+   A placeholder flow can use { n, draft: true, ch: [{ t, img, items: ['phone' | 'mac', ...] }] }. */
+export type DraftChapter = { t: string; img: string; items: Device[] };
+export type Flow = { n: string; draft?: boolean; ch: (number | DraftChapter)[] };
+export const FLOWS: Flow[] = [
+  { n: 'Vet Finder', ch: [0, 1, 2, 3] },
+];
+
+/* Miniature screens for the overview (pre-rendered in public/mini at 2x their on-screen size).
+   d: p = iPhone, m = MacBook. For a phone with a scrolling middle: t/h/b = top, scroll area and bottom heights,
+   mh = full height of the scrolling part. For a MacBook: H = full page height. */
+export const MINI: Record<string, { d: 'p' | 'm'; t?: number; h?: number; b?: number; mh?: number; H?: number }> = {"LPv3-F3-Home-Mobile":{"d":"p","t":44,"h":691,"b":109,"mh":3029},"IG01-Meet":{"d":"p"},"IG02-Reading":{"d":"p","t":320,"h":348,"b":176,"mh":727},"IG05-Chat":{"d":"p"},"IG06-Booked":{"d":"p","t":164,"h":509,"b":171,"mh":669},"VS01-Reminder":{"d":"p"},"VS02-DayOf":{"d":"p"},"VS03-Arrival":{"d":"p"},"VS04-Summary":{"d":"p"},"LPv3-F1-Home-Desktop-nfp2-aglr-i53k":{"d":"m","H":2862},"VS00c-Expect-Carousel":{"d":"m","H":2926},"VS05c-PostVisit-Desktop":{"d":"m","H":2428},"VS06-Concierge-Tablet":{"d":"m","H":852},"VS06b-Concierge-Benefits":{"d":"m","H":852},"LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr":{"d":"m","H":2411}};
 
 export type Device = 'phone' | 'mac';
 export type Hint = { sel?: string; text?: string };
@@ -82,9 +100,9 @@ export interface Step {
    screen: file, device (phone|mac), bg, eye, t, p, next (what to do), hints (in-screen steps before the
    link to the next screen appears), pick (preferred link text), adv (selector that should advance), clock, url */
 export const STEPS: Step[] = [
-  { kind: 'title', bg: IMG.snow, t: 'Meet Waffles' },
-  { kind: 'chapter', ch: 0, img: IMG.smile, bg: IMG.smile, k: 'Chapter one',
-    p: 'Lucy has just brought Waffles home. She has a phone, a photo and one big question: who should look after her?',
+  { kind: 'title', bg: IMG.meet, t: 'Meet Waffles' },
+  { kind: 'chapter', ch: 0, img: IMG.findVet, bg: IMG.findVet, k: 'Chapter one',
+    p: 'Lucy has just brought Waffles home and she has one big question: who should look after her new puppy?',
     meta: [['phone', 'iPhone'], ['clock', 'Day 1'], ['pin', 'Fremont, Seattle']],
     notes: ['Lucy is a first-time puppy owner.', 'Everything in this chapter happens on her phone, in the browser.'] },
 
@@ -98,7 +116,7 @@ export const STEPS: Step[] = [
     notes: ['Photo-first intake replaces a multi-field form.', 'Photos stay on the device.', 'Tap “Use this photo”.'] },
   { kind: 'screen', ch: 0, device: 'phone', file: 'IG02-Reading.dc.html', bg: IMG.snow,
     eye: 'AI reads the photo', t: 'Here’s what we can tell', p: 'Breed, age, size and location come straight from the photo. Lucy adds a name and confirms.',
-    next: 'Add her name, then confirm', hints: [{ sel: 'input[aria-label="Pet name"]' }, { text: 'Confirm details' }], after: { text: 'Confirm details', delay: 2400 },
+    next: 'Add her name, then confirm', hints: [{ sel: 'input[aria-label="Pet name"]' }, { text: 'Confirm details' }], after: { text: 'Confirm details', delay: 1500 },
     notes: ['Each detail shows how sure ACME is: “Sure” or “Best guess”.', 'Any row can be corrected with one tap.', 'Tap the name field, then “Confirm details”.'] },
   { kind: 'screen', ch: 0, device: 'phone', file: 'IG05-Chat.dc.html', bg: IMG.home,
     eye: 'Chat', t: 'From profile to vet in one conversation', p: 'Lucy asks for a vet. ACME checks what matters to her, finds a good match nearby and holds a time.',
@@ -109,7 +127,7 @@ export const STEPS: Step[] = [
     next: 'Tap anywhere', tap: 'anywhere',
     notes: ['Booking confirmed without leaving the conversation.', 'Creating an account keeps everything in one place for later.'] },
 
-  { kind: 'cut', ch: 1, img: IMG.home, bg: IMG.home, k: 'Chapter two · Getting ready', from: 'phone', to: 'mac',
+  { kind: 'cut', ch: 1, img: IMG.fewDays, bg: IMG.fewDays, k: 'Chapter two · Getting ready', from: 'phone', to: 'mac',
     lines: ['A few days pass.', 'Lucy settles on the couch and opens her laptop to see what Waffles needs for the visit.', '|She starts from the message Marcus sent.'],
     notes: ['Hand-off from phone to laptop: the same account and the same visit carry across.', 'Designer-marked cut scene: an MP4 can replace this card.'] },
 
@@ -122,7 +140,7 @@ export const STEPS: Step[] = [
     next: 'Add to calendar', pick: 'Add to calendar', inert: ['VS06-Concierge-Tablet.dc.html'],
     notes: ['Her profile is already shared with Dr. Desai.', 'The “What to expect” carousel walks through the visit.', 'Adding it to her calendar sets up the reminders that follow.'] },
 
-  { kind: 'cut', ch: 1, img: IMG.sun, bg: IMG.sun, k: 'The day before', from: 'mac', to: 'phone',
+  { kind: 'cut', ch: 1, img: IMG.dayBefore, bg: IMG.dayBefore, k: 'The day before', from: 'mac', to: 'phone',
     lines: ['It’s the day before the appointment.', '|Lucy’s phone lights up with a reminder from ACME.'],
     notes: ['Back to the phone for the moments that happen on the go.'] },
 
@@ -144,9 +162,9 @@ export const STEPS: Step[] = [
     next: 'Tap anywhere', tap: 'anywhere',
     notes: ['Automatic check-in on arrival.', 'The clinic is running five minutes late and says so.'] },
 
-  { kind: 'scene', ch: 2, bg: IMG.exam, k: 'At Thorndale', t: 'Waffles’ first visit',
+  { kind: 'scene', ch: 2, bg: IMG.firstVisit, k: 'At Thorndale', t: 'Waffles’ first visit',
     p: 'Marcus and Dr. Desai take it slowly: a weigh-in, a nose-to-tail exam and her first puppy shots.',
-    shots: [[IMG.exam, '']],
+    shots: [[IMG.firstVisit, '']],
     notes: ['The real-world visit, told in photos.', 'Everything here shows up in the visit summary later.'] },
 
   { kind: 'screen', ch: 2, device: 'phone', file: 'VS04-Summary.dc.html', bg: IMG.desk,
@@ -170,12 +188,12 @@ export const STEPS: Step[] = [
     eye: 'PawPlans', t: 'A plan that fits Waffles', p: 'PawPlans covers her wellness exams, vaccines and lab work. Lucy signs up and pays without leaving the chat.',
     next: 'Confirm and pay', hints: [{ text: 'I agree to the PawPlans' }, { text: 'Confirm and pay' }, { text: 'Confirm appointment' }, { text: 'Go to Waffles' }], reveal: 'Go to Waffles',
     notes: ['Why the plan fits Waffles specifically.', 'Monthly or yearly; agree to the terms and pay in the chat.', 'Then “Confirm appointment” and “Go to Waffles’ home”.'] },
-  { kind: 'screen', ch: 3, device: 'mac', file: 'LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7.dc.html', bg: IMG.snow, clock: 'Thu Dec 3  9:41 AM', url: 'acme.com',
+  { kind: 'screen', ch: 3, device: 'mac', file: 'LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.dc.html', bg: IMG.snow, clock: 'Thu Dec 3  9:41 AM', url: 'acme.com',
     eye: 'Weeks later', t: 'Care that keeps up', p: 'Home now leads with her second shots and the tips that matter at this age. ACME keeps pace as Waffles grows.',
     notes: ['Home adapts to what has happened: plan active, second shots booked.', 'End of the Stage 1 Vet Finder flow.'] },
 ];
 
 /* Links in a screen that point at an older copy of a screen. */
 export const ALIAS: Record<string, string> = {
-  'LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu.dc.html': 'LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7.dc.html',
+  'LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu.dc.html': 'LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.dc.html',
 };

@@ -94,7 +94,7 @@ function Cards() {
             <p className="lede in d2">Ten weeks old, brand new to Lucy’s family and about to meet her first vet. Follow them from a single photo to a care plan, across phone and laptop.</p>
             <div className="acts in d3"><button className="btn" id="begin" type="button">Begin the story{arrowRight}</button><button className="btn ghost" data-act="overview" type="button">All screens</button></div>
           </div>
-          <div className="photo p-title in d2"><div className="ph" data-img="snow"></div><div className="tag"><i data-img="snow"></i><div><b>Waffles</b><span>Golden Retriever · 10 weeks</span></div></div></div>
+          <div className="photo p-title in d2"><div className="ph" data-img="meet"></div><div className="tag"><i data-img="snow"></i><div><b>Waffles</b><span>Golden Retriever · 10 weeks</span></div></div></div>
         </div>
       </section>
 
@@ -170,7 +170,7 @@ function Chrome() {
       <div className="pop" id="finish" role="dialog" aria-label="Device finish">
         <h4>iPhone</h4><div className="row" data-k="phone"><button className="sw" data-v="silver" type="button"><i style={{ background: 'linear-gradient(135deg,#f4f5f6,#b9bcc0)' }}></i>Silver</button><button className="sw" data-v="blue" type="button"><i style={{ background: 'linear-gradient(135deg,#5d6d88,#1b2436)' }}></i>Deep Blue</button><button className="sw" data-v="orange" type="button"><i style={{ background: 'linear-gradient(135deg,#ffb27a,#b9531f)' }}></i>Cosmic Orange</button></div>
       </div>
-      <div className="overview" id="overview" role="dialog" aria-label="All screens"><h3>The Vet Finder flow</h3><p className="sub">15 screens across 4 chapters. Pick any moment to jump straight to it.</p><div id="ovBody"></div></div>
+      <div className="overview" id="overview" role="dialog" aria-label="All screens"><div className="ov-in"><h3>All screens</h3><p className="sub">Every flow, chapter and screen. Open a chapter, scroll any screen, and click one to jump straight to it.</p><div id="ovBody"></div></div></div>
       <aside className="notes" id="notes" aria-label="Presenter notes"></aside>
       <div className="tip" id="tip"></div>
       <div className="toast" id="toast" role="status"></div>

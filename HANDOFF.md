@@ -74,6 +74,17 @@ Links to screens outside the walkthrough no longer show a message; they are igno
 
 - **New site footer** from the presentation artifact (version `1796315532-9c75`) on LPv3-F3 (mobile home), LPv3-F1 (laptop home), VS00c, VS05c, VS06, VS06b and the final home screen: three link groups (ACME corporate, ACME clinics, My pet care) instead of one "About ACME" list. Only the footer is taken; the artifact's other changes to VS06 and the final screen are not included.
 
+## Update from the presentation artifact (version `1796400653-db95`)
+
+- **"All screens" overview**: rebuilt as in the artifact. Black page titled "All screens", grouped by flow; chapters open and close like an accordion with a one-line story; screens are miniature iPhones and MacBooks you can scroll inside, from pre-rendered images in `public/mini/` (2x their on-screen size). Only Flow 1 (Vet Finder) is listed; the artifact's "Coming next" placeholder flow is not included, though the code supports draft flows (`FLOWS` in `steps.ts`).
+- **Story photos**: `img/story-*.jpg` on the title card, chapter one, "A few days pass", "The day before" and the clinic scene; title and chapter photo cards are upright 4:5.
+- **Chapter one text**: "Lucy has just brought Waffles home and she has one big question: who should look after her new puppy?"
+- **Final step**: points to `LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.dc.html` ("The Brooks' Family" photo, rain banner, "First puppy?" chip). Its file carries CSS for a pet health card but no card markup, so none shows (same as the artifact).
+- **Screens taken whole from the artifact**: IG02 (0.9 s loading), VS00c (tappable "What to bring" rows), VS05c ("Waffles 360 health" before Dr. Desai's note; calendar-block date tiles), VS06 (its own checkout ending), VS06b, and both home screens.
+- **Design system**: `custom.js` SiteFooter is now the three-group footer and `bundle.css` adds footer link hover/focus styles; screens use the component again (desktop tagline 28 px).
+- `src/presentation/presentation.css` is the new artifact stylesheet byte for byte; the new shell is kept for reference in `docs/presentation-index-1796400653-db95.html`.
+- Not taken: IG05 sending "Waffles needs a vet" on its own (and its new cues), the "Coming next" flow, and VS02–VS04 code-formatting-only changes. The overview miniature for IG05 is the artifact's render.
+
 ## Carried over as-is (same as the artifact)
 
 
