@@ -42,7 +42,7 @@ h1,h2,h3,p{text-wrap:balance}
 .lv .hero{--p:0;position:sticky;top:88px;z-index:6;background:var(--color-brand-50);padding:calc(56px - 42px*var(--p)) 0 calc(64px - 50px*var(--p));border-radius:0 0 calc(56px - 28px*var(--p)) calc(56px - 28px*var(--p));box-shadow:0 16px 30px -22px color-mix(in oklch, var(--color-brand-950) calc(var(--p)*70%), transparent)}
 .lv .h-top{max-height:calc((1 - var(--p))*44px);opacity:calc(1 - var(--p)*4);overflow:hidden}
 .lv .date{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-size:15px;font-weight:600;color:var(--color-brand-800)}
-.lv .h-head{max-height:calc((1 - var(--p))*260px);opacity:calc(1 - var(--p)*3);transform:translateY(calc(var(--p)*-28px));overflow:hidden;padding-bottom:calc((1 - var(--p))*32px)}
+.lv .h-head{max-height:calc((1 - var(--p))*180px);opacity:calc(1 - var(--p)*3);transform:translateY(calc(var(--p)*-28px));overflow:hidden;padding-bottom:calc((1 - var(--p))*32px)}
 .lv .h1{margin:0;max-width:960px;font-size:64px;line-height:68px;font-weight:800;letter-spacing:-.045em;color:var(--color-brand-950)}
 .lv .h-row{display:flex;align-items:center;gap:calc(var(--p)*12px)}
 .lv .wchip{display:none!important}
@@ -737,14 +737,113 @@ h1,h2,h3,p{text-wrap:balance}
 /* Syrup component alignment */
 :where(.syc){all:revert}
 
+
+/* Pet health card (from CH-T3-01), in the hero below the chat and prompts */
+.hp.hc{position:relative;overflow:hidden;margin:0 0 56px;border-radius:28px;background:linear-gradient(135deg,var(--color-brand-50) 0%,var(--color-white) 48%,var(--color-sky-50,var(--color-brand-50)) 100%);border:1px solid var(--color-brand-100);box-shadow:0 20px 40px -24px color-mix(in oklab, var(--color-brand-950) 35%, transparent);color:var(--foreground)}
+.hc-blob{position:absolute;border-radius:999px;filter:blur(40px);opacity:.55;pointer-events:none}
+.hc-blob.hb1{width:320px;height:320px;right:-80px;top:-140px;background:var(--color-leaf-200)}
+.hc-blob.hb2{width:280px;height:280px;left:30%;bottom:-200px;background:var(--color-brand-200)}
+.hc-body{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr) 220px;gap:32px;align-items:center;padding:28px 32px 24px}
+.hc-photo{width:104px;height:104px;border-radius:999px;object-fit:cover;box-shadow:0 0 0 4px var(--color-white),0 0 0 6px var(--color-leaf-300)}
+.hc-info{display:flex;flex-direction:column;gap:18px;min-width:0}
+.hc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.hc-nm{display:flex;flex-direction:column;gap:2px}
+.hc-ey{display:inline-flex;align-items:center;gap:8px;color:var(--color-brand-700)}
+.hc-cross{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;background:var(--primary);color:var(--color-white)}
+.hc-name{margin:0;color:var(--color-brand-950)}
+.hc-no{color:var(--color-mist-600);font-variant-numeric:tabular-nums}
+.hc-f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 20px;margin:0;padding:16px 18px;border-radius:18px;background:color-mix(in oklab, var(--color-white) 70%, transparent);box-shadow:0 0 0 1px var(--color-brand-100) inset}
+.hc-f div{min-width:0}
+.hc-f dt{color:var(--color-mist-600)}
+.hc-f dd{margin:2px 0 0;color:var(--foreground);font-variant-numeric:tabular-nums}
+.hc-side{display:flex;flex-direction:column;gap:14px}
+.hc-vax{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:18px;background:var(--color-white);box-shadow:0 0 0 1px var(--color-brand-100) inset}
+.hc-vl{color:var(--color-mist-600)}
+.hc-dots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.hc-dots i{height:8px;border-radius:999px;background:var(--color-mist-100)}
+.hc-dots i.on{background:var(--success)}
+.hc-dots i.next{background:linear-gradient(90deg,var(--color-leaf-300) 0 40%,var(--color-mist-100) 40%);animation:hc-pulse 2.4s ease-in-out infinite}
+.hc-vs{color:var(--color-mist-700)}
+.hc-vs b{color:var(--foreground)}
+.hc-scan{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:18px;background:var(--color-brand-950);color:var(--color-brand-100)}
+.hc-qr{width:56px;height:56px;flex:none}
+.hc-qr rect{fill:var(--color-brand-950)}
+.hc-qr rect:first-child{fill:var(--color-white)}
+.hc-foot{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px 10px 32px;border-top:1px solid var(--color-brand-100);background:color-mix(in oklab, var(--color-white) 60%, transparent);color:var(--color-mist-700)}
+.hc-foot>span:first-child{display:inline-flex;align-items:center;gap:8px}
+.hc-acts{display:flex;gap:2px}
+@media (prefers-reduced-motion: reduce){.hc-dots i.next{animation:none}}
+.lv .hp.hc{margin:0 0 64px}
+/* Health card: name block and facts side by side */
+.lv .hc-info{display:grid;grid-template-columns:minmax(200px,auto) minmax(0,1fr);gap:24px;align-items:center}
+.lv .hc-top{flex-direction:column;align-items:flex-start;gap:10px}
+.lv .hc-f{gap:10px 16px;padding:14px 16px}
+.lv .hc-body{padding:22px 28px 18px}
+.lv .hc-no{display:flex;flex-direction:column;gap:2px}
+.lv .hc .hc-val{font-weight:500}
+.lv .hc-scan{font-weight:500}
+/* Slim health card: no footer, vaccines in facts, actions as two buttons */
+.lv .hc-body{grid-template-columns:104px minmax(0,1fr) 200px;padding:24px 28px}
+.lv .hc-acts2{display:flex;flex-direction:column;gap:8px;align-self:center}
+/* Pet switcher beside the health card */
+.lv .ct-idrow{display:flex;align-items:stretch;gap:16px;margin-top:24px}
+.lv .ct-idrow .hp.hc{flex:1;min-width:0;margin:0}
+/* pet switcher folded into the card name */
+.lv .hc-pick{position:relative;display:inline-block}
+.lv .hc-pick>summary{display:inline-flex;align-items:center;gap:6px;list-style:none;cursor:pointer;border-radius:8px;padding:0 4px;margin:0 -4px}
+.lv .hc-pick>summary::-webkit-details-marker{display:none}
+.lv .hc-pick>summary:hover{background:var(--color-mist-100)}
+.lv .hc-pick>summary:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.lv .hc-pick[open]>summary svg{transform:rotate(180deg)}
+.lv .hc-menu{position:absolute;top:calc(100% + 6px);left:-4px;z-index:30;min-width:200px;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--card);box-shadow:0 0 0 1px color-mix(in oklab,var(--foreground) 10%,transparent),0 8px 24px color-mix(in oklab, var(--foreground) 8%, transparent);font-weight:400;letter-spacing:0}
+.lv .hc-menu>*{display:flex;align-items:center;gap:10px;padding:8px 10px;border:0;border-radius:8px;background:none;font:inherit;color:var(--foreground);text-align:left;cursor:pointer}
+.lv .hc-menu>*:hover{background:var(--color-mist-100)}
+.lv .hc-menu img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.lv .hc-menu .on{font-weight:600}
+.lv .hc-menu .on svg{margin-left:auto;color:var(--color-brand-700)}
+@keyframes hc-pulse{50%{opacity:.6}}
+.lv .hc-f{grid-template-columns:repeat(5,minmax(0,1fr))}
+.lv .hero .ct-idrow{max-height:calc((1 - var(--p))*260px);opacity:calc(1 - var(--p)*2.5);margin-top:calc((1 - var(--p))*24px);padding-bottom:calc((1 - var(--p))*24px);overflow:hidden}
+.h-grid{display:grid;grid-template-columns:minmax(0,1fr) calc((1 - var(--p)) * 29.2%);gap:calc((1 - var(--p)) * 32px);align-items:center}
+.h-pic{min-width:0;opacity:calc(1 - var(--p)*2);overflow:hidden}
+.h-pic img{display:block;width:100%;aspect-ratio:1/1;max-height:calc((1 - var(--p))*400px);object-fit:cover;object-position:50% 28%;border-radius:calc(var(--radius) * 3);box-shadow:var(--shadow-lg)}
+.h-main{min-width:0}
+/* photo frame: a white print frame with a caption strip, slightly tilted */
+.h-pic{padding:4px 6px 20px 16px;overflow:visible;order:2}
+/* tighter header: less padding above and below the photo + greeting (collapsed size unchanged) */
+.lv .hero{padding:calc(36px - 22px*var(--p)) 0 calc(36px - 22px*var(--p))}
+.h-pic .h-frame img{max-height:calc((1 - var(--p))*270px)}
+/* greeting: 3 lines in the narrower column, so give the heading room and balance the lines */
+.h-grid .h-head{max-height:calc((1 - var(--p))*260px)}
+.h-grid .h-head h1{text-wrap:balance}
+.h-frame{position:relative;margin:0;padding:12px 12px 0;border-radius:24px;background:var(--color-white);box-shadow:0 24px 44px -24px color-mix(in oklch, var(--color-brand-950) 45%, transparent),0 0 0 1px color-mix(in oklch, var(--color-brand-950) 6%, transparent);transform:rotate(2deg)}
+.h-pic .h-frame img{border-radius:14px;box-shadow:none;object-position:50% 50%}
+.h-fcap{display:block;padding:12px 4px 14px;font-size:15px;line-height:20px;font-weight:600;color:var(--color-brand-900);text-align:center;max-height:calc((1 - var(--p))*48px);overflow:hidden}
+/* caption: who is in the photo, with a heart mark and her age */
+.h-pic .h-fcap{display:flex;align-items:center;gap:10px;padding:12px 4px 14px;text-align:left;font-weight:400;max-height:calc((1 - var(--p))*72px)}
+.h-fc-ic{display:flex;align-items:center;justify-content:center;width:36px;height:36px;flex-shrink:0;border-radius:9999px;background:var(--color-brand-50);color:var(--color-brand-600)}
+.h-fc-ic svg{fill:currentColor}
+.h-fc-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.h-fc-t b{font-size:16px;line-height:22px;font-weight:600;color:var(--color-brand-950)}
+.h-fc-t span{font-size:13px;line-height:18px;color:var(--color-mist-700)}
+/* greeting sits close to the question below it */
+.h-top .date{margin-bottom:2px}
+.wx-adv [data-slot=alert]{display:flex!important;align-items:center;gap:12px}
+.wx-adv [data-slot=alert]>svg{flex-shrink:0;transform:none!important}
+.wx-adv [data-slot=alert-description]{grid-column:auto}
+/* less space between the header and the first section */
+.lv .sec.appt{padding-top:48px}
+/* scroll: no chip; the blue band stays and the ask bar keeps the full width */
+.lv .wchip{display:none}
+.lv .h-row{gap:0}
 </style>
 </helmet>
 <x-import component-from-global-scope="Shad.Root">
 <div class="lv" style="height: 2411px">
 <x-import component-from-global-scope="Custom.SiteHeader" state="logged-in" page="home"></x-import>
-<section class="hero" aria-label="Ask about Waffles"><div class="w">
-<div class="h-top"><p class="date"><svg class="wx" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path class="c" d="M7 15.5h10a3.8 3.8 0 0 0 .5-7.57A5.3 5.3 0 0 0 7.3 8.6 3.5 3.5 0 0 0 7 15.5z"></path><g><line class="drop" x1="8.5" y1="17.5" x2="8" y2="19.6"></line><line class="drop" x1="11.5" y1="17.5" x2="11" y2="19.6"></line><line class="drop" x1="14.5" y1="17.5" x2="14" y2="19.6"></line><line class="drop" x1="17.2" y1="17.5" x2="16.7" y2="19.6"></line></g></svg>Thursday, December 3 · Rain all day in Fremont</p></div>
-<div class="h-head"><h1 class="h1">Good morning, Lucy. <br>What's on your mind for Waffles?</h1></div>
+<section class="hero" aria-label="Ask about Waffles"><div class="w"><div class="h-grid"><div class="h-pic"><figure class="h-frame"><img src="img/lucy-waffles-selfie.jpg" alt="Selfie of Lucy holding Waffles cheek to cheek"><figcaption class="h-fcap"><span class="h-fc-t"><b style="text-align: center">The Brooks' Family</b></span></figcaption></figure></div><div class="h-main">
+<div class="h-top"><p class="date" style="font-size: 24px; line-height: 1.33; font-weight: 800; letter-spacing: -0.36px; font-style: normal; font-family: &quot;Onest&quot;, ui-sans-serif, system-ui, sans-serif">Good morning, Lucy</p></div>
+<div class="h-head"><h1 class="h1" style="font-size: 48px; line-height: 1.08; font-weight: 800; letter-spacing: -2.5px; font-style: normal; font-family: &quot;Onest&quot;, ui-sans-serif, system-ui, sans-serif">What's on your mind for&nbsp;Waffles?</h1></div>
 <div class="h-row"><span class="wchip"><svg class="wx" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path class="c" d="M7 15.5h10a3.8 3.8 0 0 0 .5-7.57A5.3 5.3 0 0 0 7.3 8.6 3.5 3.5 0 0 0 7 15.5z"></path><g><line class="drop" x1="8.5" y1="17.5" x2="8" y2="19.6"></line><line class="drop" x1="11.5" y1="17.5" x2="11" y2="19.6"></line><line class="drop" x1="14.5" y1="17.5" x2="14" y2="19.6"></line><line class="drop" x1="17.2" y1="17.5" x2="16.7" y2="19.6"></line></g></svg>Thu, Dec 3 · Rain</span>
 <form onSubmit="{{noSubmit}}" class="prompt" aria-label="Ask anything about Waffles' care">
 <span class="p-ic" aria-hidden="true"><x-import component-from-global-scope="Shad.Icon" name="Sparkles" size="{{s24}}"></x-import></span>
@@ -752,14 +851,16 @@ h1,h2,h3,p{text-wrap:balance}
 <x-import component-from-global-scope="Shad.Button" variant="ghost" size="icon" class="rounded-full" aria-label="Start voice input"><x-import component-from-global-scope="Shad.Icon" name="Mic" size="{{s20}}"></x-import></x-import>
 <x-import component-from-global-scope="Shad.Button" size="icon-lg" class="rounded-full" href="#ask" aria-label="Send"><x-import component-from-global-scope="Shad.Icon" name="ArrowUp" size="{{s24}}"></x-import></x-import>
 </form></div>
-<div class="h-chips"><div class="chips" role="group" aria-label="Quick starts"><x-import component-from-global-scope="Shad.Button" variant="outline" href="#prep-checklist">Get ready for her second shots</x-import><x-import component-from-global-scope="Shad.Button" variant="outline" href="#rainy-play">Rainy-day ideas for Waffles</x-import><x-import component-from-global-scope="Shad.Button" variant="outline" href="#teeth">Start a tooth-brushing habit</x-import></div></div>
-</div></section>
+<div class="h-chips"><div class="chips" role="group" aria-label="Quick starts"><x-import component-from-global-scope="Shad.Button" variant="outline" href="#prep-checklist">Get ready for her second shots</x-import><x-import component-from-global-scope="Shad.Button" variant="outline" href="#rainy-play">Rainy-day ideas for Waffles</x-import><x-import component-from-global-scope="Shad.Button" variant="outline" href="#teeth">Start a tooth-brushing habit</x-import><x-import component-from-global-scope="Shad.Button" variant="outline" href="#first-puppy">First puppy? What to expect week by week</x-import></div></div>
+
+</div></div></div></section>
 <section class="sec appt" aria-label="Coming up for Waffles"><div class="w">
+<div class="wx-adv" style="padding-bottom: 48px;"><x-import component-from-global-scope="Shad.Alert" variant="info"><x-import component-from-global-scope="Shad.Icon" name="CloudRain" size="{{s16}}"></x-import><x-import component-from-global-scope="Shad.AlertDescription">Rain all day in Fremont, so put Waffles' boots on for her walk today.</x-import></x-import></div>
 <div class="bh"><h2 class="h2">Next for Waffles</h2><a class="q" href="#appointments">View all appointments<x-import component-from-global-scope="Shad.Icon" name="ArrowRight" size="{{s16}}"></x-import></a></div>
 <x-import component-from-global-scope="Shad.Card" class="cu syc"><x-import component-from-global-scope="Shad.Card" class="cu-row syc"><div class="av-date" aria-hidden="true"><span class="av-mo">Dec</span><span class="av-d">8</span></div><div class="cu-tx"><x-import component-from-global-scope="Shad.Badge" variant="confirmation">Booked · in 5 days</x-import><p class="mid t">Second puppy shots</p><p class="body sub">Tue, Dec 8 at 6:00 PM · Thorndale, Dr. Desai</p></div><div class="cu-acts"><x-import component-from-global-scope="Shad.Button" variant="secondary" size="lg" href="#add-to-calendar"><x-import component-from-global-scope="Shad.Icon" name="CalendarPlus" size="{{s16}}"></x-import>Add to calendar</x-import><a class="q" href="#manage-appointment">Manage</a></div></x-import></x-import>
 </div></section>
 <section class="sec bento-sec" aria-label="Waffles health snapshot"><div class="w">
-<div class="bh"><h2 class="h2">Waffles health snapshot</h2><a class="q" href="CH-T2-01.dc.html">Open My Pet Care<x-import component-from-global-scope="Shad.Icon" name="ArrowRight" size="{{s16}}"></x-import></a></div>
+<div class="bh"><h2 class="h2">Waffles' health snapshot</h2><a class="q" href="CH-T2-01.dc.html">Open My Pet Care<x-import component-from-global-scope="Shad.Icon" name="ArrowRight" size="{{s16}}"></x-import></a></div>
 <div class="hs-row"><a href="CH-T2-01.dc.html" style="display: contents;"><x-import component-from-global-scope="Shad.Card" class="hs k-brand syc"><span class="hs-hd"><span class="hs-cat"><x-import component-from-global-scope="Shad.Icon" name="Scale" size="{{s16}}"></x-import>Weight</span><span class="hs-when">Nov 17<x-import component-from-global-scope="Shad.Icon" name="ChevronRight" size="{{s16}}"></x-import></span></span><span class="hs-vwrap"><span class="hs-val"><strong>14.2<small>lb</small></strong></span><span class="small" style="color: var(--muted-foreground);">Within range</span></span></x-import></a><a href="CH-T2-01.dc.html" style="display: contents;"><x-import component-from-global-scope="Shad.Card" class="hs k-leaf syc"><span class="hs-hd"><span class="hs-cat"><x-import component-from-global-scope="Shad.Icon" name="Syringe" size="{{s16}}"></x-import>Vaccines</span><span class="hs-when">Nov 17<x-import component-from-global-scope="Shad.Icon" name="ChevronRight" size="{{s16}}"></x-import></span></span><span class="hs-vwrap"><span class="hs-val"><strong>1 of 3<small>rounds</small></strong></span><span class="small" style="color: var(--muted-foreground);">On schedule</span></span></x-import></a><a href="CH-T2-02.dc.html" style="display: contents;"><x-import component-from-global-scope="Shad.Card" class="hs k-coral syc"><span class="hs-hd"><span class="hs-cat"><x-import component-from-global-scope="Shad.Icon" name="Activity" size="{{s16}}"></x-import>Activity</span><span class="hs-when">This week<x-import component-from-global-scope="Shad.Icon" name="ChevronRight" size="{{s16}}"></x-import></span></span><span class="hs-vwrap"><span class="hs-val"><strong>180<small>min</small></strong></span><span class="small" style="color: var(--muted-foreground);">Good</span></span></x-import></a><a href="CH-T2-03.dc.html" style="display: contents;"><x-import component-from-global-scope="Shad.Card" class="hs k-amber syc"><span class="hs-hd"><span class="hs-cat"><x-import component-from-global-scope="Shad.Icon" name="Utensils" size="{{s16}}"></x-import>Food</span><span class="hs-when">This week<x-import component-from-global-scope="Shad.Icon" name="ChevronRight" size="{{s16}}"></x-import></span></span><span class="hs-vwrap"><span class="hs-val"><strong>2.9<small>lb</small></strong></span><span class="small" style="color: var(--muted-foreground);">Normal</span></span></x-import></a><a href="CH-T2-04.dc.html" style="display: contents;"><x-import component-from-global-scope="Shad.Card" class="hs k-sky syc"><span class="hs-hd"><span class="hs-cat"><x-import component-from-global-scope="Shad.Icon" name="Moon" size="{{s16}}"></x-import>Sleep</span><span class="hs-when">Daily avg<x-import component-from-global-scope="Shad.Icon" name="ChevronRight" size="{{s16}}"></x-import></span></span><span class="hs-vwrap"><span class="hs-val"><strong>17<small>hr</small></strong></span><span class="small" style="color: var(--muted-foreground);">Normal</span></span><style>.lv .hs-vwrap{display:flex;flex-direction:column;gap:var(--space-3xs);margin-top:auto}.lv .hs-vwrap .hs-val{margin:0}</style></x-import></a></div>
 </div></section>
 <section class="sec gfy" aria-label="Good for you too"><div class="w"><x-import component-from-global-scope="Shad.Alert" class="gfy-band syc"><span class="gfy-ic" aria-hidden="true"><x-import component-from-global-scope="Shad.Icon" name="HeartHandshake" size="{{s24}}"></x-import></span><p class="gfy-t">Having a dog is good for you too. Dog owners walk more, stress less and have healthier hearts.</p><x-import component-from-global-scope="Shad.Button" href="#good-for-you">Learn more<x-import component-from-global-scope="Shad.Icon" name="ArrowRight" size="{{s16}}"></x-import></x-import></x-import></div></section>
@@ -767,11 +868,11 @@ h1,h2,h3,p{text-wrap:balance}
 <div class="bh"><h2 class="h2">Recommended for you</h2><a class="q" href="#articles"></a></div>
 <div class="ar-grid" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch;"><a href="#article-brushing" style="display: contents;"><x-import component-from-global-scope="Shad.Card" class="ar syc"><span class="ar-img"><img src="img/art-g-brushing.jpg" alt="A golden retriever puppy getting her teeth brushed with a finger brush"></span><span class="ar-b"><x-import component-from-global-scope="Shad.Badge" variant="secondary">Dental care</x-import><span class="ar-t">Brushing your puppy's teeth, the easy way</span><span class="ar-x">Start with a finger brush and 30 seconds a day.</span><span class="ar-m"><x-import component-from-global-scope="Shad.Icon" name="Clock" size="{{s14}}"></x-import>3 min read</span></span></x-import></a><a href="#article-house-training" style="display: contents;"><x-import component-from-global-scope="Shad.Card" class="ar syc"><span class="ar-img"><img src="img/art-g-house-training.jpg" alt="A golden retriever puppy on a leash walk in the garden"></span><span class="ar-b"><x-import component-from-global-scope="Shad.Badge" variant="secondary">Training</x-import><span class="ar-t">House training a Golden, minus the stress</span><span class="ar-x">A simple schedule that works for most puppies under 12 weeks.</span><span class="ar-m"><x-import component-from-global-scope="Shad.Icon" name="Clock" size="{{s14}}"></x-import>5 min read</span></span></x-import></a><x-import component-from-global-scope="Shad.Card" class="ar syc"><span class="ar-img"><img src="img/ebe71e8ed7a8651fc9f975773ebc04bd.jpg" alt="Waffles, a golden retriever puppy, sitting in the snow" style="object-position: 50% 28%;"></span><span class="ar-b"><x-import component-from-global-scope="Shad.Badge" variant="default">Suggested appointment</x-import><span class="ar-t">Waffles' first grooming visit</span><span class="ar-x">A gentle bath, brush-out and nail trim at Thorndale, so she gets used to grooming while she's young.</span><style>.lv .reads .ar-t{margin-top:4px}.lv .ar-cta{justify-content:flex-start!important}.lv .ar-cta [data-slot=button]{padding-left:0;padding-right:0;height:auto}</style><span class="ar-m ar-cta" style="display: flex; align-items: center; justify-content: flex-start;"><x-import component-from-global-scope="Shad.Button" variant="link" href="#grooming-appointment">View details<x-import component-from-global-scope="Shad.Icon" name="ArrowRight" size="{{s14}}"></x-import></x-import></span></span></x-import></div>
 </div></section>
-<div style="margin-top: var(--space-3xl);"><footer aria-label="About ACME" style="padding:64px 0 40px;background:var(--color-brand-950);color:var(--color-brand-50);border-radius:56px 56px 0 0;font-family:var(--font-ui)"><div style="width:100%;max-width:1280px;margin:0 auto;padding:0 48px;box-sizing:border-box"><div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px"><div><span style="font-size:22px;font-weight:600;letter-spacing:.16em;color:var(--color-brand-50)">ACME</span><p style="margin:18px 0 0;font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.02em;color:var(--color-brand-50)">Rooted in care.<br>Guided by science.</p></div><nav aria-label="About ACME"><a href="#acme-com" style="display:block;margin-bottom:10px;font-size:14px;font-weight:600;color:var(--color-brand-200);text-decoration:none">ACME corporate</a><a href="#our-story" style="display:block;padding:6px 0;font-size:15px;color:var(--color-brand-50);text-decoration:none">Our story</a><a href="#care-teams" style="display:block;padding:6px 0;font-size:15px;color:var(--color-brand-50);text-decoration:none">Care teams</a><a href="#research" style="display:block;padding:6px 0;font-size:15px;color:var(--color-brand-50);text-decoration:none">Research</a><a href="#careers" style="display:block;padding:6px 0;font-size:15px;color:var(--color-brand-50);text-decoration:none">Careers</a></nav><nav aria-label="ACME clinics"><a href="#clinics" style="display:block;margin-bottom:10px;font-size:14px;font-weight:600;color:var(--color-brand-200);text-decoration:none">ACME clinics</a><a href="#find-a-clinic" style="display:block;padding:6px 0;font-size:15px;color:var(--color-brand-50);text-decoration:none">Find a clinic</a><a href="#services" style="display:block;padding:6px 0;font-size:15px;color:var(--color-brand-50);text-decoration:none">Services</a><a href="#book-a-visit" style="display:block;padding:6px 0;font-size:15px;color:var(--color-brand-50);text-decoration:none">Book a visit</a><a href="#emergency" style="display:block;padding:6px 0;font-size:15px;color:var(--color-brand-50);text-decoration:none">24/7 emergency</a></nav><nav aria-label="My pet care"><a href="#my-pet-care" style="display:block;margin-bottom:10px;font-size:14px;font-weight:600;color:var(--color-brand-200);text-decoration:none">My pet care</a><a href="#care-team" style="display:block;padding:6px 0;font-size:15px;color:var(--color-brand-50);text-decoration:none">My care</a><a href="#health-records" style="display:block;padding:6px 0;font-size:15px;color:var(--color-brand-50);text-decoration:none">Health records</a><a href="#book-appointment" style="display:block;padding:6px 0;font-size:15px;color:var(--color-brand-50);text-decoration:none">Book appointment</a></nav></div><div style="display:flex;justify-content:space-between;gap:24px;margin-top:48px;padding-top:24px;border-top:1px solid color-mix(in oklch, var(--color-brand-50) 20%, transparent);font-size:14px;color:var(--color-brand-200)"><span>acme.com</span><span>Emergency? Call your nearest emergency hospital any time.</span></div></div></footer></div>
+<div style="margin-top: var(--space-3xl);"><x-import component-from-global-scope="Custom.SiteFooter"></x-import></div>
 </div>
 </x-import>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 3845}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 2651}}'>
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { sug: 0, typed: false, pet: null }; }
   componentDidMount() { var self = this; this.sugTimer = setInterval(function () { self.setState({ sug: (self.state.sug || 0) + 1 }); }, 4400); this.initCollapse(); this.initSnap(); this.initAc(); this.initHl(); }

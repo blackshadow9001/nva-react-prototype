@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waffles 2.0 · Vet Finder</title>
+<link rel="stylesheet" href="ds/shad/tokens.css">
+<style>
+/* =========================================================
+   Waffles 2.0 · Stage 1 Vet Finder — presentation shell
+   Colours and type come from Syrup (ds/shad/tokens.css).
+   ========================================================= */
+:root{
+  --ink:#06090a;
+  --glass:rgba(16,20,22,.58);
+  --glass-line:rgba(255,255,255,.12);
+  --txt:rgba(255,255,255,.96);
+  --txt-2:rgba(255,255,255,.72);
+  --txt-3:rgba(255,255,255,.5);
+  --accent:var(--color-orange-300);
+  --brand:var(--color-brand-300);
+  --ease:cubic-bezier(.22,.8,.18,1);
+  --ease-io:cubic-bezier(.65,0,.35,1);
+  /* device finishes (set by data-phone / data-mac on body) */
+  --p-hi:#f4f5f6;--p-mid:#d3d5d8;--p-lo:#8d9094;--p-edge:#6f7276;
+  --m-hi:#e3e5e8;--m-mid:#c4c7cb;--m-lo:#8c9095;--m-back:#c9ccd0;
+}
+body[data-phone="blue"]{--p-hi:#5d6d88;--p-mid:#2e3a52;--p-lo:#161d2c;--p-edge:#0d121c}
+body[data-phone="orange"]{--p-hi:#ffc79a;--p-mid:#e4793a;--p-lo:#9a4418;--p-edge:#6e2e0e}
+body[data-mac="black"]{--m-hi:#5b5c60;--m-mid:#35363a;--m-lo:#1a1b1d;--m-back:#2a2b2e}
+
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--txt);font-family:var(--font-ui);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:999px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- Ambient world ---------- */
+.amb{position:fixed;inset:0;overflow:hidden;z-index:0}
+/* Background: solid black (requested by Lyle). To restore the blurred ambient background, delete the next line. */
+html,body{background:#000}.amb{display:none}
+.amb-l{position:absolute;inset:-12%;background-size:cover;background-position:center;opacity:0;filter:blur(64px) saturate(1.5) brightness(.78);transition:opacity 1.4s ease}
+.amb-l.on{opacity:1}
+.amb-veil{position:absolute;inset:0;background:
+  radial-gradient(120% 90% at 68% 46%,rgba(6,9,10,0) 0%,rgba(6,9,10,.35) 55%,rgba(6,9,10,.86) 100%),
+  linear-gradient(180deg,rgba(6,9,10,.35) 0%,rgba(6,9,10,0) 30%,rgba(6,9,10,.55) 100%)}
+.amb-glow{position:absolute;width:70vmax;height:70vmax;left:var(--gx,62%);top:var(--gy,50%);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,color-mix(in oklch,var(--color-brand-400) 34%,transparent),transparent);filter:blur(30px);opacity:.55;transition:left 1.2s var(--ease),opacity 1s}
+.grain{display:none;position:fixed;inset:-50%;z-index:30;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.lb{position:fixed;left:0;right:0;height:0;background:#000;z-index:12;transition:height .9s var(--ease)}
+.lb.t{top:0}.lb.b{bottom:0}
+body.letterbox .lb{height:8.5vh}
+
+/* ---------- Device stage ---------- */
+.wrap{position:fixed;left:0;top:0;z-index:5;pointer-events:none}
+/* at rest: flat, untransformed layers so text rasterises crisply */
+.dev.rest,.dev.rest .lid{transform:none!important;transform-style:flat!important;transition:none!important}
+.dev.rest .lid-back{display:none}.dev.rest .lid-front{backface-visibility:visible}
+.wrap.rest{perspective:none}
+.wrap.live{pointer-events:auto}
+.dev{position:relative;transform-style:preserve-3d;will-change:auto}
+.persp{perspective:2600px;perspective-origin:50% 20%}
+/* laptop: a distant camera, level with the hinge, so the lid never swells past its final size as it opens */
+#wMac.persp{perspective:9000px;perspective-origin:50% 96%}
+
+/* iPhone, latest Pro generation (aluminium unibody, Dynamic Island, Camera Control) */
+.phone{width:422px;height:876px;opacity:0;transform:translate3d(0,90px,0) rotateX(16deg) rotateY(-18deg) scale(.92);transition:transform 1.15s var(--ease),opacity .7s ease}
+.phone.in{opacity:1;transform:none}
+.phone.out{opacity:0;transform:translate3d(0,60px,0) scale(.94);transition:transform .5s var(--ease-io),opacity .4s ease}
+.ph-body{position:absolute;inset:0;border-radius:70px;padding:4px;
+  background:linear-gradient(90deg,var(--p-edge) 0%,var(--p-hi) 1.2%,var(--p-mid) 3%,var(--p-hi) 50%,var(--p-mid) 97%,var(--p-hi) 98.8%,var(--p-edge) 100%);
+  box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--p-hi) 80%,white),inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(0,0,0,.35),0 0 0 .6px rgba(0,0,0,.7),
+    0 80px 120px -50px rgba(0,0,0,.9),0 40px 70px -35px rgba(0,0,0,.7)}
+.ph-bezel{width:100%;height:100%;border-radius:66px;background:#000;padding:12px;box-shadow:inset 0 0 0 1px #1a1a1a,inset 0 0 0 2px #050505}
+.ph-screen{position:relative;width:390px;height:844px;border-radius:54px;overflow:hidden;background:#000;isolation:isolate}
+.pb{position:absolute;width:5px;border-radius:2px;background:linear-gradient(90deg,var(--p-lo),var(--p-hi) 45%,var(--p-mid));box-shadow:0 0 0 .5px rgba(0,0,0,.45)}
+.pb-act{left:-3px;top:178px;height:34px}
+.pb-vu{left:-3px;top:244px;height:64px}
+.pb-vd{left:-3px;top:322px;height:64px}
+.pb-pwr{right:-3px;top:270px;height:104px;background:linear-gradient(270deg,var(--p-lo),var(--p-hi) 45%,var(--p-mid))}
+.pb-cam{right:-2px;top:540px;height:62px;width:4px;background:linear-gradient(270deg,#0b0c0e,#3a3d42 55%,#18191c);box-shadow:inset 1px 0 0 rgba(255,255,255,.28),0 0 0 .5px rgba(0,0,0,.6)}
+.island{position:absolute;left:50%;top:11px;width:126px;height:37px;margin-left:-63px;border-radius:20px;background:#000;z-index:6;box-shadow:0 0 0 .5px rgba(255,255,255,.04)}
+.island i{position:absolute;right:13px;top:12px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#3b4c6b 0,#141b28 45%,#05070b 70%)}
+.island i:after{content:"";position:absolute;left:3px;top:3px;width:3px;height:3px;border-radius:50%;background:rgba(160,190,255,.35)}
+
+/* MacBook Pro 14-inch */
+.mac{width:1770px;height:1150px;opacity:0;transition:opacity .35s ease}
+.mac .mac-screen{position:absolute;left:164.5px;top:109px;width:1440px;height:932px;border-radius:0;z-index:1}
+.mac{perspective:6000px;perspective-origin:50% 60%;transform-origin:884.5px 575px}
+.mlid{position:absolute;left:0;top:0;width:1770px;height:1101px;transform-origin:50% 100%;transform-style:preserve-3d;z-index:2}
+.mlid-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mlid-back{position:absolute;left:0;top:0;width:1770px;height:1101px;transform:rotateX(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;pointer-events:none}
+.mlid-img,.mbase-img{position:absolute;left:0;top:0;pointer-events:none;user-select:none}
+.mlid-img{width:1770px;height:1101px;z-index:2}
+.mbase-img{top:1101px;width:1770px;height:49px;z-index:1}
+.mac .mac-screen{z-index:1}
+.mac.out{transform:scale(.97)!important;transition:opacity .4s ease,transform .45s cubic-bezier(.4,0,.6,1)}
+.dev.rest .mlid{transform:none!important;transform-style:flat}
+.dev.rest .mlid-back{display:none}
+.dev.rest .mlid-face{backface-visibility:visible}
+.mac .contact{left:2%;right:2%;bottom:-6px;z-index:0}
+.mac.in{opacity:1}
+.mac.out{opacity:0;transition:opacity .45s ease .25s}
+/* lift and settle: the laptop arrives open, rising and easing to full size; only opacity and transform animate */
+body[data-mac-enter="lift"] .mac{transform:translate3d(0,34px,0) scale(.955);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform 1.05s cubic-bezier(.16,1,.3,1)}
+body[data-mac-enter="lift"] .mac.in{transform:none}
+body[data-mac-enter="lift"] .mac.out{opacity:0;transform:translate3d(0,18px,0) scale(.985);transition:opacity .4s ease,transform .45s cubic-bezier(.4,0,.6,1)}
+body[data-mac-enter="lift"] .mac .lid,body[data-mac-enter="lift"] .mac.out .lid{transform:none;transition:none;transform-style:flat}
+body[data-mac-enter="lift"] .mac .lid-back{display:none}
+body[data-mac-enter="lift"] #wMac.persp{perspective:none}
+.lid{position:relative;width:1488px;height:988px;transform-origin:50% 100%;transform-style:preserve-3d;transform:rotateX(-92deg);transition:transform 1.7s cubic-bezier(.45,.05,.2,1)}
+.mac.in .lid{transform:none}
+.mac.in:not(.rest) .lid{will-change:transform}
+.mac:not(.rest) .fr{visibility:hidden}
+.mac.out .lid{transform:rotateX(-92deg);transition:transform .7s var(--ease-io)}
+.lid-front{position:absolute;inset:0;border-radius:26px 26px 12px 12px;padding:2px;backface-visibility:hidden;
+  background:linear-gradient(180deg,var(--m-hi),var(--m-mid) 30%,var(--m-lo));box-shadow:0 0 0 .6px rgba(0,0,0,.65),0 70px 120px -60px rgba(0,0,0,.9)}
+.lid-back{position:absolute;inset:0;border-radius:26px 26px 12px 12px;transform:rotateX(180deg);backface-visibility:hidden;
+  background:radial-gradient(120% 90% at 50% 40%,color-mix(in oklch,var(--m-back) 85%,white),var(--m-back) 60%,var(--m-lo));box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.mac-bezel{width:100%;height:100%;border-radius:24px 24px 10px 10px;background:#050505;padding:22px 22px 26px;box-shadow:inset 0 0 0 1px #151515}
+.mac-screen{position:relative;width:1440px;height:936px;border-radius:12px 12px 5px 5px;overflow:hidden;background:#000;isolation:isolate}
+.notch{position:absolute;left:50%;top:0;width:204px;height:34px;margin-left:-102px;background:#050505;border-radius:0 0 13px 13px;z-index:6}
+.notch i{position:absolute;left:50%;top:12px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#33435f,#0a0e15 65%)}
+.hinge{position:relative;width:1430px;height:12px;margin:0 auto;border-radius:0 0 6px 6px;background:linear-gradient(180deg,#000 0,#1b1c1e 35%,#3c3d40 70%,#141516 100%)}
+.base{position:relative;width:1600px;height:24px;margin-left:-56px;border-radius:3px 3px 26px 26px/3px 3px 16px 16px;
+  background:linear-gradient(180deg,color-mix(in oklch,var(--m-hi) 70%,white) 0,var(--m-hi) 9%,var(--m-mid) 38%,var(--m-lo) 100%);
+  box-shadow:0 1px 0 rgba(0,0,0,.6),0 40px 60px -30px rgba(0,0,0,.85)}
+.base:before{content:"";position:absolute;left:3%;right:3%;bottom:-3px;height:3px;border-radius:0 0 50% 50%;background:rgba(0,0,0,.5);filter:blur(1px)}
+.scoop{position:absolute;left:50%;top:0;width:250px;height:9px;margin-left:-125px;border-radius:0 0 14px 14px;background:linear-gradient(180deg,var(--m-lo),var(--m-mid))}
+/* macOS chrome inside the screen */
+.menubar{position:absolute;left:0;right:0;top:0;height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 22px;background:#eff0f3;color:#1d1d1f;font:500 13.5px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",var(--font-ui),sans-serif;z-index:3}
+.menubar .l{display:flex;gap:21px}.menubar .l b{font-weight:700}
+.menubar .r{display:flex;align-items:center;gap:15px}
+.menubar svg{width:17px;height:17px;display:block}
+.safari{position:absolute;left:0;right:0;top:30px;height:50px;display:flex;align-items:center;padding:0 14px 0 18px;gap:14px;background:#f7f7f9;border-bottom:1px solid #dcdce1;z-index:3;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",var(--font-ui),sans-serif;color:#6e6e73}
+.tl{display:flex;gap:8px;margin-right:10px}.tl i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18)}
+.tl i:nth-child(1){background:#ff5f57}.tl i:nth-child(2){background:#febc2e}.tl i:nth-child(3){background:#28c840}
+.safari svg{width:18px;height:18px;stroke:#6e6e73;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+.url{flex:0 0 560px;margin:0 auto;height:34px;border-radius:11px;background:#ebebef;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13.5px;color:#1d1d1f;letter-spacing:-.01em}
+.url svg{width:12px;height:12px;stroke:#6e6e73}
+.safari .grp{display:flex;gap:16px;align-items:center}
+.vp{position:absolute;left:0;top:80px;width:1440px;height:852px;overflow:hidden;background:#fff}
+/* shared screen parts */
+.fr{position:absolute;left:0;top:0;width:100%;height:100%;border:0;display:block;background:#fff;opacity:0;transition:opacity .5s ease}
+.fr.on{opacity:1;z-index:1}
+.glare{display:none;position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.03) 24%,rgba(255,255,255,0) 40%)}
+.wake{position:absolute;inset:0;z-index:7;background:#000;opacity:1;pointer-events:none;transition:opacity .7s ease}
+.screen.awake .wake{opacity:0}
+#macScreen .wake{transition:opacity .9s cubic-bezier(.3,0,.2,1)}
+.contact{position:absolute;left:10%;right:10%;bottom:-46px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,0));filter:blur(10px);z-index:-1;pointer-events:none}
+.mac .contact{left:4%;right:4%;bottom:-40px}
+
+/* ---------- Tap hints (drawn over the screen, never inside the prototype) ---------- */
+.hl{position:absolute;left:0;top:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.pill{position:absolute;left:50%;bottom:22px;transform:translate(-50%,12px);display:flex;align-items:center;gap:10px;padding:11px 18px 11px 16px;border-radius:999px;background:rgba(18,22,24,.86);color:#fff;font:600 15px/1 var(--font-ui);box-shadow:0 12px 30px -8px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.12);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .3s,transform .4s var(--ease)}
+.pill svg{width:16px;height:16px;stroke:var(--accent);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:bob 1.4s ease-in-out infinite}
+.pill.up svg{transform:rotate(180deg);animation:none}
+@keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+.hl.off .pill{opacity:1;transform:translate(-50%,0);pointer-events:auto;cursor:pointer}
+.phone .pill{font-size:13px;padding:9px 14px 9px 12px;bottom:96px}
+
+/* ---------- Caption column ---------- */
+.cap{display:none!important;position:fixed;z-index:8;top:50%;transform:translateY(-50%);width:var(--capw,380px);left:var(--capl,72px)}
+.cap>*{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .7s var(--ease)}
+body.k-screen .cap.on>*{opacity:1;transform:none}
+body.k-screen .cap.on>*:nth-child(2){transition-delay:.06s}body.k-screen .cap.on>*:nth-child(3){transition-delay:.12s}
+body.k-screen .cap.on>*:nth-child(4){transition-delay:.2s}body.k-screen .cap.on>*:nth-child(5){transition-delay:.26s}
+.eye{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--txt-2);margin-bottom:18px}
+.eye .dv{display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 8px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--glass-line);letter-spacing:.06em;text-transform:none;font-weight:500;color:var(--txt)}
+.eye svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cap h2{margin:0 0 16px;font-size:clamp(32px,3.1vw,48px);line-height:1.04;font-weight:650;letter-spacing:-.035em;text-wrap:balance}
+.cap p{margin:0;font-size:clamp(16px,1.2vw,19px);line-height:1.55;color:var(--txt-2);text-wrap:pretty}
+.nx{display:flex;align-items:center;gap:12px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:15px;color:var(--txt-2);min-height:44px}
+.nx .pd{position:relative;flex:0 0 10px;height:10px;border-radius:50%;background:var(--accent)}
+.nx .pd:before,.nx .pd:after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--accent);animation:wfRing 1.6s cubic-bezier(.2,.6,.3,1) infinite;animation-delay:var(--sync,0ms)}
+.nx .pd:after{display:none}
+@keyframes wfBeat{0%,100%{opacity:1}55%{opacity:.55}}
+@keyframes wfRing{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.6);opacity:0}}
+@keyframes wfRing2{0%,26%{transform:scale(1);opacity:0}36%{opacity:.6}100%{transform:scale(2.4);opacity:0}}
+.nx b{color:var(--txt);font-weight:600}
+.nx .go{margin-left:auto;display:none;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:#fff;color:var(--color-brand-900);font-weight:650;font-size:15px}
+.nx .go svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nx.stuck .go{display:inline-flex}
+.nx.stuck .pd{visibility:hidden;position:absolute}
+
+/* ---------- Full-screen cards (title, chapters, cuts, scene, end) ---------- */
+.card{position:fixed;inset:0;z-index:9;display:flex;align-items:center;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
+.card.on{opacity:1;visibility:visible;transition:opacity .8s ease,visibility 0s}
+.card .in{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform 1s var(--ease)}
+.card.on .in{opacity:1;transform:none}
+.card.on .d1{transition-delay:.12s}.card.on .d2{transition-delay:.24s}.card.on .d3{transition-delay:.38s}.card.on .d4{transition-delay:.52s}.card.on .d5{transition-delay:.7s}
+.cols{width:100%;max-width:1440px;margin:0 auto;padding:0 clamp(40px,7vw,120px);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,6vw,110px);align-items:center}
+.kicker,.eye{display:none!important}
+.kicker{font-size:14px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--txt-2);margin-bottom:24px;display:flex;align-items:center;gap:14px}
+.kicker:before{content:"";width:28px;height:2px;border-radius:2px;background:var(--brand)}
+.hero{margin:0;font-size:clamp(64px,9.4vw,152px);line-height:.92;font-weight:700;letter-spacing:-.055em}
+.hero em{font-style:normal;background:linear-gradient(100deg,#fff 10%,var(--color-brand-200) 55%,var(--color-orange-200) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin:28px 0 0;max-width:34ch;font-size:clamp(18px,1.45vw,22px);line-height:1.5;color:var(--txt-2);text-wrap:pretty}
+.acts{display:flex;align-items:center;gap:14px;margin-top:40px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px 0 28px;border-radius:999px;background:#fff;color:var(--color-brand-950);font-weight:650;font-size:17px;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);transition:transform .25s var(--ease),box-shadow .25s}
+.btn:hover{transform:translateY(-1px) scale(1.015)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.keys{margin-top:26px;font-size:13px;color:var(--txt-3);display:flex;gap:8px;align-items:center}
+kbd{display:inline-flex;min-width:24px;height:24px;padding:0 6px;align-items:center;justify-content:center;border-radius:6px;background:rgba(255,255,255,.08);box-shadow:inset 0 -1px 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(255,255,255,.12);font:600 12px/1 var(--font-ui);color:var(--txt-2)}
+/* photo cards */
+.photo{position:relative;justify-self:center;border-radius:32px;overflow:hidden;box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+.photo .ph{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.12);transition:transform 14s cubic-bezier(.2,.6,.3,1)}
+.card.on .photo .ph{transform:scale(1)}
+.photo:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.45))}
+.tag{position:absolute;left:22px;bottom:22px;z-index:2;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:999px;background:rgba(14,18,20,.55);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-size:14px}
+.tag i{width:34px;height:34px;border-radius:50%;background-size:cover;background-position:center 30%;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.tag b{display:block;font-weight:650}.tag span{color:var(--txt-2);font-size:13px}
+.p-title{width:min(34vw,500px);aspect-ratio:4/5}
+.p-chap{width:min(34vw,500px);aspect-ratio:4/5}
+.p-cut{width:min(34vw,500px);aspect-ratio:4/5}
+.chapnum{font-size:clamp(120px,15vw,240px);line-height:.8;font-weight:700;letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.28);margin-bottom:10px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:14px;color:var(--txt-2)}
+.chip svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lines{margin:0;font-size:clamp(28px,2.6vw,42px);line-height:1.22;font-weight:600;letter-spacing:-.03em}
+.lines span{display:block;opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .9s ease,transform 1s var(--ease),filter .9s ease}
+.card.on .lines span{opacity:1;transform:none;filter:none}
+.lines span.soft{color:var(--txt-2)}
+.handoff{display:inline-flex;align-items:center;gap:14px;margin-top:40px;padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:14px;color:var(--txt-2)}
+.handoff svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.handoff .ar{width:46px;height:2px;position:relative;overflow:hidden;border-radius:2px;background:rgba(255,255,255,.15)}
+.handoff .ar:after{content:"";position:absolute;left:-40%;top:0;width:40%;height:100%;background:var(--accent);animation:flow 1.6s ease-in-out infinite}
+@keyframes flow{to{left:100%}}
+/* full-bleed clinic scene */
+.bleed{position:absolute;inset:0;overflow:hidden;background:#000}
+.bleed .ph{position:absolute;inset:-2%;background-size:cover;background-position:center;opacity:0;transform:scale(1.02);transition:opacity 1.4s ease}
+.bleed .ph.on{opacity:1;animation:kb 7s ease-out forwards}
+@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.13) translate(-1.6%,-1.2%)}}
+.bleed:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,.25) 45%,rgba(0,0,0,0) 70%),linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.55))}
+.scene-txt{position:relative;z-index:2;padding:0 clamp(40px,7vw,120px);max-width:760px}
+.beats{display:flex;gap:8px;margin-top:36px}
+.beats{flex-wrap:wrap}.beats button{white-space:nowrap;height:38px;padding:0 14px;border-radius:999px;font-size:14px;color:var(--txt-2);background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);backdrop-filter:blur(10px);transition:background .3s,color .3s}
+.beats button.on{background:#fff;color:var(--color-brand-950)}
+/* end */
+.trio{position:relative;height:min(64vh,620px)}
+.trio .photo{position:absolute}
+.trio .a{width:58%;aspect-ratio:3/2;left:0;top:6%;transform:rotate(-3deg)}
+.trio .b{width:50%;aspect-ratio:3/2;right:0;top:34%;transform:rotate(2.5deg)}
+.trio .c{width:36%;aspect-ratio:2/3;left:22%;bottom:0;transform:rotate(-1deg)}
+.stats{display:flex;gap:44px;margin-top:40px}
+.stats b{display:block;font-size:46px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.stats span{font-size:14px;color:var(--txt-2)}
+
+/* ---------- Chrome: brand, dock, overview, notes ---------- */
+.top{position:fixed;left:40px;right:40px;top:30px;z-index:20;display:flex;align-items:center;justify-content:space-between;pointer-events:none;transition:opacity .5s ease}
+.brand{display:flex;align-items:center;gap:16px;font-size:18px;font-weight:500;letter-spacing:-.01em;color:var(--txt-2)}
+.brand b{font-size:22px;font-weight:700;letter-spacing:.2em;color:#fff}
+.brand i{width:1px;height:22px;background:rgba(255,255,255,.3)}
+.where{font-size:14px;color:var(--txt-2);font-variant-numeric:tabular-nums}
+.where b{color:#fff;font-weight:600}
+.dock{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:6px;padding:7px;border-radius:999px;background:var(--glass);backdrop-filter:blur(22px) saturate(1.4);box-shadow:inset 0 0 0 1px var(--glass-line),0 20px 50px -20px rgba(0,0,0,.7);transition:opacity .5s ease,transform .5s var(--ease)}
+body.idle .dock,body.idle .top{opacity:0}
+body.idle .dock{transform:translate(-50%,10px)}
+.dock .ib{width:42px;height:42px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:var(--txt-2);transition:background .2s,color .2s}
+.dock .ib:hover{background:rgba(255,255,255,.1);color:#fff}
+.dock .ib.on{color:#fff;background:rgba(255,255,255,.16)}
+.dock .ib:disabled{opacity:.3;cursor:default;background:none}
+.dock svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dock .sep{width:1px;height:22px;background:rgba(255,255,255,.14);margin:0 4px}
+.prog{display:flex;align-items:center;gap:12px;padding:0 10px}
+.prog .ch{display:flex;gap:4px}
+.prog button{width:16px;height:22px;display:flex;align-items:center;justify-content:center}
+.prog button i{display:block;width:100%;height:4px;border-radius:4px;background:rgba(255,255,255,.18);transition:background .3s,height .3s}
+.prog button.done i{background:rgba(255,255,255,.5)}
+.prog button.cur i{background:#fff;height:6px}
+.prog button.sc i{width:6px;margin:0 auto}
+.tip{position:fixed;z-index:25;padding:7px 11px;border-radius:9px;background:rgba(14,18,20,.92);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:12.5px;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-6px);transition:opacity .15s}
+.tip.on{opacity:1}
+.pop{position:fixed;z-index:26;bottom:86px;left:50%;padding:16px;border-radius:20px;background:rgba(14,18,20,.92);backdrop-filter:blur(22px);box-shadow:inset 0 0 0 1px var(--glass-line),0 30px 60px -20px rgba(0,0,0,.8);opacity:0;pointer-events:none;transform:translate(-50%,8px);transition:opacity .2s,transform .3s var(--ease);width:300px}
+.pop.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.pop h4{margin:0 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--txt-3);font-weight:600}
+.pop .row{display:flex;gap:10px;margin-bottom:16px}
+.sw{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;color:var(--txt-2);flex:1;padding:8px 4px;border-radius:12px}
+.sw i{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 4px 10px rgba(0,0,0,.4)}
+.sw.on{background:rgba(255,255,255,.1);color:#fff}
+.overview{position:fixed;inset:0;z-index:22;background:#000;overflow-anchor:none;overflow:auto;padding:90px clamp(32px,5vw,90px) 120px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+.overview:not(.on){pointer-events:none}
+.overview.on{opacity:1;visibility:visible;transition:opacity .35s ease}
+.overview h3{margin:0 0 6px;font-size:32px;letter-spacing:-.03em}
+.overview .sub{color:var(--txt-2);margin:0 0 38px}
+.overview .ov-in{max-width:1240px;margin:0 auto}
+.ov-flow{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);text-align:left;font:inherit;color:inherit;background:none;border-top:0;border-left:0;border-right:0;cursor:pointer}
+.ov-flow b{font-size:17px;font-weight:600}.ov-flow span{color:var(--txt-3);font-size:14px}
+.ov-flow i{width:10px;height:10px;border-radius:50%;background:var(--brand);display:inline-block;margin-right:10px}
+.ov-flow svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;vertical-align:-4px;margin-left:6px;transition:transform .3s}
+.ov-flow>span:last-child{display:flex;align-items:center;gap:14px}.ov-flow .ov-tog svg{margin:0;vertical-align:0}.ov-fwrap.open>.ov-flow .ov-tog svg{transform:rotate(180deg)}.ov-flow:hover .ov-tog{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}.ov-flow.solo{cursor:default}
+.ov-row{border-bottom:1px solid rgba(255,255,255,.06)}
+.ov-chb{position:relative;z-index:2;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:18px;align-items:center;width:100%;padding:14px 0;text-align:left;font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.ov-chb .ph{width:72px;height:90px;border-radius:12px;background-size:cover;background-position:center}
+.ov-chb b{display:block;font-size:17px;font-weight:600;color:var(--txt)}.ov-chb small{font-size:14px;color:var(--txt-3)}
+.ov-here{display:inline-block;margin-bottom:6px;padding:2px 8px;border-radius:999px;background:var(--color-orange-300);color:#1b1206;font-size:12px;font-weight:600}
+.ov-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.4,0,.2,1)}
+.ov-tog{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:var(--txt-2);transition:background .25s,color .25s,box-shadow .25s}
+.ov-tog svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.ov-chb:hover .ov-tog,.ov-chb:focus-visible .ov-tog{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.ov-row.open .ov-tog svg{transform:rotate(180deg)}
+.ov-chb:focus{outline:none}.ov-chb:focus-visible{outline:2px solid var(--brand);outline-offset:4px;border-radius:14px}
+.ov-it{opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .6s var(--ease)}
+.ov-row.open .ov-it{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.ov-body,.ov-it,.ov-tog svg{transition:none}}
+.ov-body>div{overflow:hidden;transition:padding .6s cubic-bezier(.4,0,.2,1),margin .6s cubic-bezier(.4,0,.2,1)}
+.ov-row.open .ov-body{grid-template-rows:1fr}
+.ov-row.open .ov-body>div{padding:64px 0 18px;margin-top:-60px;pointer-events:none}
+.ov-strip{position:relative;display:flex;align-items:flex-start;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:66px;padding:66px 66px 30px;margin:-60px -66px -16px;scrollbar-width:thin;pointer-events:auto}
+.ov-it{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;gap:0;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.ov-it .st{display:flex;align-items:flex-end;height:340px}
+.ov-it .cap{display:block;margin-top:12px;font-size:13px;color:var(--txt-3)}
+.ov-it .cap b{display:block;font-size:14px;color:var(--txt);font-weight:500;max-width:24ch}
+.dvw{position:relative;display:block;flex:none;transition:transform .35s var(--ease)}
+.ov-it:hover .dvw{transform:translateY(-3px)}
+.mi-frame{position:absolute;left:0;top:0;transform-origin:0 0;width:422px;height:876px}
+.mi-frame .pb{position:absolute;width:5px;border-radius:2px;background:linear-gradient(90deg,var(--p-lo),var(--p-hi) 45%,var(--p-mid))}
+.mi-frame .body{position:absolute;inset:0;border-radius:70px;padding:4px;background:linear-gradient(90deg,var(--p-edge) 0%,var(--p-hi) 1.2%,var(--p-mid) 3%,var(--p-hi) 50%,var(--p-mid) 97%,var(--p-hi) 98.8%,var(--p-edge) 100%);box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--p-hi) 80%,white),inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(0,0,0,.35),0 0 0 .6px rgba(0,0,0,.7)}
+.mi-frame .bz{display:block;width:100%;height:100%;border-radius:66px;background:#000}
+.mi-scr{position:absolute;overflow:hidden;background:#fff;z-index:1}
+.mi-scr img{position:absolute;left:0;display:block;width:100%;image-rendering:auto}
+.mi-sc{position:absolute;left:0;width:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.mi-sc::-webkit-scrollbar{display:none}
+.mi-sc img{position:static}
+.mi-isl{position:absolute;left:50%;background:#000;z-index:3}
+.ov-story{display:block;margin-top:6px;max-width:62ch;font-size:14px;line-height:1.45;color:var(--txt-2)}
+.mi-bar{position:absolute;right:3px;width:3px;border-radius:3px;background:rgba(0,0,0,.38);opacity:0;transition:opacity .45s ease;z-index:4;pointer-events:none}
+.mi-bar.live{opacity:1;transition:opacity .2s ease}
+.ov-fwrap{position:relative}
+.ov-flow{position:sticky;top:-90px;z-index:5;background:#000}
+.ov-fwrap+.ov-fwrap .ov-flow{margin-top:8px}
+.ov-fwrap.draft .ov-flow i{background:var(--txt-3)}
+.ov-pill{margin-left:12px;padding:2px 9px;border-radius:999px;font-style:normal;font-size:12px;font-weight:500;color:var(--txt-2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);vertical-align:2px}
+.ov-fbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.4,0,.2,1)}
+.ov-fbody>div{overflow:hidden;padding:0 70px;margin:0 -70px}
+.ov-fwrap.open .ov-fbody{grid-template-rows:1fr}
+.ov-fbody>div{visibility:hidden;transition:visibility 0s .6s}.ov-fwrap.open .ov-fbody>div{visibility:inherit;transition:visibility 0s}
+.ov-body>div>.ov-strip{visibility:hidden;transition:visibility 0s .6s}.ov-row.open .ov-body>div>.ov-strip{visibility:inherit;transition:visibility 0s}
+.ov-fwrap.draft .ov-chb .ph{filter:grayscale(.35);opacity:.85}
+.ov-it.draft{cursor:default}
+.mi-scr.dr{display:grid;place-items:center;background:linear-gradient(160deg,#1a2022,#0e1214)}
+.mi-draft{font-size:12px;letter-spacing:.04em;color:rgba(255,255,255,.4)}
+@media (prefers-reduced-motion:reduce){.ov-fbody{transition:none}}
+.mi-lid,.mi-base{position:absolute;left:0;z-index:2;pointer-events:none;display:block}
+.notes{position:fixed;right:24px;top:70px;bottom:96px;width:360px;z-index:21;padding:26px 26px;border-radius:24px;background:rgba(14,18,20,.88);backdrop-filter:blur(22px);box-shadow:inset 0 0 0 1px var(--glass-line);overflow:auto;font-size:15px;line-height:1.6;opacity:0;transform:translateX(16px);pointer-events:none;transition:opacity .3s,transform .4s var(--ease)}
+.notes.on{opacity:1;transform:none;pointer-events:auto}
+.notes h4{margin:0 0 4px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--txt-3);font-weight:600}
+.notes h3{margin:0 0 16px;font-size:20px;letter-spacing:-.02em}
+.notes ul{margin:0;padding-left:18px;color:var(--txt-2)}.notes li{margin-bottom:8px}
+.notes .up{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);color:var(--txt-3);font-size:14px}
+body.notes-on .wrap{--nshift:1}
+.toast{position:fixed;left:50%;top:24px;transform:translate(-50%,-10px);z-index:30;padding:10px 16px;border-radius:999px;background:rgba(14,18,20,.92);box-shadow:inset 0 0 0 1px var(--glass-line);font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .3s var(--ease)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1000px){.cap{display:none}.cols{grid-template-columns:1fr}.photo,.trio{display:none}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body class="k-title" data-phone="silver" data-mac="silver" data-mac-enter="liftzoom">
+
+<div class="amb" aria-hidden="true"><div class="amb-l" id="ambA"></div><div class="amb-l" id="ambB"></div><div class="amb-glow" id="glow"></div><div class="amb-veil"></div></div>
+<div class="lb t" aria-hidden="true"></div><div class="lb b" aria-hidden="true"></div>
+
+<!-- iPhone -->
+<div class="wrap persp" id="wPhone">
+  <div class="dev phone" id="phone">
+    <i class="pb pb-act"></i><i class="pb pb-vu"></i><i class="pb pb-vd"></i><i class="pb pb-pwr"></i><i class="pb pb-cam"></i>
+    <div class="ph-body"><div class="ph-bezel"><div class="ph-screen screen" id="phoneScreen">
+      <iframe class="fr" title="Prototype screen on iPhone"></iframe><iframe class="fr" title="Prototype screen on iPhone"></iframe>
+      <div class="hl"><button class="pill" type="button"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><span></span></button></div>
+      <div class="island"><i></i></div>
+      <div class="glare"></div><div class="wake"></div>
+    </div></div></div>
+    <div class="contact"></div>
+  </div>
+</div>
+
+<!-- MacBook Air 15" (Apple product image); the live screen sits under its transparent display -->
+<div class="wrap persp" id="wMac">
+  <div class="dev mac" id="mac">
+    <div class="mlid" id="macLid">
+      <div class="mlid-face">
+    <div class="mac-screen screen" id="macScreen">
+        <div class="menubar"><div class="l"><b>Safari</b><span>File</span><span>Edit</span><span>View</span><span>History</span><span>Bookmarks</span><span>Window</span><span>Help</span></div>
+          <div class="r">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"><path d="M2.5 9.5a14 14 0 0 1 19 0"/><path d="M5.5 12.8a9.5 9.5 0 0 1 13 0"/><path d="M8.6 16a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19" r=".9" fill="#1d1d1f"/></svg>
+            <svg viewBox="0 0 30 16" style="width:27px"><rect x=".75" y="2.25" width="24.5" height="11.5" rx="3.6" fill="none" stroke="#1d1d1f" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.6" y="4.1" width="18.6" height="7.8" rx="2" fill="#1d1d1f"/><path d="M27 6v4a2 2 0 0 0 0-4z" fill="#1d1d1f" fill-opacity=".45"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1d1d1f" stroke-width="1.8"><rect x="3" y="6" width="18" height="5" rx="2.5"/><rect x="3" y="13" width="18" height="5" rx="2.5"/><circle cx="16" cy="8.5" r="1.4" fill="#1d1d1f"/><circle cx="8" cy="15.5" r="1.4" fill="#1d1d1f"/></svg>
+            <span id="clock">Wed Nov 11  9:41 AM</span>
+          </div></div>
+        <div class="safari">
+          <div class="tl"><i></i><i></i><i></i></div>
+          <div class="grp"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M9.5 5v14"/></svg><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><svg viewBox="0 0 24 24" style="opacity:.45"><path d="M9 18l6-6-6-6"/></svg></div>
+          <div class="url"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="url">acme.com</span></div>
+          <div class="grp"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg viewBox="0 0 24 24"><rect x="7.5" y="7.5" width="12" height="12" rx="2.5"/><path d="M4.5 15.5v-9a2 2 0 0 1 2-2h9"/></svg></div>
+        </div>
+        <div class="vp">
+          <iframe class="fr" title="Prototype screen on MacBook Air"></iframe><iframe class="fr" title="Prototype screen on MacBook Air"></iframe>
+          <div class="hl"><button class="pill" type="button"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><span></span></button></div>
+        </div>
+        <div class="wake"></div>
+    </div>
+        <img class="mlid-img" src="img/mac-lid.png" width="1770" height="1101" alt="" draggable="false">
+      </div>
+      <img class="mlid-back" src="img/mac-lid-back.png" width="1770" height="1101" alt="" draggable="false">
+    </div>
+    <img class="mbase-img" src="img/mac-base.png" width="1770" height="49" alt="" draggable="false">
+    <div class="contact"></div>
+  </div>
+</div>
+
+<!-- Caption for screens -->
+<section class="cap" id="cap" aria-live="polite">
+  <div class="eye" id="capEye"></div>
+  <h2 id="capT"></h2>
+  <p id="capP"></p>
+  <div class="nx" id="nx"><span class="pd"></span><span id="nxT"></span><button class="go" id="goBtn" type="button"><span id="goT">Continue</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</section>
+
+<!-- Title -->
+<section class="card" id="cTitle" aria-label="Title">
+  <div class="cols">
+    <div>
+      <div class="kicker in">Stage 1 · Vet Finder</div>
+      <h1 class="hero in d1">Meet<br><em>Waffles.</em></h1>
+      <p class="lede in d2">Ten weeks old, brand new to Lucy’s family and about to meet her first vet. Follow them from a single photo to a care plan, across phone and laptop.</p>
+      <div class="acts in d3"><button class="btn" id="begin" type="button">Begin the story<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn ghost" data-act="overview" type="button">All screens</button></div>
+    </div>
+    <div class="photo p-title in d2"><div class="ph" data-img="meet"></div><div class="tag"><i data-img="snow"></i><div><b>Waffles</b><span>Golden Retriever · 10 weeks</span></div></div></div>
+  </div>
+</section>
+
+<!-- Chapter -->
+<section class="card" id="cChap" aria-label="Chapter">
+  <div class="cols">
+    <div>
+      <div class="chapnum in" id="chN"></div>
+      <div class="kicker in d1" id="chK"></div>
+      <h1 class="hero in d2" id="chT" style="font-size:clamp(56px,7vw,112px)"></h1>
+      <p class="lede in d3" id="chP"></p>
+      <div class="meta in d4" id="chM"></div>
+    </div>
+    <div class="photo p-chap in d2"><div class="ph" id="chImg"></div></div>
+  </div>
+</section>
+
+<!-- Cut scene (device hand-off). A video can replace the photo: set video:'file.mp4' on the step. -->
+<section class="card" id="cCut" aria-label="Cut scene">
+  <div class="cols">
+    <div>
+      <div class="kicker in" id="cutK"></div>
+      <p class="lines" id="cutL"></p>
+      <div class="handoff in d5" id="cutH"></div>
+    </div>
+    <div class="photo p-cut in d1"><div class="ph" id="cutImg"></div><video id="cutVid" muted playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none"></video></div>
+  </div>
+</section>
+
+<!-- Clinic scene -->
+<section class="card" id="cScene" aria-label="In the clinic">
+  <div class="bleed" id="bleed"></div>
+  <div class="scene-txt">
+    <div class="kicker in" id="scK"></div>
+    <h1 class="hero in d1" id="scT" style="font-size:clamp(52px,6vw,96px)"></h1>
+    <p class="lede in d2" id="scP"></p>
+    <div class="beats in d3" id="beats"></div>
+  </div>
+</section>
+
+<!-- End -->
+<section class="card" id="cEnd" aria-label="End">
+  <div class="cols">
+    <div>
+      <div class="kicker in">Stage 1 · Vet Finder</div>
+      <h1 class="hero in d1" style="font-size:clamp(56px,7vw,116px)">Waffles is in <em>good hands.</em></h1>
+      <p class="lede in d2">One photo became a profile, a booked visit, a prepared owner and a care plan. Every step picks up where the last one left off, on whichever device Lucy has in hand.</p>
+      <div class="stats in d3"><div><b>15</b><span>screens</span></div><div><b>2</b><span>devices</span></div><div><b>1</b><span>continuous journey</span></div></div>
+      <div class="acts in d4"><button class="btn" data-act="restart" type="button"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Watch again</button><button class="btn ghost" data-act="overview" type="button">All screens</button></div>
+    </div>
+    <div class="trio in d2"><div class="photo a"><div class="ph" data-img="greet"></div></div><div class="photo b"><div class="ph" data-img="exam"></div></div><div class="photo c"><div class="ph" data-img="desk"></div></div></div>
+  </div>
+</section>
+
+<!-- Chrome -->
+<div class="top" id="top"><div class="brand"><b>ACME</b><i></i><span>Stage 1 · Vet Finder</span></div><div class="where" id="where"></div></div>
+<nav class="dock" id="dock" aria-label="Presentation controls">
+  <button class="ib" id="prev" type="button" aria-label="Previous (←)"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="prog" id="prog"></div>
+  <button class="ib" id="next" type="button" aria-label="Next (→)"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+  <span class="sep"></span>
+  <button class="ib" data-act="overview" type="button" aria-label="All screens (G)"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></button>
+  <button class="ib" id="bReplay" type="button" aria-label="Replay this screen (R)"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+  <button class="ib" id="bNotes" type="button" aria-label="Presenter notes (N)" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></button>
+  <button class="ib" id="bFinish" type="button" aria-label="Device finish"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg></button>
+  <button class="ib" id="bFull" type="button" aria-label="Full screen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></svg></button>
+</nav>
+<div class="pop" id="finish" role="dialog" aria-label="Device finish">
+  <h4>iPhone</h4><div class="row" data-k="phone"><button class="sw" data-v="silver" type="button"><i style="background:linear-gradient(135deg,#f4f5f6,#b9bcc0)"></i>Silver</button><button class="sw" data-v="blue" type="button"><i style="background:linear-gradient(135deg,#5d6d88,#1b2436)"></i>Deep Blue</button><button class="sw" data-v="orange" type="button"><i style="background:linear-gradient(135deg,#ffb27a,#b9531f)"></i>Cosmic Orange</button></div>
+</div>
+<div class="overview" id="overview" role="dialog" aria-label="All screens"><div class="ov-in"><h3>All screens</h3><p class="sub">Every flow, chapter and screen. Open a chapter, scroll any screen, and click one to jump straight to it.</p><div id="ovBody"></div></div></div>
+<aside class="notes" id="notes" aria-label="Presenter notes"></aside>
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<script>
+(function () {
+'use strict';
+var IMG = {
+  home:  'img/c87be68f272edee4c5a5905de5279475.jpg',
+  sun:   'img/aff0110415a6e16cb1e6524ab016de1c.jpg',
+  snow:  'img/ebe71e8ed7a8651fc9f975773ebc04bd.jpg',
+  smile: 'img/6c7cbd1dd08a0ef4b83fbc6d7ec7ccfd.jpg',
+  pup:   'img/32c1ad020677c60278a59d6062d953f6.jpg',
+  greet: 'img/fdc86579fffa92c6664c09bf3af52f51.jpg',
+  scale: 'img/c2f72f7237d267bc4fbbcb7fa2ff7910.jpg',
+  exam:  'img/d6c206f3ac80e462e90b4b86166f9c8d.jpg',
+  shots: 'img/e48f0d6c8b32ea3fd29e5f570711b637.jpg',
+  talk:  'img/494ffcb5e6865b54cd2936d2a08e71f3.jpg',
+  desk:  'img/7712c8d9fe99920ef0a5fb5f498c7acb.jpg',
+  leaving: 'img/lucy-leaving-home.jpg',
+  evening: 'img/lucy-home-evening.jpg',
+  meet: 'img/story-meet-waffles.jpg',
+  findVet: 'img/story-finding-a-vet.jpg',
+  fewDays: 'img/story-few-days-pass.jpg',
+  dayBefore: 'img/story-day-before.jpg',
+  firstVisit: 'img/story-first-visit.jpg'
+};
+var ICON = {
+  phone: '<svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 5h3"/></svg>',
+  laptop: '<svg viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="11" rx="1.6"/><path d="M2 19.5h20"/></svg>',
+  clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  pin: '<svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+};
+var CH = [
+  { n: '01', t: 'Finding a vet', img: IMG.findVet },
+  { n: '02', t: 'Getting ready', img: IMG.fewDays },
+  { n: '03', t: 'The first visit', img: IMG.firstVisit },
+  { n: '04', t: 'After the visit', img: IMG.evening }
+];
+/* Flows: Flow 2 onwards add a new entry here, listing their chapters. */
+var FLOWS = [
+  { n: 'Vet Finder', ch: [0, 1, 2, 3] },
+  /* Placeholder until Flow 2 is designed: swap these for real chapter numbers (as above) once its slides exist. */
+  { n: 'Coming next', draft: true, ch: [
+    { t: 'Chapter one', img: 'img/lucy-waffles-selfie.jpg', items: ['phone', 'phone', 'phone'] },
+    { t: 'Chapter two', img: 'img/art-g-house-training.jpg', items: ['phone', 'mac', 'mac'] },
+    { t: 'Chapter three', img: 'img/art-doodle-walk.jpg', items: ['phone', 'phone'] },
+    { t: 'Chapter four', img: 'img/art-g-brushing.jpg', items: ['mac', 'phone', 'phone'] }
+  ] }
+];
+
+/* kind: title | chapter | screen | cut | scene | end
+   screen: file, device (phone|mac), bg, eye, t, p, next (what to do), hints (in-screen steps before the
+   link to the next screen appears), pick (preferred link text), adv (selector that should advance), clock, url */
+var STEPS = [
+  { kind: 'title', bg: IMG.meet, t: 'Meet Waffles' },
+  { kind: 'chapter', ch: 0, img: IMG.findVet, bg: IMG.findVet, k: 'Chapter one',
+    p: 'Lucy has just brought Waffles home and she has one big question: who should look after her new puppy?',
+    meta: [['phone', 'iPhone'], ['clock', 'Day 1'], ['pin', 'Fremont, Seattle']],
+    notes: ['Lucy is a first-time puppy owner.', 'Everything in this chapter happens on her phone, in the browser.'] },
+
+  { kind: 'screen', ch: 0, device: 'phone', file: 'LPv3-F3-Home-Mobile.dc.html', bg: IMG.home,
+    eye: 'Home', t: 'One question to start', p: 'Lucy opens ACME on her phone. No menus to learn: she starts with what is on her mind.',
+    next: 'I just brought home a puppy',
+    notes: ['Entry point for someone who is not signed in.', 'Suggested prompts lower the effort of a first question.', 'Tap “I just brought home a puppy”.'] },
+  { kind: 'screen', ch: 0, device: 'phone', file: 'IG01-Meet.dc.html', bg: IMG.sun,
+    eye: 'Meet your pet', t: 'A photo instead of a form', p: 'Instead of a long intake, Lucy picks a photo of Waffles. ACME takes it from there.',
+    next: 'Use this photo', pick: 'Use this photo',
+    notes: ['Photo-first intake replaces a multi-field form.', 'Photos stay on the device.', 'Tap “Use this photo”.'] },
+  { kind: 'screen', ch: 0, device: 'phone', file: 'IG02-Reading.dc.html', bg: IMG.snow,
+    eye: 'AI reads the photo', t: 'Here’s what we can tell', p: 'Breed, age, size and location come straight from the photo. Lucy adds a name and confirms.',
+    next: 'Add her name, then confirm', hints: [{ sel: 'input' }, { text: 'Confirm details' }],
+    notes: ['Each detail shows how sure ACME is: “Sure” or “Best guess”.', 'Any row can be corrected with one tap.', 'Tap the name field, then “Confirm details”.'] },
+  { kind: 'screen', ch: 0, device: 'phone', file: 'IG05-Chat.dc.html', bg: IMG.home,
+    eye: 'Chat', t: 'From profile to vet in one conversation', p: 'Lucy asks for a vet. ACME checks what matters to her, finds a good match nearby and holds a time.',
+    next: 'Pick what Waffles needs', hints: [{ text: 'Puppy shots' }, { text: 'Next' }, { text: 'Find a time' }],
+    notes: ['The assistant asks two quick questions instead of sending Lucy to a search page.', 'It holds a slot so she can confirm in one tap.', '“Waffles needs a vet” sends on its own. Pick what she needs, then tap “Find a time” and “Confirm visit”.'] },
+  { kind: 'screen', ch: 0, device: 'phone', file: 'IG06-Booked.dc.html', bg: IMG.home,
+    eye: 'Booked', t: 'Booked, right in the chat', p: 'Tuesday, Nov 17 at 6:00 PM with Dr. Anjali Desai at Thorndale. Marcus from the clinic will be in touch to help her prepare.',
+    next: 'Create account',
+    notes: ['Booking confirmed without leaving the conversation.', 'Creating an account keeps everything in one place for later.'] },
+
+  { kind: 'cut', ch: 1, img: IMG.fewDays, bg: IMG.fewDays, k: 'Chapter two · Getting ready', from: 'phone', to: 'mac',
+    lines: ['A few days pass.', 'Lucy settles on the couch and opens her laptop to see what Waffles needs for the visit.', '|She starts from the message Marcus sent.'],
+    notes: ['Hand-off from phone to laptop: the same account and the same visit carry across.', 'Designer-marked cut scene: an MP4 can replace this card.'] },
+
+  { kind: 'screen', ch: 1, device: 'mac', file: 'LPv3-F1-Home-Desktop-nfp2-aglr-i53k.dc.html', bg: IMG.home, clock: 'Wed Nov 11  9:41 AM', url: 'acme.com',
+    eye: 'Home, signed in', t: 'Everything for Waffles, in one place', p: 'The home page already knows what is coming: her first puppy visit, plus tips for the days before.',
+    next: 'See what to expect',
+    notes: ['Personalised home: greeting, weather and the upcoming visit.', 'Scroll to “Coming up for Waffles” and choose “See what to expect”.'] },
+  { kind: 'screen', ch: 1, device: 'mac', file: 'VS00c-Expect-Carousel.dc.html', bg: IMG.sun, clock: 'Wed Nov 11  9:44 AM', url: 'acme.com/visits/waffles-first-visit',
+    eye: 'What to expect', t: 'No surprises on the day', p: 'Days left, her care team and a step-by-step look at the visit, from check-in to checkout.',
+    next: 'Add to calendar',
+    notes: ['Her profile is already shared with Dr. Desai.', 'The “What to expect” carousel walks through the visit.', 'Adding it to her calendar sets up the reminders that follow.'] },
+
+  { kind: 'cut', ch: 1, img: IMG.dayBefore, bg: IMG.dayBefore, k: 'The day before', from: 'mac', to: 'phone',
+    lines: ['It’s the day before the appointment.', '|Lucy’s phone lights up with a reminder from ACME.'],
+    notes: ['Back to the phone for the moments that happen on the go.'] },
+
+  { kind: 'screen', ch: 1, device: 'phone', file: 'VS01-Reminder.dc.html', bg: IMG.sun,
+    eye: '36 hours before', t: 'A reminder with a checklist', p: 'What to bring and two quick checks on her form, sent at a time Lucy can act on it.',
+    next: 'Tap the notification',
+    notes: ['Lock-screen notification, 36 hours out.', 'Tap the notification to open it.'] },
+
+  { kind: 'cut', ch: 2, img: IMG.leaving, bg: IMG.leaving, k: 'Chapter three · The first visit', from: 'phone', to: 'phone',
+    lines: ['It’s the day of Waffles’ appointment.', '|ACME makes sure they leave on time.'],
+    notes: ['Day of the visit: everything is timed around Lucy, not the clinic.'] },
+
+  { kind: 'screen', ch: 2, device: 'phone', file: 'VS02-DayOf.dc.html', bg: IMG.pup,
+    eye: 'Day of', t: 'Leave by 5:45', p: 'Marcus sends a leave-by time based on traffic, plus a short list of what to pack.',
+    next: 'Tap the notification',
+    notes: ['Leave-by time accounts for traffic and rain.', 'Personal message from Marcus, the vet tech.'] },
+  { kind: 'screen', ch: 2, device: 'phone', file: 'VS03-Arrival.dc.html', bg: IMG.greet,
+    eye: 'Arrival', t: 'Checked in as they pull up', p: 'No queue at the front desk. Waffles is checked in on arrival, and Lucy chooses to wait in the car or come inside.',
+    next: 'I’ll come inside', pick: 'come inside',
+    notes: ['Automatic check-in on arrival.', 'The clinic is running five minutes late and says so.'] },
+
+  { kind: 'scene', ch: 2, bg: IMG.firstVisit, k: 'At Thorndale', t: 'Waffles’ first visit',
+    p: 'Marcus and Dr. Desai take it slowly: a weigh-in, a nose-to-tail exam and her first puppy shots.',
+    shots: [[IMG.firstVisit, '']],
+    notes: ['The real-world visit, told in photos.', 'Everything here shows up in the visit summary later.'] },
+
+  { kind: 'screen', ch: 2, device: 'phone', file: 'VS04-Summary.dc.html', bg: IMG.desk,
+    eye: 'Leaving the clinic', t: '“Waffles did great today”', p: 'As Lucy heads out, Dr. Desai sends a personal note. The visit summary and care plan are ready.',
+    next: 'Tap the notification',
+    notes: ['A note from the vet, not a system message.', 'Tap the notification to open the summary.'] },
+
+  { kind: 'cut', ch: 3, img: IMG.evening, bg: IMG.evening, k: 'Chapter four · After the visit', from: 'phone', to: 'mac',
+    lines: ['Back home that evening,', '|Lucy opens the visit notes on her laptop.'],
+    notes: ['Phone to laptop again: longer reading happens on the bigger screen.'] },
+
+  { kind: 'screen', ch: 3, device: 'mac', file: 'VS05c-PostVisit-Desktop.dc.html', bg: IMG.talk, clock: 'Tue Nov 17  8:24 PM', url: 'acme.com/care/waffles/visit-summary',
+    eye: 'Visit summary', t: 'Every check, in plain language', p: 'All six checks from today, Dr. Desai’s note and what comes next, with the costs ahead one click away.',
+    next: 'Open financial assistant',
+    notes: ['Every check from the visit, with results in plain language.', 'Scroll to the costs section and open the financial assistant.'] },
+  { kind: 'screen', ch: 3, device: 'mac', file: 'VS06-Concierge-Tablet.dc.html', bg: IMG.talk, clock: 'Tue Nov 17  8:26 PM', url: 'acme.com/care/waffles/visit-summary',
+    eye: 'Financial assistant', t: 'What her care will cost', p: 'The assistant explains the year ahead, starting with her dental cleaning, and the easiest ways to pay for it.',
+    next: 'See benefits', adv: 'a[href="#see-benefits"]',
+    notes: ['The assistant opens over the summary and answers on its own.', 'Costs are estimates, and the screen says so.', 'Choose “See benefits”.'] },
+  { kind: 'screen', ch: 3, device: 'mac', file: 'VS06b-Concierge-Benefits.dc.html', bg: IMG.desk, clock: 'Tue Nov 17  8:29 PM', url: 'acme.com/care/waffles/visit-summary',
+    eye: 'PawPlans', t: 'A plan that fits Waffles', p: 'PawPlans covers her wellness exams, vaccines and lab work. Lucy signs up and pays without leaving the chat.',
+    next: 'Confirm and pay', hints: [{ text: 'I agree to the PawPlans' }, { text: 'Confirm and pay' }],
+    notes: ['Why the plan fits Waffles specifically.', 'Monthly or yearly; agree to the terms and pay in the chat.', 'Then “Go to Waffles’ home”.'] },
+  { kind: 'screen', ch: 3, device: 'mac', file: 'LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.dc.html', bg: IMG.snow, clock: 'Thu Dec 3  9:41 AM', url: 'acme.com',
+    eye: 'Weeks later', t: 'Care that keeps up', p: 'Home now leads with her second shots and the tips that matter at this age. ACME keeps pace as Waffles grows.',
+    notes: ['Home adapts to what has happened: plan active, second shots booked.', 'End of the Stage 1 Vet Finder flow.'] },
+];
+
+/* ------------------------------------------------------------------ */
+var $ = function (id) { return document.getElementById(id); };
+var body = document.body;
+var cur = -1, ambFlip = false, hintT = null, stepStart = 0, sceneT = null, idleT = null;
+var opts = { hints: false, notes: false };
+var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function toast(t) { var e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove('on'); }, 2200); }
+function store(k, v) { try { if (v === undefined) return localStorage.getItem('wf2.' + k); localStorage.setItem('wf2.' + k, v); } catch (e) { return null; } }
+
+Array.prototype.forEach.call(document.querySelectorAll('[data-img]'), function (e) { e.style.backgroundImage = 'url("' + IMG[e.dataset.img] + '")'; });
+
+/* ---------- Ambient ---------- */
+function setAmb(src, gx) {
+  var a = $(ambFlip ? 'ambA' : 'ambB'), b = $(ambFlip ? 'ambB' : 'ambA');
+  if (b.dataset.src === src) { $('glow').style.setProperty('--gx', gx); return; }
+  a.style.backgroundImage = 'url("' + src + '")'; a.dataset.src = src;
+  a.classList.remove('on'); void a.offsetWidth; a.classList.add('on'); b.classList.remove('on'); b.dataset.src = '';
+  ambFlip = !ambFlip;
+  $('glow').style.setProperty('--gx', gx);
+}
+
+/* ---------- Devices ---------- */
+var DEV = {
+  phone: { wrap: $('wPhone'), el: $('phone'), screen: $('phoneScreen'), hl: document.querySelector('#phoneScreen .hl'), w: 422, h: 876, vw: 390, vh: 844, shown: false },
+  mac: { wrap: $('wMac'), el: $('mac'), screen: $('macScreen'), hl: document.querySelector('#macScreen .hl'), w: 1770, h: 1150, vw: 1440, vh: 852, shown: false }
+};
+['phone', 'mac'].forEach(function (k) {
+  var d = DEV[k]; d.key = k; d.inAt = 0; d.frames = Array.prototype.slice.call(d.screen.querySelectorAll('iframe')); d.front = null; d.file = null;
+  d.pill = d.hl.querySelector('.pill');
+  d.pill.addEventListener('click', function () { if (d.pillTarget) d.pillTarget.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+});
+
+function layout() {
+  var W = innerWidth, H = innerHeight, narrow = W < 1000;
+  var capL = Math.max(40, Math.min(W * 0.06, 110)), capW = Math.min(400, Math.max(300, W * 0.26));
+  var areaL = 32, areaR = 32, areaT = 76, areaB = 96;
+  if (opts.notes) areaR = 400;
+  body.style.setProperty('--capl', capL + 'px'); body.style.setProperty('--capw', capW + 'px');
+  ['phone', 'mac'].forEach(function (k) {
+    var d = DEV[k], aw = W - areaL - areaR, ah = H - areaT - areaB;
+    var s = Math.min(aw / d.w, ah / d.h, k === 'phone' ? 1.25 : 1.2);
+    var x = areaL + (aw - d.w * s) / 2;
+    var y = areaT + (ah - d.h * s) / 2;
+    d.wrap.style.zoom = s.toFixed(4); d.wrap.style.left = (Math.round(x) / s).toFixed(2) + 'px'; d.wrap.style.top = (Math.round(y) / s).toFixed(2) + 'px';
+    d.scale = s;
+  });
+  $('glow').style.setProperty('--gy', (areaT + (H - areaT - areaB) / 2) + 'px');
+}
+addEventListener('resize', layout);
+
+var LIFT = document.body.dataset.macEnter === 'lift';
+var WAKE = { phone: 420, mac: 1800 };
+/* Lift and zoom: the laptop holds its place, the lid lifts and the whole device zooms in around the screen. */
+var MAC_LID = 1500, MAC_ZOOM = 1750, MAC_K0 = 0.58;
+function bezier(x1, y1, x2, y2) { return function (t) { var u = t; for (var i = 0; i < 8; i++) { var x = 3 * (1 - u) * (1 - u) * u * x1 + 3 * (1 - u) * u * u * x2 + u * u * u - t, dd = 3 * (1 - u) * (1 - u) * x1 + 6 * (1 - u) * u * (x2 - x1) + 3 * u * u * (1 - x2); if (Math.abs(x) < 1e-6 || !dd) break; u = Math.min(1, Math.max(0, u - x / dd)); } return 3 * (1 - u) * (1 - u) * u * y1 + 3 * (1 - u) * u * u * y2 + u * u * u; }; }
+var eLid = bezier(.5, 0, .18, 1), eZoom = bezier(.55, 0, .15, 1);
+var macLid = document.getElementById('macLid'), macRaf = 0;
+function macPose(pl, pz) {
+  macLid.style.transform = 'rotateX(' + (-90 * (1 - pl)).toFixed(3) + 'deg)';
+  DEV.mac.el.style.transform = 'scale(' + (MAC_K0 + (1 - MAC_K0) * pz).toFixed(5) + ')';
+}
+function macIntro() {
+  cancelAnimationFrame(macRaf); macPose(0, 0);
+  var t0 = 0;
+  var step = function (ts) {
+    if (!DEV.mac.shown) return;
+    if (!t0) t0 = ts; var t = ts - t0;
+    macPose(eLid(Math.min(1, t / MAC_LID)), eZoom(Math.min(1, t / MAC_ZOOM)));
+    if (t < MAC_ZOOM) macRaf = requestAnimationFrame(step);
+    else { macLid.style.transform = ''; DEV.mac.el.style.transform = ''; }
+  };
+  macRaf = requestAnimationFrame(step);
+}
+function wake(d) {
+  clearTimeout(d.wakeT);
+  if (!d.shown || d.loading) return;
+  var left = d.inAt + WAKE[d.key] - Date.now();
+  if (left > 0) d.wakeT = setTimeout(function () { wake(d); }, left);
+  else d.screen.classList.add('awake');
+}
+function devIn(k) {
+  var d = DEV[k];
+  if (d.shown) return;
+  d.shown = true; d.inAt = Date.now(); d.wrap.classList.add('live');
+  d.el.classList.remove('out', 'rest'); d.wrap.classList.remove('rest');
+  if (k === 'mac') macIntro();
+  void d.el.offsetWidth; d.el.classList.add('in');
+  clearTimeout(d.restT); d.restT = setTimeout(function () { if (d.shown) { d.el.classList.add('rest'); d.wrap.classList.add('rest'); repaint(d); } }, k === 'mac' ? MAC_ZOOM + 30 : 1250);
+  wake(d);
+}
+/* Chrome can skip repainting an iframe that was composited inside a 3D layer; nudge it once the device settles flat. */
+function repaint(d) {
+  var f = d.front; if (!f) return;
+  f.style.transform = 'translateZ(0)';
+  requestAnimationFrame(function () { requestAnimationFrame(function () {
+    f.style.transform = '';
+    try { f.contentWindow.dispatchEvent(new Event('resize')); } catch (e) {}
+  }); });
+}
+function devOut(k) {
+  var d = DEV[k];
+  if (!d.shown) return;
+  d.shown = false; clearTimeout(d.restT); d.el.classList.remove('rest'); d.wrap.classList.remove('rest');
+  if (k === 'mac') { cancelAnimationFrame(macRaf); macLid.style.transform = ''; d.el.style.transform = ''; }
+  void d.el.offsetWidth;
+  d.wrap.classList.remove('live'); d.screen.classList.remove('awake');
+  d.el.classList.add('out'); d.el.classList.remove('in');
+  clearHint(d);
+}
+
+/* Load a screen into the device's back frame, then cross-fade when it has rendered. */
+function load(k, file, force, done) {
+  var d = DEV[k];
+  if (d.file === file && !force) { if (done) done(); return; }
+  var back = d.frames[0] === d.front ? d.frames[1] : d.frames[0], front = d.front, token = {};
+  d.loading = token; d.file = file;
+  back.classList.remove('on');
+  back.onload = function () {
+    if (d.loading !== token) return;
+    attach(back);
+    var t0 = Date.now();
+    (function wait() {
+      if (d.loading !== token) return;
+      var doc; try { doc = back.contentDocument; } catch (e) { doc = null; }
+      var root = doc && doc.getElementById('dc-root');
+      var fontsOk = !(doc && doc.fonts) || doc.fonts.status === 'loaded';
+      var ready = root && root.children.length && doc.readyState === 'complete' && fontsOk;
+      if (!ready) {
+        // Keep the screen asleep (dark) rather than reveal a blank page; reload once if it stalls.
+        if (Date.now() - t0 > 9000 && !back.__retried) { back.__retried = true; t0 = Date.now(); back.src = file + (file.indexOf('?') < 0 ? '?r=' : '&r=') + Date.now(); return; }
+        return setTimeout(wait, 60);
+      }
+      back.__retried = false;
+      setTimeout(function () {
+        if (d.loading !== token) return;
+        back.classList.add('on'); if (front) front.classList.remove('on');
+        d.front = back; d.loading = null; wake(d);
+        if (front) setTimeout(function () { if (d.front !== front) front.src = 'about:blank'; }, 600);
+        if (done) done();
+      }, 140);
+    })();
+  };
+  back.src = file;
+}
+
+/* Inside each prototype screen: route links through the presentation, and keep keyboard shortcuts working. */
+function attach(frame) {
+  var doc; try { doc = frame.contentDocument; } catch (e) { return; }
+  if (!doc || doc.__wf) return; doc.__wf = true;
+  doc.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var href = a.getAttribute('href') || '', s = STEPS[cur];
+    if (s && s.adv && a.matches(s.adv)) { e.preventDefault(); e.stopPropagation(); setTimeout(function () { go(cur + 1); }, 120); return; }
+    if (!/\.dc\.html(\?|#|$)/.test(href)) return;
+    e.preventDefault(); e.stopPropagation();
+    route(href.split(/[?#]/)[0]);
+  }, true);
+  doc.addEventListener('keydown', function (e) {
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
+    if (onKey(e)) e.preventDefault();
+  });
+  doc.addEventListener('mousemove', wakeChrome, { passive: true });
+}
+var ALIAS = { 'LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu.dc.html': 'LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.dc.html' };
+function route(file) {
+  file = ALIAS[file] || file;
+  var idx = -1;
+  for (var i = 0; i < STEPS.length; i++) if (STEPS[i].file === file) { idx = i; break; }
+  if (idx < 0) { toast('That screen sits outside this walkthrough'); return; }
+  if (idx === cur) return;
+  if (idx > cur) {
+    for (var j = cur + 1; j < idx; j++) if (STEPS[j].kind !== 'screen') { go(j); return; }
+  }
+  go(idx);
+}
+
+/* ---------- Tap hints ---------- */
+var HINT_CSS = '@keyframes wfHint{0%,100%{outline-color:var(--color-orange-300,#f5b45a)}55%{outline-color:color-mix(in oklch,var(--color-orange-300,#f5b45a) 30%,transparent)}}' +
+  '@keyframes wfPress{0%,100%{transform:none}14%{transform:scale(.955)}30%{transform:scale(1.025)}46%{transform:none}}' +
+  '@keyframes wfGlow{0%,12%{box-shadow:0 0 0 0 color-mix(in oklch,var(--color-orange-300,#f5b45a) 75%,transparent)}70%,100%{box-shadow:0 0 0 16px color-mix(in oklch,var(--color-orange-300,#f5b45a) 0%,transparent)}}' +
+  '.wf-hint{outline:2.5px solid var(--color-orange-300,#f5b45a)!important;outline-offset:-2.5px!important;animation:wfHint 1.6s ease-in-out infinite!important}' +
+  '@media (prefers-reduced-motion:reduce){.wf-hint{animation:wfHint 1.6s ease-in-out infinite!important}}';
+var BEAT = 1600;
+function syncDelay() { return -(Date.now() % BEAT) + 'ms'; }
+function markHint(d, el) {
+  if (d.hintEl === el) return;
+  if (d.hintEl) try { d.hintEl.classList.remove('wf-hint'); d.hintEl.style.removeProperty('animation-delay'); } catch (e) {}
+  d.hintEl = el || null;
+  if (el) {
+    var doc = el.ownerDocument;
+    if (!doc.getElementById('wf-hint-css')) { var st = doc.createElement('style'); st.id = 'wf-hint-css'; st.textContent = HINT_CSS; doc.head.appendChild(st); }
+    el.style.setProperty('animation-delay', syncDelay(), 'important');
+    el.classList.add('wf-hint');
+  }
+}
+function clearHint(d) { d.hl.classList.remove('on', 'off'); d.pillTarget = null; markHint(d, null); }
+function usable(el, d) {
+  if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return false;
+  var r = el.getBoundingClientRect();
+  if (r.width < 4 || r.height < 4) return false;
+  if (r.width * r.height > d.vw * d.vh * 0.45) return false;
+  return true;
+}
+function findText(doc, text) {
+  var els = doc.querySelectorAll('a,button,[role="button"],[data-slot="button"],label,.vp-notif');
+  for (var i = 0; i < els.length; i++) { var t = (els[i].textContent || '').replace(/\s+/g, ' ').trim(); if (t.indexOf(text) === 0) return els[i]; }
+  return null;
+}
+function nextScreen() { for (var i = cur + 1; i < STEPS.length; i++) if (STEPS[i].kind === 'screen') return STEPS[i]; return null; }
+function label(el) {
+  if (el.classList.contains('vp-notif')) return 'the notification';
+  if (el.tagName === 'INPUT') return 'her name';
+  var t = (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim();
+  return t.length > 34 ? t.slice(0, 32) + '…' : t;
+}
+function hintTick() {
+  var s = STEPS[cur]; if (!s || s.kind !== 'screen') return;
+  var d = DEV[s.device], f = d.front, doc;
+  try { doc = f && f.contentDocument; } catch (e) { doc = null; }
+  if (!doc || !doc.body || d.loading) return;
+  var target = null, nx = nextScreen();
+  if (nx) {
+    var links = Array.prototype.filter.call(doc.querySelectorAll('a[href="' + nx.file + '"]'), function (a) { return usable(a, d); });
+    if (s.pick) links.sort(function (a, b) { return (b.textContent.indexOf(s.pick) >= 0) - (a.textContent.indexOf(s.pick) >= 0); });
+    target = links[0] || null;
+  }
+  if (!target && s.adv) { var av = doc.querySelector(s.adv); if (usable(av, d)) target = av; }
+  if (!target && s.hints) for (var i = s.hints.length - 1; i >= 0 && !target; i--) {
+    var h = s.hints[i], el = h.sel ? doc.querySelector(h.sel) : findText(doc, h.text);
+    if (usable(el, d)) target = el;
+  }
+  if (!target) { var nf = doc.querySelector('.vp-notif'); if (usable(nf, d)) target = nf; }
+
+  var nxEl = $('nx'), last = cur === lastScreen();
+  if (target) {
+    var lbl = label(target), verb = s.device === 'phone' ? 'Tap' : 'Click';
+    $('nxT').innerHTML = 'Next: ' + verb + ' <b>' + (lbl === 'the notification' || lbl === 'her name' ? esc(lbl) : '“' + esc(lbl) + '”') + '</b>';
+    nxEl.classList.remove('stuck');
+  } else if (!last) {
+    $('nxT').innerHTML = s.next ? 'Next: <b>' + esc(s.next) + '</b>' : 'Explore the screen';
+    nxEl.classList.toggle('stuck', Date.now() - stepStart > 7000);
+  } else {
+    $('nxT').innerHTML = 'End of the flow';
+    $('goT').textContent = 'Finish'; nxEl.classList.toggle('stuck', Date.now() - stepStart > 2500);
+  }
+
+  if (!opts.hints || !target) { clearHint(d); return; }
+  var r = target.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  var inView = cx > 0 && cy > 0 && cx < d.vw && cy < d.vh;
+  if (inView) {
+    var hit = doc.elementFromPoint(Math.max(1, Math.min(d.vw - 1, cx)), Math.max(1, Math.min(d.vh - 1, cy)));
+    var via = hit && hit.closest && hit.closest('a[href]');
+    if (hit && hit !== target && !target.contains(hit) && !hit.contains(target) && !(via && /\.dc\.html/.test(via.getAttribute('href')))) inView = false;
+  }
+  if (!inView) {
+    d.pillTarget = target;
+    d.pill.classList.toggle('up', cy < 0);
+    d.pill.querySelector('span').textContent = 'Scroll to “' + label(target) + '”';
+    markHint(d, null);
+    d.hl.classList.remove('on'); d.hl.classList.add('off');
+    return;
+  }
+  d.pillTarget = null;
+  markHint(d, target);
+  d.hl.classList.remove('off'); d.hl.classList.add('on');
+}
+function lastScreen() { for (var i = STEPS.length - 1; i >= 0; i--) if (STEPS[i].kind === 'screen') return i; return -1; }
+
+/* ---------- Cards ---------- */
+var CARDS = { title: 'cTitle', chapter: 'cChap', cut: 'cCut', scene: 'cScene', end: 'cEnd' };
+function showCard(kind) {
+  Object.keys(CARDS).forEach(function (k) { var c = $(CARDS[k]); if (k === kind) { c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); } else c.classList.remove('on'); });
+}
+function fillChapter(s) {
+  var c = CH[s.ch];
+  $('chN').textContent = c.n; $('chK').textContent = s.k; $('chT').textContent = c.t; $('chP').textContent = s.p;
+  $('chImg').style.backgroundImage = 'url("' + s.img + '")';
+  $('chM').innerHTML = (s.meta || []).map(function (m) { return '<span class="chip">' + ICON[m[0]] + esc(m[1]) + '</span>'; }).join('');
+}
+function fillCut(s) {
+  $('cutK').textContent = s.k;
+  $('cutL').innerHTML = s.lines.map(function (l, i) { var soft = l.charAt(0) === '|'; return '<span' + (soft ? ' class="soft"' : '') + ' style="transition-delay:' + (0.25 + i * 0.55) + 's">' + esc(soft ? l.slice(1) : l) + '</span>'; }).join('');
+  $('cutImg').style.backgroundImage = 'url("' + s.img + '")';
+  var dv = function (k) { return k === 'mac' ? ICON.laptop : ICON.phone; }, nm = function (k) { return k === 'mac' ? 'Laptop' : 'Phone'; };
+  $('cutH').innerHTML = s.from === s.to ? dv(s.to) + '<span>Still on her ' + nm(s.to).toLowerCase() + '</span>' : dv(s.from) + '<span>' + nm(s.from) + '</span><span class="ar"></span>' + dv(s.to) + '<span>' + nm(s.to) + '</span>';
+  var v = $('cutVid');
+  if (s.video) { v.src = s.video; v.style.display = 'block'; v.currentTime = 0; v.play().catch(function () {}); }
+  else { v.pause(); v.removeAttribute('src'); v.style.display = 'none'; }
+}
+function fillScene(s) {
+  $('scK').textContent = s.k; $('scT').textContent = s.t; $('scP').textContent = s.p;
+  var bl = $('bleed'), bt = $('beats'); bl.innerHTML = ''; bt.innerHTML = '';
+  s.shots.forEach(function (sh, i) {
+    var p = document.createElement('div'); p.className = 'ph'; p.style.backgroundImage = 'url("' + sh[0] + '")'; bl.appendChild(p);
+    if (s.shots.length > 1) { var b = document.createElement('button'); b.type = 'button'; b.textContent = sh[1]; b.onclick = function () { beat(i); restartBeats(); }; bt.appendChild(b); }
+  });
+  var k = 0;
+  function beat(i) { k = i; Array.prototype.forEach.call(bl.children, function (e, j) { e.classList.toggle('on', j === i); }); Array.prototype.forEach.call(bt.children, function (e, j) { e.classList.toggle('on', j === i); }); }
+  function restartBeats() { clearInterval(sceneT); sceneT = setInterval(function () { beat((k + 1) % s.shots.length); }, 3800); }
+  beat(0); if (s.shots.length > 1) restartBeats();
+}
+
+/* ---------- Caption ---------- */
+function caption(s) {
+  var c = $('cap'); c.classList.remove('on');
+  setTimeout(function () {
+    var dv = s.device === 'mac' ? ICON.laptop + 'MacBook Air' : ICON.phone + 'iPhone';
+    $('capEye').innerHTML = '<span>' + esc(CH[s.ch].n + ' · ' + s.eye) + '</span><span class="dv">' + dv + '</span>';
+    $('capT').textContent = s.t; $('capP').textContent = s.p;
+    $('nxT').innerHTML = s.next ? 'Next: <b>' + esc(s.next) + '</b>' : '';
+    $('goT').textContent = 'Continue';
+    $('nx').classList.remove('stuck');
+    void c.offsetWidth; c.classList.add('on');
+  }, cur >= 0 ? 260 : 0);
+}
+
+/* ---------- Navigation ---------- */
+function go(i) {
+  if (i < 0 || i >= STEPS.length) return;
+  var prevKind = cur >= 0 ? STEPS[cur].kind : null;
+  var s = STEPS[i]; cur = i; stepStart = Date.now();
+  clearInterval(sceneT);
+  closeOverlays();
+  body.className = body.className.replace(/\bk-\w+/g, '').trim() + ' k-' + s.kind;
+  body.classList.toggle('letterbox', s.kind === 'cut' || s.kind === 'scene');
+  setAmb(s.bg, s.kind === 'screen' ? '50%' : '75%');
+
+  if (s.kind === 'screen') {
+    showCard(null);
+    var other = s.device === 'phone' ? 'mac' : 'phone';
+    var fromCard = prevKind && prevKind !== 'screen';
+    var delay = DEV[other].shown ? 520 : (fromCard && s.device === 'mac' ? (LIFT ? 200 : 420) : 0);
+    devOut(other);
+    if (s.device === 'mac') { $('clock').textContent = s.clock || ''; $('url').textContent = s.url || 'acme.com'; }
+    var d = DEV[s.device];
+    if (!d.shown) d.screen.classList.remove('awake');
+    load(s.device, s.file, false);
+    setTimeout(function () { if (cur === i) devIn(s.device); }, delay);
+    warmOther(i, other);
+    caption(s);
+  } else {
+    devOut('phone'); devOut('mac');
+    $('cap').classList.remove('on');
+    if (s.kind === 'chapter') fillChapter(s);
+    if (s.kind === 'cut') fillCut(s);
+    if (s.kind === 'scene') fillScene(s);
+    showCard(s.kind);
+    // warm up the next screen's device while the card is showing
+    var nx = STEPS[i + 1];
+    if (nx && nx.kind === 'screen') setTimeout(function () { if (cur === i) load(nx.device, nx.file, false); }, 900);
+  }
+  renderChrome(); renderNotes();
+  try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+}
+/* Load the other device's next screen in the background so it is ready before its entrance. */
+function warmOther(i, k) {
+  for (var j = i + 1; j < STEPS.length; j++) {
+    var n = STEPS[j];
+    if (n.kind === 'screen' && n.device === k) {
+      setTimeout(function () { if (cur === i && !DEV[k].shown) load(k, n.file, false); }, 1500);
+      return;
+    }
+  }
+}
+function next() { if (cur < STEPS.length - 1) go(cur + 1); }
+function prev() { if (cur > 0) go(cur - 1); }
+
+/* ---------- Chrome ---------- */
+function stepTitle(s) { return s.kind === 'screen' ? s.t : s.kind === 'chapter' ? CH[s.ch].t : s.kind === 'cut' ? s.k : s.t; }
+var progBtns = [];
+(function buildProg() {
+  var p = $('prog'), group = null, gch = null;
+  STEPS.forEach(function (s, i) {
+    var ch = s.ch === undefined ? (s.kind === 'title' ? 't' : 'e') : s.ch;
+    if (ch !== gch) { group = document.createElement('div'); group.className = 'ch'; p.appendChild(group); gch = ch; }
+    var b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<i></i>';
+    if (s.kind !== 'screen') b.classList.add('sc');
+    b.setAttribute('aria-label', (i + 1) + '. ' + stepTitle(s));
+    b.onclick = function () { go(i); };
+    b.onmouseenter = function () { tip(b, stepTitle(s)); }; b.onmouseleave = function () { tip(null); };
+    group.appendChild(b); progBtns.push(b);
+  });
+})();
+function tip(el, text) {
+  var t = $('tip'); if (!el) { t.classList.remove('on'); return; }
+  var r = el.getBoundingClientRect(); t.textContent = text; t.style.left = (r.left + r.width / 2) + 'px'; t.style.top = (r.top - 40) + 'px'; t.classList.add('on');
+}
+function renderChrome() {
+  progBtns.forEach(function (b, j) { b.classList.toggle('cur', j === cur); b.classList.toggle('done', j < cur); });
+  $('prev').disabled = cur <= 0; $('next').disabled = cur >= STEPS.length - 1;
+  var s = STEPS[cur], screens = STEPS.filter(function (x) { return x.kind === 'screen'; }), n = screens.indexOf(s);
+  $('where').innerHTML = s.ch !== undefined ? '<b>' + esc(CH[s.ch].t) + '</b>' + (n >= 0 ? '  ·  Screen ' + (n + 1) + ' of ' + screens.length : '') : '';
+  $('bReplay').disabled = s.kind !== 'screen';
+}
+function renderNotes() {
+  var s = STEPS[cur], up = STEPS[cur + 1];
+  var h = '<h4>' + (cur + 1) + ' of ' + STEPS.length + (s.ch !== undefined ? ' · ' + esc(CH[s.ch].t) : '') + '</h4><h3>' + esc(stepTitle(s)) + '</h3>';
+  h += s.notes ? '<ul>' + s.notes.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '';
+  if (up) h += '<div class="up">Up next: ' + esc(stepTitle(up)) + '</div>';
+  $('notes').innerHTML = h;
+}
+/* ---------- Overview: chapters as an accordion, screens as miniature devices ----------
+   Screen images in mini/ are pre-rendered at exactly 2x their on-screen size (sharp on retina).
+   The device frames scale; the screen images do not, so the browser never resamples them. */
+var MINI = {"LPv3-F3-Home-Mobile":{"d":"p","t":44,"h":691,"b":109,"mh":3029},"IG01-Meet":{"d":"p"},"IG02-Reading":{"d":"p","t":320,"h":348,"b":176,"mh":727},"IG05-Chat":{"d":"p"},"IG06-Booked":{"d":"p","t":164,"h":509,"b":171,"mh":669},"VS01-Reminder":{"d":"p"},"VS02-DayOf":{"d":"p"},"VS03-Arrival":{"d":"p"},"VS04-Summary":{"d":"p"},"LPv3-F1-Home-Desktop-nfp2-aglr-i53k":{"d":"m","H":2862},"VS00c-Expect-Carousel":{"d":"m","H":2926},"VS05c-PostVisit-Desktop":{"d":"m","H":2428},"VS06-Concierge-Tablet":{"d":"m","H":852},"VS06b-Concierge-Benefits":{"d":"m","H":852},"LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-le5q":{"d":"m","H":2411},"LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr":{"d":"m","H":2411}};
+var OV = { ph: 340, mw: 480 }, ovOpen = null, ovFlows = { 0: true };
+function mini(file) {
+  var n = file.replace('.dc.html', ''), m = MINI[n], src = function (x) { return 'mini/' + x + '.png'; };
+  if (!m) return '';
+  if (m.d === 'p') {
+    var k = OV.ph / 876, W = 422 * k, H = 876 * k, sc;
+    if (m.t) sc = '<img src="' + src(n + '_t') + '" alt="" decoding="async" style="top:0;height:' + m.t * k + 'px"><div class="mi-sc" style="top:' + m.t * k + 'px;height:' + m.h * k + 'px"><img src="' + src(n + '_m') + '" alt="" decoding="async" style="height:' + m.mh * k + 'px"></div><img src="' + src(n + '_b') + '" alt="" decoding="async" style="top:' + (m.t + m.h) * k + 'px;height:' + m.b * k + 'px">';
+    else sc = '<img src="' + src(n) + '" alt="" decoding="async" style="top:0;height:' + 844 * k + 'px">';
+    return '<span class="dvw" style="width:' + W + 'px;height:' + H + 'px"><span class="mi-frame" style="transform:scale(' + k + ')"><i class="pb" style="left:-3px;top:178px;height:34px"></i><i class="pb" style="left:-3px;top:244px;height:64px"></i><i class="pb" style="left:-3px;top:322px;height:64px"></i><i class="pb" style="right:-3px;top:270px;height:104px"></i><span class="body"><span class="bz"></span></span></span>' +
+      '<span class="mi-scr" style="left:' + 16 * k + 'px;top:' + 16 * k + 'px;width:' + 390 * k + 'px;height:' + 844 * k + 'px;border-radius:' + 54 * k + 'px">' + sc + '<i class="mi-isl" style="top:' + 11 * k + 'px;width:' + 126 * k + 'px;height:' + 37 * k + 'px;margin-left:' + -63 * k + 'px;border-radius:' + 20 * k + 'px"></i></span></span>';
+  }
+  var q = OV.mw / 1770, pg = m.H > 852 ? '<div class="mi-sc" style="top:' + 80 * q + 'px;height:' + 852 * q + 'px"><img src="' + src(n) + '" alt="" decoding="async" style="height:' + m.H * q + 'px"></div>' : '<img src="' + src(n) + '" alt="" decoding="async" style="top:' + 80 * q + 'px;height:' + 852 * q + 'px">';
+  return '<span class="dvw" style="width:' + 1770 * q + 'px;height:' + 1150 * q + 'px"><span class="mi-scr" style="left:' + 164.5 * q + 'px;top:' + 109 * q + 'px;width:' + 1440 * q + 'px;height:' + 932 * q + 'px"><img src="' + src(n + '_c') + '" alt="" decoding="async" style="top:0;height:' + 80 * q + 'px">' + pg + '</span>' +
+    '<img class="mi-lid" src="img/mac-lid.png" alt="" style="top:0;width:' + 1770 * q + 'px;height:' + 1101 * q + 'px"><img class="mi-base" src="img/mac-base.png" alt="" style="top:' + 1101 * q + 'px;width:' + 1770 * q + 'px;height:' + 49 * q + 'px"></span>';
+}
+/* One line of story per chapter, taken from the chapter's own narrative card */
+function storyLine(c) {
+  for (var i = 0; i < STEPS.length; i++) { var s = STEPS[i]; if (s.ch !== c) continue;
+    if (s.kind === 'chapter' && s.p) return s.p;
+    if (s.kind === 'cut' && s.lines) return s.lines.map(function (l) { return l.replace(/^\|/, ''); }).join(' '); }
+  return '';
+}
+/* Scroll indicators: shown briefly when a chapter opens (as macOS/iOS do), and while scrolling */
+function scrollBars(root) {
+  Array.prototype.forEach.call(root.querySelectorAll('.mi-sc'), function (sc) {
+    var bar = document.createElement('i'), t; bar.className = 'mi-bar'; sc.parentNode.appendChild(bar); sc._bar = bar;
+    sc._pos = function () { if (!sc.scrollHeight || !sc.clientHeight) return; var r = sc.clientHeight / sc.scrollHeight; if (r >= 1) { bar.style.display = 'none'; return; } bar.style.display = ''; var h = Math.max(18, sc.clientHeight * r); bar.style.height = h + 'px'; bar.style.top = (sc.offsetTop + 4 + (sc.clientHeight - h - 8) * (sc.scrollTop / (sc.scrollHeight - sc.clientHeight))) + 'px'; };
+    sc._show = function (ms) { sc._pos(); bar.classList.add('live'); clearTimeout(t); t = setTimeout(function () { bar.classList.remove('live'); }, ms); };
+    sc.addEventListener('scroll', function () { sc._show(900); }, { passive: true });
+    var im = sc.querySelector('img'); if (im && !im.complete) im.addEventListener('load', sc._pos);
+  });
+}
+function flashBars(row) { if (!row) return; Array.prototype.forEach.call(row.querySelectorAll('.mi-sc'), function (sc) { if (sc._show) sc._show(1300); }); }
+function miniDraft(dev) {
+  var lbl = '<span class="mi-draft">In design</span>';
+  if (dev === 'phone') {
+    var k = OV.ph / 876;
+    return '<span class="dvw" style="width:' + 422 * k + 'px;height:' + 876 * k + 'px"><span class="mi-frame" style="transform:scale(' + k + ')"><i class="pb" style="left:-3px;top:178px;height:34px"></i><i class="pb" style="left:-3px;top:244px;height:64px"></i><i class="pb" style="left:-3px;top:322px;height:64px"></i><i class="pb" style="right:-3px;top:270px;height:104px"></i><span class="body"><span class="bz"></span></span></span>' +
+      '<span class="mi-scr dr" style="left:' + 16 * k + 'px;top:' + 16 * k + 'px;width:' + 390 * k + 'px;height:' + 844 * k + 'px;border-radius:' + 54 * k + 'px">' + lbl + '<i class="mi-isl" style="top:' + 11 * k + 'px;width:' + 126 * k + 'px;height:' + 37 * k + 'px;margin-left:' + -63 * k + 'px;border-radius:' + 20 * k + 'px"></i></span></span>';
+  }
+  var q = OV.mw / 1770;
+  return '<span class="dvw" style="width:' + 1770 * q + 'px;height:' + 1150 * q + 'px"><span class="mi-scr dr" style="left:' + 164.5 * q + 'px;top:' + 109 * q + 'px;width:' + 1440 * q + 'px;height:' + 932 * q + 'px">' + lbl + '</span>' +
+    '<img class="mi-lid" src="img/mac-lid.png" alt="" style="top:0;width:' + 1770 * q + 'px;height:' + 1101 * q + 'px"><img class="mi-base" src="img/mac-base.png" alt="" style="top:' + 1101 * q + 'px;width:' + 1770 * q + 'px;height:' + 49 * q + 'px"></span>';
+}
+/* Chapters of a flow, in one shape for real and placeholder flows */
+function flowChapters(f, fi) {
+  return f.ch.map(function (c, ci) {
+    if (f.draft) return { key: 'f' + fi + '-' + ci, t: c.t, img: c.img, story: 'Screens appear here once this flow is signed off.', draft: true, items: c.items };
+    var idx = []; STEPS.forEach(function (s, i) { if (s.ch === c && s.kind === 'screen') idx.push(i); });
+    return { key: 'c' + c, c: c, t: CH[c].t, img: CH[c].img, story: storyLine(c), items: idx };
+  });
+}
+function curFlow() { var c = STEPS[cur] && STEPS[cur].ch; for (var i = 0; i < FLOWS.length; i++) if (!FLOWS[i].draft && FLOWS[i].ch.indexOf(c) >= 0) return i; return 0; }
+function buildOverview() {
+  var curCh = STEPS[cur] && STEPS[cur].ch, out = '', chev = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>', one = FLOWS.length === 1;
+  if (ovOpen === null) ovOpen = curCh === undefined ? 'c0' : 'c' + curCh;
+  FLOWS.forEach(function (f, fi) {
+    var chs = flowChapters(f, fi), nScr = f.draft ? 0 : chs.reduce(function (a, c) { return a + c.items.length; }, 0);
+    if (one) ovFlows[fi] = true; /* a single flow can't be folded away, or the overview would be empty */
+    var fo = !!ovFlows[fi];
+    out += '<div class="ov-fwrap' + (fo ? ' open' : '') + (f.draft ? ' draft' : '') + '"><button class="ov-flow' + (one ? ' solo' : '') + '" type="button" data-f="' + fi + '"' + (one ? ' tabindex="-1"' : ' aria-expanded="' + fo + '"') + '><span><i></i><b>Flow ' + (fi + 1) + ' · ' + esc(f.n) + '</b>' + (f.draft ? '<em class="ov-pill">In design</em>' : '') + '</span><span>' + chs.length + ' chapters · ' + (f.draft ? 'screens in design' : nScr + ' screens') + (one ? '' : '<span class="ov-tog" aria-hidden="true">' + chev + '</span>') + '</span></button><div class="ov-fbody"><div>';
+    chs.forEach(function (ch, ci) {
+      var open = ovOpen === ch.key, here = !ch.draft && curCh === ch.c;
+      var strip = ch.draft
+        ? ch.items.map(function (d, j) { return '<span class="ov-it draft" style="transition-delay:' + (j * 45) + 'ms"><span class="st">' + miniDraft(d) + '</span><span class="cap"><b>Screen in design</b>' + (d === 'mac' ? 'MacBook Air' : 'iPhone') + '</span></span>'; }).join('')
+        : ch.items.map(function (i, j) { var s = STEPS[i]; return '<button class="ov-it' + (i === cur ? ' cur' : '') + '" type="button" data-i="' + i + '" style="transition-delay:' + (j * 45) + 'ms"><span class="st">' + mini(s.file) + '</span><span class="cap"><b>' + esc(s.t) + '</b>' + (s.device === 'mac' ? 'MacBook Air' : 'iPhone') + '</span></button>'; }).join('');
+      out += '<div class="ov-row' + (open ? ' open' : '') + '"><button class="ov-chb" type="button" data-k="' + ch.key + '" aria-expanded="' + open + '"><span class="ph" style="background-image:url(\'' + ch.img + '\')"></span><span>' + (here ? '<span class="ov-here">You are here</span>' : '') + '<b>' + esc(ch.t) + '</b><small>Chapter ' + (ci + 1) + ' · ' + (ch.draft ? 'in design' : ch.items.length + ' screens') + '</small><span class="ov-story">' + esc(ch.story) + '</span></span><span class="ov-tog" aria-hidden="true">' + chev + '</span></button>' +
+        '<div class="ov-body"><div><div class="ov-strip">' + strip + '</div></div></div></div>';
+    });
+    out += '</div></div></div>';
+  });
+  $('ovBody').innerHTML = out;
+  Array.prototype.forEach.call($('ovBody').querySelectorAll('.ov-flow'), function (b) { b.onclick = function () {
+    if (FLOWS.length === 1) return;
+    var f = +b.dataset.f, w = b.parentNode; ovFlows[f] = !ovFlows[f];
+    w.classList.toggle('open', ovFlows[f]); b.setAttribute('aria-expanded', ovFlows[f]);
+    if (ovFlows[f]) setTimeout(function () { var o = $('overview'), t = b.getBoundingClientRect().top; if (t > innerHeight * .45) o.scrollBy({ top: t - 60, behavior: 'smooth' }); flashBars(w.querySelector('.ov-row.open')); }, 620);
+  }; });
+  Array.prototype.forEach.call($('ovBody').querySelectorAll('.ov-chb'), function (b) { b.onclick = function () {
+    var k = b.dataset.k; ovOpen = ovOpen === k ? '' : k;
+    Array.prototype.forEach.call($('ovBody').querySelectorAll('.ov-chb'), function (x) { var on = x.dataset.k === ovOpen; x.parentNode.classList.toggle('open', on); x.setAttribute('aria-expanded', on); });
+    if (ovOpen) setTimeout(function () { flashBars(b.parentNode); }, 450);
+    if (ovOpen) setTimeout(function () { var r = b.parentNode, o = $('overview'), rb = r.getBoundingClientRect(); var d = rb.top < 80 ? rb.top - 80 : rb.bottom > innerHeight - 40 ? Math.min(rb.bottom - innerHeight + 60, rb.top - 90) : 0; if (d) o.scrollBy({ top: d, behavior: 'smooth' }); }, 620);
+  }; });
+  Array.prototype.forEach.call($('ovBody').querySelectorAll('button.ov-it'), function (b) { b.onclick = function () { toggleOverview(false); go(+b.dataset.i); }; });
+  scrollBars($('ovBody'));
+  var c0 = $('ovBody').querySelector('.ov-it.cur'); if (c0) { var st = c0.parentNode; st.scrollLeft = Math.max(0, c0.offsetLeft - (st.clientWidth - c0.offsetWidth) / 2); }
+}
+function toggleOverview(force) {
+  var o = $('overview'), on = force === undefined ? !o.classList.contains('on') : force;
+  if (on) { var c = STEPS[cur] && STEPS[cur].ch; ovFlows = {}; ovFlows[curFlow()] = true; ovOpen = c === undefined ? (ovOpen || 'c0') : 'c' + c; buildOverview(); o.scrollTop = 0; }
+  o.classList.toggle('on', on);
+  if (on) setTimeout(function () { flashBars($('ovBody').querySelector('.ov-row.open')); }, 500);
+}
+function closeOverlays() { toggleOverview(false); $('finish').classList.remove('on'); }
+function setOpt(k, v) {
+  opts[k] = v;
+  if (k === 'hints') { if (!v) { clearHint(DEV.phone); clearHint(DEV.mac); } toast(v ? 'Tap hints on' : 'Tap hints off'); }
+  if (k === 'notes') { $('bNotes').classList.toggle('on', v); $('bNotes').setAttribute('aria-pressed', v); $('notes').classList.toggle('on', v); layout(); }
+}
+function fullscreen() {
+  var de = document.documentElement;
+  if (!document.fullscreenElement) { (de.requestFullscreen || de.webkitRequestFullscreen || function () {}).call(de); }
+  else { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+}
+function replay() { var s = STEPS[cur]; if (s && s.kind === 'screen') { stepStart = Date.now(); load(s.device, s.file, true); } }
+function setFinish(k, v) {
+  body.dataset[k] = v; store(k, v);
+  Array.prototype.forEach.call(document.querySelectorAll('.pop .row[data-k="' + k + '"] .sw'), function (b) { b.classList.toggle('on', b.dataset.v === v); });
+}
+
+function onKey(e) {
+  if (e.metaKey || e.ctrlKey || e.altKey) return false;
+  var k = e.key;
+  if ($('overview').classList.contains('on')) {
+    if (k === 'Escape' || k === 'g' || k === 'G') { toggleOverview(false); return true; }
+    return k === 'ArrowRight' || k === 'ArrowLeft' || k === 'Home' || k === 'End' || k === 'PageUp' || k === 'PageDown';
+  }
+  if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && STEPS[cur] && STEPS[cur].kind !== 'screen')) { next(); return true; }
+  if (k === 'ArrowLeft' || k === 'PageUp') { prev(); return true; }
+  if (k === 'Home') { go(0); return true; }
+  if (k === 'End') { go(STEPS.length - 1); return true; }
+  if (k === 'g' || k === 'G') { toggleOverview(); return true; }
+  if (k === 'n' || k === 'N') { setOpt('notes', !opts.notes); return true; }
+  if (k === 'f' || k === 'F') { fullscreen(); return true; }
+  if (k === 'r' || k === 'R') { replay(); return true; }
+  if (k === 'Escape') { closeOverlays(); return true; }
+  return false;
+}
+document.addEventListener('keydown', function (e) { if (onKey(e)) e.preventDefault(); });
+
+function wakeChrome() {
+  body.classList.remove('idle'); clearTimeout(idleT);
+  idleT = setTimeout(function () { if (STEPS[cur] && STEPS[cur].kind !== 'title' && !$('overview').classList.contains('on') && !$('finish').classList.contains('on')) body.classList.add('idle'); }, 3200);
+}
+document.addEventListener('mousemove', wakeChrome, { passive: true });
+document.addEventListener('keydown', wakeChrome);
+
+$('prev').onclick = prev; $('next').onclick = next;
+$('begin').onclick = function () { go(1); };
+$('goBtn').onclick = function () { next(); };
+
+$('bNotes').onclick = function () { setOpt('notes', !opts.notes); };
+$('bReplay').onclick = replay;
+$('bFull').onclick = fullscreen;
+$('bFinish').onclick = function (e) { e.stopPropagation(); $('finish').classList.toggle('on'); };
+document.addEventListener('click', function (e) { if (!e.target.closest('#finish') && !e.target.closest('#bFinish')) $('finish').classList.remove('on'); });
+Array.prototype.forEach.call(document.querySelectorAll('.pop .sw'), function (b) { b.onclick = function () { setFinish(b.parentNode.dataset.k, b.dataset.v); }; });
+Array.prototype.forEach.call(document.querySelectorAll('[data-act]'), function (b) {
+  b.addEventListener('click', function () { if (b.dataset.act === 'overview') toggleOverview(true); if (b.dataset.act === 'restart') go(1); });
+});
+$('overview').addEventListener('click', function (e) { if (e.target === $('overview')) toggleOverview(false); });
+Array.prototype.forEach.call(document.querySelectorAll('.dock .ib'), function (b) { b.addEventListener('mouseenter', function () { tip(b, b.getAttribute('aria-label')); }); b.addEventListener('mouseleave', function () { tip(null); }); });
+
+setFinish('phone', store('phone') || 'silver'); setFinish('mac', store('mac') || 'silver');
+buildOverview(); layout();
+document.body.style.setProperty('--sync', syncDelay());
+setInterval(hintTick, 220);
+var start = parseInt((location.hash || '').slice(1), 10);
+go(start >= 1 && start <= STEPS.length ? start - 1 : 0);
+if (reduce) body.classList.add('reduced');
+})();
+</script>
+</body>
+</html>

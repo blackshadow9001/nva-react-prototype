@@ -3,7 +3,7 @@
    device entrances, tap hints, keyboard shortcuts, overview, notes, full screen and device finish.
    startPresentation() runs once against the markup rendered by Presentation.tsx and returns a teardown. */
 
-import { ALIAS, CH, ICON, IMG, STEPS, type Device, type ImgKey, type Step } from './steps';
+import { ALIAS, CH, FLOWS, ICON, IMG, MINI, STEPS, type Device, type DraftChapter, type Flow, type ImgKey, type Step } from './steps';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Dev = {
@@ -633,28 +633,108 @@ export function startPresentation(): () => void {
     if (up) h += '<div class="up">Up next: ' + esc(stepTitle(up)) + '</div>';
     $('notes').innerHTML = h;
   }
+  /* ---------- Overview: chapters as an accordion, screens as miniature devices ----------
+     Ported line for line from the presentation artifact (version 1796400653-db95).
+     Screen images in mini/ are pre-rendered at exactly 2x their on-screen size (sharp on retina).
+     The device frames scale; the screen images do not, so the browser never resamples them. */
+  const OV = { ph: 340, mw: 480 };
+  let ovOpen: string | null = null, ovFlows: Record<number, boolean> = { 0: true };
+  function mini(file: string) {
+    const n = file.replace('.dc.html', ''), m = MINI[n], src = (x: string) => 'mini/' + x + '.png';
+    if (!m) return '';
+    if (m.d === 'p') {
+      const k = OV.ph / 876, W = 422 * k, H = 876 * k;
+      let sc: string;
+      if (m.t) sc = '<img src="' + src(n + '_t') + '" alt="" decoding="async" style="top:0;height:' + m.t * k + 'px"><div class="mi-sc" style="top:' + m.t * k + 'px;height:' + m.h! * k + 'px"><img src="' + src(n + '_m') + '" alt="" decoding="async" style="height:' + m.mh! * k + 'px"></div><img src="' + src(n + '_b') + '" alt="" decoding="async" style="top:' + (m.t + m.h!) * k + 'px;height:' + m.b! * k + 'px">';
+      else sc = '<img src="' + src(n) + '" alt="" decoding="async" style="top:0;height:' + 844 * k + 'px">';
+      return '<span class="dvw" style="width:' + W + 'px;height:' + H + 'px"><span class="mi-frame" style="transform:scale(' + k + ')"><i class="pb" style="left:-3px;top:178px;height:34px"></i><i class="pb" style="left:-3px;top:244px;height:64px"></i><i class="pb" style="left:-3px;top:322px;height:64px"></i><i class="pb" style="right:-3px;top:270px;height:104px"></i><span class="body"><span class="bz"></span></span></span>' +
+        '<span class="mi-scr" style="left:' + 16 * k + 'px;top:' + 16 * k + 'px;width:' + 390 * k + 'px;height:' + 844 * k + 'px;border-radius:' + 54 * k + 'px">' + sc + '<i class="mi-isl" style="top:' + 11 * k + 'px;width:' + 126 * k + 'px;height:' + 37 * k + 'px;margin-left:' + -63 * k + 'px;border-radius:' + 20 * k + 'px"></i></span></span>';
+    }
+    const q = OV.mw / 1770, pg = m.H! > 852 ? '<div class="mi-sc" style="top:' + 80 * q + 'px;height:' + 852 * q + 'px"><img src="' + src(n) + '" alt="" decoding="async" style="height:' + m.H! * q + 'px"></div>' : '<img src="' + src(n) + '" alt="" decoding="async" style="top:' + 80 * q + 'px;height:' + 852 * q + 'px">';
+    return '<span class="dvw" style="width:' + 1770 * q + 'px;height:' + 1150 * q + 'px"><span class="mi-scr" style="left:' + 164.5 * q + 'px;top:' + 109 * q + 'px;width:' + 1440 * q + 'px;height:' + 932 * q + 'px"><img src="' + src(n + '_c') + '" alt="" decoding="async" style="top:0;height:' + 80 * q + 'px">' + pg + '</span>' +
+      '<img class="mi-lid" src="img/mac-lid.png" alt="" style="top:0;width:' + 1770 * q + 'px;height:' + 1101 * q + 'px"><img class="mi-base" src="img/mac-base.png" alt="" style="top:' + 1101 * q + 'px;width:' + 1770 * q + 'px;height:' + 49 * q + 'px"></span>';
+  }
+  /* One line of story per chapter, taken from the chapter's own narrative card */
+  function storyLine(c: number) {
+    for (let i = 0; i < STEPS.length; i++) { const s = STEPS[i]; if (s.ch !== c) continue;
+      if (s.kind === 'chapter' && s.p) return s.p;
+      if (s.kind === 'cut' && s.lines) return s.lines.map((l) => l.replace(/^\|/, '')).join(' '); }
+    return '';
+  }
+  /* Scroll indicators: shown briefly when a chapter opens (as macOS/iOS do), and while scrolling */
+  type Scroller = HTMLElement & { _bar?: HTMLElement; _pos?: () => void; _show?: (ms: number) => void };
+  function scrollBars(root: HTMLElement) {
+    root.querySelectorAll<Scroller>('.mi-sc').forEach((sc) => {
+      const bar = document.createElement('i'); let t: number | undefined; bar.className = 'mi-bar'; sc.parentNode!.appendChild(bar); sc._bar = bar;
+      sc._pos = () => { if (!sc.scrollHeight || !sc.clientHeight) return; const r = sc.clientHeight / sc.scrollHeight; if (r >= 1) { bar.style.display = 'none'; return; } bar.style.display = ''; const h = Math.max(18, sc.clientHeight * r); bar.style.height = h + 'px'; bar.style.top = (sc.offsetTop + 4 + (sc.clientHeight - h - 8) * (sc.scrollTop / (sc.scrollHeight - sc.clientHeight))) + 'px'; };
+      sc._show = (ms: number) => { sc._pos!(); bar.classList.add('live'); cancel(t); t = later(() => bar.classList.remove('live'), ms); };
+      sc.addEventListener('scroll', () => { sc._show!(900); }, { passive: true });
+      const im = sc.querySelector('img'); if (im && !im.complete) im.addEventListener('load', sc._pos);
+    });
+  }
+  function flashBars(row: Element | null) { if (!row) return; row.querySelectorAll<Scroller>('.mi-sc').forEach((sc) => { if (sc._show) sc._show(1300); }); }
+  function miniDraft(dev: Device) {
+    const lbl = '<span class="mi-draft">In design</span>';
+    if (dev === 'phone') {
+      const k = OV.ph / 876;
+      return '<span class="dvw" style="width:' + 422 * k + 'px;height:' + 876 * k + 'px"><span class="mi-frame" style="transform:scale(' + k + ')"><i class="pb" style="left:-3px;top:178px;height:34px"></i><i class="pb" style="left:-3px;top:244px;height:64px"></i><i class="pb" style="left:-3px;top:322px;height:64px"></i><i class="pb" style="right:-3px;top:270px;height:104px"></i><span class="body"><span class="bz"></span></span></span>' +
+        '<span class="mi-scr dr" style="left:' + 16 * k + 'px;top:' + 16 * k + 'px;width:' + 390 * k + 'px;height:' + 844 * k + 'px;border-radius:' + 54 * k + 'px">' + lbl + '<i class="mi-isl" style="top:' + 11 * k + 'px;width:' + 126 * k + 'px;height:' + 37 * k + 'px;margin-left:' + -63 * k + 'px;border-radius:' + 20 * k + 'px"></i></span></span>';
+    }
+    const q = OV.mw / 1770;
+    return '<span class="dvw" style="width:' + 1770 * q + 'px;height:' + 1150 * q + 'px"><span class="mi-scr dr" style="left:' + 164.5 * q + 'px;top:' + 109 * q + 'px;width:' + 1440 * q + 'px;height:' + 932 * q + 'px">' + lbl + '</span>' +
+      '<img class="mi-lid" src="img/mac-lid.png" alt="" style="top:0;width:' + 1770 * q + 'px;height:' + 1101 * q + 'px"><img class="mi-base" src="img/mac-base.png" alt="" style="top:' + 1101 * q + 'px;width:' + 1770 * q + 'px;height:' + 49 * q + 'px"></span>';
+  }
+  /* Chapters of a flow, in one shape for real and placeholder flows */
+  type OvChapter = { key: string; c?: number; t: string; img: string; story: string; draft?: boolean; items: (number | Device)[] };
+  function flowChapters(f: Flow, fi: number): OvChapter[] {
+    return f.ch.map((c, ci) => {
+      if (f.draft) { const d = c as DraftChapter; return { key: 'f' + fi + '-' + ci, t: d.t, img: d.img, story: 'Screens appear here once this flow is signed off.', draft: true, items: d.items }; }
+      const n = c as number, idx: number[] = []; STEPS.forEach((s, i) => { if (s.ch === n && s.kind === 'screen') idx.push(i); });
+      return { key: 'c' + n, c: n, t: CH[n].t, img: CH[n].img, story: storyLine(n), items: idx };
+    });
+  }
+  function curFlow() { const c = STEPS[cur] && STEPS[cur].ch; for (let i = 0; i < FLOWS.length; i++) if (!FLOWS[i].draft && FLOWS[i].ch.indexOf(c as number) >= 0) return i; return 0; }
   function buildOverview() {
+    const curCh = STEPS[cur] && STEPS[cur].ch, chev = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>', one = FLOWS.length === 1;
     let out = '';
-    const groups: Record<number, number[]> = {};
-    STEPS.forEach((s, i) => { if (s.ch === undefined) return; (groups[s.ch] = groups[s.ch] || []).push(i); });
-    Object.keys(groups).forEach((chKey) => {
-      const ch = Number(chKey);
-      out += '<div class="ov-ch"><h5>' + CH[ch].n + ' · ' + esc(CH[ch].t) + '</h5><div class="ov-row">';
-      groups[ch].forEach((i) => {
-        const s = STEPS[i], wide = s.device === 'mac' || s.kind === 'scene' || s.kind === 'cut' || s.kind === 'chapter';
-        const img = s.kind === 'screen' ? 'thumbs/' + s.file!.replace('.dc.html', '.jpg') : (s.img || (s.shots && s.shots[0][0]));
-        const ar = s.kind === 'screen' ? (s.device === 'mac' ? '16/10' : '390/844') : '16/10';
-        out += '<button class="ov-it' + (wide ? ' wide' : '') + '" type="button" style="width:' + (ar === '390/844' ? 124 : 320) + 'px" data-i="' + i + '"><span class="th" style="width:' + (ar === '390/844' ? 92 : 320) + 'px;background-image:url(\'' + img + '\')"></span><span class="n">' + (s.kind === 'screen' ? (s.device === 'mac' ? 'MacBook Air' : 'iPhone') : s.kind === 'cut' ? 'Cut scene' : s.kind === 'scene' ? 'Scene' : 'Chapter') + '</span><span class="t">' + esc(stepTitle(s)) + '</span></button>';
+    if (ovOpen === null) ovOpen = curCh === undefined ? 'c0' : 'c' + curCh;
+    FLOWS.forEach((f, fi) => {
+      const chs = flowChapters(f, fi), nScr = f.draft ? 0 : chs.reduce((a, c) => a + c.items.length, 0);
+      if (one) ovFlows[fi] = true; /* a single flow can't be folded away, or the overview would be empty */
+      const fo = !!ovFlows[fi];
+      out += '<div class="ov-fwrap' + (fo ? ' open' : '') + (f.draft ? ' draft' : '') + '"><button class="ov-flow' + (one ? ' solo' : '') + '" type="button" data-f="' + fi + '"' + (one ? ' tabindex="-1"' : ' aria-expanded="' + fo + '"') + '><span><i></i><b>Flow ' + (fi + 1) + ' · ' + esc(f.n) + '</b>' + (f.draft ? '<em class="ov-pill">In design</em>' : '') + '</span><span>' + chs.length + ' chapters · ' + (f.draft ? 'screens in design' : nScr + ' screens') + (one ? '' : '<span class="ov-tog" aria-hidden="true">' + chev + '</span>') + '</span></button><div class="ov-fbody"><div>';
+      chs.forEach((ch, ci) => {
+        const open = ovOpen === ch.key, here = !ch.draft && curCh === ch.c;
+        const strip = ch.draft
+          ? (ch.items as Device[]).map((d, j) => '<span class="ov-it draft" style="transition-delay:' + (j * 45) + 'ms"><span class="st">' + miniDraft(d) + '</span><span class="cap"><b>Screen in design</b>' + (d === 'mac' ? 'MacBook Air' : 'iPhone') + '</span></span>').join('')
+          : (ch.items as number[]).map((i, j) => { const s = STEPS[i]; return '<button class="ov-it' + (i === cur ? ' cur' : '') + '" type="button" data-i="' + i + '" style="transition-delay:' + (j * 45) + 'ms"><span class="st">' + mini(s.file!) + '</span><span class="cap"><b>' + esc(s.t) + '</b>' + (s.device === 'mac' ? 'MacBook Air' : 'iPhone') + '</span></button>'; }).join('');
+        out += '<div class="ov-row' + (open ? ' open' : '') + '"><button class="ov-chb" type="button" data-k="' + ch.key + '" aria-expanded="' + open + '"><span class="ph" style="background-image:url(\'' + ch.img + '\')"></span><span>' + (here ? '<span class="ov-here">You are here</span>' : '') + '<b>' + esc(ch.t) + '</b><small>Chapter ' + (ci + 1) + ' · ' + (ch.draft ? 'in design' : ch.items.length + ' screens') + '</small><span class="ov-story">' + esc(ch.story) + '</span></span><span class="ov-tog" aria-hidden="true">' + chev + '</span></button>' +
+          '<div class="ov-body"><div><div class="ov-strip">' + strip + '</div></div></div></div>';
       });
-      out += '</div></div>';
+      out += '</div></div></div>';
     });
     $('ovBody').innerHTML = out;
-    $('ovBody').querySelectorAll<HTMLElement>('.ov-it').forEach((b) => { b.onclick = () => go(+b.dataset.i!); });
+    $('ovBody').querySelectorAll<HTMLElement>('.ov-flow').forEach((b) => { b.onclick = () => {
+      if (FLOWS.length === 1) return;
+      const f = +b.dataset.f!, w = b.parentNode as HTMLElement; ovFlows[f] = !ovFlows[f];
+      w.classList.toggle('open', ovFlows[f]); b.setAttribute('aria-expanded', String(ovFlows[f]));
+      if (ovFlows[f]) later(() => { const o = $('overview'), t = b.getBoundingClientRect().top; if (t > innerHeight * 0.45) o.scrollBy({ top: t - 60, behavior: 'smooth' }); flashBars(w.querySelector('.ov-row.open')); }, 620);
+    }; });
+    $('ovBody').querySelectorAll<HTMLElement>('.ov-chb').forEach((b) => { b.onclick = () => {
+      const k = b.dataset.k!; ovOpen = ovOpen === k ? '' : k;
+      $('ovBody').querySelectorAll<HTMLElement>('.ov-chb').forEach((x) => { const on = x.dataset.k === ovOpen; (x.parentNode as HTMLElement).classList.toggle('open', on); x.setAttribute('aria-expanded', String(on)); });
+      if (ovOpen) later(() => flashBars(b.parentNode as Element), 450);
+      if (ovOpen) later(() => { const r = b.parentNode as HTMLElement, o = $('overview'), rb = r.getBoundingClientRect(); const d = rb.top < 80 ? rb.top - 80 : rb.bottom > innerHeight - 40 ? Math.min(rb.bottom - innerHeight + 60, rb.top - 90) : 0; if (d) o.scrollBy({ top: d, behavior: 'smooth' }); }, 620);
+    }; });
+    $('ovBody').querySelectorAll<HTMLElement>('button.ov-it').forEach((b) => { b.onclick = () => { toggleOverview(false); go(+b.dataset.i!); }; });
+    scrollBars($('ovBody'));
+    const c0 = $('ovBody').querySelector<HTMLElement>('.ov-it.cur'); if (c0) { const st = c0.parentNode as HTMLElement; st.scrollLeft = Math.max(0, c0.offsetLeft - (st.clientWidth - c0.offsetWidth) / 2); }
   }
   function toggleOverview(force?: boolean) {
     const o = $('overview'), show = force === undefined ? !o.classList.contains('on') : force;
-    if (show) { o.querySelectorAll<HTMLElement>('.ov-it').forEach((b) => b.classList.toggle('cur', +b.dataset.i! === cur)); }
+    if (show) { const c = STEPS[cur] && STEPS[cur].ch; ovFlows = {}; ovFlows[curFlow()] = true; ovOpen = c === undefined ? (ovOpen || 'c0') : 'c' + c; buildOverview(); o.scrollTop = 0; }
     o.classList.toggle('on', show);
+    if (show) later(() => flashBars($('ovBody').querySelector('.ov-row.open')), 500);
   }
   function closeOverlays() { toggleOverview(false); $('finish').classList.remove('on'); }
   function setOpt(k: 'hints' | 'notes', v: boolean) {
@@ -676,6 +756,10 @@ export function startPresentation(): () => void {
   function onKey(e: KeyboardEvent) {
     if (e.metaKey || e.ctrlKey || e.altKey) return false;
     const k = e.key;
+    if ($('overview').classList.contains('on')) {
+      if (k === 'Escape' || k === 'g' || k === 'G') { toggleOverview(false); return true; }
+      return k === 'ArrowRight' || k === 'ArrowLeft' || k === 'Home' || k === 'End' || k === 'PageUp' || k === 'PageDown';
+    }
     if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && STEPS[cur] && STEPS[cur].kind !== 'screen')) { next(); return true; }
     if (k === 'ArrowLeft' || k === 'PageUp') { prev(); return true; }
     if (k === 'Home') { go(0); return true; }

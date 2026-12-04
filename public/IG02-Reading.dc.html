@@ -187,7 +187,7 @@ F.forEach(([id, def, opts], i) => { const cur = this.state.v[id]; const open = t
 const fillName = () => { if (this.state.petName) return; this.setState({ petName: 'Waffles' }); clearTimeout(this._nameT); this._nameT = setTimeout(() => this.setState({ nameTag: true }), 450); };
 const typeName = (e) => { const val = e && e.target ? e.target.value : ''; this.setState({ petName: val, nameTag: !!val }); };
 const ready = !!(this.state.petName || '').trim();
-const go = () => { this.setState({ loading: true }); clearTimeout(this._go); this._go = setTimeout(() => { const a = document.getElementById('ig02-go'); if (a) a.click(); }, 1800); };
+const go = () => { this.setState({ loading: true }); clearTimeout(this._go); this._go = setTimeout(() => { const a = document.getElementById('ig02-go'); if (a) a.click(); }, 900); };
 const genders = ['Good girl', 'Good boy', 'Not sure'].map((label) => { const on = this.state.gender === label; return { label, on, variant: on ? 'default' : 'outline', pick: () => this.setState({ gender: on ? '' : label }) }; });
 return { ...out, genders, petName: this.state.petName, nameTag: this.state.nameTag, fillName, typeName, ready, locked: !ready, go, loading: this.state.loading, loadName: (this.state.petName || 'Waffles').trim(), ok: true, yes: true, sz: 18, bz: 22, lz: 13, s12: 12, s14: 14, s16: 16, s18: 18, s20: 20, s22: 22, s24: 24, s28: 28, s32: 32, s40: 40 };
 }
