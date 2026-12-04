@@ -693,16 +693,15 @@ export function startPresentation(): () => void {
       return { key: 'c' + n, c: n, t: CH[n].t, img: CH[n].img, story: storyLine(n), items: idx };
     });
   }
-  function curFlow() { const c = STEPS[cur] && STEPS[cur].ch; for (let i = 0; i < FLOWS.length; i++) if (!FLOWS[i].draft && FLOWS[i].ch.indexOf(c as number) >= 0) return i; return 0; }
   function buildOverview() {
-    const curCh = STEPS[cur] && STEPS[cur].ch, chev = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>', one = FLOWS.length === 1;
+    /* Every flow is a dropdown, even when there is only one: pick a flow, then a chapter, then a screen. */
+    const curCh = STEPS[cur] && STEPS[cur].ch, chev = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
     let out = '';
-    if (ovOpen === null) ovOpen = curCh === undefined ? 'c0' : 'c' + curCh;
+    if (ovOpen === null) ovOpen = '';
     FLOWS.forEach((f, fi) => {
       const chs = flowChapters(f, fi), nScr = f.draft ? 0 : chs.reduce((a, c) => a + c.items.length, 0);
-      if (one) ovFlows[fi] = true; /* a single flow can't be folded away, or the overview would be empty */
       const fo = !!ovFlows[fi];
-      out += '<div class="ov-fwrap' + (fo ? ' open' : '') + (f.draft ? ' draft' : '') + '"><button class="ov-flow' + (one ? ' solo' : '') + '" type="button" data-f="' + fi + '"' + (one ? ' tabindex="-1"' : ' aria-expanded="' + fo + '"') + '><span><i></i><b>Flow ' + (fi + 1) + ' · ' + esc(f.n) + '</b>' + (f.draft ? '<em class="ov-pill">In design</em>' : '') + '</span><span>' + chs.length + ' chapters · ' + (f.draft ? 'screens in design' : nScr + ' screens') + (one ? '' : '<span class="ov-tog" aria-hidden="true">' + chev + '</span>') + '</span></button><div class="ov-fbody"><div>';
+      out += '<div class="ov-fwrap' + (fo ? ' open' : '') + (f.draft ? ' draft' : '') + '"><button class="ov-flow" type="button" data-f="' + fi + '" aria-expanded="' + fo + '"><span><i></i><b>Flow ' + (fi + 1) + ' · ' + esc(f.n) + '</b>' + (f.draft ? '<em class="ov-pill">In design</em>' : '') + '</span><span>' + chs.length + ' chapters · ' + (f.draft ? 'screens in design' : nScr + ' screens') + '<span class="ov-tog" aria-hidden="true">' + chev + '</span></span></button><div class="ov-fbody"><div>';
       chs.forEach((ch, ci) => {
         const open = ovOpen === ch.key, here = !ch.draft && curCh === ch.c;
         const strip = ch.draft
@@ -715,7 +714,6 @@ export function startPresentation(): () => void {
     });
     $('ovBody').innerHTML = out;
     $('ovBody').querySelectorAll<HTMLElement>('.ov-flow').forEach((b) => { b.onclick = () => {
-      if (FLOWS.length === 1) return;
       const f = +b.dataset.f!, w = b.parentNode as HTMLElement; ovFlows[f] = !ovFlows[f];
       w.classList.toggle('open', ovFlows[f]); b.setAttribute('aria-expanded', String(ovFlows[f]));
       if (ovFlows[f]) later(() => { const o = $('overview'), t = b.getBoundingClientRect().top; if (t > innerHeight * 0.45) o.scrollBy({ top: t - 60, behavior: 'smooth' }); flashBars(w.querySelector('.ov-row.open')); }, 620);
@@ -732,7 +730,7 @@ export function startPresentation(): () => void {
   }
   function toggleOverview(force?: boolean) {
     const o = $('overview'), show = force === undefined ? !o.classList.contains('on') : force;
-    if (show) { const c = STEPS[cur] && STEPS[cur].ch; ovFlows = {}; ovFlows[curFlow()] = true; ovOpen = c === undefined ? (ovOpen || 'c0') : 'c' + c; buildOverview(); o.scrollTop = 0; }
+    if (show) { ovFlows = {}; ovOpen = ''; buildOverview(); o.scrollTop = 0; }
     o.classList.toggle('on', show);
     if (show) later(() => flashBars($('ovBody').querySelector('.ov-row.open')), 500);
   }
