@@ -85,6 +85,23 @@ Links to screens outside the walkthrough no longer show a message; they are igno
 - `src/presentation/presentation.css` is the new artifact stylesheet byte for byte; the new shell is kept for reference in `docs/presentation-index-1796400653-db95.html`.
 - Not taken: IG05 sending "Waffles needs a vet" on its own (and its new cues), the "Coming next" flow, and VS02–VS04 code-formatting-only changes. The overview miniature for IG05 is the artifact's render.
 
+## Flow 2 · Continuum of Care (steps 23–26)
+
+**Source:** canvas https://claude.ai/artifact/VjesSs3noRcWGs1TQh892E, version `1796415890-56f1`, Master Prototype page, title note “Continuum of Care”. START and END come from the yellow notes, interactions from the lime-green ones.
+**Device:** MacBook Air (1440×852 viewport). **Folder:** `public/coc/`, with its own copy of the canvas runtime (`artifact-type/dc-runtime.js` as `coc/support.js`), Syrup (`coc/ds/shad`) and images (`coc/img`), so Flow 1 is untouched.
+
+| # | Kind | Content | What happens |
+| --- | --- | --- | --- |
+| 23 | chapter | 01 Continuum of Care | Chapter card, MacBook Air. No narrative text on the canvas yet, so the lede is empty. Photo reuses the story photo of Lucy and Waffles. |
+| 24 | screen · MacBook | CH-T3-01-28rz: Health and treatments (START) | Wellbeing tab → 25, Resources tab → 26. “Manage” opens the upcoming-appointment panel in place. |
+| 25 | screen · MacBook | CH-T3-02-kqbv: Wellbeing | Data type and data time toggles work in place. Health and appointments tab → 24, Resources tab → 26. |
+| 26 | screen · MacBook | CH-T2-02-sodq-iyhb-hm4k: Activity and enrichment (END) | “Pet fit quiz” leads to another flow that isn’t built yet, so it does nothing. Health and appointments tab → 24, Wellbeing tab → 25. |
+
+- The tabs are in-screen tab buttons on the canvas, so the presentation maps each tab label to its screen (`go` rules in `steps.ts`). Next/prev and “All screens” still move in step order.
+- “All screens” shows Flow 2 as its own dropdown under Flow 1, with the three screen miniatures (`public/mini/coc/`).
+- One CSS rule added to CH-T3-01 (`.ct-panel:has(>.mg){animation:none}`): the tab panel’s finished fade-in made it a stacking context, so in the laptop’s scrolled viewport the sticky nav covered the Manage panel’s Close button. On the canvas the artboard isn’t scrolled, so it didn’t show there.
+- Open: narrative text for the chapter card; what “Pet fit quiz” should lead to once that flow is built (the next title note on the canvas is “Pet Fit Quiz”).
+
 ## Carried over as-is (same as the artifact)
 
 

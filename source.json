@@ -1,6 +1,6 @@
 {
   "artifact": "https://claude.ai/artifact/Sv8nq9VzsU3476DTEEK7n2",
-  "title": "Waffles 2.0 \u00b7 Stage 1 Vet Finder",
+  "title": "Waffles 2.0 · Stage 1 Vet Finder",
   "artifactVersion": "1796134340-9619",
   "exportedAt": "2026-12-01T17:26:10.195Z",
   "shell": {
@@ -23,6 +23,29 @@
     "VS05c-PostVisit-Desktop.dc.html": "7f7d05efee673060953a6536709ee42ef9beb515077af5ec3a4b27ce9ddada8d",
     "VS06-Concierge-Tablet.dc.html": "edf81d02c1745ce190786494b232cc63b9eb8707d1de905a18e52b297b01e161",
     "VS06b-Concierge-Benefits.dc.html": "3b7e992d9ef75652f38fee28ad80f6d9db56d1314227bb673d1ff0601f7cc147",
+    "coc/CH-T2-02-sodq-iyhb-hm4k.dc.html": "d162fcec8a1479f13ac5247a60dddc640754b2119e929202b08faaa15a3dae4d",
+    "coc/CH-T3-01-28rz.dc.html": "e4675739d5b62c460b70ca8dfd30b3582207fbf083225c4dfe50fcfab9db8ba2",
+    "coc/CH-T3-02-kqbv.dc.html": "37d666de792afa702a6879fc3c0db8cd7a123b8d9cc138029f28a382f79c135a",
+    "coc/ds/shad/components/bundle.css": "22dbadbf26c2e51a19f3b08e508f41b84fed39da93992127ee2c290a193e96e9",
+    "coc/ds/shad/components/bundle.js": "8c0e715636223e7bbd199d25648cb1f7dfe831ac50dfd4c1be4a0628c5db491f",
+    "coc/ds/shad/components/custom.js": "e5676055e7ad281c0a53058d9d299821679fa4d907e83d92d047890c25a0123c",
+    "coc/ds/shad/tokens.css": "d67a37984457a3345fb19fd6a0431385a8817252ac66b707351ec2d3a6673934",
+    "coc/img/0205fa2a692712084dc39f9583d090ba.png": "a34b166b413f7dac33d8676ba2bc9ceaed8b9cfb5304fa0531e7a9b839149662",
+    "coc/img/02267c95991ec190d83ff6aafdc86af2.webp": "99c261849cefdb927bb2912e9bf8751c67003e4eec6d9339cb8bfe7891243044",
+    "coc/img/1515e126a3817b797604391fdd229096.png": "59618010fba1dc1974fa087aa5b696aae236e410678fdcfcfbf5658c33371cbd",
+    "coc/img/52ed764b213c5c76dd52a7d17df32bfe.jpg": "ab3d2793c4e96af98f3496780b9d9fa76e46cb4bcb4034799f516c1e08be670e",
+    "coc/img/5a8cac932fe54c7a61ee635a720dda96.jpg": "26a6956aefc612543af0e693934d23731e2bcda4202a277f5f4e56aed9dc0623",
+    "coc/img/666b84b442d126c96032aca13ad760cf.png": "8b255c8f09265c85d1226368a03b0b254d30d9920c1f49ad81321075bd801c38",
+    "coc/img/6c7cbd1dd08a0ef4b83fbc6d7ec7ccfd.jpg": "a9ba36575e7bc3f6cd07288f7f607816d679a0cb08ecd6f46fbf09db5bc9bf55",
+    "coc/img/6e191c1254714b9f297ee42a7881b580.jpg": "81e2e5396625f982e2c4c074099796eb0a9c474c19b02836a07727ab2060236f",
+    "coc/img/736f88d2b57181901fd0ca74275213a3.jpg": "b0217110d9f4c6084400acadb049453e9e32dc379ccbd7f20b9269212a0b09bc",
+    "coc/img/7d62f71dac79964e849e91512545286d.jpg": "be3fe937d458d81e8764101fff1d8d336e47475da42c71b26d82759abf854fb9",
+    "coc/img/83f496fedc3d3e3d22dcc7d80ba24560.webp": "ef385ac44ad9e06f6ab5401bbbba0fc0e0a702133e1917e3f3da17aa8a64a751",
+    "coc/img/97b2ebab9c1ca1b38aa3bead699bfa87.webp": "3bdc7a88f0002cd0c052f8e532ec3e72f4615117dd7124a38ddaa80abd2a8401",
+    "coc/img/ae3f2baab2c69b2f60d32f7e42cb7191.jpg": "99f56eed3126cb352aeea4539725b6d0e3c3ef6407c98edc6937ab6979a4d741",
+    "coc/img/b73fec09bb6b4279f128bf1e17ab0844.webp": "b343d55fb1914b442f1d28dca84f01df36a0a2bb29c7f0750399895999e0a333",
+    "coc/img/bf019554406672d26781b458e6c44d07.webp": "78dce64ee187a03147ca1fb2213bcb30920996bafc6dca9bd8a5607fe814942f",
+    "coc/support.js": "0815d366c089f5d065269f926a45ae04ea2ec442c082f073d49a935f80f9ed2f",
     "ds/shad/components/bundle.css": "a33d70f94549e05e5e5f643e4abfd9f3b5aa12012d16dd697da04dd4818abb73",
     "ds/shad/components/bundle.js": "8c0e715636223e7bbd199d25648cb1f7dfe831ac50dfd4c1be4a0628c5db491f",
     "ds/shad/components/custom.js": "7b1fe04bfd4ec02620240beb3b0fdfc9bf75baba22c4685fbb9d08066cda4896",
@@ -86,6 +109,12 @@
     "mini/VS06-Concierge-Tablet_c.png": "d2974aa4dacbe3cb7c346d60851fbccb29f7a4fe5572568152c45a46675fa2b9",
     "mini/VS06b-Concierge-Benefits.png": "8d60bfcfec2a9543bd54a93fe3a2865c2be16d51f0211dc225b497414aaa71cf",
     "mini/VS06b-Concierge-Benefits_c.png": "b1aeebd19745bd05178e37b74cc73e3d5a4ef92a15d37b31c56e23d37c47b35a",
+    "mini/coc/CH-T2-02-sodq-iyhb-hm4k.png": "c793a593124953a0d5998c69498dfe930c52718661b56bff8d0183328c9c8665",
+    "mini/coc/CH-T2-02-sodq-iyhb-hm4k_c.png": "ea0c6c75e2bf20a2a2db8d1efe1403f31349fc6b938893053d1c8c0780bfd4ad",
+    "mini/coc/CH-T3-01-28rz.png": "f48a93be5e2c92dd66fe0dd45ddb25dc36bdfea4e44cc9748662f2663ac0e42d",
+    "mini/coc/CH-T3-01-28rz_c.png": "ea0c6c75e2bf20a2a2db8d1efe1403f31349fc6b938893053d1c8c0780bfd4ad",
+    "mini/coc/CH-T3-02-kqbv.png": "19c96acf3d6eff7b757f4e4bdec4f96d721600ea8974ba2d386c4c62a2e8adb6",
+    "mini/coc/CH-T3-02-kqbv_c.png": "ea0c6c75e2bf20a2a2db8d1efe1403f31349fc6b938893053d1c8c0780bfd4ad",
     "support.js": "c62050014c79a58d142950dfdb19086a43b0db42b71dd3c486f422fe5b227ce6",
     "thumbs/IG01-Meet.jpg": "b093438aead34c6191b9b0899020db2e16874675b91297a7f7145dd97387a601",
     "thumbs/IG02-Reading.jpg": "9c25c0daf67955d3f1cc90d5feb76de303d073483d476a5bfec7303fcf6e34d9",
@@ -135,7 +164,7 @@
         "All screens overview (accordion, miniature devices from mini/; the \"Coming next\" placeholder flow is not included)",
         "story photos and 4:5 title/chapter cards",
         "chapter one text",
-        "final step \u2192 LPv3-F1-...-hz0x-imgr",
+        "final step → LPv3-F1-...-hz0x-imgr",
         "IG02 (0.9 s loading)",
         "VS00c (tappable What to bring rows)",
         "VS05c (Waffles 360 before Dr. Desai note; calendar-block date tiles)",
@@ -148,6 +177,55 @@
         "\"Coming next\" placeholder flow",
         "VS02-VS04 code-formatting-only changes"
       ]
+    }
+  },
+  "flows": {
+    "continuum-of-care": {
+      "title": "Continuum of Care",
+      "flow": 2,
+      "canvas": "https://claude.ai/artifact/VjesSs3noRcWGs1TQh892E",
+      "canvasVersion": "1796415890-56f1",
+      "page": "Master Prototype (title note \"Continuum of Care\")",
+      "folder": "coc/",
+      "start": "CH-T3-01-28rz.dc.html",
+      "end": "CH-T2-02-sodq-iyhb-hm4k.dc.html",
+      "artboards": {
+        "CH-T3-01-28rz.dc.html": {
+          "path": "project/CH-T3-01-28rz.dc.html",
+          "canvasSha256": "4aa1adf9b71b9fe6b2503656ebb596392b513728b9391d30f9b644af854b211f"
+        },
+        "CH-T3-02-kqbv.dc.html": {
+          "path": "project/CH-T3-02-kqbv.dc.html",
+          "canvasSha256": "7d17d02bfade2327fc44a697f7f7f924240fef03c078b08171c6d82fa484d8ee"
+        },
+        "CH-T2-02-sodq-iyhb-hm4k.dc.html": {
+          "path": "project/CH-T2-02-sodq-iyhb-hm4k.dc.html",
+          "canvasSha256": "6e96b2f81296af6f585d2ba2e00aebbbaaccb7fd8217c8a526b584cf351a342d"
+        }
+      },
+      "designSystem": {
+        "path": "project/ds/shad/",
+        "note": "copied verbatim into coc/ds/shad so Flow 1 keeps its own copy"
+      },
+      "runtime": {
+        "path": "artifact-type/dc-runtime.js",
+        "file": "coc/support.js",
+        "canvasSha256": "0815d366c089f5d065269f926a45ae04ea2ec442c082f073d49a935f80f9ed2f"
+      },
+      "annotations": {
+        "CH-T3-01-28rz.dc.html": [
+          "Each tab (Wellbeing, Resources)",
+          "'Manage' button"
+        ],
+        "CH-T3-02-kqbv.dc.html": [
+          "Data type toggles",
+          "Data time toggles"
+        ],
+        "CH-T2-02-sodq-iyhb-hm4k.dc.html": [
+          "Pet fit quiz (leads to another flow, not built: inert here)"
+        ]
+      },
+      "changes": "/_blob/<id> image references rewritten to img/<id>.<ext>; CH-T3-01 gets one CSS rule (.ct-panel:has(>.mg){animation:none}) so the Manage panel shows above the sticky nav when the page is scrolled"
     }
   }
 }
