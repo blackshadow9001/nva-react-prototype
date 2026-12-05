@@ -4,7 +4,7 @@
 **Source:** https://claude.ai/artifact/Sv8nq9VzsU3476DTEEK7n2, version `1796134340-9619` (shell sha256 `3f35f2ce…`, matches `docs/original-index.html`).
 **Devices:** iPhone (390×844 screens) and MacBook Air (1440×852 viewport), presented on a desktop browser.
 
-## Steps (22)
+## Steps (22 in Flow 1, 25 in all)
 
 | # | Kind | Chapter | Content |
 | --- | --- | --- | --- |
@@ -85,22 +85,30 @@ Links to screens outside the walkthrough no longer show a message; they are igno
 - `src/presentation/presentation.css` is the new artifact stylesheet byte for byte; the new shell is kept for reference in `docs/presentation-index-1796400653-db95.html`.
 - Not taken: IG05 sending "Waffles needs a vet" on its own (and its new cues), the "Coming next" flow, and VS02–VS04 code-formatting-only changes. The overview miniature for IG05 is the artifact's render.
 
-## Flow 2 · Continuum of Care (steps 23–26)
+## Flow 2 · Continuum of Care (steps 23–25)
 
-**Source:** canvas https://claude.ai/artifact/VjesSs3noRcWGs1TQh892E, version `1796415890-56f1`, Master Prototype page, title note “Continuum of Care”. START and END come from the yellow notes, interactions from the lime-green ones.
-**Device:** MacBook Air (1440×852 viewport). **Folder:** `public/coc/`, with its own copy of the canvas runtime (`artifact-type/dc-runtime.js` as `coc/support.js`), Syrup (`coc/ds/shad`) and images (`coc/img`), so Flow 1 is untouched.
+**Source:** canvas https://claude.ai/artifact/VjesSs3noRcWGs1TQh892E, Master Prototype page, title note “Stage 1: Continuum of Care”. START and END come from the yellow notes, interactions from the lime-green ones.
+**Device:** MacBook Air (1440×852 viewport). Flow 1’s last screen leads straight into it (no chapter card).
 
 | # | Kind | Content | What happens |
 | --- | --- | --- | --- |
-| 23 | chapter | 01 Continuum of Care | Chapter card, MacBook Air. No narrative text on the canvas yet, so the lede is empty. Photo reuses the story photo of Lucy and Waffles. |
-| 24 | screen · MacBook | CH-T3-01-28rz: Health and treatments (START) | Wellbeing tab → 25, Resources tab → 26. “Manage” opens the upcoming-appointment panel in place. |
-| 25 | screen · MacBook | CH-T3-02-kqbv: Wellbeing | Data type and data time toggles work in place. Health and appointments tab → 24, Resources tab → 26. |
-| 26 | screen · MacBook | CH-T2-02-sodq-iyhb-hm4k: Activity and enrichment (END) | “Pet fit quiz” leads to another flow that isn’t built yet, so it does nothing. Health and appointments tab → 24, Wellbeing tab → 25. |
+| 23 | screen · MacBook | CH-T3-01-28rz: Health and treatments (START) | Wellbeing tab → 24, Resources tab → 25. “Manage” opens the upcoming-appointment panel in place. Its link back to the visit summary does nothing. |
+| 24 | screen · MacBook | CH-T3-02-kqbv: Wellbeing | Data type and data time toggles work in place. Health and appointments tab → 23, Resources tab → 25. |
+| 25 | screen · MacBook | CH-T2-02-sodq-iyhb-hm4k: Activity and enrichment (END) | “Pet fit quiz” leads to another flow that isn’t built yet, so it does nothing. Health and appointments tab → 23, Wellbeing tab → 24. |
 
 - The tabs are in-screen tab buttons on the canvas, so the presentation maps each tab label to its screen (`go` rules in `steps.ts`). Next/prev and “All screens” still move in step order.
-- “All screens” shows Flow 2 as its own dropdown under Flow 1, with the three screen miniatures (`public/mini/coc/`).
+- “All screens” shows Flow 2 as its own dropdown under Flow 1.
 - One CSS rule added to CH-T3-01 (`.ct-panel:has(>.mg){animation:none}`): the tab panel’s finished fade-in made it a stacking context, so in the laptop’s scrolled viewport the sticky nav covered the Manage panel’s Close button. On the canvas the artboard isn’t scrolled, so it didn’t show there.
-- Open: narrative text for the chapter card; what “Pet fit quiz” should lead to once that flow is built (the next title note on the canvas is “Pet Fit Quiz”).
+- Open: what “Pet fit quiz” should lead to once that flow is built (the next title note on the canvas is “Stage 2: Pet Fit Quiz”).
+
+## Update from the Master Prototype (canvas version `1796450140-c969`)
+
+`public/canvas/` holds every screen taken from the Master Prototype, with that canvas’s Syrup copy (`canvas/ds/shad`, Syrup `1796439098-c793`), runtime (`canvas/support.js`) and images. Each file keeps its walkthrough filename; `ALIAS` in `steps.ts` maps the Master Prototype names the screens use in their links.
+
+- **From the master:** the start screen (new “Welcome to ACME · How can we help you?” landing; tap “Get started with a photo”), VS01–VS04, Home · Visit booked, VS05c, VS06, VS06b, the final Home, and all three Continuum of Care screens.
+- **Unchanged:** IG01, IG02, IG05, IG06 and VS00c stay at the root with their own design-system copy.
+- **Inert in the walkthrough:** “Take our pet fit quiz” on the start screen (Pet Fit isn’t built), and “My pet care” on Home · Visit booked (it would jump ahead into Flow 2). From the final Home, links into the care record go to Flow 2.
+- **Removed:** the “01 · Continuum of Care” chapter card.
 
 ## Carried over as-is (same as the artifact)
 

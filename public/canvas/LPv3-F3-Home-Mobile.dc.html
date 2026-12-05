@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ACME · Home · Signed out (mobile)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/shad/tokens.css">
+<link rel="stylesheet" href="ds/shad/components/bundle.css">
+<script src="ds/shad/components/bundle.js"></script>
+<script src="ds/shad/components/custom.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--background)}
+a:not([data-slot]){color:inherit;text-decoration:none}a:not([data-slot]):hover{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+.mv{width:390px;box-sizing:border-box;font-family:var(--font-ui);color:var(--foreground);background:var(--background);-webkit-font-smoothing:antialiased}
+.mv *{box-sizing:border-box}
+.mv a:focus-visible,.mv button:focus-visible,.mv input:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.mv .sb{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 22px 0 32px;background:var(--background)}.mv .sb:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:15px;font-weight:600}
+.mv .sb span:last-child{display:flex;gap:6px}
+.mv .nav{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 20px;background:var(--secondary)}
+.mv .logo{color:var(--primary)}.mv .logo:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:20px;font-weight:600;letter-spacing:.16em}
+.mv .util{display:flex;align-items:center;gap:8px}
+.mv .hero{padding:12px 20px 28px;background:var(--secondary);border-radius:0 0 calc(var(--radius) * 2.6) calc(var(--radius) * 2.6)}
+.mv .date{color:var(--secondary-foreground)}.mv .date:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;font-weight:600}
+.mv .h1{margin:10px 0 20px;color:var(--inverse-foreground)}.mv .h1:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:36px;line-height:40px;font-weight:800;letter-spacing:-.04em}
+.mv .prompt{display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 8px 8px 18px;border-radius:calc(var(--radius) * 2.6);background:var(--background);box-shadow:0 16px 36px -24px color-mix(in oklch, var(--primary) 60%, transparent)}
+.mv .p-ic{display:flex;color:var(--primary)}
+.mv .field{flex:1;min-width:0}
+.mv .input{width:100%;height:44px;border:0;outline:none;background:transparent}.mv .input:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font:inherit;font-size:16px}
+.mv .input::placeholder{color:var(--secondary-foreground)}
+.mv .send{display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0;border-radius:999px}
+.mv .chips{display:flex;gap:8px;margin:16px -20px 0;padding:2px 20px;overflow-x:auto;scrollbar-width:none}
+.mv .chips::-webkit-scrollbar{display:none}
+.mv .chip{display:inline-flex;align-items:center;flex-shrink:0;min-height:44px;padding:0 16px;border-radius:999px;background:var(--background);white-space:nowrap;color:var(--foreground)}.mv .chip:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;font-weight:600}
+.mv .chip.er{background:var(--color-coral-100);color:var(--color-coral-900)}
+.mv .sec{padding:64px 20px 0}
+.mv .sec-h{margin-bottom:20px;color:var(--inverse-foreground)}.mv .sec-h:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:30px;line-height:36px;font-weight:800;letter-spacing:-.025em}
+.mv .in-img{display:block;width:100%;height:240px;margin-top:20px;border-radius:calc(var(--radius) * 2.2);object-fit:cover;object-position:50% 60%}
+.mv .in-h{margin-top:0;color:var(--inverse-foreground)}.mv .in-h:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:36px;line-height:40px;font-weight:800;letter-spacing:-.04em}
+.mv .in-p{margin-top:16px;color:var(--color-mist-700)}.mv .in-p:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px;line-height:24px}
+.mv .in-pts{display:flex;flex-direction:column;margin-top:20px;padding:0;list-style:none}
+.mv .in-pts li{padding:14px 0;border-top:1px solid var(--border);color:var(--foreground)}.mv .in-pts li:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px;line-height:24px;font-weight:600}
+.mv .in-pts li:last-child{border-bottom:1px solid var(--border)}
+.mv .in-act{display:block;margin:12px 0 0 -16px}
+.mv .cards{display:flex;flex-direction:column;gap:16px}
+.mv .card{display:flex;flex-direction:column;gap:10px;overflow:hidden;padding:0 24px 24px;border-radius:calc(var(--radius) * 2.2);background:var(--background);box-shadow:inset 0 0 0 1px var(--border)}
+.mv .card img{display:block;width:calc(100% + 48px);max-width:none;height:180px;margin:0 -24px 8px;object-fit:cover}
+.mv .card .t{color:var(--foreground)}.mv .card .t:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:24px;line-height:30px;font-weight:700;letter-spacing:-.02em}
+.mv .card .sub{color:var(--color-mist-700)}.mv .card .sub:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px;line-height:24px}
+.mv .card .cta{margin-top:8px}
+.mv .c-pale{background:var(--secondary);box-shadow:none}
+.mv .c-pale .t{color:var(--inverse-foreground)}.mv .c-pale .sub{color:var(--secondary-foreground)}
+.mv .c-sci{background:var(--color-sand-50);box-shadow:none}
+.mv .fc{display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:calc(var(--radius) * 2.2);background:var(--wellness-card)}
+.mv .fc img{display:block;width:100%;height:180px;border-radius:calc(var(--radius) * 1.8);object-fit:cover;object-position:50% 45%}
+.mv .fc-p{color:var(--wellness)}.mv .fc-p:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px;line-height:24px}
+.mv .find{display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border-radius:999px;background:var(--background)}
+.mv .find span{display:flex;color:var(--primary)}
+.mv .find input{flex:1;min-width:0;height:44px;border:0;outline:0;background:transparent;color:var(--foreground)}.mv .find input:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font:inherit;font-size:16px}
+.mv .fchips{display:flex;flex-wrap:wrap;gap:8px}
+.mv .fchip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--background);box-shadow:inset 0 0 0 1px var(--wellness-subtle);color:var(--color-leaf-900)}.mv .fchip:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;font-weight:600}
+.mv .fc-all{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--wellness)}.mv .fc-all:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px;font-weight:600}
+.mv .ent{display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:calc(var(--radius) * 2.2);background:var(--surface-brand);color:var(--info-subtle)}
+.mv .ent img{display:block;width:100%;height:180px;border-radius:calc(var(--radius) * 1.8);object-fit:cover;object-position:50% 35%}
+.mv .ent-p{color:var(--info-subtle)}.mv .ent-p:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px;line-height:24px}
+.mv .row{display:flex;align-items:center;gap:14px;padding:16px;border-radius:calc(var(--radius) * 1.8);background:color-mix(in oklab, var(--background) 8%, transparent);box-shadow:inset 0 0 0 1px color-mix(in oklab, var(--background) 14%, transparent)}
+.mv .row-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:999px;background:var(--info-subtle);color:var(--color-brand-900)}
+.mv .row-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.mv .row-n{color:var(--inverse)}.mv .row-n:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px;line-height:22px;font-weight:600}
+.mv .row-d{color:var(--surface-brand-muted)}.mv .row-d:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;line-height:20px}
+.mv .row-ch{flex:none;color:var(--surface-brand-muted)}
+.mv .art{overflow:hidden;border-radius:calc(var(--radius) * 2.2);background:var(--info-subtle)}
+.mv .art img{display:block;width:100%;height:220px;object-fit:cover;object-position:40% 40%}
+.mv .art-b{display:flex;flex-direction:column;gap:14px;padding:24px}
+.mv .art-h{color:var(--inverse-foreground)}.mv .art-h:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:24px;line-height:30px;font-weight:800;letter-spacing:-.02em}
+.mv .art-p{color:var(--color-brand-900)}.mv .art-p:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px;line-height:24px}
+.mv .art-m{color:var(--color-brand-900)}.mv .art-m:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;line-height:20px}
+.mv .foot{margin-top:64px;padding:40px 20px 28px;background:var(--surface-brand);color:var(--primary-foreground);border-radius:calc(var(--radius) * 2.6) calc(var(--radius) * 2.6) 0 0}
+.mv .foot .logo{color:var(--primary-foreground)}
+.mv .tagline{margin-top:12px;color:var(--primary-foreground)}.mv .tagline:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:24px;line-height:30px;font-weight:600;letter-spacing:-.02em}
+.mv .fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;margin-top:28px}
+.mv .fhead{display:block;margin-bottom:6px;color:var(--surface-brand-muted)}.mv .fhead:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;font-weight:600}
+.mv .flink{display:block;padding:6px 0;color:var(--primary-foreground)}.mv .flink:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:15px}
+.mv .fbar{display:flex;flex-direction:column;gap:6px;margin-top:28px;padding-top:20px;border-top:1px solid color-mix(in oklch, var(--secondary) 20%, transparent);color:var(--surface-brand-muted)}.mv .fbar:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:13px}
+
+/* Mobile website frame: 390x844, page scrolls between the status bar and the browser bar */
+.mv{height:844px;display:flex;flex-direction:column;overflow:hidden}
+.mv .sb{flex-shrink:0}
+.mv .mv-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+.mv .mv-scroll::-webkit-scrollbar{display:none}
+.mv .mv-chrome{flex-shrink:0;display:flex;flex-direction:column;gap:6px;padding:8px 12px 18px;background:var(--card);border-top:1px solid color-mix(in oklch, var(--foreground) 8%, transparent);color:var(--foreground)}
+.mv .mv-url{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 12px;border-radius:var(--radius);background:color-mix(in oklch, var(--foreground) 6%, transparent)}
+.mv .mv-url span{display:flex;align-items:center;gap:5px}.mv .mv-url span:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px}
+.mv .mv-tools{display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 12px;opacity:.85}
+
+/* Hero chat field only: lighter shadow at rest, gentle lift on hover or focus */
+.mv .hero .prompt{box-shadow:0 10px 24px -18px color-mix(in oklch, var(--surface-brand) 28%, transparent),0 0 0 1px color-mix(in oklch, var(--surface-brand) 6%, transparent);transition:box-shadow .3s cubic-bezier(.22,1,.36,1)}
+.mv .hero .prompt:hover,.mv .hero .prompt:focus-within{box-shadow:0 16px 32px -20px color-mix(in oklch, var(--surface-brand) 34%, transparent),0 0 0 1px color-mix(in oklch, var(--surface-brand) 6%, transparent)}
+@media (prefers-reduced-motion: reduce){.mv .hero .prompt{transition:none}}
+.mv .prompt{padding-top:4px;padding-bottom:4px;min-height:0;gap:6px}
+</style>
+</helmet>
+<x-import component-from-global-scope="Shad.Root"><div class="mv"><div class="sb" aria-hidden="true"><span>9:41</span><span><x-import component-from-global-scope="Shad.Icon" name="Signal" size="{{s16}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="Wifi" size="{{s16}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="BatteryFull" size="{{s20}}"></x-import></span></div><div class="mv-scroll"><div class="nav-host" style="position: sticky; top: 0; z-index: 5"><x-import component-from-global-scope="Custom.SiteHeader" size="mobile" state="logged-out"></x-import></div><section class="hero" aria-label="What do you need today?"><p class="date label">Welcome to ACME</p><h1 class="h2">How can we help you?</h1><x-import component-from-global-scope="Custom.ChatInput" size="mobile" label="Tell us what you need" suggestion="I just brought home a puppy" href="#ask"></x-import><div class="chips" role="group" aria-label="Quick starts"><x-import component-from-global-scope="Shad.Button" variant="outline" href="#book">What is ACME?</x-import><x-import component-from-global-scope="Shad.Button" variant="outline" href="IG01-Meet-r3ju.dc.html">I just brought home a new pet</x-import><x-import component-from-global-scope="Shad.Button" variant="outline" href="#book">I want to work for ACME</x-import><x-import component-from-global-scope="Shad.Button" variant="outline" href="#find-a-vet">Find a vet near me</x-import><x-import component-from-global-scope="Shad.Button" variant="outline" href="#urgent-help">Something's wrong with my pet</x-import></div></section><section class="sec" aria-labelledby="m-intro-h" style="padding-top: 26px"><h2 id="m-intro-h" class="in-h h4" style="font-size: 24px; line-height: 1.2; font-weight: 800; letter-spacing: -0.36px; font-style: normal; font-family: &quot;Onest&quot;, ui-sans-serif, system-ui, sans-serif">Here for every pet, through every stage of life</h2><img class="in-img" src="img/08305adf03f8690d9dcfed812d3476e9.webp" alt="A golden retriever puppy trotting beside a pet parent on a leash walk along a garden path"><p class="in-p body">ACME is a network of neighborhood vets, specialty and emergency hospitals, and research teams who work together. From a first checkup to care later in life, a pet's care stays connected, wherever they're seen.</p><ul class="in-pts"><li class="body">Neighborhood clinics near you</li><li class="body">Specialty and 24/7 emergency care in the same network</li><li class="body">One connected care record</li></ul><span class="in-act"><x-import component-from-global-scope="Shad.Button" variant="link" size="lg" href="#how-acme-works">How ACME works</x-import></span></section><section class="sec" aria-labelledby="m-start-h"><h2 id="m-start-h" class="sec-h h4">Where would you like to start?</h2><div class="cards"><a class="card c-pale" href="IG01-Meet-r3ju.dc.html"><img src="img/f025b0bbf93ea9850f12066160a1f744.webp" alt="A smiling woman on a green sofa with her grown golden retriever and a gray cat" style="object-position: 50% 35%;"><p class="t h4">Start care with ACME</p><p class="sub body">First pet or fifth, our vets are here for every stage of life. Share one photo and we'll set up the rest in about 2 minutes.</p><span class="cta"><x-import component-from-global-scope="Shad.Button" size="lg" full-width="{{yes}}" href="IG01-Meet-r3ju.dc.html"><x-import component-from-global-scope="Shad.Icon" name="Camera" size="{{s16}}"></x-import>Get started with a photo</x-import></span></a><a class="card" href="LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge.dc.html"><img src="img/c0e05899b4ca59673ef320a670bc431f.webp" alt="An orange and white cat resting on a rug at home, with a golden retriever relaxing on a dog bed behind him" style="object-position: 50% 68%;"><p class="t h4">Find the pet who fits your life</p><p class="sub body">Tell us about your home and routine, and we'll show you the kind of pet who would fit in, and who's ready for adoption near you.</p><span class="cta"><x-import component-from-global-scope="Shad.Button" size="lg" full-width="{{yes}}" href="LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge.dc.html">Take our pet fit quiz</x-import></span></a><a class="card c-sci" href="#research"><img src="img/art-vet-visit.jpg" alt="A calm white dog in a red bandana sitting with a veterinarian in a bright exam room" style="object-position: 50% 13%;"><p class="t h4">Rooted in care. Guided by science.</p><p class="sub body">Our research teams keep finding better ways to care for pets. And one connected record follows each pet to every ACME clinic and specialist, so every visit starts with the full story.</p><span class="cta"><x-import component-from-global-scope="Shad.Button" size="lg" full-width="{{yes}}" href="#research">See what's next in pet care</x-import></span></a></div></section><section class="sec" aria-labelledby="m-clinic-h"><h2 id="m-clinic-h" class="sec-h h4">Find a clinic near you</h2><div class="fc"><img src="img/art-first-30-days.jpg" alt="A happy golden retriever relaxing on a soft dog bed at home"><p class="fc-p body">Search by city or ZIP code to see nearby clinics, their hours and the services each one offers.</p><form class="find" role="search" aria-label="Find a clinic" onSubmit="{{noSubmit}}"><span aria-hidden="true"><x-import component-from-global-scope="Shad.Icon" name="MapPin" size="{{s20}}"></x-import></span><input type="text" aria-label="City or ZIP code" placeholder="City or ZIP code" value="Seattle, WA"></form><x-import component-from-global-scope="Shad.Button" size="lg" full-width="{{yes}}" href="#clinics">Search clinics</x-import><div class="fchips" role="group" aria-label="Filter clinics"><a class="fchip label" href="#clinics-open-now">Open now</a><a class="fchip label" href="#clinics-weekends">Open weekends</a><a class="fchip label" href="#clinics-emergency">24/7 emergency</a><a class="fchip label" href="#clinics-specialty">Specialty care</a></div><a class="fc-all body" href="#clinics-all">See all clinics<x-import component-from-global-scope="Shad.Icon" name="ArrowRight" size="{{s16}}"></x-import></a></div></section><section class="sec" aria-labelledby="m-network-h"><h2 id="m-network-h" class="sec-h h4">Care for every pet, every need, every stage</h2><div class="ent"><img src="img/art-g-brushing.jpg" alt="A golden retriever puppy in an orange bandana getting her teeth checked with a gentle finger brush"><p class="ent-p body">ACME brings neighborhood vets, specialty and emergency hospitals, and research teams together, so pets and the people who love them get more good years together.</p><x-import component-from-global-scope="Shad.Button" size="lg" full-width="{{yes}}" variant="secondary" href="#acme-com">Visit our corporate website<x-import component-from-global-scope="Shad.Icon" name="ArrowUpRight" size="{{s16}}"></x-import></x-import><nav aria-label="Explore ACME" style="display: flex; flex-direction: column; gap: 10px;"><a class="row" href="#partner-with-acme"><span class="row-ic" aria-hidden="true"><x-import component-from-global-scope="Shad.Icon" name="Handshake" size="{{s20}}"></x-import></span><span class="row-t"><span class="row-n body">Partner with ACME</span><span class="row-d ui">For practice owners: join the network and keep your clinic’s name, team and way of working.</span></span><span class="row-ch" aria-hidden="true"><x-import component-from-global-scope="Shad.Icon" name="ChevronRight" size="{{s20}}"></x-import></span></a><a class="row" href="#careers"><span class="row-ic" aria-hidden="true"><x-import component-from-global-scope="Shad.Icon" name="Briefcase" size="{{s20}}"></x-import></span><span class="row-t"><span class="row-n body">Careers</span><span class="row-d ui">Roles for vets, technicians and support teams, with room to grow across the network.</span></span><span class="row-ch" aria-hidden="true"><x-import component-from-global-scope="Shad.Icon" name="ChevronRight" size="{{s20}}"></x-import></span></a><a class="row" href="#research-partnerships"><span class="row-ic" aria-hidden="true"><x-import component-from-global-scope="Shad.Icon" name="FlaskConical" size="{{s20}}"></x-import></span><span class="row-t"><span class="row-n body">Research and partnerships</span><span class="row-d ui">Work with our research teams on studies that move veterinary medicine forward.</span></span><span class="row-ch" aria-hidden="true"><x-import component-from-global-scope="Shad.Icon" name="ChevronRight" size="{{s20}}"></x-import></span></a></nav></div></section><section class="sec" aria-labelledby="m-health-h"><h2 id="m-health-h" class="sec-h h4">Health and home</h2><article class="art"><img src="img/ff688c48953751b88b26da70350c4686.webp" alt="A happy labradoodle in a pink bandana on a leash walk through a green park"><div class="art-b"><h3 class="art-h h4">A pet at home is good for everyone who lives there.</h3><p class="art-p body">Dog owners are about 4 times more likely to get their weekly exercise and have a 31% lower risk of dying from heart disease. Even 10 minutes of petting lowers the body's main stress hormone. Here's what the research says, and how to make the most of it.</p><x-import component-from-global-scope="Shad.Button" size="lg" full-width="{{yes}}" href="#article-pets-and-health">Read more<x-import component-from-global-scope="Shad.Icon" name="ArrowRight" size="{{s16}}"></x-import></x-import><p class="art-m ui">4 min read</p></div></article></section><div style="margin-top: 64px;"><x-import component-from-global-scope="Custom.SiteFooter" size="mobile"></x-import></div></div><div class="mv-chrome" aria-hidden="true"><div class="mv-url"><x-import component-from-global-scope="Shad.Icon" name="Type" size="{{s18}}"></x-import><span class="body"><x-import component-from-global-scope="Shad.Icon" name="Lock" size="{{s14}}"></x-import>acme.com</span><x-import component-from-global-scope="Shad.Icon" name="RotateCw" size="{{s18}}"></x-import></div><div class="mv-tools"><x-import component-from-global-scope="Shad.Icon" name="ChevronLeft" size="{{s20}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="ChevronRight" size="{{s20}}" style="opacity: .4"></x-import><x-import component-from-global-scope="Shad.Icon" name="Share" size="{{s20}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="BookOpen" size="{{s20}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="Copy" size="{{s20}}"></x-import></div></div></div></x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() { return { yes: true, s14: 14, s16: 16, s18: 18, s20: 20, noSubmit: function (e) { e.preventDefault(); } }; }
+}
+</script>
+</body>
+</html>
