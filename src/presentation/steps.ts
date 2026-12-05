@@ -55,7 +55,7 @@ export const FLOWS: Flow[] = [
 /* Miniature screens for the overview (pre-rendered in public/mini at 2x their on-screen size).
    d: p = iPhone, m = MacBook. For a phone with a scrolling middle: t/h/b = top, scroll area and bottom heights,
    mh = full height of the scrolling part. For a MacBook: H = full page height. */
-export const MINI: Record<string, { d: 'p' | 'm'; t?: number; h?: number; b?: number; mh?: number; H?: number }> = {"LPv3-F3-Home-Mobile":{"d":"p","t":44,"h":691,"b":109,"mh":3029},"IG01-Meet":{"d":"p"},"IG02-Reading":{"d":"p","t":320,"h":348,"b":176,"mh":727},"IG05-Chat":{"d":"p"},"IG06-Booked":{"d":"p","t":164,"h":509,"b":171,"mh":669},"VS01-Reminder":{"d":"p"},"VS02-DayOf":{"d":"p"},"VS03-Arrival":{"d":"p"},"VS04-Summary":{"d":"p"},"LPv3-F1-Home-Desktop-nfp2-aglr-i53k":{"d":"m","H":2862},"VS00c-Expect-Carousel":{"d":"m","H":2926},"VS05c-PostVisit-Desktop":{"d":"m","H":2428},"VS06-Concierge-Tablet":{"d":"m","H":852},"VS06b-Concierge-Benefits":{"d":"m","H":852},"LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr":{"d":"m","H":2411},"coc/CH-T3-01-28rz":{"d":"m","H":3842},"coc/CH-T3-02-kqbv":{"d":"m","H":3685},"coc/CH-T2-02-sodq-iyhb-hm4k":{"d":"m","H":2985}};
+export const MINI: Record<string, { d: 'p' | 'm'; t?: number; h?: number; b?: number; mh?: number; H?: number }> = {"canvas/LPv3-F3-Home-Mobile":{"d":"p","t":44,"h":691,"b":109,"mh":5833},"IG01-Meet":{"d":"p"},"IG02-Reading":{"d":"p","t":320,"h":348,"b":176,"mh":727},"IG05-Chat":{"d":"p"},"IG06-Booked":{"d":"p","t":164,"h":509,"b":171,"mh":669},"canvas/VS01-Reminder":{"d":"p"},"canvas/VS02-DayOf":{"d":"p"},"canvas/VS03-Arrival":{"d":"p"},"canvas/VS04-Summary":{"d":"p"},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k":{"d":"m","H":2481},"VS00c-Expect-Carousel":{"d":"m","H":2926},"canvas/VS05c-PostVisit-Desktop":{"d":"m","H":2485},"canvas/VS06-Concierge-Tablet":{"d":"m","H":852},"canvas/VS06b-Concierge-Benefits":{"d":"m","H":852},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr":{"d":"m","H":2217},"canvas/CH-T3-01-28rz":{"d":"m","H":3784},"canvas/CH-T3-02-kqbv":{"d":"m","H":3651},"canvas/CH-T2-02-sodq-iyhb-hm4k":{"d":"m","H":2971}};
 
 export type Device = 'phone' | 'mac';
 export type Hint = { sel?: string; text?: string };
@@ -111,10 +111,11 @@ export const STEPS: Step[] = [
     meta: [['phone', 'iPhone'], ['clock', 'Day 1'], ['pin', 'Fremont, Seattle']],
     notes: ['Lucy is a first-time puppy owner.', 'Everything in this chapter happens on her phone, in the browser.'] },
 
-  { kind: 'screen', ch: 0, device: 'phone', file: 'LPv3-F3-Home-Mobile.dc.html', bg: IMG.home,
+  { kind: 'screen', ch: 0, device: 'phone', file: 'canvas/LPv3-F3-Home-Mobile.dc.html', bg: IMG.home,
     eye: 'Home', t: 'One question to start', p: 'Lucy opens ACME on her phone. No menus to learn: she starts with what is on her mind.',
-    next: 'Add a photo of my pet', pick: 'Add a photo of my pet',
-    notes: ['Entry point for someone who is not signed in.', 'Suggested prompts lower the effort of a first question.', 'Tap “Add a photo of my pet”.'] },
+    next: 'Get started with a photo', pick: 'Get started with a photo',
+    inert: ['LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge.dc.html'],
+    notes: ['Entry point for someone who is not signed in.', 'Suggested prompts lower the effort of a first question.', 'Tap “Get started with a photo”.'] },
   { kind: 'screen', ch: 0, device: 'phone', file: 'IG01-Meet.dc.html', bg: IMG.sun,
     eye: 'Meet your pet', t: 'A photo instead of a form', p: 'Instead of a long intake, Lucy picks a photo of Waffles. ACME takes it from there.',
     next: 'Use this photo', pick: 'Use this photo',
@@ -136,10 +137,10 @@ export const STEPS: Step[] = [
     lines: ['A few days pass.', 'Lucy settles on the couch and opens her laptop to see what Waffles needs for the visit.', '|She starts from the message Marcus sent.'],
     notes: ['Hand-off from phone to laptop: the same account and the same visit carry across.', 'Designer-marked cut scene: an MP4 can replace this card.'] },
 
-  { kind: 'screen', ch: 1, device: 'mac', file: 'LPv3-F1-Home-Desktop-nfp2-aglr-i53k.dc.html', bg: IMG.home, clock: 'Wed Nov 11  9:41 AM', url: 'acme.com',
+  { kind: 'screen', ch: 1, device: 'mac', file: 'canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k.dc.html', bg: IMG.home, clock: 'Wed Nov 11  9:41 AM', url: 'acme.com',
     eye: 'Home, signed in', t: 'Everything for Waffles, in one place', p: 'The home page already knows what is coming: her first puppy visit, plus tips for the days before.',
-    next: 'See what to expect',
-    notes: ['Personalised home: greeting, weather and the upcoming visit.', 'Scroll to “Coming up for Waffles” and choose “See what to expect”.'] },
+    next: 'See what to expect', inert: ['CH-T3-01-28rz.dc.html'],
+    notes: ['Personalised home: greeting, the Brooks family photo and the upcoming visit.', 'Scroll to “Coming up for Waffles” and choose “See what to expect”.'] },
   { kind: 'screen', ch: 1, device: 'mac', file: 'VS00c-Expect-Carousel.dc.html', bg: IMG.sun, clock: 'Wed Nov 11  9:44 AM', url: 'acme.com/visits/waffles-first-visit',
     eye: 'What to expect', t: 'No surprises on the day', p: 'Days left, her care team and a step-by-step look at the visit, from check-in to checkout.',
     next: 'Add to calendar', pick: 'Add to calendar', inert: ['VS06-Concierge-Tablet.dc.html'],
@@ -149,7 +150,7 @@ export const STEPS: Step[] = [
     lines: ['It’s the day before the appointment.', '|Lucy’s phone lights up with a reminder from ACME.'],
     notes: ['Back to the phone for the moments that happen on the go.'] },
 
-  { kind: 'screen', ch: 1, device: 'phone', file: 'VS01-Reminder.dc.html', bg: IMG.sun,
+  { kind: 'screen', ch: 1, device: 'phone', file: 'canvas/VS01-Reminder.dc.html', bg: IMG.sun,
     eye: '36 hours before', t: 'A reminder with a checklist', p: 'What to bring and two quick checks on her form, sent at a time Lucy can act on it.',
     next: 'Tap anywhere', tap: 'anywhere',
     notes: ['Lock-screen notification, 36 hours out.', 'Tap the notification to open it.'] },
@@ -158,11 +159,11 @@ export const STEPS: Step[] = [
     lines: ['It’s the day of Waffles’ appointment.', '|ACME makes sure they leave on time.'],
     notes: ['Day of the visit: everything is timed around Lucy, not the clinic.'] },
 
-  { kind: 'screen', ch: 2, device: 'phone', file: 'VS02-DayOf.dc.html', bg: IMG.pup,
+  { kind: 'screen', ch: 2, device: 'phone', file: 'canvas/VS02-DayOf.dc.html', bg: IMG.pup,
     eye: 'Day of', t: 'Leave by 5:45', p: 'Marcus sends a leave-by time based on traffic, plus a short list of what to pack.',
     next: 'Tap anywhere', tap: 'anywhere',
     notes: ['Leave-by time accounts for traffic and rain.', 'Personal message from Marcus, the vet tech.'] },
-  { kind: 'screen', ch: 2, device: 'phone', file: 'VS03-Arrival.dc.html', bg: IMG.greet,
+  { kind: 'screen', ch: 2, device: 'phone', file: 'canvas/VS03-Arrival.dc.html', bg: IMG.greet,
     eye: 'Arrival', t: 'Checked in as they pull up', p: 'No queue at the front desk. Waffles is checked in on arrival, and Lucy chooses to wait in the car or come inside.',
     next: 'Tap anywhere', tap: 'anywhere',
     notes: ['Automatic check-in on arrival.', 'The clinic is running five minutes late and says so.'] },
@@ -172,7 +173,7 @@ export const STEPS: Step[] = [
     shots: [[IMG.firstVisit, '']],
     notes: ['The real-world visit, told in photos.', 'Everything here shows up in the visit summary later.'] },
 
-  { kind: 'screen', ch: 2, device: 'phone', file: 'VS04-Summary.dc.html', bg: IMG.desk,
+  { kind: 'screen', ch: 2, device: 'phone', file: 'canvas/VS04-Summary.dc.html', bg: IMG.desk,
     eye: 'Leaving the clinic', t: '“Waffles did great today”', p: 'As Lucy heads out, Dr. Desai sends a personal note. The visit summary and care plan are ready.',
     next: 'Tap anywhere', tap: 'anywhere',
     notes: ['A note from the vet, not a system message.', 'Tap the notification to open the summary.'] },
@@ -181,19 +182,19 @@ export const STEPS: Step[] = [
     lines: ['Back home that evening,', '|Lucy opens the visit notes on her laptop.'],
     notes: ['Phone to laptop again: longer reading happens on the bigger screen.'] },
 
-  { kind: 'screen', ch: 3, device: 'mac', file: 'VS05c-PostVisit-Desktop.dc.html', bg: IMG.talk, clock: 'Tue Nov 17  8:24 PM', url: 'acme.com/care/waffles/visit-summary',
+  { kind: 'screen', ch: 3, device: 'mac', file: 'canvas/VS05c-PostVisit-Desktop.dc.html', bg: IMG.talk, clock: 'Tue Nov 17  8:24 PM', url: 'acme.com/care/waffles/visit-summary',
     eye: 'Visit summary', t: 'Every check, in plain language', p: 'All six checks from today, Dr. Desai’s note and what comes next, with the costs ahead one click away.',
     next: 'Open financial assistant',
     notes: ['Every check from the visit, with results in plain language.', 'Scroll to the costs section and open the financial assistant.'] },
-  { kind: 'screen', ch: 3, device: 'mac', file: 'VS06-Concierge-Tablet.dc.html', bg: IMG.talk, clock: 'Tue Nov 17  8:26 PM', url: 'acme.com/care/waffles/visit-summary',
+  { kind: 'screen', ch: 3, device: 'mac', file: 'canvas/VS06-Concierge-Tablet.dc.html', bg: IMG.talk, clock: 'Tue Nov 17  8:26 PM', url: 'acme.com/care/waffles/visit-summary',
     eye: 'Financial assistant', t: 'What her care will cost', p: 'The assistant explains the year ahead, starting with her dental cleaning, and the easiest ways to pay for it.',
     next: 'See benefits', adv: 'a[href="#see-benefits"]',
     notes: ['The assistant opens over the summary and answers on its own.', 'Costs are estimates, and the screen says so.', 'Choose “See benefits”.'] },
-  { kind: 'screen', ch: 3, device: 'mac', file: 'VS06b-Concierge-Benefits.dc.html', bg: IMG.desk, clock: 'Tue Nov 17  8:29 PM', url: 'acme.com/care/waffles/visit-summary',
+  { kind: 'screen', ch: 3, device: 'mac', file: 'canvas/VS06b-Concierge-Benefits.dc.html', bg: IMG.desk, clock: 'Tue Nov 17  8:29 PM', url: 'acme.com/care/waffles/visit-summary',
     eye: 'PawPlans', t: 'A plan that fits Waffles', p: 'PawPlans covers her wellness exams, vaccines and lab work. Lucy signs up and pays without leaving the chat.',
     next: 'Confirm and pay', hints: [{ text: 'I agree to the PawPlans' }, { text: 'Confirm and pay' }, { text: 'Confirm appointment' }, { text: 'Go to Waffles' }], reveal: 'Go to Waffles',
     notes: ['Why the plan fits Waffles specifically.', 'Monthly or yearly; agree to the terms and pay in the chat.', 'Then “Confirm appointment” and “Go to Waffles’ home”.'] },
-  { kind: 'screen', ch: 3, device: 'mac', file: 'LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.dc.html', bg: IMG.snow, clock: 'Thu Dec 3  9:41 AM', url: 'acme.com',
+  { kind: 'screen', ch: 3, device: 'mac', file: 'canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.dc.html', bg: IMG.snow, clock: 'Thu Dec 3  9:41 AM', url: 'acme.com',
     eye: 'Weeks later', t: 'Care that keeps up', p: 'Home now leads with her second shots and the tips that matter at this age. ACME keeps pace as Waffles grows.',
     notes: ['Home adapts to what has happened: plan active, second shots booked.', 'End of the Stage 1 Vet Finder flow.'] },
 
@@ -201,26 +202,37 @@ export const STEPS: Step[] = [
      From the canvas "Master Prototype" page: START = CH-T3-01-28rz, END = CH-T2-02-sodq-iyhb-hm4k.
      Lime-green annotations: each tab (Wellbeing, Resources) and "Manage" on the first screen; data type and data
      time toggles on the second; "Pet fit quiz" (leads to another flow, not built yet) on the last. */
-  { kind: 'chapter', ch: 4, img: IMG.smile, bg: IMG.smile, k: 'Flow 2 · Continuum of Care',
-    meta: [['laptop', 'MacBook Air']],
-    notes: ['Flow 2 starts here: Waffles’ care record, on Lucy’s laptop.'] },
-  { kind: 'screen', ch: 4, device: 'mac', file: 'coc/CH-T3-01-28rz.dc.html', bg: IMG.smile, clock: 'Thu Dec 3  9:41 AM', url: 'acme.com/care/waffles',
+  { kind: 'screen', ch: 4, device: 'mac', file: 'canvas/CH-T3-01-28rz.dc.html', bg: IMG.smile, clock: 'Thu Dec 3  9:41 AM', url: 'acme.com/care/waffles',
     eye: 'Care record', t: 'Health and treatments', p: '',
     next: 'Wellbeing', hints: [{ text: 'Wellbeing' }],
-    go: [{ text: 'Wellbeing', to: 'coc/CH-T3-02-kqbv.dc.html' }, { text: 'Resources', to: 'coc/CH-T2-02-sodq-iyhb-hm4k.dc.html' }],
+    go: [{ text: 'Wellbeing', to: 'canvas/CH-T3-02-kqbv.dc.html' }, { text: 'Resources', to: 'canvas/CH-T2-02-sodq-iyhb-hm4k.dc.html' }],
+    inert: ['VS05c-PostVisit-Desktop-acnu.dc.html'],
     notes: ['Start of the Continuum of Care flow.', 'Interaction points: each tab (Wellbeing, Resources) and the “Manage” button.'] },
-  { kind: 'screen', ch: 4, device: 'mac', file: 'coc/CH-T3-02-kqbv.dc.html', bg: IMG.smile, clock: 'Thu Dec 3  9:41 AM', url: 'acme.com/care/waffles',
+  { kind: 'screen', ch: 4, device: 'mac', file: 'canvas/CH-T3-02-kqbv.dc.html', bg: IMG.smile, clock: 'Thu Dec 3  9:41 AM', url: 'acme.com/care/waffles',
     eye: 'Care record', t: 'Wellbeing', p: '',
     next: 'Resources', hints: [{ text: 'Resources' }],
-    go: [{ text: 'Health and appointments', to: 'coc/CH-T3-01-28rz.dc.html' }, { text: 'Resources', to: 'coc/CH-T2-02-sodq-iyhb-hm4k.dc.html' }],
+    go: [{ text: 'Health and appointments', to: 'canvas/CH-T3-01-28rz.dc.html' }, { text: 'Resources', to: 'canvas/CH-T2-02-sodq-iyhb-hm4k.dc.html' }],
     notes: ['Interaction points: data type toggles and data time toggles.'] },
-  { kind: 'screen', ch: 4, device: 'mac', file: 'coc/CH-T2-02-sodq-iyhb-hm4k.dc.html', bg: IMG.smile, clock: 'Thu Dec 3  9:41 AM', url: 'acme.com/care/waffles',
+  { kind: 'screen', ch: 4, device: 'mac', file: 'canvas/CH-T2-02-sodq-iyhb-hm4k.dc.html', bg: IMG.smile, clock: 'Thu Dec 3  9:41 AM', url: 'acme.com/care/waffles',
     eye: 'Care record', t: 'Activity and enrichment', p: '',
-    go: [{ text: 'Health and appointments', to: 'coc/CH-T3-01-28rz.dc.html' }, { text: 'Wellbeing', to: 'coc/CH-T3-02-kqbv.dc.html' }],
+    go: [{ text: 'Health and appointments', to: 'canvas/CH-T3-01-28rz.dc.html' }, { text: 'Wellbeing', to: 'canvas/CH-T3-02-kqbv.dc.html' }],
     inert: ['LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge.dc.html'],
     notes: ['Interaction points: “Pet fit quiz” leads to another flow, not built yet, so it does nothing here.', 'End of the Continuum of Care flow.'] },
 ];
 /* Links in a screen that point at an older copy of a screen. */
 export const ALIAS: Record<string, string> = {
-  'LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu.dc.html': 'LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.dc.html',
+  'LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu.dc.html': 'canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.dc.html',
+  /* Master Prototype names of the screens in canvas/ (the screens there link to each other by these). */
+  'LPv3-F3-Home-Mobile-NoSignIn.dc.html': 'canvas/LPv3-F3-Home-Mobile.dc.html',
+  'IG01-Meet-r3ju.dc.html': 'IG01-Meet.dc.html',
+  'VS00c-Expect-Carousel-z9wr.dc.html': 'VS00c-Expect-Carousel.dc.html',
+  'VS01-Reminder-78yx.dc.html': 'canvas/VS01-Reminder.dc.html',
+  'VS02-DayOf-2b3s.dc.html': 'canvas/VS02-DayOf.dc.html',
+  'VS03-Arrival-t5yo.dc.html': 'canvas/VS03-Arrival.dc.html',
+  'VS04-Summary-frje.dc.html': 'canvas/VS04-Summary.dc.html',
+  'LPv3-F1-Home-Desktop-nfp2-aglr-i53k-wagh.dc.html': 'canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k.dc.html',
+  'VS05c-PostVisit-Desktop-acnu.dc.html': 'canvas/VS05c-PostVisit-Desktop.dc.html',
+  'VS06-Concierge-Tablet-995j.dc.html': 'canvas/VS06-Concierge-Tablet.dc.html',
+  'VS06b-Concierge-Benefits-81q0.dc.html': 'canvas/VS06b-Concierge-Benefits.dc.html',
+  'LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr-1ol2.dc.html': 'canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.dc.html',
 };
