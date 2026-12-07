@@ -132,7 +132,7 @@ Links to screens outside the walkthrough no longer show a message; they are igno
 | 33 | screen | Smart match | “Back to home” → 34. Guide links into the Stage 1 care record do nothing. |
 | 34 | screen | Landing page end (END) | End of the walkthrough; links into the Stage 1 care record do nothing. |
 
-- The quiz’s sketch panel follows the answers while Lucy answers; once all five are answered it always ends on the cat (Mochi), with the others faded and the panel title “A calm cat who’s used to dogs”. The chat’s own lines still reflect the answers. This covers the canvas request “no matter which option they select, the illustration panel on the right always has the cat”.
+- Whatever Lucy picks, the cat sketch stays highlighted through all five questions (the other sketches fade as the answers rule them out). Once all five are answered only the cat is highlighted, the panel title and summary describe the cat, and the last message reads “N cats near you fit everything you told me”. The chat’s replies to each answer still follow that answer. This covers the canvas request “no matter which option they select, the illustration panel on the right always has the cat”.
 
 ## Carried over as-is (same as the artifact)
 

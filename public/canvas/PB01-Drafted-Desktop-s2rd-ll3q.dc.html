@@ -402,7 +402,8 @@ const traits = STEPS.map((x, i) => { const o = pick(x), m = META[x.id];
   return { cls: o ? 'got' : (i === curIdx ? 'now empty' : 'empty'), icon: o ? (o.lookIcon || 'Check') : m.icon, k: m.k, v: o ? (o.look || 'Nothing else to plan around') : m.empty }; });
 const isEve = ans.time === 'eve';
 const kind = ans.kind;
-const kindWord = kind === 'cat' ? 'cats' : kind === 'dog' ? 'dogs' : kind === 'small' ? 'smaller animals' : 'pets';
+const catAns = done ? Object.assign({}, ans, { kind: 'cat' }) : ans; /* presentation: the match is a cat */
+const kindWord = done ? (poolFor(catAns) === 1 ? 'cat' : 'cats') : kind === 'cat' ? 'cats' : kind === 'dog' ? 'dogs' : kind === 'small' ? 'smaller animals' : 'pets'; /* presentation: the match is a cat */
 const lastOpt = done ? pick(STEPS[STEPS.length - 1]) : null;
 return {
   yes: true, no: false, nothing: null, s14: 14, s16: 16, s18: 18, s20: 20,
@@ -415,27 +416,30 @@ return {
     const keys = order.filter((k) => ans[k]);
     const scored = PETS.map((q, i) => { const pass = keys.filter((k) => TEST[k][ans[k]](q));
       return { q, i, n: pass.length, score: pass.length + (pass.includes('kind') ? 2 : 0) }; });
-    /* Presentation: once all five questions are answered, the cat is the match, whatever the answers (the story adopts Mochi next). */
-    const fit = (x) => done ? x.q.species === 'cat' : x.n === keys.length;
-    const top = done ? scored.find((x) => x.q.species === 'cat') : keys.length ? scored.slice().sort((a, b) => b.score - a.score || a.i - b.i)[0] : null;
+    /* Presentation: the story adopts Mochi next, so whatever the answers the cat stays highlighted throughout,
+       and once all five questions are answered it is the only sketch highlighted and the match. */
+    const isCat = (x) => x.q.species === 'cat';
+    const fit = (x) => done ? isCat(x) : (x.n === keys.length || isCat(x));
+    const top = done ? scored.find(isCat) : keys.length ? scored.slice().sort((a, b) => b.score - a.score || a.i - b.i)[0] : null;
+    const look = (x) => done && x.id === 'kind' ? x.opts.find((o) => o.id === 'cat') : pick(x);
     const pets = scored.map((x) => { const on = !keys.length || fit(x);
       return { name: x.q.name, meta: x.q.meta, fill: x.q.fill, line: x.q.line,
         at: 'translate(' + (18 + (x.i % 3) * 136) + ' ' + (10 + Math.floor(x.i / 3) * 166) + ')', kind: x.q.kind, tagW: String(Math.round(x.q.kind.length * 6.6 + 20)), tagX: String(Math.round(60 - (x.q.kind.length * 6.6 + 20) / 2)),
         style: 'opacity: ' + (on ? '1' : '.3'), isBest: !!top && top.i === x.i,
         wash: 'fill: var(--color-sand-200); opacity: ' + (on ? '.6' : '.25'),
         hatch: 'fill: url(#sk-hatch); opacity: ' + (on ? '.22' : '.08') }; });
-    const n = poolFor(ans);
+    const n = poolFor(catAns);
     const fitting = scored.filter(fit).map((x) => x.q.kind.toLowerCase());
     return { pets, fitCount: String(n),
       countLine: !keys.length ? 'pets near you are looking for a home' : done ? 'pets near you fit everything you told us' : 'pets near you still fit',
       hasBest: !!top, noBest: !top,
-      best: top ? { name: top.q.phrase, blurb: STEPS.map(pick).filter((o) => o && o.look).map((o) => o.look).join(' · ') } : { name: '', blurb: '' },
+      best: top ? { name: top.q.phrase, blurb: STEPS.map(look).filter((o) => o && o.look).map((o) => o.look).join(' · ') } : { name: '', blurb: '' },
       panelTitle: top ? top.q.phrase : 'Who could join Waffles',
       titleCls: 'sk-title ' + (keys.length % 2 ? 'tb' : 'ta'), sumCls: 'sk-sum ' + (keys.length % 2 ? 'tb' : 'ta'),
-      summaryLine: keys.length ? STEPS.map(pick).filter((o) => o && o.look).map((o) => o.look).join(' · ') : 'This takes shape as you answer.',
+      summaryLine: keys.length ? STEPS.map(look).filter((o) => o && o.look).map((o) => o.look).join(' · ') : 'This takes shape as you answer.',
       sketchLabel: keys.length ? 'Sketches of six kinds of animals near you. Still a fit: ' + (fitting.join(', ') || 'none of these yet') + '.' : 'Sketches of six animals near you who are looking for a home.' };
   })(),
-  doneLine: poolFor(ans) + ' ' + kindWord + ' near you fit everything you told me. Your shortlist is on the right, and you can change any answer above to see how it shifts.',
+  doneLine: poolFor(catAns) + ' ' + kindWord + ' near you fit everything you told me. Your shortlist is on the right, and you can change any answer above to see how it shifts.',
   restart: () => { this.setState({ ans: {} }); toCur(); },
   noSubmit: (e) => { if (e && e.preventDefault) e.preventDefault(); },
   ...(() => {

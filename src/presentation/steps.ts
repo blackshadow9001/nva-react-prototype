@@ -252,7 +252,7 @@ export const STEPS: Step[] = [
     eye: 'Pet Fit quiz', t: 'What kind of friend?', p: 'A short conversation about Lucy’s home, routine and Waffles, instead of a long form.',
     next: 'A calm cuddle buddy', hints: [{ text: 'A calm cuddle buddy' }, { text: 'Match her pace' }, { text: 'Evenings and weekends' }, { text: 'A cat' }, { text: 'Nothing else' }, { text: 'Find our match' }],
     inert: ['LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge.dc.html'],
-    notes: ['Choose “A calm, cuddle buddy”, then answer the next four questions (suggested: “Match her pace”, “Evenings and weekends”, “A cat”, “Nothing else”).', 'Then “Find our match”. “Back to home” and “Close” do nothing here.', 'Whatever the answers, the sketches end on the cat: Lucy adopts Mochi next.'] },
+    notes: ['Choose “A calm, cuddle buddy”, then answer the next four questions (suggested: “Match her pace”, “Evenings and weekends”, “A cat”, “Nothing else”).', 'Then “Find our match”. “Back to home” and “Close” do nothing here.', 'Whatever the answers, the cat sketch stays highlighted and the quiz ends on cats: Lucy adopts Mochi next.'] },
   { kind: 'screen', ch: 5, device: 'mac', file: 'canvas/PB02-Matching-Desktop-8rl7-ac89.dc.html', bg: IMG.yearsLater, clock: 'Sat Oct 12  10:29 AM', url: 'acme.com/pet-fit/matching',
     eye: 'Matching', t: 'Finding pets who fit', p: 'ACME looks at adoptable pets nearby against Lucy’s answers and Waffles’ temperament.',
     next: 'Meet your matches', pick: 'Meet your matches',

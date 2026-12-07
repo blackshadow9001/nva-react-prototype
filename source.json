@@ -22,7 +22,7 @@
     "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.dc.html": "e9e33f59350637a7b480cb6a7f2a1d92224d324502e8f0c94d9933b4ed756f7d",
     "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k.dc.html": "61ea100ee3fdcca07302573e970c63c32bb6ac0924b45fd70500845b5517f082",
     "canvas/LPv3-F3-Home-Mobile.dc.html": "e2b9798bab6697b5ce7e325633d685e4a860b6d19771207aadc7dafed0c7eaf6",
-    "canvas/PB01-Drafted-Desktop-s2rd-ll3q.dc.html": "40d8e52296bd707b63aa583df4117e25bbd37f9f72ec29244348d4c481687375",
+    "canvas/PB01-Drafted-Desktop-s2rd-ll3q.dc.html": "f76bc8633662a65f4bf05b600c122fa64fcfc7882fa7837f4cb156c589db4c24",
     "canvas/PB02-Matching-Desktop-8rl7-ac89.dc.html": "295e90bc1219b73f28f116101cee010663f9872bbc21c4d521e5c43b9d7b580a",
     "canvas/PB03-Matches-Desktop-b7rs-2s9f.dc.html": "4fc98188b47a7697cbad0130492a0baca66617c1c15b6f619cdc38a6f4116e8a",
     "canvas/PB04-Requested-Desktop-7rss-mtx2.dc.html": "1294c369dd2a7a4833fe822e2883f81b55b21c219ee004eb74285f21dcbd0b7f",
@@ -362,6 +362,6 @@
         "end": "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-puo8-54gj.dc.html"
       }
     },
-    "changes": "/_blob/<id> image references rewritten to img/<id>.<ext>; screens keep the walkthrough filenames (ALIAS in steps.ts maps the Master Prototype names); CH-T3-01 gets one CSS rule (.ct-panel:has(>.mg){animation:none}) so the Manage panel shows above the sticky nav when scrolled; VS00c carousel arrows: disabled flags made booleans (atStart/atEnd were the strings \"true\"/\"false\", so both arrows were always disabled); PB01 quiz: once all five questions are answered, the sketch panel always ends on the cat (Mochi), whatever the answers"
+    "changes": "/_blob/<id> image references rewritten to img/<id>.<ext>; screens keep the walkthrough filenames (ALIAS in steps.ts maps the Master Prototype names); CH-T3-01 gets one CSS rule (.ct-panel:has(>.mg){animation:none}) so the Manage panel shows above the sticky nav when scrolled; VS00c carousel arrows: disabled flags made booleans (atStart/atEnd were the strings \"true\"/\"false\", so both arrows were always disabled); PB01 quiz: whatever the answers, the cat sketch stays highlighted throughout; once all five are answered it is the only one highlighted, the panel names the cat, and the last message counts cats"
   }
 }
