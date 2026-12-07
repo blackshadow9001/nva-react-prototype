@@ -282,7 +282,8 @@ export function startPresentation(): () => void {
     if (s.go) {
       const el = t.closest('a,button,[role="tab"],[role="button"],[data-slot="button"]');
       const text = el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : '';
-      const rule = el && s.go.find((r) => text.indexOf(r.text) === 0);
+      const label = el ? (el.getAttribute('aria-label') || '').trim() : '';
+      const rule = el && s.go.find((r) => text.indexOf(r.text) === 0 || label === r.text);
       const target = rule && STEPS.find((x) => x.file === rule.to);
       if (target && target.device === s.device && rule.to !== s.file) { prepare(s.device!, rule.to); return; }
     }
@@ -316,7 +317,8 @@ export function startPresentation(): () => void {
       if (onShow && s.go && t && t.closest) {
         const el = t.closest('a,button,[role="tab"],[role="button"],[data-slot="button"]');
         const text = el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : '';
-        const rule = el && s.go.find((r) => text.indexOf(r.text) === 0);
+        const label = el ? (el.getAttribute('aria-label') || '').trim() : '';
+        const rule = el && s.go.find((r) => text.indexOf(r.text) === 0 || label === r.text);
         if (rule && rule.to !== s.file) { e.preventDefault(); e.stopPropagation(); route(rule.to); return; }
       }
       // Canvas annotation "Can click anywhere on this": any click carries the story forward.

@@ -49,10 +49,6 @@
   for = "/IG06-Booked.dc.html"
   [headers.values]
     Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
-[[headers]]
-  for = "/VS00c-Expect-Carousel.dc.html"
-  [headers.values]
-    Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
 
 # Screens taken from the canvas Master Prototype (Flow 1 updates and Flow 2): their own runtime, Syrup and images under /canvas/.
 [[headers]]
