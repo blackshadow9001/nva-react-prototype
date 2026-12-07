@@ -125,14 +125,14 @@ Links to screens outside the walkthrough no longer show a message; they are igno
 | 26 | narrative | Years later | “Years later, Waffles is five years old…” / “Lucy has been thinking of adopting a new pet…”, with the photo of Lucy and grown-up Waffles. |
 | 27 | screen | Landing page start (START) | “My pet care” in the top bar → 28. Links to Stage 1 screens do nothing. |
 | 28 | screen | Health and treatments · Waffles older | Resources tab → 29. ACME logo → back to 27. “View summary” does nothing. |
-| 29 | screen | Resources · Waffles older | “Take the Pet Fit quiz” → 30. Health and appointments → back to 28. |
+| 29 | screen | Resources · Waffles older | “Take the Pet Fit quiz” → 30. Health and appointments → back to 28. ACME logo → home (27). |
 | 30 | screen | Pet Fit quiz chat | “A calm, cuddle buddy”, then four more questions (suggested: Match her pace, Evenings and weekends, A cat, Nothing else), then “Find our match” → 31. “Back to home” and “Close” do nothing. |
 | 31 | screen | Matching | “Meet your matches” → 32. |
 | 32 | screen | Results | “Request a meet-and-greet” on Mochi → 33. “Tweak answers” does nothing. |
 | 33 | screen | Smart match | “Back to home” → 34. Guide links into the Stage 1 care record do nothing. |
 | 34 | screen | Landing page end (END) | End of the walkthrough; links into the Stage 1 care record do nothing. |
 
-- Open: the canvas request “no matter which option they select, the illustration panel on the right always has the cat” is not built; the panel still follows the answers.
+- Whatever Lucy picks, the cat sketch stays highlighted through all five questions (the other sketches fade as the answers rule them out). Once all five are answered only the cat is highlighted, the panel title and summary describe the cat, and the last message reads “N cats near you fit everything you told me”. The chat’s replies to each answer still follow that answer. This covers the canvas request “no matter which option they select, the illustration panel on the right always has the cat”.
 
 ## Carried over as-is (same as the artifact)
 
