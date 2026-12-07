@@ -196,7 +196,8 @@ export const STEPS: Step[] = [
     notes: ['Why the plan fits Waffles specifically.', 'Monthly or yearly; agree to the terms and pay in the chat.', 'Then “Confirm appointment” and “Go to Waffles’ home”.'] },
   { kind: 'screen', ch: 3, device: 'mac', file: 'canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.dc.html', bg: IMG.snow, clock: 'Thu Dec 3  9:41 AM', url: 'acme.com',
     eye: 'Weeks later', t: 'Care that keeps up', p: 'Home now leads with her second shots and the tips that matter at this age. ACME keeps pace as Waffles grows.',
-    notes: ['Home adapts to what has happened: plan active, second shots booked.', 'End of the Stage 1 Vet Finder flow.'] },
+    next: 'My pet care', go: [{ text: 'My pet care', to: 'canvas/CH-T3-01-28rz.dc.html' }],
+    notes: ['Home adapts to what has happened: plan active, second shots booked.', 'End of the Stage 1 Vet Finder flow.', 'Tap “My pet care” in the top bar to open Waffles’ care record (Continuum of Care).'] },
 
   /* ---------- Flow 2 · Continuum of Care ----------
      From the canvas "Master Prototype" page: START = CH-T3-01-28rz, END = CH-T2-02-sodq-iyhb-hm4k.

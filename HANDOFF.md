@@ -107,7 +107,7 @@ Links to screens outside the walkthrough no longer show a message; they are igno
 
 - **From the master:** the start screen (new “Welcome to ACME · How can we help you?” landing; tap “Get started with a photo”), VS01–VS04, Home · Visit booked, VS05c, VS06, VS06b, the final Home, and all three Continuum of Care screens.
 - **Unchanged:** IG01, IG02, IG05, IG06 and VS00c stay at the root with their own design-system copy.
-- **Inert in the walkthrough:** “Take our pet fit quiz” on the start screen (Pet Fit isn’t built), and “My pet care” on Home · Visit booked (it would jump ahead into Flow 2). From the final Home, links into the care record go to Flow 2.
+- **Inert in the walkthrough:** “Take our pet fit quiz” on the start screen (Pet Fit isn’t built), and “My pet care” on Home · Visit booked (it would jump ahead into Flow 2). From the final Home (“Care that keeps up”), “My pet care” in the top bar opens Health and treatments, the start of Flow 2, and so do its links into the care record.
 - **Removed:** the “01 · Continuum of Care” chapter card.
 
 ## Carried over as-is (same as the artifact)
