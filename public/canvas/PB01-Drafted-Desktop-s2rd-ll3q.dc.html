@@ -415,8 +415,9 @@ return {
     const keys = order.filter((k) => ans[k]);
     const scored = PETS.map((q, i) => { const pass = keys.filter((k) => TEST[k][ans[k]](q));
       return { q, i, n: pass.length, score: pass.length + (pass.includes('kind') ? 2 : 0) }; });
-    const fit = (x) => x.n === keys.length;
-    const top = keys.length ? scored.slice().sort((a, b) => b.score - a.score || a.i - b.i)[0] : null;
+    /* Presentation: once all five questions are answered, the cat is the match, whatever the answers (the story adopts Mochi next). */
+    const fit = (x) => done ? x.q.species === 'cat' : x.n === keys.length;
+    const top = done ? scored.find((x) => x.q.species === 'cat') : keys.length ? scored.slice().sort((a, b) => b.score - a.score || a.i - b.i)[0] : null;
     const pets = scored.map((x) => { const on = !keys.length || fit(x);
       return { name: x.q.name, meta: x.q.meta, fill: x.q.fill, line: x.q.line,
         at: 'translate(' + (18 + (x.i % 3) * 136) + ' ' + (10 + Math.floor(x.i / 3) * 166) + ')', kind: x.q.kind, tagW: String(Math.round(x.q.kind.length * 6.6 + 20)), tagX: String(Math.round(60 - (x.q.kind.length * 6.6 + 20) / 2)),
