@@ -110,6 +110,30 @@ Links to screens outside the walkthrough no longer show a message; they are igno
 - **Inert in the walkthrough:** “Take our pet fit quiz” on the start screen (Pet Fit isn’t built), and “My pet care” on Home · Visit booked (it would jump ahead into Flow 2). From the final Home (“Care that keeps up”), “My pet care” in the top bar opens Health and treatments, the start of Flow 2, and so do its links into the care record.
 - **Removed:** the “01 · Continuum of Care” chapter card.
 
+## Update from the Master Prototype (canvas version `1796674500-80a3`)
+
+- **Button clean-up synced:** every screen in `canvas/` matches the master again (outlined, ghost and link buttons; Continuum of Care pet card shows “Age · 12 weeks”; Resources lost its Pet Fit card and “Puppy classes”, gained “Send a clip”). The canvas runtime (`canvas/support.js`) is the master’s latest.
+- **VS00c What to expect** now comes from the master (`canvas/VS00c-Expect-Carousel.dc.html`): new header without “Home”, outlined carousel arrows. The master sets the arrows’ `disabled` to the strings "true"/"false", which disables both; our copy uses booleans so the arrows move the carousel (Previous is disabled only on the first step, Next only on the last).
+- **IG01, IG02, IG05, IG06** stay at the root. Only their back arrow became a ghost button. IG05 also: only “Waffles needs a vet” starts the chat (the other two opening chips do nothing, like the later chips where only “Puppy shots” moves on), and the bubbles use the master’s colours (ACME’s replies as plain text, Lucy’s in light grey). IG05 still doesn’t send the first message on its own.
+
+## Flow 3 · Pet Fit Quiz (steps 26–34, Stage 2)
+
+**Source:** canvas Master Prototype, title note “Stage 2: Pet Fit Quiz”. All screens on the MacBook.
+
+| # | Kind | Content | What happens |
+| --- | --- | --- | --- |
+| 26 | narrative | Years later | “Years later, Waffles is five years old…” / “Lucy has been thinking of adopting a new pet…”, with the photo of Lucy and grown-up Waffles. |
+| 27 | screen | Landing page start (START) | “My pet care” in the top bar → 28. Links to Stage 1 screens do nothing. |
+| 28 | screen | Health and treatments · Waffles older | Resources tab → 29. ACME logo → back to 27. “View summary” does nothing. |
+| 29 | screen | Resources · Waffles older | “Take the Pet Fit quiz” → 30. Health and appointments → back to 28. |
+| 30 | screen | Pet Fit quiz chat | “A calm, cuddle buddy”, then four more questions (suggested: Match her pace, Evenings and weekends, A cat, Nothing else), then “Find our match” → 31. “Back to home” and “Close” do nothing. |
+| 31 | screen | Matching | “Meet your matches” → 32. |
+| 32 | screen | Results | “Request a meet-and-greet” on Mochi → 33. “Tweak answers” does nothing. |
+| 33 | screen | Smart match | “Back to home” → 34. Guide links into the Stage 1 care record do nothing. |
+| 34 | screen | Landing page end (END) | End of the walkthrough; links into the Stage 1 care record do nothing. |
+
+- Open: the canvas request “no matter which option they select, the illustration panel on the right always has the cat” is not built; the panel still follows the answers.
+
 ## Carried over as-is (same as the artifact)
 
 

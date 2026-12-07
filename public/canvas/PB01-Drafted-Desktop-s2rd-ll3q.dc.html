@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pet Fit – A friend for Waffles (desktop)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/shad/tokens.css">
+<link rel="stylesheet" href="ds/shad/components/bundle.css">
+<script src="ds/shad/components/bundle.js"></script>
+<script src="ds/shad/components/custom.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--background)}
+html{background:var(--surface-brand)}
+a:not([data-slot]){color:inherit;text-decoration:none}a:not([data-slot]):hover{color:inherit;text-decoration:none}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+.dk{width:1440px;height:900px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;background:var(--background);color:var(--foreground);font-family:var(--font-ui);-webkit-font-smoothing:antialiased}
+.dk *{box-sizing:border-box}
+.dk-nav{flex-shrink:0;height:72px;display:flex;align-items:center;gap:40px;padding:0 64px;background:var(--secondary)}
+.dk-logo{text-transform:uppercase;color:var(--primary)}.dk-logo:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px;font-weight:700;letter-spacing:.16em}
+.dk-links{display:flex;gap:28px;color:var(--secondary-foreground)}.dk-links:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;font-weight:600}
+.dk-links a[aria-current]{color:var(--primary);box-shadow:inset 0 -2px 0 var(--primary);padding-bottom:4px}
+.dk-util{margin-left:auto;display:flex;align-items:center;gap:12px}
+.dk-me{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;background:var(--primary);color:var(--primary-foreground)}.dk-me:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;font-weight:700}
+.dk-scroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column}
+.dk-hero{flex-shrink:0;padding:48px 64px 56px;border-radius:0 0 48px 48px;background:var(--secondary)}
+.dk-wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 48px;box-sizing:border-box}
+.dk-eye{display:flex;align-items:center;gap:8px;margin:0 0 14px;color:var(--secondary-foreground)}.dk-eye:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:12px;font-weight:700;letter-spacing:0}
+.dk-h1{margin:0;color:var(--foreground)}.dk-h1:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:48px;line-height:56px;font-weight:800;letter-spacing:-.04em}
+.dk-lead{margin:16px 0 0;color:var(--secondary-foreground);max-width:620px}.dk-lead:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:22px;line-height:30px}
+.dk-h2{margin:0;color:var(--foreground)}.dk-h2:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:30px;line-height:34px;font-weight:700;letter-spacing:-.025em}
+.dk-sec{display:flex;align-items:center;gap:12px;margin:0;color:var(--secondary-foreground)}.dk-sec:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:12px;font-weight:700;letter-spacing:0}
+.dk-sec::after{content:'';flex:1;height:1px;background:var(--border)}
+.dk-meta{color:var(--muted-foreground)}.dk-meta:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;line-height:20px}
+.dk-body{padding:40px 64px 48px}
+.dk-stack{display:flex;flex-direction:column;gap:12px}
+.dk-card{display:flex;flex-direction:column;gap:20px;padding:28px;border-radius:calc(var(--radius) * 2.6);background:var(--card);box-shadow:inset 0 0 0 1px var(--border),0 10px 30px color-mix(in oklch, var(--surface-brand) 6%, transparent)}
+.dk-tile{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:calc(var(--radius) * 2.2);background:var(--sidebar);color:var(--foreground)}
+.dk-tile.tint{background:var(--info-subtle);color:var(--secondary-foreground)}
+.dk-ic{flex-shrink:0;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;background:var(--card);color:var(--primary)}
+.dk-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.dk-t b{color:inherit}.dk-t b:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px;line-height:24px;font-weight:600}
+.dk-t span{color:var(--muted-foreground)}.dk-t span:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;line-height:20px}
+.dk-tile.tint .dk-t span{color:inherit;opacity:.85}/* *//* *//* */
+.dk [data-slot="input"]{height:52px;border-radius:calc(var(--radius) * 1.4)}.dk [data-slot="input"]:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px}
+.dk [data-slot="card"]{border:0;border-radius:calc(var(--radius) * 2.6);box-shadow:inset 0 0 0 1px var(--border),0 10px 30px color-mix(in oklch, var(--surface-brand) 6%, transparent)}
+.dk [data-slot="progress-track"]{height:8px;border-radius:999px;background:var(--card)}
+.dk [data-slot="progress-indicator"]{border-radius:999px;background:var(--primary)}
+.dk-ib [data-slot="button"]{border:0;background:var(--card);color:var(--foreground);box-shadow:none}
+.dk-small{color:var(--muted-foreground)}.dk-small:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;font-weight:500}
+.dk-foot{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:20px 64px;border-top:1px solid var(--border);color:var(--muted-foreground)}.dk-foot:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:12px}
+.dk-tagline{color:var(--primary)}.dk-tagline:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:600}
+.dk-it [data-slot="item"]{gap:14px;padding:16px 18px;border:0;border-radius:calc(var(--radius) * 2.2)}
+.dk-it [data-slot="item-media"]{width:44px;height:44px;border-radius:999px;background:var(--card);color:var(--primary)}
+.dk-it [data-slot="item-title"]{color:inherit}.dk-it [data-slot="item-title"]:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px;line-height:24px;font-weight:600}
+.dk-it [data-slot="item-description"]{color:inherit;opacity:.85}.dk-it [data-slot="item-description"]:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;line-height:20px}
+.dk-it.tint [data-slot="item"]{background:var(--info-subtle);color:var(--secondary-foreground)}
+.dk-it.leaf [data-slot="item"]{background:var(--wellness-subtle);color:var(--foreground)}
+.dk-it.leaf [data-slot="item-media"]{color:var(--wellness)}
+.dk-it.sun [data-slot="item"]{background:var(--accent-5);color:var(--accent-5-foreground)}
+.dk-it.sun [data-slot="item-media"]{color:var(--accent-5-foreground)}
+.pv-head{display:flex;align-items:center;gap:16px}
+.pv-who{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 6px;border-radius:999px;background:var(--secondary);color:var(--secondary-foreground)}.pv-who:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;font-weight:600}
+.pv-pets{display:flex}
+.pv-av{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;background:var(--color-sand-200);color:var(--foreground)}
+.pv-av.new{margin-left:-8px;background:var(--card);color:var(--primary);border:1.5px dashed var(--accent-1)}
+.pv-close{margin-left:auto}
+.pv-turn{display:flex;flex-direction:column;gap:20px;animation:pv-in .45s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes pv-in{from{opacity:0;transform:translateY(10px)}}
+.pv-umsg{align-self:flex-end;max-width:560px;padding:14px 22px;border-radius:calc(var(--radius) * 2.6) calc(var(--radius) * 2.6) calc(var(--radius) * 0.8) calc(var(--radius) * 2.6);background:var(--primary);color:var(--primary-foreground)}.pv-umsg:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px;line-height:26px}
+.pv-ubox{align-self:flex-end;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.pv-ubox [data-slot="button"]{color:var(--muted-foreground)}
+.pv-bot{display:flex;gap:16px}
+.pv-mark{display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0;border-radius:999px;background:var(--muted);color:var(--muted-foreground)}
+.pv-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.pv-say{margin:0;color:var(--foreground)}.pv-say:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px;line-height:28px}
+.pv-ask{margin:0;color:var(--foreground)}.pv-ask:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.01em}
+.pv-know{display:flex;align-items:center;gap:12px;align-self:flex-start;max-width:100%;padding:10px 16px 10px 10px;border-radius:calc(var(--radius) * 1.8)}
+.pv-know .pv-kic{display:flex;align-items:center;justify-content:center;width:32px;height:32px;flex-shrink:0;border-radius:999px;background:var(--card)}
+.pv-know p{margin:0}.pv-know p:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;line-height:20px}.pv-know b:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:600}
+.k-sand{background:var(--color-sand-50);color:var(--foreground)}.k-sand .pv-kic{color:var(--foreground)}
+.k-leaf{background:var(--wellness-card);color:var(--foreground)}.k-leaf .pv-kic{color:var(--foreground)}
+.k-brand{background:var(--secondary);color:var(--foreground)}.k-brand .pv-kic{color:var(--primary)}
+.pv-choices [data-slot="radio-group"]{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-sm, 12px)}
+
+.pv-step{color:var(--muted-foreground)}.pv-step:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:12px;font-weight:600}
+.pv-sum[data-slot="card"]{border-radius:calc(var(--radius) * 2.6);background:var(--wellness-card);box-shadow:none}
+.pv-sum [data-slot="card-title"]{color:var(--foreground)}.pv-sum [data-slot="card-title"]:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:22px;line-height:28px;font-weight:600}
+.pv-sum [data-slot="card-description"]{color:var(--foreground)}
+.pv-looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.pv-looks li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:calc(var(--radius) * 1.4);background:var(--card);color:var(--foreground)}.pv-looks li:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;line-height:22px;font-weight:500}
+.pv-looks li span{display:flex;color:var(--wellness)}
+.pv-acts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pv-prompt{display:flex;align-items:center;gap:12px;min-height:68px;padding:8px 8px 8px 24px;border-radius:36px;background:var(--muted)}
+.pv-prompt>span{display:flex;color:var(--primary)}
+.pv-prompt input{flex:1;min-width:0;height:48px;border:0;outline:none;background:transparent;color:var(--foreground)}.pv-prompt input:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font:inherit;font-size:16px}
+.pv-prompt input::placeholder{color:var(--muted-foreground)}
+.pv-send{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border:0;border-radius:999px;background:var(--primary);color:var(--primary-foreground);cursor:pointer}
+
+.fx-port[data-slot="card"]{gap:0;padding:0;border-radius:36px;overflow:hidden;background:var(--color-brand-900);color:var(--primary-foreground);box-shadow:0 30px 60px -34px color-mix(in oklch, var(--surface-brand) 70%, transparent)}
+.fx-phead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:24px 28px 16px}
+.fx-phead h2{margin:0;color:var(--primary-foreground)}.fx-phead h2:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:22px;line-height:28px;font-weight:700}
+.fx-phead span{color:var(--surface-brand-muted)}.fx-phead span:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:12px;font-weight:600}
+.fx-scene{display:block;width:100%;height:auto}
+.fx-scene .sky{transition:fill .6s ease}
+.fx-pop{transform-box:fill-box;transform-origin:50% 100%;animation:fx-pop .6s cubic-bezier(.34,1.56,.64,1) backwards}
+@keyframes fx-pop{from{opacity:0;transform:scale(.6)}}
+.fx-traits{display:flex;flex-direction:column;gap:2px;margin:0;padding:16px 20px 22px;list-style:none}
+.fx-traits li{display:grid;grid-template-columns:32px 104px minmax(0,1fr);align-items:center;gap:12px;padding:8px;border-radius:calc(var(--radius) * 1.4)}
+.fx-traits .ic{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;background:var(--secondary-foreground);color:var(--surface-brand-muted)}
+.fx-traits .k{color:var(--surface-brand-muted)}.fx-traits .k:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:12px;font-weight:600}
+.fx-traits .v{color:var(--primary-foreground)}.fx-traits .v:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;line-height:22px;font-weight:600}
+.fx-traits li.empty .ic{background:transparent;box-shadow:inset 0 0 0 1.5px var(--primary);color:var(--chart-2)}
+.fx-traits li.empty .v{color:var(--accent-1)}.fx-traits li.empty .v:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:400}
+.fx-traits li.now{background:var(--secondary-foreground)}
+.fx-traits li.got .ic{background:var(--accent-3);color:var(--foreground)}
+.cx-convo{animation:cx-grow .8s cubic-bezier(.65,0,.35,1) both}
+.dk{animation:pb-enter .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes pb-enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.dk{animation:none}}
+@keyframes cx-grow{from{clip-path:inset(0 0 calc(100% - 92px) 0 round 44px);opacity:.85}to{clip-path:inset(0 0 0 0 round 44px);opacity:1}}
+.cx-log>.pv-umsg{animation:cx-bub .5s cubic-bezier(.22,1,.36,1) .55s both}
+@keyframes cx-bub{from{opacity:0;transform:translateY(10px) scale(.97)}}
+@media (prefers-reduced-motion: reduce){.cx-convo,.cx-log>.pv-umsg{animation:none}}
+.cx-hero{background:var(--secondary);border-radius:0 0 56px 56px;padding:16px 0 56px}
+.cx-backrow{display:flex;margin-bottom:12px}
+.cx-grid{display:grid;grid-template-columns:minmax(0,1fr) 420px;column-gap:28px;align-items:start;transition:grid-template-columns .8s cubic-bezier(.65,0,.35,1) .35s,column-gap .8s cubic-bezier(.65,0,.35,1) .35s}
+.cx-grid.pre{grid-template-columns:minmax(0,1fr) 0px;column-gap:0px}
+.cx-grid .cx-convo{width:100%;max-width:980px;margin:0 auto}
+.cx-grid .cx-side{min-width:0;overflow:hidden;border-radius:36px}
+.cx-grid .cx-side>*{min-width:420px;transition:opacity .6s ease 1s,transform .7s cubic-bezier(.22,1,.36,1) 1s}
+.cx-grid .cx-side>.dk-small{transition-delay:1.25s}
+.cx-grid.pre .cx-side>*{opacity:0;transform:translateX(32px);transition:none}
+.cx-grid.pre .cx-side{visibility:hidden}
+@media (prefers-reduced-motion: reduce){.cx-grid,.cx-grid .cx-side>*{transition:none}}
+.cx-convo{display:flex;flex-direction:column;gap:20px;height:720px;padding:26px 36px 30px;border-radius:44px;background:var(--card);box-shadow:0 28px 64px -34px color-mix(in oklch, var(--primary) 65%, transparent)}
+.cx-log{flex:1;min-height:0;display:flex;flex-direction:column;gap:26px;margin:0 -20px;padding:4px 20px 24px;overflow-y:auto;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--color-mist-300) transparent;-webkit-mask-image:linear-gradient(to bottom,transparent 0,var(--color-black) 18px,var(--color-black) calc(100% - 18px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,var(--color-black) 18px,var(--color-black) calc(100% - 18px),transparent 100%)}
+.cx-convo>.pv-head,.cx-convo>.pv-prompt{flex-shrink:0}
+@media (prefers-reduced-motion: reduce){.cx-log{scroll-behavior:auto}}
+.cx-starts{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.cx-start{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--sidebar);box-shadow:inset 0 0 0 1px var(--border);color:var(--foreground);cursor:pointer;transition:background-color .2s ease,box-shadow .2s ease}.cx-start:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font:inherit;font-size:14px;font-weight:600}
+.cx-start:hover{background:var(--secondary);box-shadow:inset 0 0 0 1px var(--surface-brand-muted)}
+.cx-start svg{color:var(--primary)}
+.cx-side{position:sticky;top:20px;display:flex;flex-direction:column;gap:12px}
+.cx-side .dk-small{padding:0 12px;color:var(--secondary-foreground)}
+.cx-typing{display:flex;gap:5px;align-items:center;height:28px;animation:cx-hide 0s linear .9s forwards}
+.cx-typing i{width:8px;height:8px;border-radius:999px;background:var(--chart-5);animation:cx-dot 1s ease-in-out infinite}
+.cx-typing i:nth-child(2){animation-delay:.15s}.cx-typing i:nth-child(3){animation-delay:.3s}
+@keyframes cx-dot{50%{transform:translateY(-4px);opacity:.5}}
+@keyframes cx-hide{to{height:0;opacity:0;overflow:hidden;margin-top:-14px}}
+.cx-a .cx-reveal{animation:cx-in-a .5s cubic-bezier(.22,1,.36,1) .9s backwards}
+.cx-b .cx-reveal{animation:cx-in-b .5s cubic-bezier(.22,1,.36,1) .9s backwards}
+.cx-a .cx-typing{animation-name:cx-hide}.cx-b .cx-typing{animation-name:cx-hide2}
+@keyframes cx-hide2{to{height:0;opacity:0;overflow:hidden;margin-top:-14px}}
+@keyframes cx-in-a{from{opacity:0;transform:translateY(10px)}}
+@keyframes cx-in-b{from{opacity:0;transform:translateY(10px)}}
+.cx-reveal{display:flex;flex-direction:column;gap:14px}.pv-ask:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:22px;line-height:30px}
+@media (prefers-reduced-motion: reduce){.pv-turn,.fx-pop,.cx-a .cx-reveal,.cx-b .cx-reveal{animation:none}.cx-typing{display:none}.fx-scene .sky{transition:none}}
+
+.mx-art{position:relative}
+.mx-ic{position:absolute;top:50%;display:flex;transform:translate(-50%,-56%);transition:opacity .5s ease}
+.mx-w{left:38.64%;color:var(--foreground)}
+.mx-f{left:61.36%;color:var(--primary);animation:mx-fade .6s ease backwards}
+@keyframes mx-fade{from{opacity:0}}
+.mx-art svg *{transition:fill .6s ease,stroke .6s ease,opacity .6s ease}
+@media (prefers-reduced-motion: reduce){.mx-f{animation:none}.mx-art svg *{transition:none}}
+.sk-svg{display:block;width:100%;height:auto;padding:4px 14px 0}
+.sk-svg g g{transition:opacity .6s ease}
+.sk-panel{display:flex;flex-direction:column;padding:28px 28px 22px;border-radius:calc(var(--radius) * 2.6);background:var(--color-sand-50)}
+.sk-eye{margin:0 0 6px;color:var(--muted-foreground)}.sk-eye:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:12px;line-height:18px;font-weight:600;letter-spacing:0}
+.sk-title{margin:0;color:var(--foreground);text-wrap:balance}.sk-title:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:24px;line-height:32px;font-weight:700;letter-spacing:-.02em}
+.sk-title.ta{animation:sk-ta .7s cubic-bezier(.22,1,.36,1)}
+.sk-title.tb{animation:sk-tb .7s cubic-bezier(.22,1,.36,1)}
+@keyframes sk-ta{from{opacity:0;transform:translateY(6px);filter:blur(3px)}}
+@keyframes sk-tb{from{opacity:0;transform:translateY(6px);filter:blur(3px)}}
+.sk-sum{margin:8px 0 0;color:var(--primary)}.sk-sum:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;line-height:22px}
+.sk-sum.ta{animation:sk-ta .7s cubic-bezier(.22,1,.36,1) .12s backwards}
+.sk-sum.tb{animation:sk-tb .7s cubic-bezier(.22,1,.36,1) .12s backwards}
+.sk-count{margin:14px 0 4px;color:var(--muted-foreground)}.sk-count:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;line-height:20px}
+.sk-count b{color:var(--foreground);font-variant-numeric:tabular-nums}.sk-count b:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:700}
+@media (prefers-reduced-motion: reduce){.sk-title.ta,.sk-title.tb,.sk-sum.ta,.sk-sum.tb{animation:none}}
+.sk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px;padding:12px 0 4px}
+.sk-cell{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;transition:opacity .6s ease}
+.sk-draw{display:block;width:100%;max-width:112px;height:auto;margin-bottom:8px}
+.sk-kind{color:var(--foreground)}.sk-kind:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:12px;line-height:18px;font-weight:600}
+.sk-name{color:var(--foreground)}.sk-name:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;line-height:21px;font-weight:700}
+.sk-meta{color:var(--muted-foreground)}.sk-meta:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:12.5px;line-height:18px}
+.sk-ul{display:block;width:68px;height:8px;margin-top:4px}
+@media (prefers-reduced-motion: reduce){.sk-cell{transition:none}}
+.sk-best{display:flex;flex-direction:column;gap:4px;margin:8px 28px 0;padding:18px 0 24px;border-top:1px solid var(--color-sand-200);min-height:96px}
+.sk-bl{display:inline-flex;align-items:center;gap:8px;color:var(--foreground)}.sk-bl:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:12px;font-weight:600;letter-spacing:0}
+.sk-bl::before{content:'';width:8px;height:8px;border-radius:999px;background:var(--color-leaf-600)}
+.sk-bn{margin:2px 0 0;color:var(--muted-foreground)}.sk-bn:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;line-height:22px}
+.sk-bn b{display:block;color:var(--foreground)}.sk-bn b:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:22px;line-height:26px;font-weight:700;letter-spacing:-.01em}
+
+.sk-bw{margin:4px 0 0;color:var(--foreground)}.sk-bw:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;line-height:22px}
+@media (prefers-reduced-motion: reduce){.sk-svg g g{transition:none}}
+/* Header and footer from CH-T2-02 · Activity and enrichment (v2 working copy) copy */
+.lv{position:relative;width:1440px;box-sizing:border-box;font-family:var(--font-ui);color:var(--foreground);background:var(--background);-webkit-font-smoothing:antialiased}
+.lv .lv-big,.lv .lv-mid,.lv .lv-h1,.lv .lv-h2,.lv .lv-lead,.lv .lv-sm,.lv .lv-tagline,.lv .lv-say{text-wrap:balance}
+.lv .lv-wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 48px}
+.lv .lv-nav{position:relative;z-index:5;background:var(--background)}
+.lv .lv-navrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;height:88px}
+.lv .lv-logo{justify-self:start;display:flex;align-items:center;gap:10px;color:var(--primary)}.lv .lv-logo:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:22px;font-weight:700;letter-spacing:.16em}
+.lv .lv-links{display:flex;gap:4px;padding:6px;border-radius:999px;background:var(--muted)}
+.lv .lv-link{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:999px;color:var(--foreground)}.lv .lv-link:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;font-weight:600}
+.lv .lv-link[aria-current="page"],.lv .lv-link[aria-current="page"]:hover{background:var(--primary);color:var(--primary-foreground)}
+.lv button.lv-link{border:0;background:transparent;cursor:pointer}.lv button.lv-link:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font:inherit;font-size:14px;font-weight:600}
+.lv .lv-util{justify-self:end;display:flex;align-items:center;gap:16px}
+.lv .lv-urgent,.lv .lv-urgent:hover{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:var(--emergency-subtle);color:var(--emergency);box-shadow:inset 0 0 0 1px color-mix(in oklch, var(--emergency) 25%, transparent)}.lv .lv-urgent:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small),.lv .lv-urgent:hover:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;font-weight:600}
+.lv .lv-vetlink,.lv .lv-vetlink:hover{color:var(--secondary-foreground);text-decoration:underline;text-underline-offset:3px}.lv .lv-vetlink:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small),.lv .lv-vetlink:hover:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:12px;font-weight:500}
+.lv .lv-me,.lv .lv-me:hover{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;background:var(--primary);color:var(--primary-foreground)}.lv .lv-me:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small),.lv .lv-me:hover:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:700;font-size:16px}
+.lv .lv-foot{margin-top:72px;padding:56px 0 40px;background:var(--surface-brand);color:var(--surface-brand-foreground);border-radius:56px 56px 0 0}
+.lv .lv-footgrid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:40px}
+.lv .lv-foothead{display:block;margin-bottom:10px;color:var(--surface-brand-muted)}.lv .lv-foothead:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:12px;font-weight:700;letter-spacing:0}
+.lv .lv-footlink,.lv .lv-footlink:hover{display:block;padding:6px 0;color:var(--surface-brand-foreground)}.lv .lv-footlink:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small),.lv .lv-footlink:hover:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px}
+.lv .lv-tagline{margin:18px 0 0}.lv .lv-tagline:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:30px;line-height:34px;font-weight:700;letter-spacing:-.02em}
+.lv .lv-footbar{display:flex;justify-content:space-between;align-items:center;margin-top:48px;padding-top:24px;border-top:1px solid color-mix(in oklch, var(--surface-brand-foreground) 20%, transparent)}.lv .lv-footbar:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px}
+.lv .lv-nav{position:sticky;top:0;z-index:8}
+/* One hover treatment for everything clickable */
+.lv a.lv-tile,.lv .lv-card,.lv button.lv-game,.lv .lv-next,.lv .lv-pcard[href],.lv .lv-pill,.lv .lv-chip,.lv .lv-link,.lv .lv-tbtn,.lv .lv-fbi,.lv .lv-icbtn,.lv .lv-send,.lv .lv-urgent,.lv .lv-me,.lv .lv-updbtn,.lv .lv-updx,.lv .lv-dot2,.lv .lv-resume,.lv .lv-more,.lv .lv-footlink,.lv .lv-vetlink,.lv .lv-logo,.lv .lv-loc{cursor:pointer}
+.lv a.lv-tile,.lv .lv-card,.lv button.lv-game,.lv .lv-next,.lv .lv-pcard[href],.lv .lv-pill,.lv .lv-chip,.lv .lv-link,.lv .lv-tbtn,.lv .lv-fbi,.lv .lv-icbtn,.lv .lv-send,.lv .lv-urgent,.lv .lv-me,.lv .lv-updbtn,.lv .lv-updx,.lv .lv-dot2,.lv .lv-resume{transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s cubic-bezier(.22,1,.36,1),background-color .25s cubic-bezier(.22,1,.36,1),color .25s cubic-bezier(.22,1,.36,1)}
+.lv .lv-pill:hover,.lv .lv-chip:hover,.lv .lv-link:hover,.lv .lv-tbtn:hover,.lv .lv-fbi:hover,.lv .lv-icbtn:hover,.lv .lv-send:hover,.lv .lv-urgent:hover,.lv .lv-me:hover,.lv .lv-updbtn:hover,.lv .lv-updx:hover,.lv .lv-dot2:hover,.lv .lv-resume:hover,.lv .lv-pill:focus-visible,.lv .lv-chip:focus-visible,.lv .lv-link:focus-visible,.lv .lv-tbtn:focus-visible,.lv .lv-fbi:focus-visible,.lv .lv-icbtn:focus-visible,.lv .lv-send:focus-visible,.lv .lv-urgent:focus-visible,.lv .lv-me:focus-visible,.lv .lv-updbtn:focus-visible,.lv .lv-updx:focus-visible,.lv .lv-dot2:focus-visible,.lv .lv-resume:focus-visible{box-shadow:0 6px 18px color-mix(in oklch, var(--surface-brand) 8%, transparent)}
+.lv .lv-link:hover,.lv .lv-link:focus-visible{background:var(--background)}
+.lv .lv-link[aria-current="page"]:hover{background:var(--primary)}
+.lv a.lv-tile:hover svg:not(.lv-wx):not(.lv-ill):not(.lucide-arrow-right):not(.lucide-arrow-up):not(.lucide-chevron-right),.lv .lv-card:hover svg:not(.lv-wx):not(.lv-ill):not(.lucide-arrow-right):not(.lucide-arrow-up):not(.lucide-chevron-right),.lv button.lv-game:hover svg:not(.lv-wx):not(.lv-ill):not(.lucide-arrow-right):not(.lucide-arrow-up):not(.lucide-chevron-right),.lv .lv-next:hover svg:not(.lv-wx):not(.lv-ill):not(.lucide-arrow-right):not(.lucide-arrow-up):not(.lucide-chevron-right),.lv .lv-pcard[href]:hover svg:not(.lv-wx):not(.lv-ill):not(.lucide-arrow-right):not(.lucide-arrow-up):not(.lucide-chevron-right),.lv .lv-pill:hover svg:not(.lv-wx):not(.lv-ill):not(.lucide-arrow-right):not(.lucide-arrow-up):not(.lucide-chevron-right),.lv .lv-chip:hover svg:not(.lv-wx):not(.lv-ill):not(.lucide-arrow-right):not(.lucide-arrow-up):not(.lucide-chevron-right),.lv .lv-link:hover svg:not(.lv-wx):not(.lv-ill):not(.lucide-arrow-right):not(.lucide-arrow-up):not(.lucide-chevron-right),.lv .lv-tbtn:hover svg:not(.lv-wx):not(.lv-ill):not(.lucide-arrow-right):not(.lucide-arrow-up):not(.lucide-chevron-right),.lv .lv-fbi:hover svg:not(.lv-wx):not(.lv-ill):not(.lucide-arrow-right):not(.lucide-arrow-up):not(.lucide-chevron-right),.lv .lv-icbtn:hover svg:not(.lv-wx):not(.lv-ill):not(.lucide-arrow-right):not(.lucide-arrow-up):not(.lucide-chevron-right),.lv .lv-send:hover svg:not(.lv-wx):not(.lv-ill):not(.lucide-arrow-right):not(.lucide-arrow-up):not(.lucide-chevron-right),.lv .lv-urgent:hover svg:not(.lv-wx):not(.lv-ill):not(.lucide-arrow-right):not(.lucide-arrow-up):not(.lucide-chevron-right),.lv .lv-me:hover svg:not(.lv-wx):not(.lv-ill):not(.lucide-arrow-right):not(.lucide-arrow-up):not(.lucide-chevron-right),.lv .lv-updbtn:hover svg:not(.lv-wx):not(.lv-ill):not(.lucide-arrow-right):not(.lucide-arrow-up):not(.lucide-chevron-right),.lv .lv-updx:hover svg:not(.lv-wx):not(.lv-ill):not(.lucide-arrow-right):not(.lucide-arrow-up):not(.lucide-chevron-right),.lv .lv-dot2:hover svg:not(.lv-wx):not(.lv-ill):not(.lucide-arrow-right):not(.lucide-arrow-up):not(.lucide-chevron-right),.lv .lv-resume:hover svg:not(.lv-wx):not(.lv-ill):not(.lucide-arrow-right):not(.lucide-arrow-up):not(.lucide-chevron-right),.lv .lv-more:hover svg:not(.lv-wx):not(.lv-ill):not(.lucide-arrow-right):not(.lucide-arrow-up):not(.lucide-chevron-right),.lv .lv-footlink:hover svg:not(.lv-wx):not(.lv-ill):not(.lucide-arrow-right):not(.lucide-arrow-up):not(.lucide-chevron-right),.lv .lv-vetlink:hover svg:not(.lv-wx):not(.lv-ill):not(.lucide-arrow-right):not(.lucide-arrow-up):not(.lucide-chevron-right),.lv .lv-logo:hover svg:not(.lv-wx):not(.lv-ill):not(.lucide-arrow-right):not(.lucide-arrow-up):not(.lucide-chevron-right),.lv .lv-loc:hover svg:not(.lv-wx):not(.lv-ill):not(.lucide-arrow-right):not(.lucide-arrow-up):not(.lucide-chevron-right){animation:lvwig .4s cubic-bezier(.22,1,.36,1)}
+.lv a.lv-tile:hover svg.lucide-arrow-right,.lv .lv-card:hover svg.lucide-arrow-right,.lv button.lv-game:hover svg.lucide-arrow-right,.lv .lv-next:hover svg.lucide-arrow-right,.lv .lv-pcard[href]:hover svg.lucide-arrow-right,.lv .lv-pill:hover svg.lucide-arrow-right,.lv .lv-chip:hover svg.lucide-arrow-right,.lv .lv-link:hover svg.lucide-arrow-right,.lv .lv-tbtn:hover svg.lucide-arrow-right,.lv .lv-fbi:hover svg.lucide-arrow-right,.lv .lv-icbtn:hover svg.lucide-arrow-right,.lv .lv-send:hover svg.lucide-arrow-right,.lv .lv-urgent:hover svg.lucide-arrow-right,.lv .lv-me:hover svg.lucide-arrow-right,.lv .lv-updbtn:hover svg.lucide-arrow-right,.lv .lv-updx:hover svg.lucide-arrow-right,.lv .lv-dot2:hover svg.lucide-arrow-right,.lv .lv-resume:hover svg.lucide-arrow-right,.lv .lv-more:hover svg.lucide-arrow-right,.lv .lv-footlink:hover svg.lucide-arrow-right,.lv .lv-vetlink:hover svg.lucide-arrow-right,.lv .lv-logo:hover svg.lucide-arrow-right,.lv .lv-loc:hover svg.lucide-arrow-right,.lv a.lv-tile:hover svg.lucide-chevron-right,.lv .lv-card:hover svg.lucide-chevron-right,.lv button.lv-game:hover svg.lucide-chevron-right,.lv .lv-next:hover svg.lucide-chevron-right,.lv .lv-pcard[href]:hover svg.lucide-chevron-right,.lv .lv-pill:hover svg.lucide-chevron-right,.lv .lv-chip:hover svg.lucide-chevron-right,.lv .lv-link:hover svg.lucide-chevron-right,.lv .lv-tbtn:hover svg.lucide-chevron-right,.lv .lv-fbi:hover svg.lucide-chevron-right,.lv .lv-icbtn:hover svg.lucide-chevron-right,.lv .lv-send:hover svg.lucide-chevron-right,.lv .lv-urgent:hover svg.lucide-chevron-right,.lv .lv-me:hover svg.lucide-chevron-right,.lv .lv-updbtn:hover svg.lucide-chevron-right,.lv .lv-updx:hover svg.lucide-chevron-right,.lv .lv-dot2:hover svg.lucide-chevron-right,.lv .lv-resume:hover svg.lucide-chevron-right,.lv .lv-more:hover svg.lucide-chevron-right,.lv .lv-footlink:hover svg.lucide-chevron-right,.lv .lv-vetlink:hover svg.lucide-chevron-right,.lv .lv-logo:hover svg.lucide-chevron-right,.lv .lv-loc:hover svg.lucide-chevron-right,.lv .lv-card:hover .lv-arrow{transform:scaleX(1.25)}
+.lv a.lv-tile:hover svg.lucide-arrow-up,.lv .lv-card:hover svg.lucide-arrow-up,.lv button.lv-game:hover svg.lucide-arrow-up,.lv .lv-next:hover svg.lucide-arrow-up,.lv .lv-pcard[href]:hover svg.lucide-arrow-up,.lv .lv-pill:hover svg.lucide-arrow-up,.lv .lv-chip:hover svg.lucide-arrow-up,.lv .lv-link:hover svg.lucide-arrow-up,.lv .lv-tbtn:hover svg.lucide-arrow-up,.lv .lv-fbi:hover svg.lucide-arrow-up,.lv .lv-icbtn:hover svg.lucide-arrow-up,.lv .lv-send:hover svg.lucide-arrow-up,.lv .lv-urgent:hover svg.lucide-arrow-up,.lv .lv-me:hover svg.lucide-arrow-up,.lv .lv-updbtn:hover svg.lucide-arrow-up,.lv .lv-updx:hover svg.lucide-arrow-up,.lv .lv-dot2:hover svg.lucide-arrow-up,.lv .lv-resume:hover svg.lucide-arrow-up,.lv .lv-more:hover svg.lucide-arrow-up,.lv .lv-footlink:hover svg.lucide-arrow-up,.lv .lv-vetlink:hover svg.lucide-arrow-up,.lv .lv-logo:hover svg.lucide-arrow-up,.lv .lv-loc:hover svg.lucide-arrow-up{transform:scaleY(1.25)}
+@keyframes lvwig{0%{transform:none}35%{transform:scale(1.08) rotate(-6deg)}70%{transform:scale(1.04) rotate(4deg)}100%{transform:none}}
+
+/* Full-page desktop frame (no fixed height, no inner page scroll) */
+.dk{height:auto;overflow:visible}
+.dk-scroll{flex:none;overflow:visible}
+.pv-prompt{min-height:72px;padding-top:12px;padding-bottom:12px}
+
+/* Chat bubbles: same Syrup Bubble style as the financial concierge chat (VS06) */
+[data-slot=bubble] [data-slot=bubble-content]:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:inherit;line-height:inherit}
+[data-slot=bubble][data-variant=default] [data-slot=bubble-content]{background:var(--primary);color:var(--primary-foreground)}
+[data-slot=bubble][data-variant=muted] [data-slot=bubble-content]{background:var(--muted);color:var(--foreground)}
+.pv-say[data-slot=bubble]{margin:0}
+.pv-say[data-slot=bubble]:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:18px;line-height:28px}
+.pv-umsg[data-slot=bubble]{align-self:flex-end;max-width:560px;padding:0;border-radius:0;background:none;color:inherit}
+.pv-mark{background:var(--secondary);color:var(--primary)}
+[data-slot=bubble][data-variant=ghost] [data-slot=bubble-content]{padding:0;background:transparent;border-radius:0;color:var(--foreground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Shad.Root">
+<div class="dk">
+  <x-import component-from-global-scope="Custom.SiteHeader" state="logged-in" page="home" initial="L" name="Lucy" style="flex-shrink: 0;"></x-import>
+  <div class="dk-scroll">
+  <section class="cx-hero" aria-label="Finding Waffles a friend"><div class="dk-wrap cx-backrow"><x-import component-from-global-scope="Shad.Button" variant="ghost" href="LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge.dc.html"><x-import component-from-global-scope="Shad.Icon" name="ArrowLeft" size="{{s16}}"></x-import>Back to home</x-import></div><div class="{{gridCls}}"><div class="cx-convo">
+      <div class="pv-head">
+        <span class="pv-who label"><span class="pv-pets" aria-hidden="true"><span class="pv-av"><x-import component-from-global-scope="Shad.Icon" name="Dog" size="{{s16}}"></x-import></span><span class="pv-av new"><x-import component-from-global-scope="Shad.Icon" name="Plus" size="{{s14}}"></x-import></span></span>A friend for Waffles</span>
+        <span class="dk-small ui" style="color: var(--muted-foreground)">Takes about 2 minutes</span>
+        <span class="pv-close"><x-import component-from-global-scope="Shad.Button" variant="ghost" href="LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge.dc.html"><x-import component-from-global-scope="Shad.Icon" name="X" size="{{s16}}"></x-import>Close</x-import></span>
+      </div>
+      <div class="cx-log" role="log" aria-label="Conversation"><x-import component-from-global-scope="Shad.Bubble" align="end" variant="muted" class="pv-umsg"><x-import component-from-global-scope="Shad.BubbleContent">{{firstMsg}}</x-import></x-import>
+      <div class="pv-bot"><span class="pv-mark" aria-hidden="true"><svg width="18" height="21" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 2h22v13c0 6.5-4.8 10.8-11 13C6.8 25.8 2 21.5 2 15V2z"></path><path d="M6.5 16.5L13 5.5l6.5 11"></path><path d="M6.5 16.5v3M19.5 16.5v3"></path></svg></span><div class="pv-body"><x-import component-from-global-scope="Shad.Bubble" variant="ghost" class="pv-say"><x-import component-from-global-scope="Shad.BubbleContent">What a lovely thing to be thinking about. A good match is less about breed and more about how a new pet fits into the life you and Waffles already share. I’ll ask a few questions, and you’ll see who could fit take shape on the right.</x-import></x-import></div></div>
+      <sc-for list="{{history}}" as="h" hint-placeholder-count="2"><div class="pv-turn"><div class="pv-bot"><span class="pv-mark" aria-hidden="true"><svg width="18" height="21" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 2h22v13c0 6.5-4.8 10.8-11 13C6.8 25.8 2 21.5 2 15V2z"></path><path d="M6.5 16.5L13 5.5l6.5 11"></path><path d="M6.5 16.5v3M19.5 16.5v3"></path></svg></span><div class="pv-body"><sc-if value="{{h.hasReact}}" hint-placeholder-val="{{no}}"><x-import component-from-global-scope="Shad.Bubble" variant="ghost" class="pv-say"><x-import component-from-global-scope="Shad.BubbleContent">{{h.react}}</x-import></x-import></sc-if><p class="pv-ask">{{h.ask}}</p><sc-if value="{{h.hasKnow}}" hint-placeholder-val="{{yes}}"><div class="{{h.kcls}}"><span class="pv-kic"><x-import component-from-global-scope="Shad.Icon" name="{{h.kicon}}" size="{{s16}}"></x-import></span><p><b>{{h.khead}}</b> · {{h.ktext}}</p></div></sc-if></div></div><div class="pv-ubox"><x-import component-from-global-scope="Shad.Bubble" align="end" variant="muted" class="pv-umsg"><x-import component-from-global-scope="Shad.BubbleContent">{{h.answer}}</x-import></x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" size="sm" on-click="{{h.redo}}" aria-label="{{h.redoLabel}}"><x-import component-from-global-scope="Shad.Icon" name="Pencil" size="{{s14}}"></x-import>Change</x-import></div></div></sc-for><sc-if value="{{hasCur}}" hint-placeholder-val="{{yes}}"><div class="{{curCls}}" aria-live="polite"><div class="pv-bot"><span class="pv-mark" aria-hidden="true"><svg width="18" height="21" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 2h22v13c0 6.5-4.8 10.8-11 13C6.8 25.8 2 21.5 2 15V2z"></path><path d="M6.5 16.5L13 5.5l6.5 11"></path><path d="M6.5 16.5v3M19.5 16.5v3"></path></svg></span><div class="pv-body"><span class="cx-typing" aria-hidden="true"><i></i><i></i><i></i></span><div class="cx-reveal"><sc-if value="{{cur.hasReact}}" hint-placeholder-val="{{no}}"><x-import component-from-global-scope="Shad.Bubble" variant="ghost" class="pv-say"><x-import component-from-global-scope="Shad.BubbleContent">{{cur.react}}</x-import></x-import></sc-if><span class="pv-step">{{cur.step}}</span><p class="pv-ask" id="cx-q">{{cur.ask}}</p><sc-if value="{{cur.hasKnow}}" hint-placeholder-val="{{yes}}"><div class="{{cur.kcls}}"><span class="pv-kic"><x-import component-from-global-scope="Shad.Icon" name="{{cur.kicon}}" size="{{s16}}"></x-import></span><p><b>{{cur.khead}}</b> · {{cur.ktext}}</p></div></sc-if><div class="pv-choices"><x-import component-from-global-scope="Shad.RadioGroup" value="{{nothing}}" on-value-change="{{cur.choose}}" aria-labelledby="cx-q"><sc-for list="{{cur.opts}}" as="o" hint-placeholder-count="3"><x-import component-from-global-scope="Custom.ChoiceCard" title="{{o.label}}" description="{{o.desc}}" icon="{{o.icon}}" value="{{o.id}}"></x-import></sc-for></x-import></div></div></div></div></div></sc-if><sc-if value="{{isDone}}" hint-placeholder-val="{{no}}"><div class="{{curCls}}" aria-live="polite"><div class="pv-bot"><span class="pv-mark" aria-hidden="true"><svg width="18" height="21" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 2h22v13c0 6.5-4.8 10.8-11 13C6.8 25.8 2 21.5 2 15V2z"></path><path d="M6.5 16.5L13 5.5l6.5 11"></path><path d="M6.5 16.5v3M19.5 16.5v3"></path></svg></span><div class="pv-body"><span class="cx-typing" aria-hidden="true"><i></i><i></i><i></i></span><div class="cx-reveal"><x-import component-from-global-scope="Shad.Bubble" variant="ghost" class="pv-say"><x-import component-from-global-scope="Shad.BubbleContent">{{lastReact}}</x-import></x-import><p class="pv-ask">Here’s who we’re looking for</p><x-import component-from-global-scope="Shad.Bubble" variant="ghost" class="pv-say"><x-import component-from-global-scope="Shad.BubbleContent">{{doneLine}}</x-import></x-import><div class="pv-acts dk-cta"><x-import component-from-global-scope="Shad.Button" size="lg" href="PB02-Matching-Desktop-8rl7-ac89.dc.html">Find our match<x-import component-from-global-scope="Shad.Icon" name="ArrowRight" size="{{s18}}"></x-import></x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" size="lg" on-click="{{restart}}">Start over</x-import></div></div></div></div></div></sc-if>
+      </div>
+      <form class="pv-prompt" onSubmit="{{sendMsg}}" aria-label="Message ACME"><span><x-import component-from-global-scope="Shad.Icon" name="Sparkles" size="{{s20}}"></x-import></span><input type="text" placeholder="{{inputPh}}" aria-label="Message ACME" value="{{draft}}" onChange="{{typeMsg}}"><x-import component-from-global-scope="Shad.Button" variant="ghost" size="icon" type="button" aria-label="Start voice input"><x-import component-from-global-scope="Shad.Icon" name="Mic" size="{{s18}}"></x-import></x-import><x-import component-from-global-scope="Shad.Button" size="icon-lg" type="submit" aria-label="Send"><x-import component-from-global-scope="Shad.Icon" name="ArrowUp" size="{{s20}}"></x-import></x-import></form>
+    </div><aside class="cx-side" aria-hidden="{{sideHidden}}" aria-labelledby="sk-h"><div class="sk-panel"><p class="sk-eye small">Ready for a home near you</p><h2 id="sk-h" class="{{titleCls}}" aria-live="polite">{{panelTitle}}</h2><p class="{{sumCls}}">{{summaryLine}}</p><p class="sk-count"><b>{{fitCount}}</b> {{countLine}}</p><div class="sk-grid" role="list" aria-label="{{sketchLabel}}"><svg width="0" height="0" style="position: absolute;" aria-hidden="true" focusable="false"><defs><filter id="sk-pencil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter><filter id="sk-pencil2" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="9" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter><pattern id="sk-hatch" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(42)"><line x1="0" y1="0" x2="0" y2="4" stroke-width=".8" style="stroke: var(--color-brand-900)"></line></pattern></defs></svg><sc-for list="{{pets}}" as="p" hint-placeholder-count="6"><div class="sk-cell" role="listitem" style="{{p.style}}"><svg class="sk-draw" viewBox="0 0 120 100" aria-hidden="true">
+<path d="{{p.fill}}" style="{{p.wash}}" filter="url(#sk-pencil)"></path>
+<path d="{{p.fill}}" style="{{p.hatch}}" filter="url(#sk-pencil)"></path>
+<path d="{{p.line}}" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--surface-brand); opacity: .78" filter="url(#sk-pencil)"></path>
+<path d="{{p.line}}" fill="none" stroke-width=".7" stroke-linecap="round" transform="translate(.7 .5)" style="stroke: var(--color-brand-900); opacity: .3" filter="url(#sk-pencil2)"></path>
+</svg><span class="sk-kind">{{p.kind}}</span><sc-if value="{{p.isBest}}" hint-placeholder-val="{{no}}"><svg class="sk-ul" viewBox="0 0 68 8" aria-hidden="true"><path d="M2 4 C20 6.5 48 6.5 66 3" fill="none" stroke-width="1.8" stroke-linecap="round" style="stroke: var(--wellness)" filter="url(#sk-pencil)"></path></svg></sc-if></div></sc-for></div></div><span class="dk-small">{{sideNote}}</span></aside></div></section>
+    <x-import component-from-global-scope="Custom.SiteFooter" size="desktop" tagline="show"></x-import>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1273}}'>
+class Component extends DCLogic {
+  componentDidMount() { if (super.componentDidMount) super.componentDidMount(); this.__hdrAutoHide(); }
+  __hdrAutoHide() {
+    // Site header hides on scroll down and comes back on scroll up (laptop prototypes).
+    if (this.__hdrOn) return; this.__hdrOn = true;
+    var tries = 0, self = this;
+    (function setup() {
+      var h = document.querySelector('[data-slot=site-header]');
+      if (!h) { if (tries++ < 50) setTimeout(setup, 120); return; }
+      function isBox(e) { return getComputedStyle(e).display !== 'contents'; }
+      function boxParent(e) { var p = e.parentElement; while (p && p !== document.body && !isBox(p)) p = p.parentElement; return p; }
+      var el = h, p = boxParent(h);
+      while (p && p !== document.body && p.offsetHeight < h.offsetHeight * 2 + 4) { el = p; p = boxParent(p); }
+      var lastY = null, hidden = false, mode = null, followers = [];
+      function setHidden(v) {
+        if (v === hidden) return; hidden = v;
+        if (mode === 'inner') el.style.marginTop = v ? (-el.offsetHeight) + 'px' : '0px';
+        else el.style.transform = v ? 'translateY(-100%)' : 'translateY(0)';
+        for (var k = 0; k < followers.length; k++) { var fo = followers[k]; fo.e.style.top = v ? (fo.top - fo.hh) + 'px' : ''; }
+      }
+      function prepWindow() {
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'sticky' && cs.position !== 'fixed') { el.style.position = 'sticky'; el.style.top = '0px'; }
+        if (cs.zIndex === 'auto') el.style.zIndex = '20';
+        for (var a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+          var o = getComputedStyle(a);
+          if (o.overflowY === 'hidden' || o.overflowX === 'hidden') { a.style.overflow = 'clip'; }
+        }
+        el.style.transition = 'transform .3s cubic-bezier(.22,1,.36,1)';
+        // Sticky bands (the chat) sit under the header: they slide up to the top when it hides and back down when it returns.
+        var hh = el.offsetHeight, all = document.body.querySelectorAll('*');
+        for (var q = 0; q < all.length; q++) {
+          var s = all[q]; if (s === el || el.contains(s) || s.contains(el)) continue;
+          var sc = getComputedStyle(s); if (sc.position !== 'sticky') continue;
+          var tp = parseFloat(sc.top); if (!(tp >= hh - 2)) continue;
+          var tr = sc.transition && sc.transition.indexOf('all 0s') !== 0 ? sc.transition + ', ' : '';
+          s.style.transition = tr + 'top .3s cubic-bezier(.22,1,.36,1)';
+          followers.push({ e: s, top: tp, hh: hh });
+        }
+      }
+      function onScroll(e) {
+        var t = e.target, y;
+        if (t === document || t === document.documentElement || t === document.body) {
+          if (!mode) { mode = 'window'; prepWindow(); }
+          if (mode !== 'window') return;
+          y = window.scrollY || document.documentElement.scrollTop || 0;
+        } else {
+          if (!t.nodeType || t === el || el.contains(t) || boxParent(t) !== boxParent(el)) return;
+          if (!mode) { mode = 'inner'; el.style.transition = 'margin-top .3s cubic-bezier(.22,1,.36,1)'; }
+          if (mode !== 'inner') return;
+          y = t.scrollTop;
+        }
+        if (lastY === null) { lastY = y; return; }
+        var d = y - lastY;
+        if (y <= el.offsetHeight) setHidden(false);
+        else if (d > 4) setHidden(true);
+        else if (d < -4) setHidden(false);
+        if (Math.abs(d) > 4 || y <= el.offsetHeight) lastY = y;
+      }
+      document.addEventListener('scroll', onScroll, { capture: true, passive: true });
+      self.__hdrOff = function () { document.removeEventListener('scroll', onScroll, { capture: true }); };
+    })();
+  }
+  
+renderVals() {
+
+const st = this.state || {};
+const ans = st.ans || {};
+const STEPS = [
+  { id: 'hope', ask: 'First, what are you hoping a new pet brings to your home?', opts: [
+    { id: 'play', icon: 'Dog', label: 'A playmate for Waffles', desc: 'Someone to wrestle and nap with', react: 'A built-in best friend. I’ll look for pets who love company and won’t mind a big golden shadow.', look: 'Loves having another animal around', lookIcon: 'Heart' },
+    { id: 'calm', icon: 'Sofa', label: 'A calm cuddle buddy', desc: 'Quiet company for slow evenings', react: 'Cozy evenings it is. I’ll lean toward pets who are happiest curled up next to you.', look: 'Calm and cuddly', lookIcon: 'Sofa' },
+    { id: 'care', icon: 'HandHeart', label: 'Someone who needs us', desc: 'An older or overlooked pet', react: 'That’s a big-hearted choice. Older pets often settle in fastest, and they tend to be overlooked.', look: 'Open to an older or overlooked pet', lookIcon: 'HandHeart' } ] },
+  { id: 'energy', ask: 'How much energy do you want in the house?', know: { icon: 'Dog', cls: 'k-sand', head: 'Waffles', text: 'six years old and happiest on slow, sniffy walks these days' }, opts: [
+    { id: 'match', icon: 'Footprints', label: 'Match her pace', desc: 'Mellow and easygoing', react: 'Good call. Two mellow souls usually get along from day one.', look: 'Mellow, like Waffles', lookIcon: 'Footprints' },
+    { id: 'spark', icon: 'Sparkles', label: 'A little more spark', desc: 'Playful, but knows when to rest', react: 'A bit of spark can bring out Waffles’ playful side again.', look: 'Playful, but knows when to rest', lookIcon: 'Sparkles' },
+    { id: 'zoom', icon: 'Zap', label: 'Bring on the zoomies', desc: 'Young and full of beans', react: 'Fun. Young pets need more time and patience, so I’ll keep that in mind next.', look: 'Young and full of energy', lookIcon: 'Zap' } ] },
+  { id: 'time', ask: 'The first few weeks take a little extra time: introductions, training and a vet visit or two. How much can you give?', know: { icon: 'CalendarClock', cls: 'k-brand', head: 'Your weeks', text: 'busy weekdays, slower evenings and Saturdays' }, opts: [
+    { id: 'eve', icon: 'Moon', label: 'Evenings and weekends', desc: 'Steady time outside work hours', react: 'That works well. I’ll look for pets who are fine napping through the workday.', look: 'Happy on their own during the day', lookIcon: 'Moon' },
+    { id: 'off', icon: 'CalendarHeart', label: 'I can take time off', desc: 'A week or two to settle in', react: 'Time together at the start makes a big difference. That opens up more options.', look: 'Could use a little extra settling in', lookIcon: 'CalendarHeart' },
+    { id: 'easy', icon: 'Coffee', label: 'Not much, keep it easy', desc: 'Already house-trained and settled', react: 'Fair enough. I’ll stick to pets who already know the ropes.', look: 'Already house-trained and settled', lookIcon: 'Coffee' } ] },
+  { id: 'kind', ask: 'What kind of animal are you picturing?', know: { icon: 'Heart', cls: 'k-leaf', head: 'Waffles', text: 'gentle with new faces and good at sharing the couch' }, opts: [
+    { id: 'dog', icon: 'Dog', label: 'Another dog', desc: 'A walking companion for you both', react: 'A walking companion for both of you. I’ll look for dogs who get along with other dogs.', look: 'A dog who gets along with other dogs', lookIcon: 'Dog' },
+    { id: 'cat', icon: 'Cat', label: 'A cat', desc: 'Independent, quiet company', react: 'Waffles’ gentle side should help here. I’ll look for cats who are used to dogs.', look: 'A cat who’s comfortable with dogs', lookIcon: 'Cat' },
+    { id: 'small', icon: 'Rabbit', label: 'A smaller animal', desc: 'A rabbit, guinea pigs or a bird', react: 'Smaller animals can do well alongside a gentle dog, as long as they have a space of their own. I’ll look for ones used to dogs.', look: 'A smaller animal used to dogs', lookIcon: 'Rabbit' },
+    { id: 'either', icon: 'PawPrint', label: 'Whoever fits best', desc: 'Show me everyone', react: 'Good. I’ll show you the best fits, whatever the species.', look: 'Any species, whoever fits best', lookIcon: 'PawPrint' } ] },
+  { id: 'home', ask: 'Last one. Anything at home we should plan around?', know: { icon: 'House', cls: 'k-sand', head: 'Home', text: 'a house with a yard Waffles loves to nap in' }, opts: [
+    { id: 'kids', icon: 'Baby', label: 'Little ones visit often', desc: 'Kids around on weekends', react: 'Noted. I’ll only include pets who are relaxed around kids.', look: 'Relaxed around kids', lookIcon: 'Baby' },
+    { id: 'allergy', icon: 'Wind', label: 'Someone sneezes around pets', desc: 'Lower-shedding is better', react: 'Thanks for telling me. I’ll lean toward lower-shedding pets.', look: 'Lower-shedding', lookIcon: 'Wind' },
+    { id: 'none', icon: 'Check', label: 'Nothing else', desc: 'We’re good to go', react: 'Perfect. That’s everything I need.', look: null } ] }
+];
+const META = { hope: { kicker: 'What they bring', k: 'Brings', icon: 'Heart', empty: 'Still to find out' },
+  energy: { kicker: 'Energy', k: 'Energy', icon: 'Zap', empty: 'Still to find out' },
+  time: { kicker: 'Settling in', k: 'Settling in', icon: 'CalendarHeart', empty: 'Still to find out' },
+  kind: { kicker: 'Dog or cat', k: 'Who', icon: 'PawPrint', empty: 'Dog, cat, or a surprise' },
+  home: { kicker: 'At home', k: 'At home', icon: 'House', empty: 'Still to find out' } };
+const order = STEPS.map((x) => x.id);
+const PETS = [{"id": "mochi", "name": "Mochi", "meta": "Shorthair · 3 yrs", "species": "cat", "energy": "low", "calm": 1, "animals": 1, "overlooked": 0, "alone": 1, "settled": 1, "kids": 1, "lowshed": 0, "where": "Fremont Cat Rescue · 1.4 mi", "blurb": "Calm, used to dogs and happy on his own during the day.", "fill": "M40 92 C30 92 28 82 32 72 C36 60 40 50 50 44 C48 36 48 28 52 22 L54 12 L60 20 C64 19 68 19 71 21 L77 13 L78 25 C82 30 82 36 78 40 C75 44 70 45 66 44 C66 52 68 62 66 74 L66 92 Z", "line": "M40 92 C30 92 28 82 32 72 C36 60 40 50 50 44 C48 36 48 28 52 22 L54 12 L60 20 C64 19 68 19 71 21 L77 13 L78 25 C82 30 82 36 78 40 C75 44 70 45 66 44 C66 52 68 62 66 74 L66 92 L40 92 M42 92 C40 80 46 70 56 70 C62 72 62 82 58 92 M34 89 C20 91 13 83 17 74 M60 92 V78 M73 31 l1.2 0", "kind": "Cat", "phrase": "A calm cat who’s used to dogs"}, {"id": "hazel", "name": "Hazel", "meta": "Syrian · 1 yr", "kind": "Hamster", "species": "small", "energy": "low", "calm": 1, "animals": 0, "overlooked": 0, "alone": 1, "settled": 1, "kids": 1, "lowshed": 0, "where": "Rainier Rescue · 9 mi", "blurb": "Quiet and easy to care for. Best kept in a room away from dogs.", "phrase": "A quiet hamster who keeps to herself", "fill": "M30 86 C22 86 20 74 24 64 C28 52 40 44 54 44 C60 44 64 46 68 48 C70 42 74 38 80 40 C84 41 86 46 84 50 C92 54 98 62 98 72 C98 82 92 86 84 86 Z", "line": "M30 86 C22 86 20 74 24 64 C28 52 40 44 54 44 C60 44 64 46 68 48 C70 42 74 38 80 40 C84 41 86 46 84 50 C92 54 98 62 98 72 C98 82 92 86 84 86 L30 86 M70 47 C70 41 76 38 79 42 M87 61 l1.2 0 M97 69 l1 0 M98 66 l9 -3 M98 70 l9 1 M80 86 c0 -5 3 -8 7 -7 M42 86 C42 74 52 68 62 71"}, {"id": "otis", "name": "Otis", "meta": "Beagle · 10 yrs", "species": "dog", "energy": "low", "calm": 1, "animals": 1, "overlooked": 1, "alone": 1, "settled": 1, "kids": 1, "lowshed": 0, "where": "Seattle Humane · 6 mi", "blurb": "Gentle senior who has waited the longest. Settled and house-trained.", "fill": "M16 84 C14 70 26 62 44 62 C60 62 72 62 80 64 C82 58 86 52 94 52 C102 52 108 56 110 62 C112 66 108 70 102 70 C98 72 94 74 92 78 L112 84 L112 88 L20 88 C16 88 16 86 16 84 Z", "line": "M16 84 C14 70 26 62 44 62 C60 62 72 62 80 64 C82 58 86 52 94 52 C102 52 108 56 110 62 C112 66 108 70 102 70 C98 72 94 74 92 78 L112 84 L112 88 L20 88 C16 88 16 86 16 84 M92 56 C87 62 87 69 92 71 M24 86 C24 74 36 70 46 76 M16 82 C8 82 4 78 4 73 M101 59 l1.2 0", "kind": "Dog", "phrase": "A gentle older dog"}, {"id": "clover", "name": "Clover", "meta": "Holland lop · 2 yrs", "species": "small", "energy": "mid", "calm": 1, "animals": 1, "overlooked": 0, "alone": 1, "settled": 1, "kids": 1, "lowshed": 0, "where": "Fremont Cat Rescue · 1.4 mi", "blurb": "Litter-trained house rabbit who lived calmly with a dog in foster care.", "fill": "M26 90 C18 90 16 80 22 70 C28 58 40 52 54 52 C60 52 64 54 66 56 C66 50 68 46 72 44 C70 34 70 20 74 8 C76 6 78 8 78 12 C78 22 77 32 78 40 C80 38 82 38 84 40 C88 44 92 50 90 56 C88 60 84 62 80 62 C80 70 78 80 76 90 Z", "line": "M26 90 C18 90 16 80 22 70 C28 58 40 52 54 52 C60 52 64 54 66 56 C66 50 68 46 72 44 C70 34 70 20 74 8 C76 6 78 8 78 12 C78 22 77 32 78 40 C80 38 82 38 84 40 C88 44 92 50 90 56 C88 60 84 62 80 62 C80 70 78 80 76 90 L26 90 M75 42 C75 30 78 18 84 10 C86 8 88 10 87 14 C84 24 82 34 80 40 M28 90 C26 76 38 68 50 72 C58 76 58 86 54 90 M54 90 H76 M22 72 C16 70 14 74 18 78 M83 48 l1.2 0", "kind": "Rabbit", "phrase": "A relaxed rabbit who’s used to dogs"}, {"id": "pipfern", "name": "Pip and Fern", "meta": "Bonded pair · 1 yr", "species": "small", "energy": "low", "calm": 1, "animals": 0, "overlooked": 0, "alone": 1, "settled": 1, "kids": 1, "lowshed": 0, "where": "Rainier Rescue · 9 mi", "blurb": "A bonded pair who need a quiet room away from dogs.", "fill": "M10 88 C8 74 18 64 34 64 C46 64 54 70 56 78 C58 84 54 88 48 88 Z M56 88 C54 70 66 60 82 60 C98 60 108 68 110 78 C112 84 108 88 100 88 Z", "line": "M10 88 C8 74 18 64 34 64 C46 64 54 70 56 78 C58 84 54 88 48 88 L10 88 M56 88 C54 70 66 60 82 60 C98 60 108 68 110 78 C112 84 108 88 100 88 L56 88 M41 66 c2 -3 6 -3 6 0 M93 62 c2 -3 6 -3 6 0 M50 74 l1.2 0 M102 70 l1.2 0 M70 63 C72 72 72 80 70 88 M24 66 C26 74 26 82 24 88", "kind": "Guinea pigs", "phrase": "A bonded pair of guinea pigs"}, {"id": "kiwi", "name": "Kiwi", "meta": "Cockatiel · 5 yrs", "species": "small", "energy": "high", "calm": 0, "animals": 1, "overlooked": 1, "alone": 0, "settled": 1, "kids": 1, "lowshed": 1, "where": "Rainier Rescue · 9 mi", "blurb": "Social and chatty. Needs company most of the day.", "fill": "M50 82 C44 70 44 56 50 46 C54 40 58 36 60 32 C58 24 62 16 70 16 C78 16 82 22 82 28 C84 30 86 34 84 36 C82 38 78 38 76 40 C78 48 78 62 72 72 C68 78 62 82 56 84 Z M50 80 L34 98 L40 98 L54 84 Z", "line": "M50 82 C44 70 44 56 50 46 C54 40 58 36 60 32 C58 24 62 16 70 16 C78 16 82 22 82 28 C84 30 86 34 84 36 C82 38 78 38 76 40 C78 48 78 62 72 72 C68 78 62 82 56 84 L50 82 M50 80 L34 98 L40 98 L54 84 M66 16 C62 9 56 5 50 5 M70 15 C68 8 64 3 58 1 M54 50 C52 62 54 72 58 80 M58 84 v4 M66 81 v4 M20 88 H104 M74 26 l1.2 0", "kind": "Bird", "phrase": "A social bird who likes company"}];
+const TEST = { hope: { play: (q) => q.animals, calm: (q) => q.calm, care: (q) => q.overlooked },
+  energy: { match: (q) => q.energy === 'low', spark: (q) => q.energy === 'mid', zoom: (q) => q.energy === 'high' },
+  time: { eve: (q) => q.alone, off: () => true, easy: (q) => q.settled },
+  kind: { dog: (q) => q.species === 'dog', cat: (q) => q.species === 'cat', small: (q) => q.species === 'small' && q.animals, either: () => true },
+  home: { kids: (q) => q.kids, allergy: (q) => q.lowshed, none: () => true } };
+const FACTOR = { play: .55, calm: .5, care: .3, match: .45, spark: .6, zoom: .35, eve: .7, off: .95, easy: .5, dog: .6, cat: .4, small: .2, either: 1, kids: .8, allergy: .35, none: 1 };
+const poolFor = (a) => { const keys = Object.keys(a).filter((k) => a[k]); const ok = PETS.filter((q) => keys.every((k) => TEST[k][a[k]](q))).length;
+  return Math.max(ok, Math.round(112 * keys.reduce((m, k) => m * FACTOR[a[k]], 1))); };
+const ARCS = ["M247.8 39.3 A76 76 0 0 1 297.2 41.0", "M304.5 44.3 A76 76 0 0 1 338.9 79.9", "M341.9 87.3 A76 76 0 0 1 341.9 136.7", "M338.9 144.1 A76 76 0 0 1 304.5 179.7", "M297.2 183.0 A76 76 0 0 1 247.8 184.7"];
+const pick = (x) => x.opts.find((o) => o.id === ans[x.id]);
+const curIdx = STEPS.findIndex((x) => !ans[x.id]);
+const done = curIdx === -1;
+const upto = (i) => { const n = {}; order.slice(0, i).forEach((k) => { if (ans[k]) n[k] = ans[k]; }); return n; };
+const answered = order.filter((k) => ans[k]).length;
+const knowOf = (k) => k ? { hasKnow: true, kicon: k.icon, kcls: 'pv-know ' + k.cls, khead: k.head, ktext: k.text } : { hasKnow: false, kicon: 'Dog', kcls: 'pv-know', khead: '', ktext: '' };
+const reactOf = (i) => { const o = i > 0 ? pick(STEPS[i - 1]) : null; const n = o ? poolFor(upto(i)) : 0;
+  return { hasReact: !!o, react: o ? o.react + ' That leaves ' + n + ' pets near you.' : '' }; };
+const toCur = () => setTimeout(() => { try { const el = document.querySelector('.cx-now'); const log = el && el.closest('.cx-log'); if (log) log.scrollTop += el.getBoundingClientRect().top - log.getBoundingClientRect().top - 12; } catch (e) {} }, 60);
+const shown = done ? STEPS : STEPS.slice(0, curIdx);
+const history = shown.map((x, i) => { const o = pick(x); return { ...reactOf(i), ask: x.ask, ...knowOf(x.know), answer: o.label,
+  redoLabel: 'Change your answer: ' + o.label, redo: () => { this.setState({ ans: upto(i) }); toCur(); } }; });
+let cur = { hasReact: false, react: '', step: '', ask: '', opts: [], choose: () => {}, ...knowOf(null) };
+if (!done) { const x = STEPS[curIdx];
+  cur = { ...reactOf(curIdx), step: 'Question ' + (curIdx + 1) + ' of ' + STEPS.length, ask: x.ask, opts: x.opts, ...knowOf(x.know),
+    choose: (v) => { this.setState({ ans: { ...ans, [x.id]: v } }); toCur(); } }; }
+const traits = STEPS.map((x, i) => { const o = pick(x), m = META[x.id];
+  return { cls: o ? 'got' : (i === curIdx ? 'now empty' : 'empty'), icon: o ? (o.lookIcon || 'Check') : m.icon, k: m.k, v: o ? (o.look || 'Nothing else to plan around') : m.empty }; });
+const isEve = ans.time === 'eve';
+const kind = ans.kind;
+const kindWord = kind === 'cat' ? 'cats' : kind === 'dog' ? 'dogs' : kind === 'small' ? 'smaller animals' : 'pets';
+const lastOpt = done ? pick(STEPS[STEPS.length - 1]) : null;
+return {
+  yes: true, no: false, nothing: null, s14: 14, s16: 16, s18: 18, s20: 20,
+  history, cur, hasCur: !done, isDone: done, traits,
+  curCls: 'pv-turn cx-now ' + ((done ? STEPS.length : curIdx) % 2 ? 'cx-b' : 'cx-a'),
+  traitCount: answered + ' of ' + STEPS.length,
+  sideNote: 'Faded sketches don’t fit what you’ve told us so far.',
+  lastReact: lastOpt ? lastOpt.react : '',
+  ...(() => {
+    const keys = order.filter((k) => ans[k]);
+    const scored = PETS.map((q, i) => { const pass = keys.filter((k) => TEST[k][ans[k]](q));
+      return { q, i, n: pass.length, score: pass.length + (pass.includes('kind') ? 2 : 0) }; });
+    const fit = (x) => x.n === keys.length;
+    const top = keys.length ? scored.slice().sort((a, b) => b.score - a.score || a.i - b.i)[0] : null;
+    const pets = scored.map((x) => { const on = !keys.length || fit(x);
+      return { name: x.q.name, meta: x.q.meta, fill: x.q.fill, line: x.q.line,
+        at: 'translate(' + (18 + (x.i % 3) * 136) + ' ' + (10 + Math.floor(x.i / 3) * 166) + ')', kind: x.q.kind, tagW: String(Math.round(x.q.kind.length * 6.6 + 20)), tagX: String(Math.round(60 - (x.q.kind.length * 6.6 + 20) / 2)),
+        style: 'opacity: ' + (on ? '1' : '.3'), isBest: !!top && top.i === x.i,
+        wash: 'fill: var(--color-sand-200); opacity: ' + (on ? '.6' : '.25'),
+        hatch: 'fill: url(#sk-hatch); opacity: ' + (on ? '.22' : '.08') }; });
+    const n = poolFor(ans);
+    const fitting = scored.filter(fit).map((x) => x.q.kind.toLowerCase());
+    return { pets, fitCount: String(n),
+      countLine: !keys.length ? 'pets near you are looking for a home' : done ? 'pets near you fit everything you told us' : 'pets near you still fit',
+      hasBest: !!top, noBest: !top,
+      best: top ? { name: top.q.phrase, blurb: STEPS.map(pick).filter((o) => o && o.look).map((o) => o.look).join(' · ') } : { name: '', blurb: '' },
+      panelTitle: top ? top.q.phrase : 'Who could join Waffles',
+      titleCls: 'sk-title ' + (keys.length % 2 ? 'tb' : 'ta'), sumCls: 'sk-sum ' + (keys.length % 2 ? 'tb' : 'ta'),
+      summaryLine: keys.length ? STEPS.map(pick).filter((o) => o && o.look).map((o) => o.look).join(' · ') : 'This takes shape as you answer.',
+      sketchLabel: keys.length ? 'Sketches of six kinds of animals near you. Still a fit: ' + (fitting.join(', ') || 'none of these yet') + '.' : 'Sketches of six animals near you who are looking for a home.' };
+  })(),
+  doneLine: poolFor(ans) + ' ' + kindWord + ' near you fit everything you told me. Your shortlist is on the right, and you can change any answer above to see how it shifts.',
+  restart: () => { this.setState({ ans: {} }); toCur(); },
+  noSubmit: (e) => { if (e && e.preventDefault) e.preventDefault(); },
+  ...(() => {
+    const opened = !!st.opened;
+    if (!opened && !this._openT) { this._openT = setTimeout(() => { this._openT = null; this.setState({ opened: true }); toCur(); }, 1100); }
+    return { started: true, notStarted: false,
+      gridCls: 'dk-wrap cx-grid' + (opened ? '' : ' pre'), sideHidden: opened ? 'false' : 'true',
+      firstMsg: 'I’m looking for another friend for Waffles',
+      draft: st.draft || '',
+      inputPh: 'Or tell me in your own words',
+      typeMsg: (e) => this.setState({ draft: e && e.target ? e.target.value : '' }),
+      sendMsg: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ draft: '' }); },
+      starts: [] };
+  })()
+};
+}
+}
+</script>
+</body>
+</html>

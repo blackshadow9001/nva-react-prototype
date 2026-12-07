@@ -8,24 +8,32 @@
     "sha256": "3f35f2ce6e4d2802d5b3970ea8c5849641e3ab56265c23952f99fb0bd9272eae"
   },
   "files": {
-    "IG01-Meet.dc.html": "c444297a167befbc9e9579a74d16502dd67f1bff6376eef74a38260f35d565c6",
-    "IG02-Reading.dc.html": "483b59c88702699352c7eb1f308f0239ebe39725263372b062d97feabbb50392",
-    "IG05-Chat.dc.html": "51984b607ca2c7f92c2a576ac58c7b4c0d55aef8662f7f6e7399cde8fb5bb4b6",
-    "IG06-Booked.dc.html": "535fc8813e380f39e121049922bc87ffad4d24ef4115cc55697a8f2be5d1fbae",
-    "VS00c-Expect-Carousel.dc.html": "bc8afb02e166fb5200cc9405482824e50e9c303c0bc4e993c003cd53879be402",
-    "canvas/CH-T2-02-sodq-iyhb-hm4k.dc.html": "2d68e203a0151fb431c3ff6f3a38b4273e3b503972d9d111c1137b9855590430",
-    "canvas/CH-T3-01-28rz.dc.html": "b3f9bd292149678fd4a4bc77bf698b31e4fa49cd38fdc1041a3a0e2ec261f0a6",
-    "canvas/CH-T3-02-kqbv.dc.html": "e777ae37267efbcafcddef1beb1d96c19c1622e1bbfc076e47beadb345969640",
-    "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.dc.html": "93973cc41abf8dfd0bfbebb444f09bfc95beef8c6054d8579f089da55d4d5870",
-    "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k.dc.html": "a3bed1747d26f15aa2287c1ebedd5b23983b7ddd91d1284152196987bd8fbe30",
-    "canvas/LPv3-F3-Home-Mobile.dc.html": "816a275947d159f1f1eaae2dfeef88199dda5828feb528a8bca4097ef01d24ac",
-    "canvas/VS01-Reminder.dc.html": "d2f9213e1f352210b4fa2010476a14864de10d3d3faaa91a654a23455f21c459",
-    "canvas/VS02-DayOf.dc.html": "adee4821d5d36eac3858291424bda12701e2dc058938f2c2d7a90d5b9e886d26",
-    "canvas/VS03-Arrival.dc.html": "b1c2540410ae30c2246751092caed58620348243600de480c7b39c8c22e41a9e",
+    "IG01-Meet.dc.html": "69aaf1000fd22c044f9a50b4407e18a4799c88dda7b2657ebb07554cd287f267",
+    "IG02-Reading.dc.html": "6472353de18ab108607453423f75919f369e8c9cf0bb1768181ecaa7fa5a57db",
+    "IG05-Chat.dc.html": "ebab88f85c139092ce586b73e875948cba3419b4ef8dbc218ea51cabb2e1629f",
+    "IG06-Booked.dc.html": "779fccaa8ece7523e2b299e263a1f7ab4b8385b4ae7b0c0bfdb62bbf4f18f90c",
+    "canvas/CH-T2-02-sodq-iyhb-hm4k.dc.html": "dcde7b30eb6e6d90d09ea18496a5681c3c5d4ce84cadac366b39aff5baef4268",
+    "canvas/CH-T3-01-28rz-z1az-res.dc.html": "7afa13838afe787319cd10e5579d22ece5418e709ea0eaab9c54d29ad90c4c37",
+    "canvas/CH-T3-01-28rz-z1az.dc.html": "1f7f069fcdcf340cc80133226f9ad710efd66e3ce7249a0ddf450e9b249e8d96",
+    "canvas/CH-T3-01-28rz.dc.html": "37aab46af12ffb348aa4dc2ea219521bbecedabbf44707550efc2922800eb066",
+    "canvas/CH-T3-02-kqbv.dc.html": "7b9cbf6e3bd4a4b57e4449e09bc1f46a3e1a832314b094f30dc2d4471b9a575d",
+    "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge.dc.html": "1bae421c816c8bbfb38f66bc42d138081ae95e7ceba9657cf48489d983a490f5",
+    "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-puo8-54gj.dc.html": "783acc5913d5b572346ce9c2d957e1189d7ff5c73b38bcbc178c3afd6ff1748c",
+    "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.dc.html": "e9e33f59350637a7b480cb6a7f2a1d92224d324502e8f0c94d9933b4ed756f7d",
+    "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k.dc.html": "61ea100ee3fdcca07302573e970c63c32bb6ac0924b45fd70500845b5517f082",
+    "canvas/LPv3-F3-Home-Mobile.dc.html": "e2b9798bab6697b5ce7e325633d685e4a860b6d19771207aadc7dafed0c7eaf6",
+    "canvas/PB01-Drafted-Desktop-s2rd-ll3q.dc.html": "595ccfe0bc41218cf73fa15162c88a23d36d6d052c937a46e3e47edf746d17c4",
+    "canvas/PB02-Matching-Desktop-8rl7-ac89.dc.html": "295e90bc1219b73f28f116101cee010663f9872bbc21c4d521e5c43b9d7b580a",
+    "canvas/PB03-Matches-Desktop-b7rs-2s9f.dc.html": "4fc98188b47a7697cbad0130492a0baca66617c1c15b6f619cdc38a6f4116e8a",
+    "canvas/PB04-Requested-Desktop-7rss-mtx2.dc.html": "1294c369dd2a7a4833fe822e2883f81b55b21c219ee004eb74285f21dcbd0b7f",
+    "canvas/VS00c-Expect-Carousel.dc.html": "9f93ce2dd4f840a4d31e1f03d5a86dd0ac2f633bb8e4127b5e9713e8a60a681b",
+    "canvas/VS01-Reminder.dc.html": "e28cd3572e0b59f7a629ff4728467d648d1db80b97c67387d803147ba31575a1",
+    "canvas/VS02-DayOf.dc.html": "d10490ca94dcd5a48c35e7f7e55f781c969a796caf757d02788b1268750fae64",
+    "canvas/VS03-Arrival.dc.html": "06c1e336ccce7111879628f5bd9a06b432d02a870970d64af65d5f9be3c2e8b7",
     "canvas/VS04-Summary.dc.html": "1eb3d5f7c8b37005d0a71e773bd1d8bb727df3d67efcdf534212d34fd2a5c23e",
-    "canvas/VS05c-PostVisit-Desktop.dc.html": "a3303c9e87b730122fbf44193bfaef7d20d29bd791ae65779baa7536dc3e0e5a",
-    "canvas/VS06-Concierge-Tablet.dc.html": "e1d68add30b8f9cf9d7d6aca240afc950fcce6698aa27f355348821b3f4bccb3",
-    "canvas/VS06b-Concierge-Benefits.dc.html": "a2d4c369212ca577d93c5919c839f20de8b7c2adfa5012ac457f0c2e7b7576cf",
+    "canvas/VS05c-PostVisit-Desktop.dc.html": "6f6f395aacc4a238de3c4459b0cd32713394667ec469668bca21fcc30726b7a4",
+    "canvas/VS06-Concierge-Tablet.dc.html": "c48cf16bc88361946f159025eb6f1bb1d1b82e6b0b728a94337e9d55b1862048",
+    "canvas/VS06b-Concierge-Benefits.dc.html": "8a2dfa3e5b8c02e46f38ef586cc6d75e66c025ace61f147997e52a933c90cc7c",
     "canvas/ds/shad/components/bundle.css": "22dbadbf26c2e51a19f3b08e508f41b84fed39da93992127ee2c290a193e96e9",
     "canvas/ds/shad/components/bundle.js": "8c0e715636223e7bbd199d25648cb1f7dfe831ac50dfd4c1be4a0628c5db491f",
     "canvas/ds/shad/components/custom.js": "58636ba3fa3cbe25768acb35992e56aae566a6e5309b6b8d1def8c6e4c7fe9f8",
@@ -34,33 +42,57 @@
     "canvas/img/02267c95991ec190d83ff6aafdc86af2.webp": "99c261849cefdb927bb2912e9bf8751c67003e4eec6d9339cb8bfe7891243044",
     "canvas/img/0635eab8efccf052198ca392ab27d3df.jpg": "261c395a4a78a1c233b24823814dabde956a7adb649104b651bc305b66a451fc",
     "canvas/img/08305adf03f8690d9dcfed812d3476e9.webp": "8e25ee029aaefccf3d97bf0d17f277931e4d7faca4eef903614efe7b4df81b40",
+    "canvas/img/08e27d43007733f291f8ed465fdd35fd.jpg": "fbdcccc6f2f49c15441a960f156b0e0b7a35a13e8e5e346c4243e26e0a081498",
     "canvas/img/1515e126a3817b797604391fdd229096.png": "59618010fba1dc1974fa087aa5b696aae236e410678fdcfcfbf5658c33371cbd",
+    "canvas/img/18d251c1209d754f7b42113a7d395ffb.jpg": "a57b2c3f225d762e07ec7b24d767e1467b7ef3364fde5c2fc70a2da0c48cd71c",
     "canvas/img/199da50a7059e4a09195df2119889fef.jpg": "3a45045f2aab4410eda226f4c7ff9d955a01fc7094b711ee064121a3181afb46",
+    "canvas/img/31506d9793e398fb51396eca63a71741.webp": "9a33047c8beee39220e60ad652e8adcf75777372782d57eea76de6c4f5b44c6e",
     "canvas/img/32c1ad020677c60278a59d6062d953f6.jpg": "9b14922c8fb82174764173c35132527205435553c3b97daa82e01400b0debc15",
+    "canvas/img/494ffcb5e6865b54cd2936d2a08e71f3.jpg": "3ba82fb7a90afdc2bfc1565387ff82d7313ff3c7e0dd9e087de3b274856d6160",
     "canvas/img/4ff92b4d07da987fe3d49c95cb45e236.jpg": "59d43150172cecd88b2f27f89367e03006ffce7060876506e6651c12a90a60f2",
     "canvas/img/52ed764b213c5c76dd52a7d17df32bfe.jpg": "ab3d2793c4e96af98f3496780b9d9fa76e46cb4bcb4034799f516c1e08be670e",
+    "canvas/img/57442a807af7425ce0f452afb561dbe0.jpg": "c6b68f0592449c7c385a21d9fbe39396811a613a1df4e07200047a27c7ef3579",
     "canvas/img/5a8cac932fe54c7a61ee635a720dda96.jpg": "26a6956aefc612543af0e693934d23731e2bcda4202a277f5f4e56aed9dc0623",
+    "canvas/img/64a2c8f1c30964ecbb126e04e26f6680.jpg": "52b5a00b5e1fd29da052d08d8c512ea420bd9d10cd7de7eeeaf72feabb1f36ea",
     "canvas/img/666b84b442d126c96032aca13ad760cf.png": "8b255c8f09265c85d1226368a03b0b254d30d9920c1f49ad81321075bd801c38",
     "canvas/img/6c7cbd1dd08a0ef4b83fbc6d7ec7ccfd.jpg": "a9ba36575e7bc3f6cd07288f7f607816d679a0cb08ecd6f46fbf09db5bc9bf55",
     "canvas/img/6e191c1254714b9f297ee42a7881b580.jpg": "81e2e5396625f982e2c4c074099796eb0a9c474c19b02836a07727ab2060236f",
+    "canvas/img/71b304c470779661b67dddea2dcbb9bc.jpg": "bd70fe1b3af47a54b5ece319b836fedef12e92c1fd9dd3e95f5bdb0dbe23eaf4",
     "canvas/img/736f88d2b57181901fd0ca74275213a3.jpg": "b0217110d9f4c6084400acadb049453e9e32dc379ccbd7f20b9269212a0b09bc",
+    "canvas/img/7712c8d9fe99920ef0a5fb5f498c7acb.jpg": "2c2a1ca8f123210ecaa188ee4fe9fa392092737a9de9f3d03d6d411e7d6afc30",
     "canvas/img/7d62f71dac79964e849e91512545286d.jpg": "be3fe937d458d81e8764101fff1d8d336e47475da42c71b26d82759abf854fb9",
     "canvas/img/83f496fedc3d3e3d22dcc7d80ba24560.webp": "ef385ac44ad9e06f6ab5401bbbba0fc0e0a702133e1917e3f3da17aa8a64a751",
+    "canvas/img/8ac7bd6d22dd4e892833c7e425048a93.jpg": "fe660b9846a16ae129267108c28957e45c6954e77a237b0522a909ce589c03fc",
+    "canvas/img/8f8e488dad76c075ee9790cd6b709c16.jpg": "500a53cbad459304a71578f2d538f550274a1601eb857a96bf7b3880f9d6dac7",
     "canvas/img/97b2ebab9c1ca1b38aa3bead699bfa87.webp": "3bdc7a88f0002cd0c052f8e532ec3e72f4615117dd7124a38ddaa80abd2a8401",
+    "canvas/img/9d0023ce1c78eef5e170595b6605481b.jpg": "614e2d8165eb40945ca541c7a45d30a704d1ac97c4a57a348126584f6499253d",
+    "canvas/img/a080097a1d77477c572e8eb0156d2625.jpg": "789eacc84e5c8e3cf070e14b3f00dc4da8e7ed289d0a2aa321b685a9c9710d06",
     "canvas/img/a8356890d588e2fd7c6001b64c31bd80.jpg": "085088a2dd7512b8892bfba532030f3d9cb6d07942fbbe1f567527a90bd4fab7",
     "canvas/img/ae3f2baab2c69b2f60d32f7e42cb7191.jpg": "99f56eed3126cb352aeea4539725b6d0e3c3ef6407c98edc6937ab6979a4d741",
     "canvas/img/art-first-30-days.jpg": "540fc328408e19a7de410b197d22f011beac941c9c5fe14c798db2f85677dc97",
     "canvas/img/art-g-brushing.jpg": "3a45045f2aab4410eda226f4c7ff9d955a01fc7094b711ee064121a3181afb46",
     "canvas/img/art-vet-visit.jpg": "a57b2c3f225d762e07ec7b24d767e1467b7ef3364fde5c2fc70a2da0c48cd71c",
     "canvas/img/b73fec09bb6b4279f128bf1e17ab0844.webp": "b343d55fb1914b442f1d28dca84f01df36a0a2bb29c7f0750399895999e0a333",
+    "canvas/img/baac803613df62f38fcfe46184af428c.jpg": "426be031c57be9339ade3f875f4797b791c22cc7ab90a73ff4b01a784c732834",
+    "canvas/img/bc269e6bd01195243b9c31dae83be325.jpg": "a57b2c3f225d762e07ec7b24d767e1467b7ef3364fde5c2fc70a2da0c48cd71c",
     "canvas/img/bf019554406672d26781b458e6c44d07.webp": "78dce64ee187a03147ca1fb2213bcb30920996bafc6dca9bd8a5607fe814942f",
+    "canvas/img/bfd977bbed06a47ac34ee2bb6927d7e2.jpg": "8c094221c99c90dae8735cedcd1d7bb87d0609553a2806dd07865794ab70b66c",
     "canvas/img/c0e05899b4ca59673ef320a670bc431f.webp": "e101f36f0528fe831152b54d1b8c374102449778feed69af155b4186a8f638dc",
+    "canvas/img/c2f72f7237d267bc4fbbcb7fa2ff7910.jpg": "8190061abf9ba3acdd2cc0b555ed4da4d39e570dede3f613ac8ab4ba18109533",
+    "canvas/img/c6edb8cfc2c334533be899a7ef1dd99b.jpg": "5ac3a965584293fc1b02ed90ab523cb16c5a1ef1bd75c08b04c8cbeaf7b6f87c",
+    "canvas/img/cebaa2764c4e94a39ae45b105f20f8a3.webp": "6fa55de6e108f8566e62eb5e117a21ab4239699c8830a09d57e5d247db508dd8",
+    "canvas/img/cf626a0fdc9da7e2f88b6ebf7baab742.jpg": "12f7105165ffb5f97c74edb7d4052c59ee04cd9b0307f10b792472ce37c0aef1",
+    "canvas/img/d632e0f1b58335e61aade458e99938c8.jpg": "2c50049fa2a7b47c4bfc759766649b2ee8baa5bcc7a64aa239e9b1e02ce77b35",
+    "canvas/img/d6c206f3ac80e462e90b4b86166f9c8d.jpg": "a6d520e76e53003f320cabdb86c0c250a9e969de287c058cd71eeabdba3323bc",
+    "canvas/img/e48f0d6c8b32ea3fd29e5f570711b637.jpg": "ae77f8d4ea3f66802a05519e9faa27cf357193aa8de7f0a13c390018b40c06f6",
     "canvas/img/ebe71e8ed7a8651fc9f975773ebc04bd.jpg": "260096e2870ff0c1687dfe9309d16706e31e23dc8e492f8beadc8427c0d4930e",
+    "canvas/img/ef08ce26e3bb3f3c79fda971a6bb89b2.jpg": "04a19edec62d963ce54d41ac6a40a3fef248d44f8a86bf97c7a15352798dc1d1",
     "canvas/img/f025b0bbf93ea9850f12066160a1f744.webp": "9bb085dca878abac4613f51b7d3ac6163a7e2cb043282b8bd3112fdad3ad57d0",
     "canvas/img/fbce2c20d0544fbb5651f39b7008b139.jpg": "23166d17f14f4633a46b26fa72e4c16357fc8b195868772618314be97d874f41",
+    "canvas/img/fdc86579fffa92c6664c09bf3af52f51.jpg": "d079200ab9f509e30598b69e138a65db2212b2c212b4935b512f9fc2638f6302",
     "canvas/img/ff688c48953751b88b26da70350c4686.webp": "c76e82894f97a75783b84d55aa9f26b5d39d71109c878f5b1012e25cec5077c3",
     "canvas/img/lucy-waffles-selfie.jpg": "6845e602b025d417bc1cedd5e89d76a9fe3c62c806026fc81e15504fb9a879c3",
-    "canvas/support.js": "0815d366c089f5d065269f926a45ae04ea2ec442c082f073d49a935f80f9ed2f",
+    "canvas/support.js": "87fe982f82a7987aba11edc396cf9d01c587f7a27af59f9af5418a4a8860b596",
     "ds/shad/components/bundle.css": "a33d70f94549e05e5e5f643e4abfd9f3b5aa12012d16dd697da04dd4818abb73",
     "ds/shad/components/bundle.js": "8c0e715636223e7bbd199d25648cb1f7dfe831ac50dfd4c1be4a0628c5db491f",
     "ds/shad/components/custom.js": "7b1fe04bfd4ec02620240beb3b0fdfc9bf75baba22c4685fbb9d08066cda4896",
@@ -97,39 +129,56 @@
     "img/story-finding-a-vet.jpg": "bec38ea5ed6d0e1a25fbd806eef1da62e59e618542802b8054253b431d5d3a45",
     "img/story-first-visit.jpg": "7c83f3a912947aada103e33328c9872f15426659d04e8febde05e8de02e7b616",
     "img/story-meet-waffles.jpg": "578ebf6746be0591ed88777e90f6c71a6b4ea318c5c00c66ecfecd3c97a3357b",
-    "mini/IG01-Meet.png": "a256c137f86b9d3fce73abd9637981ba3a7b7d953d7166b563deb1ae2337390a",
+    "img/story-years-later.jpg": "04a19edec62d963ce54d41ac6a40a3fef248d44f8a86bf97c7a15352798dc1d1",
+    "mini/IG01-Meet.png": "af761db2250f0e4ea2057d53c70afb5f6a51c368b72305c253ec60d15352b94c",
     "mini/IG02-Reading_b.png": "eb0a127a6f39725a7c39c6d00edb671d1a8d95ab0d0609ffc2105345c49c4d3e",
     "mini/IG02-Reading_m.png": "4cc9a20e83a7bfc84e70f11b20db18c69148c99ebfd03d06693409a85a996c67",
     "mini/IG02-Reading_t.png": "c665a7b22b60c8bad2f3bfc1c4df62bc3c965b3a7f3eceb7d65773a0b0b22380",
-    "mini/IG05-Chat.png": "de96ca60ca47aa8b14b35d4803598fe5499bc90126d902789cb3e5b636568405",
+    "mini/IG05-Chat.png": "56238246eb4715facb765dfa0f046d26abc1f060683ca8cde382b5e10ce5ae38",
     "mini/IG06-Booked_b.png": "30fa69c23fc344291c11eb9f10f5d154ce04b878eb06f15c8f51d388d482890d",
     "mini/IG06-Booked_m.png": "60deaa4c8bfaddfa817a7e00be7f4f4179c02413b6c79938e07eea34cb172ff2",
     "mini/IG06-Booked_t.png": "44ff51c881a72f9b29e2e6b5085aeedc0cd4556a7237c8c840d47b45a603193a",
-    "mini/VS00c-Expect-Carousel.png": "5a431c3cf29a6bf842fde5c5ebf474c09e699b22ba693c31dcdf11ec5396dad3",
-    "mini/VS00c-Expect-Carousel_c.png": "e3fd48794f2fecf6b7d56f19f62392d4dacc94641bb301dc547d23e42fc068bc",
-    "mini/canvas/CH-T2-02-sodq-iyhb-hm4k.png": "dfa2f458978163283ae888e5b0043b4cdad67e4d8e9ffcb13b1af4a44bf30131",
-    "mini/canvas/CH-T2-02-sodq-iyhb-hm4k_c.png": "ea0c6c75e2bf20a2a2db8d1efe1403f31349fc6b938893053d1c8c0780bfd4ad",
-    "mini/canvas/CH-T3-01-28rz.png": "1d0ff072703eab5015583f33b5cd85db274a73d43afa7e3240b6de4af5dc6bbc",
-    "mini/canvas/CH-T3-01-28rz_c.png": "ea0c6c75e2bf20a2a2db8d1efe1403f31349fc6b938893053d1c8c0780bfd4ad",
-    "mini/canvas/CH-T3-02-kqbv.png": "8994340391612e79551d5575e41908514b4fae439ce93fddf4776f22786ac750",
-    "mini/canvas/CH-T3-02-kqbv_c.png": "ea0c6c75e2bf20a2a2db8d1efe1403f31349fc6b938893053d1c8c0780bfd4ad",
-    "mini/canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.png": "52fe45e5207d9877c6b80bcad12db1b38a5a31ab98cc8affe2207ead730d9d2a",
-    "mini/canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr_c.png": "a8e4776eb3a4a0473493a9150e0c90d45127ae258397a40331640542fc339760",
-    "mini/canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k.png": "f3ec6b34d52905ddd43da17d9d1708b21b546a51eeea7dfe975e898ce9ebdafd",
-    "mini/canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k_c.png": "2b09c3610346d4851d8417c1a6eb49802d0b3ccbd99bdddd5ac7ca74fede971b",
+    "mini/canvas/CH-T2-02-sodq-iyhb-hm4k.png": "2918bb83c160276fcaf9cfaf486992f3710a546b767c4f355cf32b38cedf679b",
+    "mini/canvas/CH-T2-02-sodq-iyhb-hm4k_c.png": "07a9fce8f392a5956fb27a88920833be236f8faec12588be68818ed3cad32027",
+    "mini/canvas/CH-T3-01-28rz-z1az-res.png": "e0589f4a0c96f6b09e01ce13b2d629d587de2f2294e61c77a9bfb192633374b1",
+    "mini/canvas/CH-T3-01-28rz-z1az-res_c.png": "891557bcb721084a5587ecfd661105d814f7ffbfda152ba2bea86164a6231e4b",
+    "mini/canvas/CH-T3-01-28rz-z1az.png": "bf45a0bc34f425f08a7f133d3f39a83d4768736841f748a91e2af95a6fba26ff",
+    "mini/canvas/CH-T3-01-28rz-z1az_c.png": "b6abc58b01e4ec5ffc40b649b61e9d48704541b803039bd0be54b6a908f6fde8",
+    "mini/canvas/CH-T3-01-28rz.png": "8c8a2d85c43091065ab5f80b89021817b6fd5544327d7e5b3ef54117d6a58f70",
+    "mini/canvas/CH-T3-01-28rz_c.png": "07a9fce8f392a5956fb27a88920833be236f8faec12588be68818ed3cad32027",
+    "mini/canvas/CH-T3-02-kqbv.png": "861b6797fb59df51bf569e5333869dae866be548bdf80665b658ea5adc490c39",
+    "mini/canvas/CH-T3-02-kqbv_c.png": "07a9fce8f392a5956fb27a88920833be236f8faec12588be68818ed3cad32027",
+    "mini/canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge.png": "0f8a8fa602777beb01166c4158babd314e6aabe0b06bb750fa0865ec9c29ce53",
+    "mini/canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge_c.png": "9fe3465f1561f4c3d063ab9f6b09ac10c3c8a3fdac4b643cb7a2547eeb25ea1f",
+    "mini/canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-puo8-54gj.png": "b779075bd4649a1ca7993eb8c225bd0f93f6f3072c892d09cf71abdd3a8b64cd",
+    "mini/canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-puo8-54gj_c.png": "c3496a05824d10af302fd68eb59b0149bf7ae53fb3068296a832185b11464a2a",
+    "mini/canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.png": "aef23f0618918483b0662310e8a74ca9595e3f3b1afa6937c3f481c17318a16b",
+    "mini/canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr_c.png": "fb91d6cc7ab3cb00ca5bbb475bc64ef35abebe287d5f44a9ae6e53243efc341e",
+    "mini/canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k.png": "04aa4f230de292f0b41dd2ff383dc4af67ca4d711203168530458af7f9a09cc3",
+    "mini/canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k_c.png": "5f79a281e5270293f3d39d86fe65355323472fd1ee10014ffaa96da525d3d65f",
     "mini/canvas/LPv3-F3-Home-Mobile_b.png": "b89afa9b23d5b915a00277c3bfae5ba64d10b68be94cf6e256a728c9887e8a2d",
-    "mini/canvas/LPv3-F3-Home-Mobile_m.png": "cd06c66bc0b3c1dba5d044931b3fddc38eb9ceb6f1f508df0c00fb8890665d08",
+    "mini/canvas/LPv3-F3-Home-Mobile_m.png": "caf5d75f252c7529fc30672e4cf6bb21355094bf23ad25c809d3fce8ca7ac986",
     "mini/canvas/LPv3-F3-Home-Mobile_t.png": "294246f0aaaaefb8817d31f990dbb1161ecfe1334a489f9a8bebb18849fadf33",
+    "mini/canvas/PB01-Drafted-Desktop-s2rd-ll3q.png": "155f648e265d4a92fc85072381b4639138515286f32a8c92985111c8d0507ce5",
+    "mini/canvas/PB01-Drafted-Desktop-s2rd-ll3q_c.png": "5bc346d1bf9be1b004c87f75872f6f670e322f846d64d0d3a6af7446f33ed433",
+    "mini/canvas/PB02-Matching-Desktop-8rl7-ac89.png": "4f3a6a6b6b3fe2c5639647ba52ffe67ab1b5fdf1e9dc8dbe13bc09e288e7b439",
+    "mini/canvas/PB02-Matching-Desktop-8rl7-ac89_c.png": "36b2078c20d0172cccbeba9a0a9c68af6caa162343fbe5ede26f64ecad17acc9",
+    "mini/canvas/PB03-Matches-Desktop-b7rs-2s9f.png": "3cd60d372c0f9d2f7b9172810be72e669f835b228d11883d2e16d59c1399b5e4",
+    "mini/canvas/PB03-Matches-Desktop-b7rs-2s9f_c.png": "cd0e13cce86e1095216ab54ae08dca501d6a9ff0038cba2e6331b184d0b93753",
+    "mini/canvas/PB04-Requested-Desktop-7rss-mtx2.png": "91880d4253dffae84dbb22d34647a4de340fb0a320e5ea759e382f6ba2143daf",
+    "mini/canvas/PB04-Requested-Desktop-7rss-mtx2_c.png": "57885bb75162f57db1762147e39e8320b66a8f939bf6fce4bcf40c83cad6e291",
+    "mini/canvas/VS00c-Expect-Carousel.png": "ef705a2ed016b078e33654c915e06ea722cf622d3b03ec3e56c6d47b7371172f",
+    "mini/canvas/VS00c-Expect-Carousel_c.png": "0388e1ac1743a229b0dc5f4881516e4f4ab6516abb6356ff706b81690591bdd7",
     "mini/canvas/VS01-Reminder.png": "994dfc22883b05a7fd4702c79882f339f1f2214ae233b68e9190edbdb06937be",
     "mini/canvas/VS02-DayOf.png": "a5fa4d70b4cb46f4e074232144018a47bcfcbe68abe6d81906216bf03a550c4e",
-    "mini/canvas/VS03-Arrival.png": "57af840285424579fd2615a8874d30a359b61922bf85fd721230e85ab8640369",
+    "mini/canvas/VS03-Arrival.png": "d3abd923d0f721f7322a5c429ce0cac3f53e97ea45cef3a7dff9837a63a79205",
     "mini/canvas/VS04-Summary.png": "aa4295946954edd4abb3cd769ab9cfc34e99088ba12ed5449d1a21b34124f1b3",
-    "mini/canvas/VS05c-PostVisit-Desktop.png": "a8dbcbdc8efc17c1dea93e46d5fc48352242d1e973e7a12ef0b37b344043d01c",
-    "mini/canvas/VS05c-PostVisit-Desktop_c.png": "eb520e9875df33fc6db67eb3ff161b5dd612eb5198bf2d85a0736821a18538cc",
-    "mini/canvas/VS06-Concierge-Tablet.png": "2a87a0d9f5194f7d98851f43f5aeb669ba7f11615035dfdeabfa029155ceef86",
-    "mini/canvas/VS06-Concierge-Tablet_c.png": "d2974aa4dacbe3cb7c346d60851fbccb29f7a4fe5572568152c45a46675fa2b9",
-    "mini/canvas/VS06b-Concierge-Benefits.png": "b9fa895063f2ac97b2902f48ec7fc743a0c435383fb7d6c9735aaea48a2e9c66",
-    "mini/canvas/VS06b-Concierge-Benefits_c.png": "b1aeebd19745bd05178e37b74cc73e3d5a4ef92a15d37b31c56e23d37c47b35a",
+    "mini/canvas/VS05c-PostVisit-Desktop.png": "c66d938e81755ab88aedfe2c02c4a2091735278663d700b9e40ae80a953738af",
+    "mini/canvas/VS05c-PostVisit-Desktop_c.png": "a8a57d76fae1e956679cd61a63c783e108f2cc42dfd4d6fd6a7a4226a0411eaf",
+    "mini/canvas/VS06-Concierge-Tablet.png": "80b7427e57f2d5e25103fcce2c0f91b90548eecfd4bbb2c28050e8d19382fe3d",
+    "mini/canvas/VS06-Concierge-Tablet_c.png": "c60e31565738861a896206ed299cdeebc81678eededc481cdaeb9d5f7f6c2354",
+    "mini/canvas/VS06b-Concierge-Benefits.png": "97bdabb826c56741b3fb2b881ff312f20f79944966af935068e46ab6ec9a32b2",
+    "mini/canvas/VS06b-Concierge-Benefits_c.png": "09e242231dfb5a1e876dcd97d85bac8cf3e42695751c5211c92725aae4abae45",
     "support.js": "c62050014c79a58d142950dfdb19086a43b0db42b71dd3c486f422fe5b227ce6",
     "thumbs/IG01-Meet.jpg": "b093438aead34c6191b9b0899020db2e16874675b91297a7f7145dd97387a601",
     "thumbs/IG02-Reading.jpg": "9c25c0daf67955d3f1cc90d5feb76de303d073483d476a5bfec7303fcf6e34d9",
@@ -196,7 +245,7 @@
   },
   "fromMasterPrototype": {
     "canvas": "https://claude.ai/artifact/VjesSs3noRcWGs1TQh892E",
-    "canvasVersion": "1796450140-c969",
+    "canvasVersion": "1796674500-80a3",
     "page": "Master Prototype",
     "folder": "canvas/",
     "designSystem": {
@@ -205,73 +254,114 @@
     },
     "runtime": {
       "path": "artifact-type/dc-runtime.js",
-      "file": "canvas/support.js"
+      "file": "canvas/support.js",
+      "canvasSha256": "87fe982f82a7987aba11edc396cf9d01c587f7a27af59f9af5418a4a8860b596"
     },
     "screens": {
+      "canvas/CH-T2-02-sodq-iyhb-hm4k.dc.html": {
+        "path": "project/CH-T2-02-sodq-iyhb-hm4k.dc.html",
+        "canvasSha256": "51376d0465683989426d44e2588957106e164bbdcb23a45664334ef4ebb16fb4"
+      },
+      "canvas/CH-T3-01-28rz-z1az-res.dc.html": {
+        "path": "project/CH-T3-01-28rz-z1az-res.dc.html",
+        "canvasSha256": "f212b9240d9d51497326999cc0e59bcf94f874b91c57a37f84943855c4224f16"
+      },
+      "canvas/CH-T3-01-28rz-z1az.dc.html": {
+        "path": "project/CH-T3-01-28rz-z1az.dc.html",
+        "canvasSha256": "5f99c4ab8b47df0996635ede9eda43268e6407f375955ccfcae0efe68dfde9e1"
+      },
+      "canvas/CH-T3-01-28rz.dc.html": {
+        "path": "project/CH-T3-01-28rz.dc.html",
+        "canvasSha256": "32b50dba4499e719181dacaba2ddb2934c419ade4977fbe2f6ae99ea6842f948"
+      },
+      "canvas/CH-T3-02-kqbv.dc.html": {
+        "path": "project/CH-T3-02-kqbv.dc.html",
+        "canvasSha256": "37833f1a96787be92d22b27ba94f0f9bf1ee0a61258957e250b73e45a5df0e3a"
+      },
+      "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge.dc.html": {
+        "path": "project/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge.dc.html",
+        "canvasSha256": "56d8ea70c915351a40b0463c8bf6e96c43f1451110d384477c44b2cc52b41a0b"
+      },
+      "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-puo8-54gj.dc.html": {
+        "path": "project/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-puo8-54gj.dc.html",
+        "canvasSha256": "06e46c8950c98c0f994fae891ddef3e564924bec578139cbcdbe8a5260394a46"
+      },
+      "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.dc.html": {
+        "path": "project/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr-1ol2.dc.html",
+        "canvasSha256": "ea5eaec787be3d963fb7dd530e5276854ba3ab6363b5651cd8d53170bd11fdf6"
+      },
+      "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k.dc.html": {
+        "path": "project/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-wagh.dc.html",
+        "canvasSha256": "e28d603797f3725c05dcf5652f730833683ab37ba04cff827027a8600858fd01"
+      },
       "canvas/LPv3-F3-Home-Mobile.dc.html": {
         "path": "project/LPv3-F3-Home-Mobile-NoSignIn.dc.html",
-        "canvasSha256": "9dc9b5ee05708d5a996d43598b10e3a6d943a972a7c497c83ac6195e83ab51c6"
+        "canvasSha256": "f251c84f7962854a2574c53800e0c668a07b05db2af68cfa41f8c63cf818e438"
+      },
+      "canvas/PB01-Drafted-Desktop-s2rd-ll3q.dc.html": {
+        "path": "project/PB01-Drafted-Desktop-s2rd-ll3q.dc.html",
+        "canvasSha256": "595ccfe0bc41218cf73fa15162c88a23d36d6d052c937a46e3e47edf746d17c4"
+      },
+      "canvas/PB02-Matching-Desktop-8rl7-ac89.dc.html": {
+        "path": "project/PB02-Matching-Desktop-8rl7-ac89.dc.html",
+        "canvasSha256": "295e90bc1219b73f28f116101cee010663f9872bbc21c4d521e5c43b9d7b580a"
+      },
+      "canvas/PB03-Matches-Desktop-b7rs-2s9f.dc.html": {
+        "path": "project/PB03-Matches-Desktop-b7rs-2s9f.dc.html",
+        "canvasSha256": "d3b12bd4e7c72d3ad3f60b98b5685e10f67e3d73a3aa5c85c43bafba92a867ba"
+      },
+      "canvas/PB04-Requested-Desktop-7rss-mtx2.dc.html": {
+        "path": "project/PB04-Requested-Desktop-7rss-mtx2.dc.html",
+        "canvasSha256": "9dde422196a30cff8d54484cfb044a11ce6da0b1562131fefb7494d5846c63ec"
+      },
+      "canvas/VS00c-Expect-Carousel.dc.html": {
+        "path": "project/VS00c-Expect-Carousel-z9wr.dc.html",
+        "canvasSha256": "6c0f7b3575dbb05d3bbcba5fd58a22428ff6e86f58da42f3f2949350158a102b"
       },
       "canvas/VS01-Reminder.dc.html": {
         "path": "project/VS01-Reminder-78yx.dc.html",
-        "canvasSha256": "e9530eee59d5b56ec39af27d49c20cd2782db62a2291b901fb2fdca9692a8a75"
+        "canvasSha256": "a083154ff1cb376a18117b3e9e00bd80856c520748a5e20d068f1a985a7bee3e"
       },
       "canvas/VS02-DayOf.dc.html": {
         "path": "project/VS02-DayOf-2b3s.dc.html",
-        "canvasSha256": "be6f06feddae1a9f11d068960c912de2a13d5951f6aa6f54297005131d1c9cce"
+        "canvasSha256": "427d31be71ed284cc75ee7ff75aa869186ab71c010f85ec65c320e550519ef8b"
       },
       "canvas/VS03-Arrival.dc.html": {
         "path": "project/VS03-Arrival-t5yo.dc.html",
-        "canvasSha256": "06fb9666ebf9487b8cf26ecd4091d6a6ee9a8bd976aa706aca915bf0abedb2ca"
+        "canvasSha256": "e8a3601ff114b79c7ce3f8e3dd3813451b4441b21c1370946d8b3d93419bb0f8"
       },
       "canvas/VS04-Summary.dc.html": {
         "path": "project/VS04-Summary-frje.dc.html",
         "canvasSha256": "daf684ac906b56ce731b85499a583687023664edf9b93d831968a9db5fa68935"
       },
-      "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k.dc.html": {
-        "path": "project/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-wagh.dc.html",
-        "canvasSha256": "f43f0ca12e4ed0c97ff70249f8273bc5c5609a685faa35896354cbb54f22e169"
-      },
       "canvas/VS05c-PostVisit-Desktop.dc.html": {
         "path": "project/VS05c-PostVisit-Desktop-acnu.dc.html",
-        "canvasSha256": "ca0b501afc170b246ab1d97c7dcd3f7f9296da171613c6ea7eb3cc82123a59e4"
+        "canvasSha256": "cb7113d7e5c89c7087089cd02e5721000a2e5f759af2afa75f53ca17db6c0bcc"
       },
       "canvas/VS06-Concierge-Tablet.dc.html": {
         "path": "project/VS06-Concierge-Tablet-995j.dc.html",
-        "canvasSha256": "27d624a6b6b167057e1a5fbc54a9535b284f1d2ab93bfe3cde209d09e7184a92"
+        "canvasSha256": "efdfdf6c472b9ccd8ec61cbd18e2a9d6aeea8243c5cf46ec17ca3b80e3dee07a"
       },
       "canvas/VS06b-Concierge-Benefits.dc.html": {
         "path": "project/VS06b-Concierge-Benefits-81q0.dc.html",
-        "canvasSha256": "f1793a77f5671e416c245b54bd9a8a9775522a295ae068f7623cc4912e301eda"
-      },
-      "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.dc.html": {
-        "path": "project/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr-1ol2.dc.html",
-        "canvasSha256": "a247ce114a56856c41e6768935d0de0664cd2b2316696cf166d6b7cf42ac9238"
-      },
-      "canvas/CH-T3-01-28rz.dc.html": {
-        "path": "project/CH-T3-01-28rz.dc.html",
-        "canvasSha256": "9c041b9ce99d9cca6821fd2eed7b5e99d19bda033a1d22970dde58b38c6e402d"
-      },
-      "canvas/CH-T3-02-kqbv.dc.html": {
-        "path": "project/CH-T3-02-kqbv.dc.html",
-        "canvasSha256": "0f43fcb81781c7e1fa1d087d081ad02f52489ebee7b3451c84666917168eb55d"
-      },
-      "canvas/CH-T2-02-sodq-iyhb-hm4k.dc.html": {
-        "path": "project/CH-T2-02-sodq-iyhb-hm4k.dc.html",
-        "canvasSha256": "2323642d253084c95d098585039b4f956d66e5f6ea791c1bc3ffac0fb4dd6e44"
+        "canvasSha256": "236222e14305c60665b58c3cb3835dc2b268a5e160ac17bd37e3a4e621ef7047"
       }
     },
     "flows": {
       "vet-finder": {
         "start": "canvas/LPv3-F3-Home-Mobile.dc.html",
         "end": "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.dc.html",
-        "fromCanvas": "start screen, VS01–VS04, Home · Visit booked, VS05c, VS06, VS06b, final Home; IG01, IG02, IG05, IG06 and VS00c stay as before"
+        "fromCanvas": "start screen, VS00c, VS01–VS04, Home · Visit booked, VS05c, VS06, VS06b, final Home; IG01, IG02, IG05 and IG06 stay at the root with edits (ghost back arrow; IG05 chips and bubble colours)"
       },
       "continuum-of-care": {
         "start": "canvas/CH-T3-01-28rz.dc.html",
         "end": "canvas/CH-T2-02-sodq-iyhb-hm4k.dc.html"
+      },
+      "pet-fit-quiz": {
+        "start": "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge.dc.html",
+        "end": "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-puo8-54gj.dc.html"
       }
     },
-    "changes": "/_blob/<id> image references rewritten to img/<id>.<ext>; screens keep the walkthrough filenames (ALIAS in steps.ts maps the Master Prototype names); CH-T3-01 gets one CSS rule (.ct-panel:has(>.mg){animation:none}) so the Manage panel shows above the sticky nav when scrolled"
+    "changes": "/_blob/<id> image references rewritten to img/<id>.<ext>; screens keep the walkthrough filenames (ALIAS in steps.ts maps the Master Prototype names); CH-T3-01 gets one CSS rule (.ct-panel:has(>.mg){animation:none}) so the Manage panel shows above the sticky nav when scrolled; VS00c carousel arrows: disabled flags made booleans (atStart/atEnd were the strings \"true\"/\"false\", so both arrows were always disabled)"
   }
 }
