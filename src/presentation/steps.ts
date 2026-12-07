@@ -21,6 +21,7 @@ export const IMG = {
   dayBefore: 'img/story-day-before.jpg',
   firstVisit: 'img/story-first-visit.jpg',
   yearsLater: 'img/story-years-later.jpg',
+  meetMochi: 'img/story-meet-mochi.jpg',
 } as const;
 
 export type ImgKey = keyof typeof IMG;
@@ -44,6 +45,8 @@ export const CH = [
   { n: '01', t: 'Continuum of Care', img: IMG.smile },
   /* Flow 3 · Pet Fit Quiz (canvas "Master Prototype" page, Stage 2) */
   { n: '01', t: 'Pet Fit Quiz', img: IMG.yearsLater },
+  /* Flow 4 · Adopting Mochi (canvas "Master Prototype" page, Stage 2) */
+  { n: '01', t: 'Adopting Mochi', img: IMG.meetMochi },
 ];
 
 /* Flows in the "All screens" overview. Flow 2 onwards add a new entry here, listing their chapters.
@@ -54,12 +57,13 @@ export const FLOWS: Flow[] = [
   { n: 'Vet Finder', ch: [0, 1, 2, 3] },
   { n: 'Continuum of Care', ch: [4] },
   { n: 'Pet Fit Quiz', ch: [5] },
+  { n: 'Adopting Mochi', ch: [6] },
 ];
 
 /* Miniature screens for the overview (pre-rendered in public/mini at 2x their on-screen size).
    d: p = iPhone, m = MacBook. For a phone with a scrolling middle: t/h/b = top, scroll area and bottom heights,
    mh = full height of the scrolling part. For a MacBook: H = full page height. */
-export const MINI: Record<string, { d: 'p' | 'm'; t?: number; h?: number; b?: number; mh?: number; H?: number }> = {"canvas/LPv3-F3-Home-Mobile":{"d":"p","t":44,"h":691,"b":109,"mh":5801},"IG01-Meet":{"d":"p"},"IG02-Reading":{"d":"p","t":320,"h":348,"b":176,"mh":727},"IG05-Chat":{"d":"p"},"IG06-Booked":{"d":"p","t":164,"h":509,"b":171,"mh":669},"canvas/VS01-Reminder":{"d":"p"},"canvas/VS02-DayOf":{"d":"p"},"canvas/VS03-Arrival":{"d":"p"},"canvas/VS04-Summary":{"d":"p"},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k":{"d":"m","H":2481},"canvas/VS05c-PostVisit-Desktop":{"d":"m","H":2485},"canvas/VS06-Concierge-Tablet":{"d":"m","H":852},"canvas/VS06b-Concierge-Benefits":{"d":"m","H":852},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr":{"d":"m","H":2217},"canvas/CH-T3-01-28rz":{"d":"m","H":3784},"canvas/CH-T3-02-kqbv":{"d":"m","H":3651},"canvas/CH-T2-02-sodq-iyhb-hm4k":{"d":"m","H":2612},"canvas/VS00c-Expect-Carousel":{"d":"m","H":2926},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge":{"d":"m","H":1945},"canvas/CH-T3-01-28rz-z1az":{"d":"m","H":3688},"canvas/CH-T3-01-28rz-z1az-res":{"d":"m","H":3023},"canvas/PB01-Drafted-Desktop-s2rd-ll3q":{"d":"m","H":1279},"canvas/PB02-Matching-Desktop-8rl7-ac89":{"d":"m","H":1251},"canvas/PB03-Matches-Desktop-b7rs-2s9f":{"d":"m","H":1565},"canvas/PB04-Requested-Desktop-7rss-mtx2":{"d":"m","H":1453},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-puo8-54gj":{"d":"m","H":2121}};
+export const MINI: Record<string, { d: 'p' | 'm'; t?: number; h?: number; b?: number; mh?: number; H?: number }> = {"canvas/LPv3-F3-Home-Mobile":{"d":"p","t":44,"h":691,"b":109,"mh":5801},"IG01-Meet":{"d":"p"},"IG02-Reading":{"d":"p","t":320,"h":348,"b":176,"mh":727},"IG05-Chat":{"d":"p"},"IG06-Booked":{"d":"p","t":164,"h":509,"b":171,"mh":669},"canvas/VS01-Reminder":{"d":"p"},"canvas/VS02-DayOf":{"d":"p"},"canvas/VS03-Arrival":{"d":"p"},"canvas/VS04-Summary":{"d":"p"},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k":{"d":"m","H":2481},"canvas/VS05c-PostVisit-Desktop":{"d":"m","H":2485},"canvas/VS06-Concierge-Tablet":{"d":"m","H":852},"canvas/VS06b-Concierge-Benefits":{"d":"m","H":852},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr":{"d":"m","H":2217},"canvas/CH-T3-01-28rz":{"d":"m","H":3784},"canvas/CH-T3-02-kqbv":{"d":"m","H":3651},"canvas/CH-T2-02-sodq-iyhb-hm4k":{"d":"m","H":2612},"canvas/VS00c-Expect-Carousel":{"d":"m","H":2926},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge":{"d":"m","H":1945},"canvas/CH-T3-01-28rz-z1az":{"d":"m","H":3688},"canvas/CH-T3-01-28rz-z1az-res":{"d":"m","H":3023},"canvas/PB01-Drafted-Desktop-s2rd-ll3q":{"d":"m","H":1279},"canvas/PB02-Matching-Desktop-8rl7-ac89":{"d":"m","H":1251},"canvas/PB03-Matches-Desktop-b7rs-2s9f":{"d":"m","H":1565},"canvas/PB04-Requested-Desktop-7rss-mtx2":{"d":"m","H":1453},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-puo8-54gj":{"d":"m","H":2121},"canvas/CH-T3-01-quj0-1pet-srq7":{"d":"m","H":4086},"canvas/CH-T3-01-quj0-ap1-zh3z":{"d":"m","H":900},"canvas/CH-T3-01-quj0-ap2-q6hs":{"d":"m","H":900},"canvas/CH-T3-01-quj0-ap4-cf0p":{"d":"m","H":900},"canvas/CH-T3-01-quj0-ap5-iszi":{"d":"m","H":900},"canvas/CH-T3-01-quj0-mochi-swb-7kao":{"d":"m","H":3668},"canvas/CH-T3-01-quj0-mochi-resources-h9wh":{"d":"m","H":2898},"canvas/CH-T3-01-quj0-waffles-swb-ik1k":{"d":"m","H":4090},"canvas/LPv3-Home-Mochi-ipnu-swvk-q1j8-kcb9":{"d":"m","H":2533}};
 
 export type Device = 'phone' | 'mac';
 export type Hint = { sel?: string; text?: string };
@@ -269,6 +273,54 @@ export const STEPS: Step[] = [
     eye: 'Home', t: 'Ready for Mochi', p: 'Home now looks ahead to a new pet: tips for bringing a cat home, alongside Waffles’ own care.',
     inert: ['CH-T3-01-28rz.dc.html', 'CH-T3-02-kqbv.dc.html', 'CH-T2-02-sodq-iyhb-hm4k.dc.html'],
     notes: ['End of the Pet Fit Quiz flow.'] },
+
+  /* ---------- Flow 4 · Adopting Mochi (Stage 2) ----------
+     From the canvas "Master Prototype" page, title note "Stage 2: Adopting Mochi": "Flow starts here" at Adopting Mochi-1,
+     "Flow ends here" at Adopting Mochi-9 (Home · Mochi added). Lime-green annotations: "Add a pet" above Waffles' card →
+     "Use this photo" → "Confirm and continue" → "Add Mochi to the family" → "Confirm booking", then "Go to Mochi's care".
+     On Mochi's care: the Waffles toggle leads to Waffles' profile, Resources shows the Starter Kit, the ACME logo leads Home.
+     Links back to earlier steps and into other flows do nothing, so the walkthrough stays linear. */
+  { kind: 'cut', ch: 6, img: IMG.meetMochi, bg: IMG.meetMochi, k: 'Meeting Mochi', from: 'mac', to: 'mac',
+    lines: ['Lucy visits Mochi at the shelter. They immediately bond.', '|She adopts Mochi quickly; and adds her into ACME which goes smoothly as they handle the rest.'],
+    notes: ['Lucy meets Mochi, the cat from her Pet Fit match.', 'Next: adding Mochi to the ACME household.'] },
+  { kind: 'screen', ch: 6, device: 'mac', file: 'canvas/CH-T3-01-quj0-1pet-srq7.dc.html', bg: IMG.meetMochi, clock: 'Sat Oct 26  11:02 AM', url: 'acme.com/care/waffles',
+    eye: 'My pet care', t: 'One pet, for now', p: 'Waffles’ care record, with a way to add a new family member right above her card.',
+    next: 'Add a pet', pick: 'Add a pet', inert: ['VS05c-PostVisit-Desktop-acnu.dc.html', 'CH-T2-02-sodq-iyhb-hm4k.dc.html'],
+    notes: ['Start of the Adopting Mochi flow.', 'Tap “Add a pet”, the button above Waffles’ card.'] },
+  { kind: 'screen', ch: 6, device: 'mac', file: 'canvas/CH-T3-01-quj0-ap1-zh3z.dc.html', bg: IMG.meetMochi, clock: 'Sat Oct 26  11:03 AM', url: 'acme.com/care/add-a-pet',
+    eye: 'Add a pet · 1 of 4', t: 'A photo instead of a form', p: 'The same photo-first start Waffles had: Lucy picks her photo of Mochi.',
+    next: 'Use this photo', pick: 'Use this photo', inert: ['CH-T3-01-quj0-1pet-srq7.dc.html'],
+    notes: ['Tap “Use this photo”.', '“Not now” does nothing here.'] },
+  { kind: 'screen', ch: 6, device: 'mac', file: 'canvas/CH-T3-01-quj0-ap2-q6hs.dc.html', bg: IMG.meetMochi, clock: 'Sat Oct 26  11:04 AM', url: 'acme.com/care/add-a-pet',
+    eye: 'Add a pet · 2 of 4', t: 'Here’s what we can tell', p: 'Species, breed, coat, age and weight come from the photo. Lucy checks them and confirms.',
+    next: 'Confirm and continue', pick: 'Confirm and continue', inert: ['CH-T3-01-quj0-1pet-srq7.dc.html', 'CH-T3-01-quj0-ap1-zh3z.dc.html'],
+    notes: ['Tap “Confirm and continue”.'] },
+  { kind: 'screen', ch: 6, device: 'mac', file: 'canvas/CH-T3-01-quj0-ap4-cf0p.dc.html', bg: IMG.meetMochi, clock: 'Sat Oct 26  11:05 AM', url: 'acme.com/care/add-a-pet',
+    eye: 'Add a pet · 3 of 4', t: 'The same clinic as Waffles', p: 'Mochi can see the team that already knows the household.',
+    next: 'Add Mochi to the family', pick: 'Add Mochi to the family', inert: ['CH-T3-01-quj0-1pet-srq7.dc.html', 'CH-T3-01-quj0-ap2-q6hs.dc.html'],
+    notes: ['Tap “Add Mochi to the family”.'] },
+  { kind: 'screen', ch: 6, device: 'mac', file: 'canvas/CH-T3-01-quj0-ap5-iszi.dc.html', bg: IMG.meetMochi, clock: 'Sat Oct 26  11:06 AM', url: 'acme.com/care/add-a-pet',
+    eye: 'Add a pet · 4 of 4', t: 'Welcome, Mochi', p: 'Mochi’s health card is ready, and the first visit is one tap away.',
+    next: 'Confirm booking', hints: [{ text: 'Confirm booking' }, { text: 'Go to Mochi' }], inert: ['CH-T3-01-quj0-1pet-srq7.dc.html'],
+    notes: ['Tap “Confirm booking”, then “Go to Mochi’s care”.'] },
+  { kind: 'screen', ch: 6, device: 'mac', file: 'canvas/CH-T3-01-quj0-mochi-swb-7kao.dc.html', bg: IMG.meetMochi, clock: 'Sat Oct 26  11:07 AM', url: 'acme.com/care/mochi',
+    eye: 'My pet care · Mochi', t: 'Two pets, one place', p: 'A pet switcher at the top: Mochi’s own care record, right next to Waffles’.',
+    next: 'Resources', hints: [{ text: 'Resources' }],
+    go: [{ text: 'Resources', to: 'canvas/CH-T3-01-quj0-mochi-resources-h9wh.dc.html' }, { text: 'ACME home', to: 'canvas/LPv3-Home-Mochi-ipnu-swvk-q1j8-kcb9.dc.html' }], inert: ['CH-T3-01-quj0-ap1-zh3z.dc.html'],
+    notes: ['Resources shows Mochi’s Starter Kit.', 'The Waffles toggle opens Waffles’ profile; the ACME logo goes Home.'] },
+  { kind: 'screen', ch: 6, device: 'mac', file: 'canvas/CH-T3-01-quj0-mochi-resources-h9wh.dc.html', bg: IMG.meetMochi, clock: 'Sat Oct 26  11:08 AM', url: 'acme.com/care/mochi/resources',
+    eye: 'Resources · Mochi', t: 'Mochi’s starter kit', p: 'What a new cat needs in a home with a dog, with what Lucy already has checked off.',
+    next: 'Waffles', pick: 'Waffles',
+    go: [{ text: 'Health and appointments', to: 'canvas/CH-T3-01-quj0-mochi-swb-7kao.dc.html' }, { text: 'ACME home', to: 'canvas/LPv3-Home-Mochi-ipnu-swvk-q1j8-kcb9.dc.html' }], inert: ['CH-T3-01-quj0-ap1-zh3z.dc.html', 'CH-T2-02-sodq-iyhb-hm4k.dc.html'],
+    notes: ['The starter-kit checklist works in place.', 'The Waffles toggle opens Waffles’ profile; Health and appointments goes back to Mochi’s care; the ACME logo goes Home.'] },
+  { kind: 'screen', ch: 6, device: 'mac', file: 'canvas/CH-T3-01-quj0-waffles-swb-ik1k.dc.html', bg: IMG.meetMochi, clock: 'Sat Oct 26  11:09 AM', url: 'acme.com/care/waffles',
+    eye: 'My pet care · Waffles', t: 'Switching between pets', p: 'One tap back to Waffles’ record. The household shares one account.',
+    next: 'ACME logo', go: [{ text: 'ACME home', to: 'canvas/LPv3-Home-Mochi-ipnu-swvk-q1j8-kcb9.dc.html' }], inert: ['CH-T3-01-quj0-ap1-zh3z.dc.html', 'VS05c-PostVisit-Desktop-acnu.dc.html', 'CH-T2-02-sodq-iyhb-hm4k.dc.html'],
+    notes: ['The Mochi toggle goes back to Mochi’s care.', 'The ACME logo goes Home.'] },
+  { kind: 'screen', ch: 6, device: 'mac', file: 'canvas/LPv3-Home-Mochi-ipnu-swvk-q1j8-kcb9.dc.html', bg: IMG.meetMochi, clock: 'Sat Oct 26  11:10 AM', url: 'acme.com',
+    eye: 'Home', t: 'A household of two', p: 'Home now looks after both: Waffles’ annual exam, Mochi’s first visit and tips for the two of them.',
+    inert: ['CH-T3-01-quj0-waffles-swb-ik1k.dc.html', 'CH-T2-02-sodq-iyhb-hm4k.dc.html', 'CH-T3-02-kqbv.dc.html'],
+    notes: ['End of the Adopting Mochi flow.'] },
 ];
 /* Links in a screen that point at an older copy of a screen. */
 export const ALIAS: Record<string, string> = {

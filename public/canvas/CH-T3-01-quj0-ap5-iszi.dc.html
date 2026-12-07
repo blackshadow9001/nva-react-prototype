@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ACME · Add a pet · 4 Welcome</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/shad/tokens.css">
+<link rel="stylesheet" href="ds/shad/components/bundle.css">
+<script src="ds/shad/components/bundle.js"></script>
+<script src="ds/shad/components/custom.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--card)}
+a:not([data-slot]){color:inherit;text-decoration:none}
+.ap{--forest:var(--primary);--lime:var(--accent-3);--lime-soft:var(--secondary);--cream:var(--muted);--paper:var(--background);--line:var(--border);--spring:cubic-bezier(.34,1.3,.64,1);font-family:var(--font-ui);-webkit-font-smoothing:antialiased;color:var(--foreground);background:var(--cream);height:900px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden}
+.ap *{box-sizing:border-box}
+.ap h1,.ap h2{text-wrap:balance}.ap h1:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small),.ap h2:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:600;letter-spacing:-.025em}.ap p{text-wrap:pretty}
+/* hero, same forest band as the vet finder onboarding */
+.ap-hero{position:relative;display:flex;flex-direction:column;background:var(--forest);color:var(--primary-foreground);overflow:hidden}
+.ap-flute{position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,color-mix(in oklch, var(--card) 7%, transparent) 0 14px,transparent 14px 30px,color-mix(in oklch, var(--foreground) 5%, transparent) 30px 34px);opacity:.6}
+.ap-hbar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:28px 40px}.ap-logo:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;font-weight:600;letter-spacing:.18em}
+.ap-hbody{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:0 64px 64px}
+.ap-glass{background:linear-gradient(135deg,color-mix(in oklch, var(--card) 16%, transparent),color-mix(in oklch, var(--card) 6%, transparent));border:1px solid color-mix(in oklch, var(--card) 20%, transparent);box-shadow:inset 0 1px 0 color-mix(in oklch, var(--card) 18%, transparent);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}
+.ap-cam{position:relative;display:flex;align-items:center;justify-content:center}
+.ap-ring{position:absolute;width:300px;height:300px;border-radius:9999px;border:1.5px dashed color-mix(in oklch, var(--accent-3) 50%, transparent);animation:apbreathe 3.6s ease-in-out infinite}
+.ap-orb{position:relative;display:flex;align-items:center;justify-content:center;width:220px;height:220px;border-radius:9999px;color:var(--lime)}
+.ap-photo{position:relative;width:100%;max-width:520px;height:440px;border-radius:calc(var(--radius) * 2.6);overflow:hidden;box-shadow:0 30px 60px -30px color-mix(in oklch, var(--color-black) 50%, transparent)}
+.ap-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.ap-tint{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 40%,color-mix(in oklch, var(--surface-brand) 55%, transparent) 100%)}
+.ap-dots{position:absolute;inset:0;background-image:radial-gradient(circle,color-mix(in oklch, var(--secondary) 85%, transparent) 1.6px,transparent 2.2px);background-size:14px 14px;-webkit-mask-image:radial-gradient(circle at 55% 45%,transparent 90px,var(--color-black) 150px,transparent 200px);mask-image:radial-gradient(circle at 55% 45%,transparent 90px,var(--color-black) 150px,transparent 200px);opacity:.8}
+.ap-scanpill{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:9999px;background:color-mix(in oklch, var(--foreground) 55%, transparent);color:var(--primary-foreground);white-space:nowrap;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.ap-scanpill:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:600}
+.ap-scanpill svg{color:var(--lime)}
+.ap-hcap{display:inline-flex;align-items:center;gap:8px;color:color-mix(in oklch, var(--primary-foreground) 80%, transparent)}
+.ap-hcap svg{color:var(--lime)}
+/* health card building on the hero */
+.ap-card{width:100%;max-width:420px;border-radius:calc(var(--radius) * 2.6);background:var(--card);color:var(--foreground);overflow:hidden;box-shadow:0 30px 60px -30px color-mix(in oklch, var(--color-black) 55%, transparent);transform:rotate(-1.5deg)}
+.ap-card.done{transform:none;animation:apsettle .6s var(--spring) both}
+.ap-cph{height:200px}.ap-cph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.ap-cb{display:flex;flex-direction:column;gap:12px;padding:18px 22px 22px}
+.ap-cey{display:inline-flex;align-items:center;gap:6px;color:var(--forest)}.ap-cey:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:600}
+.ap-cn{margin:0}.ap-cn.empty{color:var(--color-mist-300)}
+.ap-cf{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:0}
+.ap-cf div{display:flex;flex-direction:column;gap:2px}
+.ap-cf dt{color:var(--muted-foreground)}.ap-cf dd{margin:0}.ap-cf dd:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:600}
+.ap-cf dd.empty{width:70%;height:14px;margin-top:3px;border-radius:calc(var(--radius) * 0.6);background:var(--muted)}
+.ap-cf dd.new{animation:apnew 1.6s ease both}
+/* sheet */
+.ap-sheet{display:flex;flex-direction:column;background:var(--paper)}
+.ap-sbar{display:flex;align-items:center;justify-content:space-between;padding:24px 40px}
+.ap-step{display:flex;align-items:center;gap:12px;color:var(--muted-foreground)}
+.ap-scroll{flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:0 96px 0 72px;max-width:640px}
+.ap-rise>*{animation:aprise .6s var(--spring) both}.ap-rise>*:nth-child(2){animation-delay:.06s}.ap-rise>*:nth-child(3){animation-delay:.12s}.ap-rise>*:nth-child(4){animation-delay:.18s}
+.ap-hd{display:flex;flex-direction:column;gap:10px}
+.ap-hd .ap-ey{color:var(--forest)}.ap-hd .ap-ey:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:600}
+.ap-hd h1{margin:0}.ap-hd p{margin:0;color:var(--muted-foreground)}
+.ap-foot{display:flex;flex-direction:column;gap:10px;padding:16px 96px 40px 72px;max-width:640px}
+/* photo picker, from IG01 */
+.pk-lab{display:flex;align-items:center;justify-content:space-between}
+.pk-row{display:flex;gap:10px;flex-wrap:wrap}
+.pk-tile{position:relative;flex:0 0 auto;width:96px;height:96px;padding:0;border-radius:calc(var(--radius) * 1.8);overflow:hidden;cursor:pointer;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--foreground);transition:transform .4s var(--spring)}
+.pk-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pk-tile[aria-checked="true"]{box-shadow:0 0 0 3px var(--primary)}
+.pk-sel{position:absolute;top:6px;right:6px;display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:9999px;border:1.5px solid var(--background);background:color-mix(in oklch, var(--color-black) 18%, transparent);color:var(--primary-foreground)}
+.pk-tile[aria-checked="true"] .pk-sel{background:var(--primary);border-color:var(--primary)}
+/* AI reading rows, from IG02 */
+.rd{display:flex;flex-direction:column;gap:14px}
+.rd-row{display:flex;align-items:center;gap:12px}
+.rd-ic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius);background:var(--lime-soft);color:var(--forest);flex-shrink:0}
+.rd-tx{flex:1;display:flex;flex-direction:column;gap:2px}
+.rd-k{display:flex;align-items:center;gap:8px;color:var(--muted-foreground)}.rd-v:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:600}
+.ap-name{color:var(--foreground);background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:10px 16px;width:100%;outline:none}.ap-name:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font:inherit;font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.02em}
+.ap-name:focus{border-color:var(--primary)}
+.ap-lab{display:flex;flex-direction:column;gap:8px}.ap-lab>span:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:600}
+.ap [data-slot="radio-group"]{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ap [data-slot="field"]{gap:10px;padding:12px 14px;min-height:0}
+.ap [data-slot="field-description"]:empty{display:none}
+.ap-clin [data-slot="radio-group"]{grid-template-columns:1fr}
+.ap-sw{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:calc(var(--radius) * 1.8);background:var(--cream)}
+.ap-sw>div{flex:1;display:flex;flex-direction:column;gap:2px}.ap-sw b:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:600}.ap-sw span{color:var(--muted-foreground)}
+.ap-hh{display:flex;align-items:center;gap:12px;padding:12px 16px 12px 12px;border-radius:9999px;background:var(--cream)}
+.ap-hh .av{display:flex}.ap-hh img{width:40px;height:40px;border-radius:9999px;object-fit:cover;box-shadow:0 0 0 3px var(--paper)}.ap-hh img+img{margin-left:-12px}
+.ap-next{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.ap-next li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:calc(var(--radius) * 1.8);border:1px solid var(--line)}
+.ap-next .rd-ic{width:36px;height:36px}
+.ap-bk{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:calc(var(--radius) * 1.8);background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.ap-bk-top{display:flex;gap:12px;align-items:flex-start}.ap-bk-tx{display:flex;flex-direction:column;gap:4px}.ap-bk-tx b:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:600}.ap-bk-tx span{color:var(--muted-foreground)}
+.ap-bk-acts{display:flex;gap:8px;padding-left:52px}
+.ap-nx{display:flex;flex-direction:column;gap:10px}.ap .ap-nx-h{margin:0;color:var(--foreground)}.ap .ap-nx-h:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px;line-height:24px;font-weight:600;letter-spacing:0}
+.ap-next li div{flex:1;display:flex;flex-direction:column}.ap-next b:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:600}.ap-next small{color:var(--muted-foreground)}
+@keyframes aprise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes apsettle{0%{transform:scale(.97)}55%{transform:scale(1.015)}100%{transform:scale(1)}}
+@keyframes apbreathe{0%,100%{transform:scale(.94);opacity:.6}50%{transform:scale(1.04);opacity:1}}
+@keyframes apnew{0%{background:var(--lime-soft);box-shadow:0 0 0 6px var(--lime-soft)}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
+@media (prefers-reduced-motion: reduce){.ap-ring,.ap-rise>*,.ap-card.done,.ap-cf dd.new{animation:none}}
+/* celebration */
+.ap-cw{position:relative;width:100%;max-width:420px;display:flex;justify-content:center}
+.ap-cw .ap-card{position:relative;z-index:2}
+.ap-card.done{animation:appop .9s var(--spring) both}
+.ap-glow{position:absolute;left:50%;top:50%;z-index:0;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:9999px;background:radial-gradient(circle,color-mix(in oklch, var(--accent-3) 34%, transparent) 0,transparent 62%);animation:apglow 1.6s ease-out both;pointer-events:none}
+.ap-conf{position:absolute;left:50%;top:50%;z-index:1;width:0;height:0;pointer-events:none}
+.ap-conf i{position:absolute;left:-5px;top:-7px;width:10px;height:14px;border-radius:calc(var(--radius) * 0.6);background:var(--c);transform:translate(var(--x),var(--y)) rotate(var(--r));animation:apburst 1.3s cubic-bezier(.16,1,.3,1) var(--d) both}
+.ap-conf i.r{width:14px;height:6px;border-radius:999px}
+.ap-conf i.c{width:9px;height:9px;border-radius:999px}
+.ap-seal{position:absolute;z-index:3;top:-22px;right:-22px;display:flex;align-items:center;justify-content:center;width:68px;height:68px;border-radius:9999px;background:var(--accent-3);color:var(--forest);box-shadow:0 0 0 6px var(--forest),0 12px 24px -8px color-mix(in oklch, var(--color-black) 40%, transparent);animation:apseal .7s var(--spring) .55s both}
+@keyframes appop{0%{opacity:0;transform:translateY(40px) scale(.82) rotate(-6deg)}55%{opacity:1;transform:translateY(-6px) scale(1.04) rotate(1.5deg)}100%{transform:none}}
+@keyframes apburst{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.3)}12%{opacity:1}100%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1)}}
+@keyframes apglow{0%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1.08)}100%{opacity:.7;transform:scale(1)}}
+@keyframes apseal{0%{opacity:0;transform:scale(0) rotate(-90deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@media (prefers-reduced-motion: reduce){.ap-card.done,.ap-conf i,.ap-glow,.ap-seal{animation:none}}
+/* hero on the secondary background, no stripes */
+.ap-hero{background:var(--secondary);color:var(--secondary-foreground)}
+.ap-hcap{color:var(--primary)}
+.ap-hcap svg{color:var(--primary)}
+.ap-glass{background:color-mix(in oklch, var(--card) 70%, transparent);border:1px solid color-mix(in oklch, var(--primary) 14%, transparent);box-shadow:0 20px 40px -24px color-mix(in oklch, var(--surface-brand) 30%, transparent)}
+.ap-orb{color:var(--primary)}
+.ap-ring{border-color:color-mix(in oklch, var(--primary) 35%, transparent)}
+.ap-card,.ap-photo{box-shadow:0 30px 60px -30px color-mix(in oklch, var(--surface-brand) 35%, transparent)}
+.ap-glow{background:radial-gradient(circle,color-mix(in oklch, var(--card) 75%, transparent) 0,transparent 62%)}
+.ap-seal{box-shadow:0 0 0 6px var(--secondary),0 12px 24px -8px color-mix(in oklch, var(--color-black) 25%, transparent);background:var(--primary);color:var(--primary-foreground)}
+.ap-bk-ct{display:flex;flex-direction:column;gap:8px}.ap-bk-ln{display:flex;align-items:center;gap:8px}.ap-bk-ln svg{color:var(--primary)}.ap-bk-ln b:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:600}.ap-bk-note{color:var(--muted-foreground)}.ap-bk-ft{gap:8px}
+.ap-bk-done{box-shadow:0 0 0 1.5px var(--accent-3)}
+/* booking: both cards share one spot, so only the card changes and nothing else on the page moves */
+.ap-bks{display:grid}.ap-bks>*{grid-area:1/1;min-width:0;align-self:start}
+.ap-bk-done-w{display:flex;flex-direction:column}.ap-bk-done-w>*{flex:1}
+.ap-bk-ask,.ap-bk-done-w{transition:opacity .2s ease,transform .25s cubic-bezier(.2,0,0,1),visibility 0s linear .25s}
+.ap-bk-done-w,.is-booked .ap-bk-ask{opacity:0;transform:scale(.98);visibility:hidden;pointer-events:none}
+.is-booked .ap-bk-done-w{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition:opacity .3s ease .15s,transform .45s var(--spring) .15s,visibility 0s linear 0s}
+@media (prefers-reduced-motion: reduce){.ap-bk-ask,.ap-bk-done-w,.is-booked .ap-bk-done-w{transition:none}}
+/* arrival: the health card pops in on its own first, then the left panel colour washes in and the rest follows */
+.ap-hero{animation:apbg .6s ease .6s both}
+@keyframes apbg{from{background-color:var(--background)}to{background-color:var(--secondary)}}
+.ap-hcap{animation:apfade .4s ease .9s both}
+.ap-sbar{animation:apfade .4s ease .8s both}
+.ap-rise>*{animation-delay:.85s}.ap-rise>*:nth-child(2){animation-delay:.91s}.ap-rise>*:nth-child(3){animation-delay:.97s}.ap-rise>*:nth-child(4){animation-delay:1.03s}
+.ap-foot{animation:aprise .6s var(--spring) 1.1s both}
+@keyframes apfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ap-hero,.ap-hcap,.ap-sbar,.ap-foot{animation:none}}
+</style>
+</helmet>
+<x-import component-from-global-scope="Shad.Root">
+<div class="ap">
+<section class="ap-hero"><div class="ap-hbar"><span class="ap-logo">ACME</span></div><div class="ap-hbody"><span class="ap-hcap ui"><x-import component-from-global-scope="Shad.Icon" name="Sparkles" size="{{s14}}"></x-import>His health card is ready</span><div class="ap-cw"><span class="ap-glow" aria-hidden="true"></span><span class="ap-conf" aria-hidden="true"><i class="" style="--x:262px;--y:-18px;--r:-226deg;--c:var(--accent-3);--d:137ms"></i><i class="r" style="--x:295px;--y:31px;--r:-81deg;--c:var(--surface-brand-muted);--d:9ms"></i><i class="c" style="--x:271px;--y:87px;--r:264deg;--c:var(--color-amber-300);--d:108ms"></i><i class="" style="--x:260px;--y:169px;--r:296deg;--c:var(--color-sky-300);--d:15ms"></i><i class="r" style="--x:184px;--y:272px;--r:-253deg;--c:var(--chart-2);--d:142ms"></i><i class="c" style="--x:110px;--y:267px;--r:-180deg;--c:var(--accent-3);--d:146ms"></i><i class="" style="--x:114px;--y:274px;--r:295deg;--c:var(--accent-3);--d:146ms"></i><i class="r" style="--x:18px;--y:323px;--r:-236deg;--c:var(--surface-brand-muted);--d:144ms"></i><i class="c" style="--x:7px;--y:334px;--r:137deg;--c:var(--color-amber-300);--d:80ms"></i><i class="" style="--x:-97px;--y:295px;--r:-46deg;--c:var(--color-sky-300);--d:46ms"></i><i class="r" style="--x:-148px;--y:272px;--r:237deg;--c:var(--chart-2);--d:126ms"></i><i class="c" style="--x:-231px;--y:201px;--r:-226deg;--c:var(--accent-3);--d:30ms"></i><i class="" style="--x:-213px;--y:180px;--r:200deg;--c:var(--accent-3);--d:107ms"></i><i class="r" style="--x:-258px;--y:180px;--r:286deg;--c:var(--surface-brand-muted);--d:80ms"></i><i class="c" style="--x:-269px;--y:81px;--r:167deg;--c:var(--color-amber-300);--d:17ms"></i><i class="" style="--x:-324px;--y:-32px;--r:-234deg;--c:var(--color-sky-300);--d:15ms"></i><i class="r" style="--x:-264px;--y:-90px;--r:156deg;--c:var(--chart-2);--d:72ms"></i><i class="c" style="--x:-284px;--y:-143px;--r:172deg;--c:var(--accent-3);--d:90ms"></i><i class="" style="--x:-224px;--y:-144px;--r:-6deg;--c:var(--accent-3);--d:33ms"></i><i class="r" style="--x:-173px;--y:-279px;--r:208deg;--c:var(--surface-brand-muted);--d:20ms"></i><i class="c" style="--x:-165px;--y:-245px;--r:-160deg;--c:var(--color-amber-300);--d:110ms"></i><i class="" style="--x:-55px;--y:-307px;--r:67deg;--c:var(--color-sky-300);--d:174ms"></i><i class="r" style="--x:3px;--y:-292px;--r:-120deg;--c:var(--chart-2);--d:38ms"></i><i class="c" style="--x:7px;--y:-319px;--r:-114deg;--c:var(--accent-3);--d:67ms"></i><i class="" style="--x:64px;--y:-313px;--r:279deg;--c:var(--accent-3);--d:81ms"></i><i class="r" style="--x:187px;--y:-254px;--r:-245deg;--c:var(--surface-brand-muted);--d:116ms"></i><i class="c" style="--x:235px;--y:-230px;--r:272deg;--c:var(--color-amber-300);--d:100ms"></i><i class="" style="--x:223px;--y:-195px;--r:110deg;--c:var(--color-sky-300);--d:15ms"></i><i class="r" style="--x:287px;--y:-154px;--r:-188deg;--c:var(--chart-2);--d:87ms"></i><i class="c" style="--x:254px;--y:-58px;--r:249deg;--c:var(--accent-3);--d:25ms"></i></span><div class="ap-card done"><div class="ap-cph"><img src="img/a080097a1d77477c572e8eb0156d2625.jpg" alt="Mochi, a gray domestic shorthair cat"></div><div class="ap-cb"><span class="ap-cey small"><x-import component-from-global-scope="Shad.Icon" name="HeartPulse" size="{{s14}}"></x-import>Pet health card</span><h2 class="ap-cn h4">Mochi</h2><dl class="ap-cf"><div><dt class="small">Type</dt><dd class="label">Cat</dd></div><div><dt class="small">Breed</dt><dd class="label">Domestic shorthair</dd></div><div><dt class="small">Born</dt><dd class="label">May 12, 2025</dd></div><div><dt class="small">Sex</dt><dd class="label">Male</dd></div><div><dt class="small">Clinic</dt><dd class="label">Thorndale</dd></div><div><dt class="small">Member ID</dt><dd class="new label">ACME-0917-3105</dd></div></dl></div></div><span class="ap-seal" aria-hidden="true"><x-import component-from-global-scope="Shad.Icon" name="PartyPopper" size="{{s24}}"></x-import></span></div></div></section>
+<section class="ap-sheet">
+<div class="ap-sbar"><div class="ap-step small"><x-import component-from-global-scope="Custom.Pagination" total="4" current="4" label="Add a pet"></x-import><span class="small">4 of 4</span></div></div>
+<div class="ap-scroll ap-rise"><div class="ap-hd"><span class="ap-ey label">Welcome home</span><h1 class="h2">Welcome to the family, Mochi!</h1><p class="lead">His health card sits right next to Waffles’.&nbsp;</p></div><div class="ap-hh"><span class="av"><img src="img/6c7cbd1dd08a0ef4b83fbc6d7ec7ccfd.jpg" alt="Waffles"><img src="img/a080097a1d77477c572e8eb0156d2625.jpg" alt="Mochi"></span><span class="ui"><b class="label">Waffles and Mochi</b> · switch between them from the name on any health card</span></div><div class="ap-nx"><h2 class="ap-nx-h h3">What we suggest you do next</h2><div class="ap-bks {{bkCls}}" aria-live="polite"><div class="ap-bk ap-bk-ask" role="group" aria-labelledby="ap-bk-h"><div class="ap-bk-top"><span class="rd-ic"><x-import component-from-global-scope="Shad.Icon" name="CalendarPlus" size="{{s18}}"></x-import></span><div class="ap-bk-tx"><b id="ap-bk-h" class="body">Book his first visit at Thorndale?</b><span class="ui">Dr. Desai has Tue, Dec 9 at 6:30 PM open, right after Waffles’ annual exam. One trip for both.</span></div></div><div class="ap-bk-acts"><x-import component-from-global-scope="Shad.Button" onClick="{{book}}">Confirm booking</x-import><x-import component-from-global-scope="Shad.Button" variant="outline" href="#other-times">See other times</x-import></div></div><div class="ap-bk-done-w"><x-import component-from-global-scope="Shad.Card" size="sm" class="ap-bk-done" role="status" variant="wellness"><x-import component-from-global-scope="Shad.CardHeader"><x-import component-from-global-scope="Shad.CardTitle">His first visit is booked</x-import><x-import component-from-global-scope="Shad.CardDescription">One trip for both, right after Waffles’ 6:00 PM shots</x-import><x-import component-from-global-scope="Shad.CardAction"><x-import component-from-global-scope="Shad.Badge" variant="confirmation"><x-import component-from-global-scope="Shad.Icon" name="Check" size="{{s12}}"></x-import>Booked</x-import></x-import></x-import><x-import component-from-global-scope="Shad.CardContent" class="ap-bk-ct"><span class="ui ap-bk-ln"><x-import component-from-global-scope="Shad.Icon" name="CalendarCheck" size="{{s16}}"></x-import><b class="label">Tue, Dec 9 at 6:30 PM</b></span><span class="ui ap-bk-ln"><x-import component-from-global-scope="Shad.Icon" name="MapPin" size="{{s16}}"></x-import>Thorndale · Dr. Desai</span><span class="small ap-bk-note">We’ll remind you the day before.</span></x-import><x-import component-from-global-scope="Shad.CardFooter" class="ap-bk-ft"><x-import component-from-global-scope="Shad.Button" variant="outline" href="#add-to-calendar"><x-import component-from-global-scope="Shad.Icon" name="CalendarPlus" size="{{s16}}"></x-import>Add to calendar</x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" href="#change-time">Change time</x-import></x-import></x-import></div></div></div></div>
+<div class="ap-foot"><x-import component-from-global-scope="Shad.Button" size="lg" href="CH-T3-01-quj0-mochi-swb-7kao.dc.html" full-width="{{yes}}">Go to Mochi’s care<x-import component-from-global-scope="Shad.Icon" name="ArrowRight" size="{{s18}}"></x-import></x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" size="lg" href="CH-T3-01-quj0-1pet-srq7.dc.html" full-width="{{yes}}">Back to home</x-import></div>
+</section>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { booked: false }; }
+  renderVals() { var self = this; return { book: function () { self.setState({ booked: true }); }, bkCls: this.state.booked ? 'is-booked' : '', yes: true, no: false, s12: 12, s14: 14, s16: 16, s18: 18, s20: 20, s24: 24, s28: 28, s32: 32, s56: 56 }; }
+}
+</script>
+</body>
+</html>
