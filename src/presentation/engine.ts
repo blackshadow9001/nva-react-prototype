@@ -496,6 +496,7 @@ export function startPresentation(): () => void {
     $('cutK').textContent = s.k!;
     $('cutL').innerHTML = s.lines!.map((l, i) => { const soft = l.charAt(0) === '|'; return '<span' + (soft ? ' class="soft"' : '') + ' style="transition-delay:' + (0.25 + i * 0.55) + 's">' + esc(soft ? l.slice(1) : l) + '</span>'; }).join('');
     $('cutImg').style.backgroundImage = 'url("' + s.img + '")';
+    $('cutImg').style.backgroundPosition = s.pos || ''; ($('cutImg').parentNode as HTMLElement).classList.toggle('wide', !!s.wide);
     const dv = (k?: Device) => (k === 'mac' ? ICON.laptop : k === 'tablet' ? ICON.tablet : ICON.phone), nm = (k?: Device) => (k === 'mac' ? 'Laptop' : k === 'tablet' ? 'Tablet' : 'Phone');
     $('cutH').innerHTML = s.from === s.to ? dv(s.to) + '<span>Still on her ' + nm(s.to).toLowerCase() + '</span>' : dv(s.from) + '<span>' + nm(s.from) + '</span><span class="ar"></span>' + dv(s.to) + '<span>' + nm(s.to) + '</span>';
     const v = $('cutVid') as HTMLVideoElement;
@@ -835,7 +836,7 @@ export function startPresentation(): () => void {
   on(document, 'click', (e: Event) => { const t = e.target as Element; if (!t.closest('#finish') && !t.closest('#bFinish')) $('finish').classList.remove('on'); });
   document.querySelectorAll<HTMLElement>('.pop .sw').forEach((b) => on(b, 'click', () => setFinish((b.parentNode as HTMLElement).dataset.k!, b.dataset.v!)));
   document.querySelectorAll<HTMLElement>('[data-act]').forEach((b) => {
-    on(b, 'click', () => { if (b.dataset.act === 'overview') toggleOverview(true); if (b.dataset.act === 'restart') go(1); });
+    on(b, 'click', () => { if (b.dataset.act === 'overview') toggleOverview(true); if (b.dataset.act === 'restart') go(0); });
   });
   on($('overview'), 'click', (e: Event) => { if (e.target === $('overview')) toggleOverview(false); });
   on($('ovBack'), 'click', () => toggleOverview(false));

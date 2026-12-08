@@ -888,6 +888,11 @@ html,body{overflow-anchor:none}
 .lv .ct-hero .hp.hc{margin:28px 0 8px}
 /* Header: title row removed, keep the pet switcher; room for the health card */
 .lv .ct-fold{max-height:calc((1 - var(--p))*760px)}
+/* Everything in the light blue section folds into the chat bar together, as on the home screen */
+.lv .ct-fold{max-height:calc((1 - var(--p))*var(--fh, 760px));opacity:calc(1 - var(--p)*3)}
+.lv{overflow-anchor:none}
+/* tabs scroll with the page; the collapse itself keeps them clear of the bar */
+
 .lv .ct-who{justify-content:flex-end;margin-top:16px}
 /* Health card: name block and facts side by side */
 .lv .hc-info{display:grid;grid-template-columns:minmax(200px,auto) minmax(0,1fr);gap:24px;align-items:center}
@@ -1266,20 +1271,59 @@ class Component extends DCLogic {
     return ((ay * u + by) * u + cy) * u;
   }
   // The hero follows the page's scroll position: 0 at the top, fully slim after 160px.
+  // The prompt bar collapses as the page scrolls, scrubbed 1:1 with the scroll and smoothed (same as the home page, screen 15).
+  // The page's height never changes: the hero's lost height is given back as margin, so nothing below jumps.
   initCollapse() {
-    var self = this;
-    this.cTick = function () { if (self.cRaf) return; self.cRaf = requestAnimationFrame(function () { self.cRaf = 0; self.applyCollapse(); }); };
-    try { window.addEventListener('scroll', this.cTick, { passive: true }); } catch (e) {}
-    this.applyCollapse();
+    var self = this; this.cP = 0; this.cLast = 0; this.cH0 = 0; this.cRange = 300;
+    this.cMeasure = function () {
+      var hero = document.querySelector('.lv-ch'); if (!hero) return;
+      var prev = hero.style.getPropertyValue('--p') || '0', mb = hero.style.marginBottom;
+      hero.style.marginBottom = '0px';
+      hero.style.setProperty('--p', '0'); var fold = hero.querySelector('.ct-fold'); if (fold) { fold.style.removeProperty('--fh'); fold.style.setProperty('--fh', fold.scrollHeight + 'px'); } self.cH0 = hero.offsetHeight;
+      hero.style.setProperty('--p', '1'); var h1 = hero.offsetHeight;
+      hero.style.setProperty('--p', prev); hero.style.marginBottom = mb;
+      self.cRange = Math.min(160, Math.max(120, self.cH0 - h1)); /* quick, as on the home pages: fully folded within ~160px */
+      self.cTick();
+    };
+    this.cClamp = function () { var hero = document.querySelector('.lv-ch'), tabs = document.querySelector('.ct-tabs'); if (!hero || !tabs || !self.cH0 || self.reduce() || hero.classList.contains('is-chat')) return; var p = parseFloat(hero.style.getPropertyValue('--p')) || 0; for (var g = 0; g < 30 && p < 1 && hero.getBoundingClientRect().bottom > tabs.getBoundingClientRect().top - 8; g++) { p = Math.min(1, p + 0.035); hero.style.setProperty('--p', p.toFixed(4)); hero.style.marginBottom = Math.max(0, self.cH0 - hero.offsetHeight) + 'px'; self.cP = Math.max(self.cP, Math.acos(1 - 2 * p) / Math.PI); } };
+    this.cTick = function (e) { if (e && e.type === 'scroll') self.cClamp(); if (!self.cRaf) self.cRaf = requestAnimationFrame(self.cFrame); }; /* smoothing stays on the animation frame; only the tab clearance is applied straight away on scroll */
+    this.cFrame = function (ts) {
+      self.cRaf = 0;
+      var hero = document.querySelector('.lv-ch'); if (!hero) return;
+      if (!self.cH0) self.cMeasure();
+      var y = window.scrollY || (document.documentElement && document.documentElement.scrollTop) || 0;
+      var rm = self.reduce(), target = rm ? (y > 80 ? 1 : 0) : Math.min(1, Math.max(0, y / self.cRange));
+      var dt = self.cLast ? Math.min(64, ts - self.cLast) : 16.67; self.cLast = ts;
+      var k = rm ? 1 : 1 - Math.pow(1 - 0.2, dt / 16.67);
+      self.cP += (target - self.cP) * k;
+      if (Math.abs(target - self.cP) < 0.0006) self.cP = target;
+      var p = rm ? self.cP : 0.5 - 0.5 * Math.cos(Math.PI * self.cP);
+      hero.style.setProperty('--p', p.toFixed(4));
+      hero.style.marginBottom = hero.classList.contains('is-chat') ? '0px' : Math.max(0, self.cH0 - hero.offsetHeight) + 'px';
+      // The care tabs must never slip under the chat bar while it collapses: if they would, the bar
+      // collapses a little further this frame so it always stays just above them (no pinning).
+      var tabs = document.querySelector('.ct-tabs');
+      if (tabs && !rm && !hero.classList.contains('is-chat')) {
+        for (var g = 0; g < 30 && p < 1 && hero.getBoundingClientRect().bottom > tabs.getBoundingClientRect().top - 8; g++) {
+          p = Math.min(1, p + 0.035); hero.style.setProperty('--p', p.toFixed(4));
+          hero.style.marginBottom = Math.max(0, self.cH0 - hero.offsetHeight) + 'px';
+          self.cP = Math.max(self.cP, Math.acos(1 - 2 * p) / Math.PI);
+        }
+      }
+      // Safety net for scroll frames painted before this runs: while the bar is collapsing the tabs may
+      // not rise above its bottom edge. Released once the bar is fully collapsed, so nothing is pinned.
+      if (tabs) { document.documentElement.style.setProperty('--hb', Math.round(hero.getBoundingClientRect().bottom) + 'px'); tabs.classList.toggle('ct-guard', p < 1 && !hero.classList.contains('is-chat')); }
+      if (rm) hero.classList.add('lv-rm'); else hero.classList.remove('lv-rm');
+      if (self.cP !== target) self.cRaf = requestAnimationFrame(self.cFrame); else self.cLast = 0;
+    };
+    try {
+      window.addEventListener('scroll', this.cTick, { passive: true });
+      window.addEventListener('resize', this.cMeasure);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { self.cMeasure(); });
+    } catch (e) {}
+    this.cMeasure(); setTimeout(this.cMeasure, 250); setTimeout(this.cMeasure, 1200);
   }
-  killCollapse() { try { window.removeEventListener('scroll', this.cTick); } catch (e) {} }
-  applyCollapse() {
-    var hero = document.querySelector('.lv-ch'); if (!hero) return;
-    var y = window.scrollY || (document.documentElement && document.documentElement.scrollTop) || 0;
-    var rm = this.reduce(), p = rm ? (y > 80 ? 1 : 0) : this.ease(Math.min(1, Math.max(0, y / 160)));
-    hero.style.setProperty('--p', p.toFixed(4));
-    if (rm) hero.classList.add('lv-rm'); else hero.classList.remove('lv-rm');
-  }
+  killCollapse() { try { window.removeEventListener('scroll', this.cTick); window.removeEventListener('resize', this.cMeasure); cancelAnimationFrame(this.cRaf); } catch (e) {} }
   ask(list) {
     var self = this, st = this.state, tick = st.sug || 0, text = list[tick % list.length];
     return {

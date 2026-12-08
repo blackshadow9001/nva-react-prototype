@@ -206,7 +206,24 @@ Links to screens outside the walkthrough no longer show a message; they are igno
 - The browser tab now reads “Waffles 2.0”.
 - The circular-arrow button in the dock is now “Start over” (back to the title slide; greyed out on the title slide itself). The R key still replays the current screen.
 
+## Sync with the presentation artifact (version `1796746629-c938`)
+
+Brought over from the updated artifact, keeping every interaction this build already had.
+
+- **Photos:** new “Getting ready” and “The day before” photos (`-v2`), a vet explaining on an iPad for “At the hospital” (shown wider, in a landscape frame: `wide: true` on the cut step) and Lucy waiting on the sofa for “Waiting for news” (`pos` sets the photo focus). Every step’s background photo now matches the artifact.
+- **End slide:** the story now ends on “Waffles is in good hands” (step 65), with “Back home”, the new closing line and three photos (puppy Waffles, Waffles with Mochi, Lucy with both). “Watch again” goes to the title slide.
+- **Screens:**
+  - Desktop homes and every “My pet care” tab: the header folds into the chat bar faster and smoother, and nothing below jumps.
+  - Pet Fit Quiz chat: the side panel slides in without squashing the conversation.
+  - Pet matches: the carousel moves one pet per scroll.
+  - Smaller fixes: the post-visit diagram labels sit on one line; the post-surgery article, Mochi’s and Waffles’ cards are framed on their faces; there is more space under the mobile home heading; the Add a pet pages fit the window height; the Spec/ER chats start at the top.
+- **Kept ours on purpose:**
+  - Concierge chats: they still scroll to the next button. The artifact’s “no forced scroll” left “See benefits” and “Confirm and pay” off screen.
+  - “My pet care” tab routing, the TX03 reading pause, the TX04 auto-advance fix and the hub stacking fix.
+  - No “Your text here” placeholders.
+  - IG01/IG02/IG06 keep the newer master-canvas styling.
+- **Not updated:** the overview miniatures of the changed screens are the earlier renders; the differences are too small to see at that size.
+
 ## Open questions
 
-- Should the End card be added to the step list?
 - Should the prototype screens later be rebuilt as native React screens? They currently run unchanged on the canvas runtime inside the device iframes, which is what keeps them identical.

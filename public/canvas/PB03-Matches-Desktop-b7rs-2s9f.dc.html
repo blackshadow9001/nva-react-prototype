@@ -8,6 +8,35 @@
 <link rel="stylesheet" href="ds/shad/components/bundle.css">
 <script src="ds/shad/components/bundle.js"></script>
 <script src="ds/shad/components/custom.js"></script>
+<script>
+/* Presentation: the "Ready for adoption" carousel moves one pet per scroll gesture, inside its own box.
+   A page scroll that passes over it keeps scrolling the page, so it never flicks past Mochi.
+   Trackpad momentum after a flick is absorbed, but a fresh flick is recognised straight away
+   (a pause, or a jump up in speed after the momentum has been dying down), so it never gets stuck. */
+(function () {
+  var lastPage = 0, moveT = 0, lastT = 0, lastAbs = 0, acc = 0, armed = true;
+  function px(e) { return e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY; }
+  document.addEventListener('wheel', function (e) {
+    var st = e.target && e.target.closest && e.target.closest('.p5-stack'), now = Date.now(), dy = px(e), ab = Math.abs(dy);
+    if (!st) { lastPage = now; return; }
+    if (Math.abs(e.deltaX) > ab) return;
+    e.preventDefault();
+    var gap = now - lastT, rising = ab > lastAbs * 1.6 + 6; lastT = now; lastAbs = ab;
+    if (now - lastPage < 350) { lastPage = now; window.scrollBy(0, dy); return; } // still the page's gesture
+    var fresh = gap > 160 || rising;
+    if (now - moveT < 520) return;                 // the glide to the next pet is still playing
+    if (fresh) { armed = true; acc = 0; }
+    if (!armed) return;                            // momentum from the last flick
+    var slides = st.querySelectorAll('.p5-slide'), n = slides.length; if (!n) return;
+    var step = n > 1 ? slides[1].offsetTop - slides[0].offsetTop : st.clientHeight;
+    var idx = Math.round(st.scrollTop / step), dir = dy > 0 ? 1 : -1;
+    if ((dir > 0 && idx >= n - 1) || (dir < 0 && idx <= 0)) { lastPage = now; window.scrollBy(0, dy); return; } // at the ends, hand back to the page
+    acc += ab; if (acc < 24) return; acc = 0;
+    moveT = now; armed = false;
+    st.scrollTo({ top: (idx + dir) * step, behavior: 'smooth' });
+  }, { passive: false, capture: true });
+})();
+</script>
 </head>
 <body>
 <x-dc>
@@ -217,6 +246,8 @@ a.ui-link:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
 /* Full-page desktop frame (no fixed height, no inner page scroll) */
 .dk{height:auto;overflow:visible}
 .dk-scroll{flex:none;overflow:visible}
+
+.p5-stack{overscroll-behavior:contain}
 </style>
 </helmet>
 <x-import component-from-global-scope="Shad.Root">
@@ -404,7 +435,7 @@ request: () => this.setState({ requested: true }),
       linkCta: !r && !!q.href, inlineCta: !r && !q.href,
       request: () => this.setState({ req: { ...req, [q.id]: true } }) }; });
   // Wheel anywhere on the page moves through the stack, then hands back to normal page scrolling.
-  setTimeout(() => { try {
+  setTimeout(() => { try { return; // Presentation: page-wide wheel takeover switched off; the carousel scrolls only inside its own box (see <head>).
     const root = document.querySelector('.dk-scroll'); const stack = document.querySelector('.p5-stack'); const wrap = document.querySelector('.p5-wrap');
     if (!root || !stack || !wrap || root.dataset.petWheel) return;
     root.dataset.petWheel = '1';

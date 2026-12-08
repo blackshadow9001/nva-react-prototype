@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="ds/shad/components/bundle.css">
 <script src="ds/shad/components/bundle.js"></script>
 <script src="ds/shad/components/custom.js"></script>
+<style>a[href="#article-cone"] img{object-position:50% 8%!important}</style>
 </head>
 <body>
 <x-dc>
@@ -981,11 +982,11 @@ class Component extends DCLogic {
   applyCollapse() {
     var self = this, hero = document.querySelector('.hero'); if (!hero) return;
     var y = window.scrollY || (document.documentElement && document.documentElement.scrollTop) || 0;
-    var rm = this.reduce(), t = Math.min(1, Math.max(0, y / 320));
+    var rm = this.reduce(), t = Math.min(1, Math.max(0, y / 160)); /* quick: folded within 160px, as on the other homes */
     var target = rm ? (y > 80 ? 1 : 0) : t * t * (3 - 2 * t);
     if (rm) { hero.classList.add('rm'); this.cP = target; hero.style.setProperty('--p', target.toFixed(4)); return; }
     hero.classList.remove('rm');
-    var cur = typeof this.cP === 'number' ? this.cP : target, next = cur + (target - cur) * 0.16;
+    var cur = typeof this.cP === 'number' ? this.cP : target, next = cur + (target - cur) * 0.2;
     if (Math.abs(target - next) < 0.002) next = target;
     this.cP = next; hero.style.setProperty('--p', next.toFixed(4));
     if (next !== target && !this.cRaf) this.cRaf = requestAnimationFrame(function () { self.cRaf = 0; self.applyCollapse(); });
