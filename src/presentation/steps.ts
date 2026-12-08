@@ -281,7 +281,7 @@ export const STEPS: Step[] = [
      On Mochi's care: the Waffles toggle leads to Waffles' profile, Resources shows the Starter Kit, the ACME logo leads Home.
      Links back to earlier steps and into other flows do nothing, so the walkthrough stays linear. */
   { kind: 'cut', ch: 6, img: IMG.meetMochi, bg: IMG.meetMochi, k: 'Meeting Mochi', from: 'mac', to: 'mac',
-    lines: ['Lucy visits Mochi at the shelter. They immediately bond.', '|She adopts Mochi quickly; and adds her into ACME which goes smoothly as they handle the rest.'],
+    lines: ['Lucy visits Mochi at the shelter. They immediately bond.', '|She adopts Mochi quickly; and adds him into ACME which goes smoothly as they handle the rest.'],
     notes: ['Lucy meets Mochi, the cat from her Pet Fit match.', 'Next: adding Mochi to the ACME household.'] },
   { kind: 'screen', ch: 6, device: 'mac', file: 'canvas/CH-T3-01-quj0-1pet-srq7.dc.html', bg: IMG.meetMochi, clock: 'Sat Oct 26  11:02 AM', url: 'acme.com/care/waffles',
     eye: 'My pet care', t: 'One pet, for now', p: 'Waffles’ care record, with a way to add a new family member right above her card.',

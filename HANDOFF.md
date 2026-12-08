@@ -140,7 +140,7 @@ Links to screens outside the walkthrough no longer show a message; they are igno
 
 | # | Kind | Content | What happens |
 | --- | --- | --- | --- |
-| 35 | narrative | Meeting Mochi | “Lucy visits Mochi at the shelter. They immediately bond.” / “She adopts Mochi quickly; and adds her into ACME which goes smoothly as they handle the rest.” With the photo of Mochi. |
+| 35 | narrative | Meeting Mochi | “Lucy visits Mochi at the shelter. They immediately bond.” / “She adopts Mochi quickly; and adds him into ACME which goes smoothly as they handle the rest.” With the photo of Mochi. |
 | 36 | screen | My pet care · One pet (START) | “Add a pet”, above Waffles’ card → 37. |
 | 37 | screen | Add a pet · Meet | “Use this photo” → 38. “Not now” does nothing. |
 | 38 | screen | Add a pet · About them | “Confirm and continue” → 39. |
@@ -152,7 +152,8 @@ Links to screens outside the walkthrough no longer show a message; they are igno
 | 44 | screen | Home · Mochi added (END) | End of the walkthrough; its links into care records do nothing. |
 
 - Links back to earlier steps (“Not now”, “Back”, “Back to home”) and into Stage 1 screens do nothing, so the walkthrough stays linear.
-- Open: the narrative slide says “her” for Mochi (as written for the slide); the canvas screens call Mochi “he”.
+- Mochi is “he” throughout, on the narrative slide and on the canvas screens.
+- A stray canvas text label (“Your text here”) is removed from three screens: steps 28, 36 and 42.
 
 ## Carried over as-is (same as the artifact)
 

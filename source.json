@@ -14,14 +14,14 @@
     "IG06-Booked.dc.html": "779fccaa8ece7523e2b299e263a1f7ab4b8385b4ae7b0c0bfdb62bbf4f18f90c",
     "canvas/CH-T2-02-sodq-iyhb-hm4k.dc.html": "dcde7b30eb6e6d90d09ea18496a5681c3c5d4ce84cadac366b39aff5baef4268",
     "canvas/CH-T3-01-28rz-z1az-res.dc.html": "7afa13838afe787319cd10e5579d22ece5418e709ea0eaab9c54d29ad90c4c37",
-    "canvas/CH-T3-01-28rz-z1az.dc.html": "1f7f069fcdcf340cc80133226f9ad710efd66e3ce7249a0ddf450e9b249e8d96",
+    "canvas/CH-T3-01-28rz-z1az.dc.html": "ad7d03f8b661dfc0aca637297637000685cf0a079c01520bb693053ef2440bbc",
     "canvas/CH-T3-01-28rz.dc.html": "37aab46af12ffb348aa4dc2ea219521bbecedabbf44707550efc2922800eb066",
-    "canvas/CH-T3-01-quj0-1pet-srq7.dc.html": "701aa8e9155f9ab62e44d0e45b8654536d1a9f45c83af0331908fb554db13f50",
+    "canvas/CH-T3-01-quj0-1pet-srq7.dc.html": "0443aea50420b184f257968d04fb3ae946d13b02591a3dc9ade2fc002ff07c14",
     "canvas/CH-T3-01-quj0-ap1-zh3z.dc.html": "daa0dc593b8b9bf93d043eca5b4458cb7765db7b37ecae673ad46ec18e772fd7",
     "canvas/CH-T3-01-quj0-ap2-q6hs.dc.html": "7c2340c336c095007ddaf9bf9beb684036bdf66a0e8e00a4047fecec222ee134",
     "canvas/CH-T3-01-quj0-ap4-cf0p.dc.html": "33a888eebd7585214c870410bbbdc65c0a0406f08a673b0cfba1f19bff58a91e",
     "canvas/CH-T3-01-quj0-ap5-iszi.dc.html": "e540820d2ca3098508bac239f499e4d3dd2a64481cab1e63d7896e2ea59c09c5",
-    "canvas/CH-T3-01-quj0-mochi-resources-h9wh.dc.html": "aa5ab8245d1d591dfabd04f4d57bd76c917210ba114f61cf6ab344de25ada81f",
+    "canvas/CH-T3-01-quj0-mochi-resources-h9wh.dc.html": "fc780fd557caf224dfee8ff544d199741359ca2cebe44b1b67dbb5ea57d6f3da",
     "canvas/CH-T3-01-quj0-mochi-swb-7kao.dc.html": "d88453a2c10cf095318e32e0ad82690c26e99d732ab4c7bb058a9fa185f8bb69",
     "canvas/CH-T3-01-quj0-waffles-swb-ik1k.dc.html": "0ae1d2148ba63b8774d290c2914c0940dffc47259954514065c0275da21cf100",
     "canvas/CH-T3-02-kqbv.dc.html": "7b9cbf6e3bd4a4b57e4449e09bc1f46a3e1a832314b094f30dc2d4471b9a575d",
@@ -171,7 +171,7 @@
     "mini/canvas/CH-T3-01-quj0-ap4-cf0p_c.png": "f8efde4b007cac7dfd5763e16ed89ad9b72ef3e080593569ad4bba4dd0930165",
     "mini/canvas/CH-T3-01-quj0-ap5-iszi.png": "a6fbc9f665cdb0755b3b28faffdab173b54f003c102cfe005b52396735c3a927",
     "mini/canvas/CH-T3-01-quj0-ap5-iszi_c.png": "a17a2f0dd3f70cd95f72dc413cbe41d4e21233159db3c76f64e811e25915aef6",
-    "mini/canvas/CH-T3-01-quj0-mochi-resources-h9wh.png": "9ce09125398a12784cf081363563ece3c81fa1638360936392eff713508c372a",
+    "mini/canvas/CH-T3-01-quj0-mochi-resources-h9wh.png": "645d0b9e34d49e973328b2e182ef1e914d98aa887d512a6d4ea03ba19054ab59",
     "mini/canvas/CH-T3-01-quj0-mochi-resources-h9wh_c.png": "151c2a2c917cdb2beb3615cd24533b903467ad97822051638d95434285abdc52",
     "mini/canvas/CH-T3-01-quj0-mochi-swb-7kao.png": "97c47ee0092e19d83aa5e5e783a4dc2468d902d0760407531287489a1a8a1f42",
     "mini/canvas/CH-T3-01-quj0-mochi-swb-7kao_c.png": "1e4f7c90915cb318ec3396a83e8f0c551bf2fdfdfb65aa2ad7c6b774ace2849a",
@@ -445,6 +445,6 @@
         "canvasVersion": "1796685115-5bdf"
       }
     },
-    "changes": "/_blob/<id> image references rewritten to img/<id>.<ext>; screens keep the walkthrough filenames (ALIAS in steps.ts maps the Master Prototype names); CH-T3-01 gets one CSS rule (.ct-panel:has(>.mg){animation:none}) so the Manage panel shows above the sticky nav when scrolled; VS00c carousel arrows: disabled flags made booleans (atStart/atEnd were the strings \"true\"/\"false\", so both arrows were always disabled); PB01 quiz: whatever the answers, the cat sketch stays highlighted throughout; once all five are answered it is the only one highlighted, the panel names the cat, and the last message counts cats"
+    "changes": "/_blob/<id> image references rewritten to img/<id>.<ext>; screens keep the walkthrough filenames (ALIAS in steps.ts maps the Master Prototype names); CH-T3-01 gets one CSS rule (.ct-panel:has(>.mg){animation:none}) so the Manage panel shows above the sticky nav when scrolled; VS00c carousel arrows: disabled flags made booleans (atStart/atEnd were the strings \"true\"/\"false\", so both arrows were always disabled); PB01 quiz: whatever the answers, the cat sketch stays highlighted throughout; once all five are answered it is the only one highlighted, the panel names the cat, and the last message counts cats; the stray canvas text label \"Your text here\" removed from CH-T3-01-28rz-z1az, CH-T3-01-quj0-1pet-srq7 and CH-T3-01-quj0-mochi-resources-h9wh"
   }
 }
