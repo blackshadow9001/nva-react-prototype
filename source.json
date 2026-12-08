@@ -27,6 +27,7 @@
     "canvas/CH-T3-02-kqbv.dc.html": "7b9cbf6e3bd4a4b57e4449e09bc1f46a3e1a832314b094f30dc2d4471b9a575d",
     "canvas/DP01b-Treatment-Plan-Tablet-erhr-sxtm.dc.html": "4a289cde3bfa522c4ead1810ddd0fc1b906a1ae518f10de28fce4e96966d74c4",
     "canvas/DP01c-Consent-Tablet-2wcl.dc.html": "63fa6e7d2cc1b19b44c59e0eb16b30e410757ecc77f7a812a12a83eb76bd05ad",
+    "canvas/LP-PostSurgery-Desktop-vyh9.dc.html": "48c910881f45db13c04b8d7aa38b54fa448862b8712bfb5056da042c8c9c4a10",
     "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge.dc.html": "1bae421c816c8bbfb38f66bc42d138081ae95e7ceba9657cf48489d983a490f5",
     "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-puo8-54gj.dc.html": "783acc5913d5b572346ce9c2d957e1189d7ff5c73b38bcbc178c3afd6ff1748c",
     "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.dc.html": "e9e33f59350637a7b480cb6a7f2a1d92224d324502e8f0c94d9933b4ed756f7d",
@@ -55,6 +56,7 @@
     "canvas/VS03-Arrival.dc.html": "06c1e336ccce7111879628f5bd9a06b432d02a870970d64af65d5f9be3c2e8b7",
     "canvas/VS04-Summary.dc.html": "1eb3d5f7c8b37005d0a71e773bd1d8bb727df3d67efcdf534212d34fd2a5c23e",
     "canvas/VS05c-PostVisit-Desktop.dc.html": "6f6f395aacc4a238de3c4459b0cd32713394667ec469668bca21fcc30726b7a4",
+    "canvas/VS05d-Emergency-Detail-Desktop-c65a.dc.html": "279f2f2dd270ec4ff7f4dd26261391551efd5807c14c4355b438ee6d7edac419",
     "canvas/VS06-Concierge-Tablet.dc.html": "c48cf16bc88361946f159025eb6f1bb1d1b82e6b0b728a94337e9d55b1862048",
     "canvas/VS06b-Concierge-Benefits.dc.html": "8a2dfa3e5b8c02e46f38ef586cc6d75e66c025ace61f147997e52a933c90cc7c",
     "canvas/ds/shad/components/bundle.css": "22dbadbf26c2e51a19f3b08e508f41b84fed39da93992127ee2c290a193e96e9",
@@ -80,6 +82,7 @@
     "canvas/img/52ed764b213c5c76dd52a7d17df32bfe.jpg": "ab3d2793c4e96af98f3496780b9d9fa76e46cb4bcb4034799f516c1e08be670e",
     "canvas/img/57442a807af7425ce0f452afb561dbe0.jpg": "c6b68f0592449c7c385a21d9fbe39396811a613a1df4e07200047a27c7ef3579",
     "canvas/img/5a8cac932fe54c7a61ee635a720dda96.jpg": "26a6956aefc612543af0e693934d23731e2bcda4202a277f5f4e56aed9dc0623",
+    "canvas/img/615f8f6b6c7bd332a2607c3b6b77ec75.jpg": "7f0c9a51445b1f330b5af0a6b72976373fcbc5ba06a07ab5ec8c21ccf8b300d1",
     "canvas/img/64a2c8f1c30964ecbb126e04e26f6680.jpg": "52b5a00b5e1fd29da052d08d8c512ea420bd9d10cd7de7eeeaf72feabb1f36ea",
     "canvas/img/666b84b442d126c96032aca13ad760cf.png": "8b255c8f09265c85d1226368a03b0b254d30d9920c1f49ad81321075bd801c38",
     "canvas/img/6c7cbd1dd08a0ef4b83fbc6d7ec7ccfd.jpg": "a9ba36575e7bc3f6cd07288f7f607816d679a0cb08ecd6f46fbf09db5bc9bf55",
@@ -101,6 +104,7 @@
     "canvas/img/art-vet-visit.jpg": "a57b2c3f225d762e07ec7b24d767e1467b7ef3364fde5c2fc70a2da0c48cd71c",
     "canvas/img/b02330bff0f98d786e2024f981dc55b6.jpg": "7beae1b878f7db3d4abb511362e40b99f3ef875f57704d4bd70e2637da19d7cc",
     "canvas/img/b73fec09bb6b4279f128bf1e17ab0844.webp": "b343d55fb1914b442f1d28dca84f01df36a0a2bb29c7f0750399895999e0a333",
+    "canvas/img/b7d4d67f4810b72fc2fb2df9174d0e4c.jpg": "c4834ec90ceaee51961ad31b37f6696df4d350d369a71fd5c8c15d438ae89b98",
     "canvas/img/baac803613df62f38fcfe46184af428c.jpg": "426be031c57be9339ade3f875f4797b791c22cc7ab90a73ff4b01a784c732834",
     "canvas/img/bc269e6bd01195243b9c31dae83be325.jpg": "a57b2c3f225d762e07ec7b24d767e1467b7ef3364fde5c2fc70a2da0c48cd71c",
     "canvas/img/bf019554406672d26781b458e6c44d07.webp": "78dce64ee187a03147ca1fb2213bcb30920996bafc6dca9bd8a5607fe814942f",
@@ -112,6 +116,7 @@
     "canvas/img/cf626a0fdc9da7e2f88b6ebf7baab742.jpg": "12f7105165ffb5f97c74edb7d4052c59ee04cd9b0307f10b792472ce37c0aef1",
     "canvas/img/d632e0f1b58335e61aade458e99938c8.jpg": "2c50049fa2a7b47c4bfc759766649b2ee8baa5bcc7a64aa239e9b1e02ce77b35",
     "canvas/img/d6c206f3ac80e462e90b4b86166f9c8d.jpg": "a6d520e76e53003f320cabdb86c0c250a9e969de287c058cd71eeabdba3323bc",
+    "canvas/img/dr-ramirez.jpg": "f74e63e5f43071904d9938417087c1945f4895f3c0fbcaac280ef81bd6dfa2cd",
     "canvas/img/e48f0d6c8b32ea3fd29e5f570711b637.jpg": "ae77f8d4ea3f66802a05519e9faa27cf357193aa8de7f0a13c390018b40c06f6",
     "canvas/img/ebe71e8ed7a8651fc9f975773ebc04bd.jpg": "260096e2870ff0c1687dfe9309d16706e31e23dc8e492f8beadc8427c0d4930e",
     "canvas/img/ef08ce26e3bb3f3c79fda971a6bb89b2.jpg": "04a19edec62d963ce54d41ac6a40a3fef248d44f8a86bf97c7a15352798dc1d1",
@@ -155,6 +160,7 @@
     "img/mac-lid-back.png": "fb26c7a44f12f7e64290d0d1ca47d0493c05372cfe4873343802d8c678466964",
     "img/mac-lid.png": "50b8eba5980a1692b496a2323805923292d9946f8b9cb27b2a28cf20f283f1fa",
     "img/macbook-air-15-silver.png": "a9138c9d04b1168dfed03f56c3d88c4da9a594e292b810b7001f62578ac52ccc",
+    "img/story-back-home.jpg": "c4834ec90ceaee51961ad31b37f6696df4d350d369a71fd5c8c15d438ae89b98",
     "img/story-day-before.jpg": "fb477654e4412c31db2ace014d8ee3bef35725777e3238c07fd846a2c6e3c6f2",
     "img/story-few-days-pass.jpg": "8b99c6927247c412390d5a95eca0e7175483c5364d59d26b23ef029683991462",
     "img/story-finding-a-vet.jpg": "bec38ea5ed6d0e1a25fbd806eef1da62e59e618542802b8054253b431d5d3a45",
@@ -200,6 +206,8 @@
     "mini/canvas/CH-T3-02-kqbv_c.png": "07a9fce8f392a5956fb27a88920833be236f8faec12588be68818ed3cad32027",
     "mini/canvas/DP01b-Treatment-Plan-Tablet-erhr-sxtm.png": "db51b21b49dddd26532f33bd3863c83bb3a5ae0b86f89e80fd0891ed206aa3cb",
     "mini/canvas/DP01c-Consent-Tablet-2wcl.png": "df136731f6263884c8cfa91ebc9e407557d1c176395972f2bf84145affe8239f",
+    "mini/canvas/LP-PostSurgery-Desktop-vyh9.png": "2e8e330dea3ae6d0bfcfb3d35db1da8d6a6fbe929d2a74582958519dbb151782",
+    "mini/canvas/LP-PostSurgery-Desktop-vyh9_c.png": "52e7a4d8ba14ddcbb75de81d0cd96a1369eb3659957d63117db4cf1d37cf1e09",
     "mini/canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge.png": "0f8a8fa602777beb01166c4158babd314e6aabe0b06bb750fa0865ec9c29ce53",
     "mini/canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge_c.png": "9fe3465f1561f4c3d063ab9f6b09ac10c3c8a3fdac4b643cb7a2547eeb25ea1f",
     "mini/canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-puo8-54gj.png": "b779075bd4649a1ca7993eb8c225bd0f93f6f3072c892d09cf71abdd3a8b64cd",
@@ -242,6 +250,8 @@
     "mini/canvas/VS04-Summary.png": "aa4295946954edd4abb3cd769ab9cfc34e99088ba12ed5449d1a21b34124f1b3",
     "mini/canvas/VS05c-PostVisit-Desktop.png": "c66d938e81755ab88aedfe2c02c4a2091735278663d700b9e40ae80a953738af",
     "mini/canvas/VS05c-PostVisit-Desktop_c.png": "a8a57d76fae1e956679cd61a63c783e108f2cc42dfd4d6fd6a7a4226a0411eaf",
+    "mini/canvas/VS05d-Emergency-Detail-Desktop-c65a.png": "dc8c3e9fa2c3e08535e029b7ae605477c8e3ffb3799612b2037f1f0a81638984",
+    "mini/canvas/VS05d-Emergency-Detail-Desktop-c65a_c.png": "536a6361d965e05ac5502e2fef782f6c310b429848b712b39251692a06b9afee",
     "mini/canvas/VS06-Concierge-Tablet.png": "80b7427e57f2d5e25103fcce2c0f91b90548eecfd4bbb2c28050e8d19382fe3d",
     "mini/canvas/VS06-Concierge-Tablet_c.png": "c60e31565738861a896206ed299cdeebc81678eededc481cdaeb9d5f7f6c2354",
     "mini/canvas/VS06b-Concierge-Benefits.png": "97bdabb826c56741b3fb2b881ff312f20f79944966af935068e46ab6ec9a32b2",
@@ -395,6 +405,11 @@
         "canvasSha256": "63fa6e7d2cc1b19b44c59e0eb16b30e410757ecc77f7a812a12a83eb76bd05ad",
         "canvasVersion": "1796691483-121f"
       },
+      "canvas/LP-PostSurgery-Desktop-vyh9.dc.html": {
+        "path": "project/LP-PostSurgery-Desktop-vyh9.dc.html",
+        "canvasSha256": "4be12b9f10cf4dbdb865e70da17f7813122f1675a7d6a7d89ac0fdb8a9b98134",
+        "canvasVersion": "1796691483-121f"
+      },
       "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge.dc.html": {
         "path": "project/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge.dc.html",
         "canvasSha256": "56d8ea70c915351a40b0463c8bf6e96c43f1451110d384477c44b2cc52b41a0b"
@@ -520,6 +535,11 @@
         "path": "project/VS05c-PostVisit-Desktop-acnu.dc.html",
         "canvasSha256": "cb7113d7e5c89c7087089cd02e5721000a2e5f759af2afa75f53ca17db6c0bcc"
       },
+      "canvas/VS05d-Emergency-Detail-Desktop-c65a.dc.html": {
+        "path": "project/VS05d-Emergency-Detail-Desktop-c65a.dc.html",
+        "canvasSha256": "279f2f2dd270ec4ff7f4dd26261391551efd5807c14c4355b438ee6d7edac419",
+        "canvasVersion": "1796691483-121f"
+      },
       "canvas/VS06-Concierge-Tablet.dc.html": {
         "path": "project/VS06-Concierge-Tablet-995j.dc.html",
         "canvasSha256": "efdfdf6c472b9ccd8ec61cbd18e2a9d6aeea8243c5cf46ec17ca3b80e3dee07a"
@@ -527,6 +547,11 @@
       "canvas/VS06b-Concierge-Benefits.dc.html": {
         "path": "project/VS06b-Concierge-Benefits-81q0.dc.html",
         "canvasSha256": "236222e14305c60665b58c3cb3835dc2b268a5e160ac17bd37e3a4e621ef7047"
+      },
+      "canvas/img/dr-ramirez.jpg": {
+        "path": "project/img/dr-ramirez.jpg",
+        "canvasSha256": "f74e63e5f43071904d9938417087c1945f4895f3c0fbcaac280ef81bd6dfa2cd",
+        "canvasVersion": "1796691483-121f"
       },
       "canvas/img/waffles-adult.png": {
         "path": "project/img/waffles-adult.png",
@@ -565,8 +590,8 @@
       },
       "spec-er": {
         "start": "canvas/LPv3-Home-Mochi-Mobile-o528.dc.html",
-        "builtUpTo": "canvas/SU02e-iOS-jm5g.dc.html",
-        "canvasVersion": "1796686635-2687"
+        "canvasVersion": "1796686635-2687",
+        "end": "canvas/VS05d-Emergency-Detail-Desktop-c65a.dc.html"
       }
     },
     "changes": "/_blob/<id> image references rewritten to img/<id>.<ext>; screens keep the walkthrough filenames (ALIAS in steps.ts maps the Master Prototype names); CH-T3-01 gets one CSS rule (.ct-panel:has(>.mg){animation:none}) so the Manage panel shows above the sticky nav when scrolled; VS00c carousel arrows: disabled flags made booleans (atStart/atEnd were the strings \"true\"/\"false\", so both arrows were always disabled); PB01 quiz: whatever the answers, the cat sketch stays highlighted throughout; once all five are answered it is the only one highlighted, the panel names the cat, and the last message counts cats; the stray canvas text label \"Your text here\" removed from CH-T3-01-28rz-z1az, CH-T3-01-quj0-1pet-srq7 and CH-T3-01-quj0-mochi-resources-h9wh; TX04 (on the way) also moves on by itself when it is the screen on show in the presentation (the canvas only does so when focused or opened from TX03b); TX03 (Lucy sends a photo): the long reply shows on its own for 4.5 s before the clinic options, the chat then keeps the start of the reply in view, and picking a clinic scrolls \"Select this location\" into view"
