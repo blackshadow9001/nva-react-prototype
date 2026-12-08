@@ -426,11 +426,11 @@ return {
     const keys = order.filter((k) => ans[k]);
     const scored = PETS.map((q, i) => { const pass = keys.filter((k) => TEST[k][ans[k]](q));
       return { q, i, n: pass.length, score: pass.length + (pass.includes('kind') ? 2 : 0) }; });
-    /* Presentation: the story adopts Mochi next, so whatever the answers the cat stays highlighted throughout,
+    /* Presentation: the story adopts Mochi next, so whatever the answers the cat stays highlighted throughout (as the match, from the first answer),
        and once all five questions are answered it is the only sketch highlighted and the match. */
     const isCat = (x) => x.q.species === 'cat';
     const fit = (x) => done ? isCat(x) : (x.n === keys.length || isCat(x));
-    const top = done ? scored.find(isCat) : keys.length ? scored.slice().sort((a, b) => b.score - a.score || a.i - b.i)[0] : null;
+    const top = keys.length ? scored.find(isCat) : null; /* the cat is the highlighted match from the first answer on */
     const look = (x) => done && x.id === 'kind' ? x.opts.find((o) => o.id === 'cat') : pick(x);
     const pets = scored.map((x) => { const on = !keys.length || fit(x);
       return { name: x.q.name, meta: x.q.meta, fill: x.q.fill, line: x.q.line,
