@@ -24,6 +24,7 @@ export const IMG = {
   meetMochi: 'img/story-meet-mochi.jpg',
   thanksgiving: 'img/story-thanksgiving.jpg',
   vetTablet: 'img/story-vet-tablet.webp',
+  waiting: 'img/lucy-waffles-selfie.jpg',
 } as const;
 
 export type ImgKey = keyof typeof IMG;
@@ -69,7 +70,7 @@ export const FLOWS: Flow[] = [
 /* Miniature screens for the overview (pre-rendered in public/mini at 2x their on-screen size).
    d: p = iPhone, m = MacBook, t = iPad (landscape, one 1194x834 image). For a phone with a scrolling middle: t/h/b = top, scroll area and bottom heights,
    mh = full height of the scrolling part. For a MacBook: H = full page height. */
-export const MINI: Record<string, { d: 'p' | 'm' | 't'; t?: number; h?: number; b?: number; mh?: number; H?: number }> = {"canvas/LPv3-F3-Home-Mobile":{"d":"p","t":44,"h":691,"b":109,"mh":5801},"IG01-Meet":{"d":"p"},"IG02-Reading":{"d":"p","t":320,"h":348,"b":176,"mh":727},"IG05-Chat":{"d":"p"},"IG06-Booked":{"d":"p","t":164,"h":509,"b":171,"mh":669},"canvas/VS01-Reminder":{"d":"p"},"canvas/VS02-DayOf":{"d":"p"},"canvas/VS03-Arrival":{"d":"p"},"canvas/VS04-Summary":{"d":"p"},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k":{"d":"m","H":2481},"canvas/VS05c-PostVisit-Desktop":{"d":"m","H":2485},"canvas/VS06-Concierge-Tablet":{"d":"m","H":852},"canvas/VS06b-Concierge-Benefits":{"d":"m","H":852},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr":{"d":"m","H":2217},"canvas/CH-T3-01-28rz":{"d":"m","H":3784},"canvas/CH-T3-02-kqbv":{"d":"m","H":3651},"canvas/CH-T2-02-sodq-iyhb-hm4k":{"d":"m","H":2612},"canvas/VS00c-Expect-Carousel":{"d":"m","H":2926},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge":{"d":"m","H":1945},"canvas/CH-T3-01-28rz-z1az":{"d":"m","H":3688},"canvas/CH-T3-01-28rz-z1az-res":{"d":"m","H":3023},"canvas/PB01-Drafted-Desktop-s2rd-ll3q":{"d":"m","H":1279},"canvas/PB02-Matching-Desktop-8rl7-ac89":{"d":"m","H":1251},"canvas/PB03-Matches-Desktop-b7rs-2s9f":{"d":"m","H":1565},"canvas/PB04-Requested-Desktop-7rss-mtx2":{"d":"m","H":1453},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-puo8-54gj":{"d":"m","H":2121},"canvas/CH-T3-01-quj0-1pet-srq7":{"d":"m","H":4086},"canvas/CH-T3-01-quj0-ap1-zh3z":{"d":"m","H":900},"canvas/CH-T3-01-quj0-ap2-q6hs":{"d":"m","H":900},"canvas/CH-T3-01-quj0-ap4-cf0p":{"d":"m","H":900},"canvas/CH-T3-01-quj0-ap5-iszi":{"d":"m","H":900},"canvas/CH-T3-01-quj0-mochi-swb-7kao":{"d":"m","H":3668},"canvas/CH-T3-01-quj0-mochi-resources-h9wh":{"d":"m","H":2898},"canvas/CH-T3-01-quj0-waffles-swb-ik1k":{"d":"m","H":4090},"canvas/LPv3-Home-Mochi-ipnu-swvk-q1j8-kcb9":{"d":"m","H":2533},"canvas/LPv3-Home-Mochi-Mobile-o528":{"d":"p"},"canvas/TX02-Symptoms-f8og":{"d":"p"},"canvas/TX03-Photo-v4gz":{"d":"p"},"canvas/TX03b-Confirm-xw54":{"d":"p"},"canvas/TX04-OnTheWay-r7je":{"d":"p"},"canvas/TX04b-AlmostThere-ztst":{"d":"p"},"canvas/DP01b-Treatment-Plan-Tablet-erhr-sxtm":{"d":"t"},"canvas/DP01c-Consent-Tablet-2wcl":{"d":"t"}};
+export const MINI: Record<string, { d: 'p' | 'm' | 't'; t?: number; h?: number; b?: number; mh?: number; H?: number }> = {"canvas/LPv3-F3-Home-Mobile":{"d":"p","t":44,"h":691,"b":109,"mh":5801},"IG01-Meet":{"d":"p"},"IG02-Reading":{"d":"p","t":320,"h":348,"b":176,"mh":727},"IG05-Chat":{"d":"p"},"IG06-Booked":{"d":"p","t":164,"h":509,"b":171,"mh":669},"canvas/VS01-Reminder":{"d":"p"},"canvas/VS02-DayOf":{"d":"p"},"canvas/VS03-Arrival":{"d":"p"},"canvas/VS04-Summary":{"d":"p"},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k":{"d":"m","H":2481},"canvas/VS05c-PostVisit-Desktop":{"d":"m","H":2485},"canvas/VS06-Concierge-Tablet":{"d":"m","H":852},"canvas/VS06b-Concierge-Benefits":{"d":"m","H":852},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr":{"d":"m","H":2217},"canvas/CH-T3-01-28rz":{"d":"m","H":3784},"canvas/CH-T3-02-kqbv":{"d":"m","H":3651},"canvas/CH-T2-02-sodq-iyhb-hm4k":{"d":"m","H":2612},"canvas/VS00c-Expect-Carousel":{"d":"m","H":2926},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge":{"d":"m","H":1945},"canvas/CH-T3-01-28rz-z1az":{"d":"m","H":3688},"canvas/CH-T3-01-28rz-z1az-res":{"d":"m","H":3023},"canvas/PB01-Drafted-Desktop-s2rd-ll3q":{"d":"m","H":1279},"canvas/PB02-Matching-Desktop-8rl7-ac89":{"d":"m","H":1251},"canvas/PB03-Matches-Desktop-b7rs-2s9f":{"d":"m","H":1565},"canvas/PB04-Requested-Desktop-7rss-mtx2":{"d":"m","H":1453},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-puo8-54gj":{"d":"m","H":2121},"canvas/CH-T3-01-quj0-1pet-srq7":{"d":"m","H":4086},"canvas/CH-T3-01-quj0-ap1-zh3z":{"d":"m","H":900},"canvas/CH-T3-01-quj0-ap2-q6hs":{"d":"m","H":900},"canvas/CH-T3-01-quj0-ap4-cf0p":{"d":"m","H":900},"canvas/CH-T3-01-quj0-ap5-iszi":{"d":"m","H":900},"canvas/CH-T3-01-quj0-mochi-swb-7kao":{"d":"m","H":3668},"canvas/CH-T3-01-quj0-mochi-resources-h9wh":{"d":"m","H":2898},"canvas/CH-T3-01-quj0-waffles-swb-ik1k":{"d":"m","H":4090},"canvas/LPv3-Home-Mochi-ipnu-swvk-q1j8-kcb9":{"d":"m","H":2533},"canvas/LPv3-Home-Mochi-Mobile-o528":{"d":"p"},"canvas/TX02-Symptoms-f8og":{"d":"p"},"canvas/TX03-Photo-v4gz":{"d":"p"},"canvas/TX03b-Confirm-xw54":{"d":"p"},"canvas/TX04-OnTheWay-r7je":{"d":"p"},"canvas/TX04b-AlmostThere-ztst":{"d":"p"},"canvas/DP01b-Treatment-Plan-Tablet-erhr-sxtm":{"d":"t"},"canvas/DP01c-Consent-Tablet-2wcl":{"d":"t"},"canvas/SU02b2-iOS-a961":{"d":"p"},"canvas/SU02b3-iOS-xux5":{"d":"p"},"canvas/SU02c-Surgery-Tracker-Web-q5xq":{"d":"p"},"canvas/SU02d-iOS-r3h7":{"d":"p"},"canvas/SU02d2-Recovery-Photo-cia9":{"d":"p"},"canvas/SU02e-iOS-jm5g":{"d":"p"}};
 
 export type Device = 'phone' | 'mac' | 'tablet';
 export type Hint = { sel?: string; text?: string };
@@ -333,7 +334,8 @@ export const STEPS: Step[] = [
      built up to Spec/ER-5 (Lucy is almost at the hospital). Lime-green annotations: Chat box → Take a photo → radio button
      on ACME emergency, then Select this location → Confirm and leave now → no click required → anywhere on the screen.
      Then the vet's tablet: Spec/ER-6 (Path 1 card, then Proceed with this treatment) and Spec/ER-7 (signature field, then
-     Sign and approve). Built up to Spec/ER-7; the phone screens after surgery (Spec/ER-8 onwards) are not built yet. */
+     Sign and approve). Then back to Lucy's phone during surgery: Spec/ER-8 to Spec/ER-13 (anywhere / View details / anywhere /
+     View photo / anywhere / anywhere). Built up to Spec/ER-13; the laptop screens after that (Spec/ER-14 onwards) are not built yet. */
   { kind: 'cut', ch: 7, img: IMG.thanksgiving, bg: IMG.thanksgiving, k: 'Thanksgiving', from: 'mac', to: 'phone',
     lines: ['Lucy travels to her parents’ house for Thanksgiving.', '|She takes Waffles with her and leaves Mochi in the care of an NVA Certified pet sitter.'],
     notes: ['Stage 2, Spec/ER: an emergency away from home.', 'Everything in this part happens on Lucy’s phone.'] },
@@ -371,7 +373,33 @@ export const STEPS: Step[] = [
   { kind: 'screen', ch: 7, device: 'tablet', file: 'canvas/DP01c-Consent-Tablet-2wcl.dc.html', bg: IMG.vetTablet,
     eye: 'Consent', t: 'Consent in one signature', p: 'The plan, the risks and the estimate in plain words. Lucy signs on the tablet.',
     next: 'Signature field', hints: [{ sel: '.cs-sig' }, { text: 'Sign and approve' }], inert: ['DP01b-Treatment-Plan-Tablet-erhr-sxtm.dc.html'],
-    notes: ['Tap the signature field to sign as Lucy.', 'Then “Sign and approve”. The screens after that (Waffles in surgery, on Lucy’s phone) are not built yet, so it does nothing for now.'] },
+    notes: ['Tap the signature field to sign as Lucy.', 'Then “Sign and approve”.'] },
+  { kind: 'cut', ch: 7, img: IMG.waiting, bg: IMG.waiting, k: 'Waiting for news', from: 'tablet', to: 'phone',
+    lines: ['Waffles goes into surgery, which will take a few hours.', '|Lucy hands her over to the care team and heads back to her parents’ house to wait, phone in hand and watching for updates.'],
+    notes: ['Transition back to the phone: updates from the hospital arrive on Lucy’s lock screen.'] },
+  { kind: 'screen', ch: 7, device: 'phone', file: 'canvas/SU02b2-iOS-a961.dc.html', bg: IMG.waiting,
+    eye: 'Lock screen, 10:18 PM', t: 'Being prepped', p: 'The hospital lets Lucy know Waffles is being prepped, and when surgery will start.',
+    next: 'Tap anywhere',
+    notes: ['Spec/ER-8. Tap anywhere on the screen.'] },
+  { kind: 'screen', ch: 7, device: 'phone', file: 'canvas/SU02b3-iOS-xux5.dc.html', bg: IMG.waiting,
+    eye: 'Lock screen, 10:52 PM', t: 'In surgery', p: 'Surgery is under way, her vitals are stable, and there’s an expected finish time.',
+    next: 'View details', pick: 'View details',
+    notes: ['Spec/ER-9. Tap “View details”.'] },
+  { kind: 'screen', ch: 7, device: 'phone', file: 'canvas/SU02c-Surgery-Tracker-Web-q5xq.dc.html', bg: IMG.waiting,
+    eye: 'Surgery tracker', t: 'Step by step', p: 'Each stage of the surgery, with live vitals and who is with Waffles right now.',
+    next: 'Tap anywhere',
+    notes: ['Spec/ER-10. Tap anywhere on the screen.'] },
+  { kind: 'screen', ch: 7, device: 'phone', file: 'canvas/SU02d-iOS-r3h7.dc.html', bg: IMG.waiting,
+    eye: 'Lock screen, 11:46 PM', t: 'Surgery went well', p: 'Waffles is resting in recovery and will stay overnight. Dr. Ramirez has shared a photo of her.',
+    next: 'View photo', pick: 'View photo',
+    notes: ['Spec/ER-11. Tap “View photo”.'] },
+  { kind: 'screen', ch: 7, device: 'phone', file: 'canvas/SU02d2-Recovery-Photo-cia9.dc.html', bg: IMG.waiting,
+    eye: 'Recovery photo', t: 'Sleeping it off', p: 'Lucy sees Waffles for herself: sleeping off the anesthesia, vitals steady.',
+    next: 'Tap anywhere',
+    notes: ['Spec/ER-12. Tap anywhere on the screen.'] },
+  { kind: 'screen', ch: 7, device: 'phone', file: 'canvas/SU02e-iOS-jm5g.dc.html', bg: IMG.waiting,
+    eye: 'Lock screen, the next morning', t: 'Ready to go home', p: 'Waffles can go home at 2 PM. Her meds and recovery plan will be waiting at the front desk.',
+    notes: ['Spec/ER-13. Built up to here: tapping leads to the laptop screens (Spec/ER-14 onwards), which are not built yet, so it does nothing for now.'] },
 ];
 /* Links in a screen that point at an older copy of a screen. */
 export const ALIAS: Record<string, string> = {

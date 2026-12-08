@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ACME – Waffles' surgery, step by step (mobile web)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/shad/tokens.css">
+<link rel="stylesheet" href="ds/shad/components/bundle.css">
+<script src="ds/shad/components/bundle.js"></script>
+<script src="ds/shad/components/custom.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--background)}
+a:not([data-slot]){color:inherit;text-decoration:none}
+.wb{position:relative;width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;font-family:var(--font-ui);color:var(--foreground);background:var(--background);-webkit-font-smoothing:antialiased}
+.wb *{box-sizing:border-box}
+.wb p,.wb h1,.wb h2{margin:0;text-wrap:pretty}
+.sb{flex-shrink:0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 32px;background:var(--muted)}.sb:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:15px;font-weight:600}
+.url{flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;margin:0 12px 8px;border-radius:var(--radius);background:var(--card);box-shadow:inset 0 0 0 1px var(--border);color:var(--foreground)}.url:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:15px}
+.chrome{flex-shrink:0;background:var(--muted);padding-bottom:0}
+.scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.nav{display:flex;align-items:center;gap:8px;height:60px;padding:0 12px 0 20px}
+.logo{margin-right:auto;color:var(--primary)}.logo:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:20px;font-weight:600;letter-spacing:.16em}
+.me{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;background:var(--primary);color:var(--primary-foreground)}.me:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;font-weight:600}
+.hero{margin:0 12px;padding:20px;border-radius:calc(var(--radius) * 1.4);background:var(--surface-brand);color:var(--primary-foreground);display:flex;flex-direction:column;gap:16px}
+.h-top{display:flex;align-items:center;gap:14px}
+.h-top img{width:56px;height:56px;border-radius:var(--radius);object-fit:cover;object-position:50% 30%}
+.muted-l{color:var(--surface-brand-muted)}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent-3);margin-right:6px}
+.bar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.bar i{height:6px;border-radius:99px;background:color-mix(in oklch, var(--secondary) 22%, transparent)}
+.bar i.done{background:var(--accent-3)}
+.bar i.now{background:linear-gradient(90deg,var(--accent-3) 40%,color-mix(in oklch, var(--accent-3) 35%, transparent) 40%)}
+.eta{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.sec{padding:28px 20px 0}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.st{display:flex;flex-direction:column}
+.step{position:relative;display:grid;grid-template-columns:28px 1fr;gap:12px;padding-bottom:16px}
+.step:not(:last-child)::before{content:"";position:absolute;left:13px;top:30px;bottom:0;width:2px;background:var(--border)}
+.step.done:not(:last-child)::before{background:var(--primary)}
+.dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--muted);color:var(--muted-foreground)}.dot:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:12px;font-weight:700}
+.step.done .dot{background:var(--primary);color:var(--primary-foreground)}
+.step.now .dot{background:var(--accent-3);color:var(--accent-3-foreground);box-shadow:0 0 0 5px color-mix(in oklch, var(--accent-3) 30%, transparent)}
+.s-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;width:100%;padding:3px 0 0;border:0;background:none;text-align:left;color:inherit;cursor:pointer}.s-hd:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font:inherit}
+.s-tt{display:flex;flex-direction:column;gap:2px}
+.s-bd{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.vit{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vit > div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:var(--radius);background:var(--muted)}.vit b:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:18px;line-height:22px;font-weight:700}
+.chev{flex-shrink:0;color:var(--muted-foreground);transition:transform .2s}
+.chev.open{transform:rotate(180deg)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.foot{margin-top:32px}
+.tsb{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 22px 0 32px;color:var(--foreground);background:var(--background)}.tsb:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:15px;font-weight:600}
+.tsb span:last-child{display:flex;align-items:center;gap:6px}
+.tnav{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 16px;border-bottom:1px solid var(--border);background:var(--background)}
+.tnav .tlogo{color:var(--primary)}.tnav .tlogo:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:20px;font-weight:600;letter-spacing:.16em}
+.tnav .tutil{display:flex;align-items:center;gap:8px}
+.tnav .tme{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--primary);color:var(--primary-foreground)}.tnav .tme:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px;font-weight:600}
+.tbc{flex-shrink:0;display:flex;flex-direction:column;gap:6px;padding:8px 12px 18px;background:var(--card);border-top:1px solid var(--border);color:var(--foreground)}
+.tbc .turl{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 12px;border-radius:var(--radius);background:var(--muted)}
+.tbc .turl span{display:flex;align-items:center;gap:5px}.tbc .turl span:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px}
+.tbc .ttools{display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 12px}
+</style>
+</helmet>
+<x-import component-from-global-scope="Shad.Root">
+<div class="wb">
+  <div class="tsb" aria-hidden="true"><span class="label">10:53</span><span><x-import component-from-global-scope="Shad.Icon" name="Signal" size="{{s16}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="Wifi" size="{{s16}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="BatteryMedium" size="{{s20}}"></x-import></span></div>
+  <header class="tnav"><a class="tlogo" href="#home" aria-label="ACME home">ACME</a><div class="tutil"><x-import component-from-global-scope="Shad.Button" variant="destructive" size="icon" href="#urgent-help" aria-label="Urgent help"><x-import component-from-global-scope="Shad.Icon" name="PhoneCall" size="{{s18}}"></x-import></x-import><a class="tme label" href="#account" aria-label="Lucy's account">L</a></div></header>
+  <div class="scroll">
+
+    <section class="hero" aria-label="Waffles' surgery status">
+      <div class="h-top"><img src="img/waffles-adult.png" alt="Waffles"><div style="display: flex; flex-direction: column; gap: 2px;"><span class="small muted-l" style="display: flex; align-items: center"><span class="live"></span>Live · updated 10:52 PM</span><h1 class="h4" style="color: var(--primary-foreground)">Waffles is in surgery</h1></div></div>
+      
+      <div class="eta"><div style="display: flex; flex-direction: column;"><span class="small muted-l">Expected to be done</span><span class="h4">11:30–11:50 PM</span></div><span class="small muted-l" style="text-align: right">Usually<br>60 to 90 min</span></div>
+    </section>
+
+    <section class="sec" aria-label="Step by step">
+      <div class="sec-h"><h2 class="h4">Step by step</h2><span class="small" style="color: var(--muted-foreground)">ACME Emergency, Wenatchee</span></div>
+      <div class="st">
+        <sc-for list="{{steps}}" as="s" hint-placeholder-count="3"><div class="step {{s.cls}}">
+          <span class="dot label"><sc-if value="{{s.isDone}}" hint-placeholder-val="{{no}}"><x-import component-from-global-scope="Shad.Icon" name="Check" size="{{s14}}"></x-import></sc-if><sc-if value="{{s.notDone}}" hint-placeholder-val="{{yes}}">{{s.n}}</sc-if></span>
+          <div>
+            <button type="button" class="s-hd" onClick="{{s.tap}}" aria-expanded="{{s.aria}}"><span class="s-tt"><span class="ui">{{s.t}}</span><span class="small" style="color: var(--muted-foreground)">{{s.time}}</span></span><span style="display: flex; align-items: center; gap: 6px;"><sc-if value="{{s.isNow}}" hint-placeholder-val="{{no}}"><x-import component-from-global-scope="Shad.Badge" variant="confirmation">Now</x-import></sc-if><span class="chev {{s.chev}}"><x-import component-from-global-scope="Shad.Icon" name="ChevronDown" size="{{s16}}"></x-import></span></span></button>
+            <sc-if value="{{s.open}}" hint-placeholder-val="{{no}}"><div class="s-bd">
+              <p class="ui" style="color: var(--foreground)">{{s.body}}</p>
+              <sc-if value="{{s.isNow}}" hint-placeholder-val="{{no}}"><div class="vit" aria-label="Latest vitals, 10:52 PM"><div><span class="small" style="color: var(--muted-foreground)">Heart rate</span><b class="h5">96</b><span class="small" style="color: var(--muted-foreground)">bpm</span></div><div><span class="small" style="color: var(--muted-foreground)">Oxygen</span><b class="h5">98%</b><span class="small" style="color: var(--muted-foreground)">normal</span></div><div><span class="small" style="color: var(--muted-foreground)">Temp</span><b class="h5">100.8°</b><span class="small" style="color: var(--muted-foreground)">normal</span></div></div></sc-if>
+              <sc-if value="{{s.hasWho}}" hint-placeholder-val="{{no}}"><span class="small" style="color: var(--muted-foreground)">{{s.who}}</span></sc-if>
+            </div></sc-if>
+          </div>
+        </div></sc-for>
+      </div>
+    </section>
+
+    <section class="sec" aria-label="While you wait">
+      <x-import component-from-global-scope="Shad.Alert" variant="info"><x-import component-from-global-scope="Shad.Icon" name="Info" size="{{s16}}"></x-import><x-import component-from-global-scope="Shad.AlertTitle">We'll text you when she's out</x-import><x-import component-from-global-scope="Shad.AlertDescription">Dr. Ramirez will call you right after surgery to talk through how it went.</x-import></x-import>
+    </section>
+
+    <section class="sec" aria-label="Care team">
+      <h2 class="h4" style="margin-bottom: 12px">Her care team</h2>
+      <x-import component-from-global-scope="Shad.ItemGroup">
+        <x-import component-from-global-scope="Shad.Item" variant="outline" size="sm"><x-import component-from-global-scope="Shad.ItemMedia"><x-import component-from-global-scope="Shad.Avatar"><x-import component-from-global-scope="Shad.AvatarFallback">MR</x-import></x-import></x-import><x-import component-from-global-scope="Shad.ItemContent"><x-import component-from-global-scope="Shad.ItemTitle">Dr. Mateo Ramirez</x-import><x-import component-from-global-scope="Shad.ItemDescription">Veterinary surgeon · operating now</x-import></x-import></x-import>
+        <x-import component-from-global-scope="Shad.Item" variant="outline" size="sm"><x-import component-from-global-scope="Shad.ItemMedia"><x-import component-from-global-scope="Shad.Avatar"><x-import component-from-global-scope="Shad.AvatarFallback">KL</x-import></x-import></x-import><x-import component-from-global-scope="Shad.ItemContent"><x-import component-from-global-scope="Shad.ItemTitle">Dr. Kenji Li</x-import><x-import component-from-global-scope="Shad.ItemDescription">On-call veterinarian · your contact tonight</x-import></x-import></x-import>
+      </x-import>
+      <div class="acts" style="margin-top: 12px;"><x-import component-from-global-scope="Shad.Button" variant="outline" size="lg" href="#message-care-team">Message team</x-import><x-import component-from-global-scope="Shad.Button" variant="outline" size="lg" href="#call-hospital">Call hospital</x-import></div>
+    </section>
+
+    <div class="foot"><x-import component-from-global-scope="Custom.SiteFooter" size="mobile" tagline="hide"></x-import></div>
+  </div>
+  <div class="tbc" aria-hidden="true"><div class="turl"><x-import component-from-global-scope="Shad.Icon" name="Type" size="{{s18}}"></x-import><span class="body"><x-import component-from-global-scope="Shad.Icon" name="Lock" size="{{s14}}"></x-import>acme.com</span><x-import component-from-global-scope="Shad.Icon" name="RotateCw" size="{{s18}}"></x-import></div><div class="ttools"><x-import component-from-global-scope="Shad.Icon" name="ChevronLeft" size="{{s20}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="ChevronRight" size="{{s20}}" style="opacity: .4"></x-import><x-import component-from-global-scope="Shad.Icon" name="Share" size="{{s20}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="BookOpen" size="{{s20}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="Copy" size="{{s20}}"></x-import></div></div>
+  <a href="SU02d-iOS-r3h7.dc.html" aria-label="Continue" style="position: absolute; inset: 0; z-index: 20;"></a>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: 2 }; }
+  renderVals() {
+    var self = this, op = this.state.open;
+    var S = [
+      { t: 'Checked in', time: '4:51 PM', cls: 'done', body: 'Dr. Li examined Waffles and took x-rays. The turkey bone is sitting at the bottom of her stomach.', who: 'Dr. Kenji Li, on-call veterinarian' },
+      { t: 'Prepped for surgery', time: '10:15 PM', cls: 'done', body: 'You signed consent at 10:05 PM. She got pain relief, IV fluids and anesthesia, and her belly was shaved and cleaned.', who: 'Anesthesia tech with her the whole time' },
+      { t: 'In surgery', time: 'Started 10:30 PM', cls: 'now', body: 'Dr. Ramirez has made a small incision and is taking the bone out of her stomach. Next, he’ll check the stomach wall and close both layers.', who: 'Dr. Mateo Ramirez, veterinary surgeon' }
+    ];
+    var steps = S.map(function (s, i) { var o = op === i; return { n: i + 1, t: s.t, time: s.time, cls: s.cls, body: s.body, who: s.who, hasWho: !!s.who, isDone: s.cls === 'done', notDone: s.cls !== 'done', isNow: s.cls === 'now', open: o, aria: o ? 'true' : 'false', chev: o ? 'open' : '', tap: function () { self.setState({ open: self.state.open === i ? -1 : i }); } }; });
+    return { steps: steps, yes: true, no: false, s14: 14, s16: 16, s18: 18, s20: 20, s22: 22 };
+  }
+}
+</script>
+</body>
+</html>

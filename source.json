@@ -38,6 +38,12 @@
     "canvas/PB02-Matching-Desktop-8rl7-ac89.dc.html": "295e90bc1219b73f28f116101cee010663f9872bbc21c4d521e5c43b9d7b580a",
     "canvas/PB03-Matches-Desktop-b7rs-2s9f.dc.html": "4fc98188b47a7697cbad0130492a0baca66617c1c15b6f619cdc38a6f4116e8a",
     "canvas/PB04-Requested-Desktop-7rss-mtx2.dc.html": "1294c369dd2a7a4833fe822e2883f81b55b21c219ee004eb74285f21dcbd0b7f",
+    "canvas/SU02b2-iOS-a961.dc.html": "a7a1e1854af702fe57c75a9831d7a06f97caa103a45556fd0c3abf14d87d93ea",
+    "canvas/SU02b3-iOS-xux5.dc.html": "57786285c97342fc07520f4ddbe705892a3a7ea8303df7fc8a28d76ed285aed6",
+    "canvas/SU02c-Surgery-Tracker-Web-q5xq.dc.html": "02a03da25c083be7b2b6a5ee4836057548e016df76017044174ac6661854c52c",
+    "canvas/SU02d-iOS-r3h7.dc.html": "e67141c574b39538f1a51c58118309b84cbb8619f8ad6e0bdd6ee7b6d3ade5e6",
+    "canvas/SU02d2-Recovery-Photo-cia9.dc.html": "ab1896921c6ed18598fdecf7f642da84ca918f8ee3cd06d12c8f6e86f7be01bc",
+    "canvas/SU02e-iOS-jm5g.dc.html": "0de4268a1816affbdb03f9fb85bf3f60b0a736d3135dc162c6d9b433db6c187a",
     "canvas/TX02-Symptoms-f8og.dc.html": "b2033fedcb5c4e5c4c764a055b7affec2532d883f894427a5c95f57beba06172",
     "canvas/TX03-Photo-v4gz.dc.html": "aced48078de02846b4dda6dd261f5235b533d3e986e8718dd0400f6aeb67b33f",
     "canvas/TX03b-Confirm-xw54.dc.html": "634973815db189d6475e0c69e39cf68e9b6620c7c5a1634d0543e24fb2d3158d",
@@ -115,6 +121,8 @@
     "canvas/img/ff688c48953751b88b26da70350c4686.webp": "c76e82894f97a75783b84d55aa9f26b5d39d71109c878f5b1012e25cec5077c3",
     "canvas/img/lucy-waffles-selfie.jpg": "6845e602b025d417bc1cedd5e89d76a9fe3c62c806026fc81e15504fb9a879c3",
     "canvas/img/waffles-adult.png": "7cabb1b66dd6438067404fb56918f3ee8581d368b8e5a5320e678f6664b396e1",
+    "canvas/img/waffles-park.jpg": "52b5a00b5e1fd29da052d08d8c512ea420bd9d10cd7de7eeeaf72feabb1f36ea",
+    "canvas/img/waffles-sleeping-recovery.jpg": "7f0c9a51445b1f330b5af0a6b72976373fcbc5ba06a07ab5ec8c21ccf8b300d1",
     "canvas/support.js": "87fe982f82a7987aba11edc396cf9d01c587f7a27af59f9af5418a4a8860b596",
     "ds/shad/components/bundle.css": "a33d70f94549e05e5e5f643e4abfd9f3b5aa12012d16dd697da04dd4818abb73",
     "ds/shad/components/bundle.js": "8c0e715636223e7bbd199d25648cb1f7dfe831ac50dfd4c1be4a0628c5db491f",
@@ -215,6 +223,12 @@
     "mini/canvas/PB03-Matches-Desktop-b7rs-2s9f_c.png": "cd0e13cce86e1095216ab54ae08dca501d6a9ff0038cba2e6331b184d0b93753",
     "mini/canvas/PB04-Requested-Desktop-7rss-mtx2.png": "91880d4253dffae84dbb22d34647a4de340fb0a320e5ea759e382f6ba2143daf",
     "mini/canvas/PB04-Requested-Desktop-7rss-mtx2_c.png": "57885bb75162f57db1762147e39e8320b66a8f939bf6fce4bcf40c83cad6e291",
+    "mini/canvas/SU02b2-iOS-a961.png": "273b323f04d5ac79054c3ad964d9044165b6fb1e46c2d1831300ba548c0d3cb5",
+    "mini/canvas/SU02b3-iOS-xux5.png": "a12efe262524bc7f4754cb75d3b77fe44e8e65ffa9ed848051d0e9a84c0004af",
+    "mini/canvas/SU02c-Surgery-Tracker-Web-q5xq.png": "dba53c3fa28fbb95ed43a1cfc3165cf7703501e2d4b501818122f5bcbe6297ab",
+    "mini/canvas/SU02d-iOS-r3h7.png": "6bf191291da7feb165748c560484e0db660ad3d4b5396dbc199cd5f76abc4e31",
+    "mini/canvas/SU02d2-Recovery-Photo-cia9.png": "a1a5d4297ae132034f43a9f04708b8c69e1125c47371f539f51e15e43cb0c9d8",
+    "mini/canvas/SU02e-iOS-jm5g.png": "fdaf2fb0d23e633343c65a7e740146ddd691a0bf0c411b9523f1519271af9010",
     "mini/canvas/TX02-Symptoms-f8og.png": "5d17da055762c4b55057085be6b4ed4b113253fac3e8abff20f446cfa998ec8c",
     "mini/canvas/TX03-Photo-v4gz.png": "d38b71558bde80922334670130519e3d13af619c91ada6dbc2dab280bd147179",
     "mini/canvas/TX03b-Confirm-xw54.png": "92dbb488c01033b5bb13ab0cc2b5db497f0b73dbd33a20b5779f07a090a76d55",
@@ -427,6 +441,36 @@
         "path": "project/PB04-Requested-Desktop-7rss-mtx2.dc.html",
         "canvasSha256": "9dde422196a30cff8d54484cfb044a11ce6da0b1562131fefb7494d5846c63ec"
       },
+      "canvas/SU02b2-iOS-a961.dc.html": {
+        "path": "project/SU02b2-iOS-a961.dc.html",
+        "canvasSha256": "a7a1e1854af702fe57c75a9831d7a06f97caa103a45556fd0c3abf14d87d93ea",
+        "canvasVersion": "1796691483-121f"
+      },
+      "canvas/SU02b3-iOS-xux5.dc.html": {
+        "path": "project/SU02b3-iOS-xux5.dc.html",
+        "canvasSha256": "57786285c97342fc07520f4ddbe705892a3a7ea8303df7fc8a28d76ed285aed6",
+        "canvasVersion": "1796691483-121f"
+      },
+      "canvas/SU02c-Surgery-Tracker-Web-q5xq.dc.html": {
+        "path": "project/SU02c-Surgery-Tracker-Web-q5xq.dc.html",
+        "canvasSha256": "02a03da25c083be7b2b6a5ee4836057548e016df76017044174ac6661854c52c",
+        "canvasVersion": "1796691483-121f"
+      },
+      "canvas/SU02d-iOS-r3h7.dc.html": {
+        "path": "project/SU02d-iOS-r3h7.dc.html",
+        "canvasSha256": "e67141c574b39538f1a51c58118309b84cbb8619f8ad6e0bdd6ee7b6d3ade5e6",
+        "canvasVersion": "1796691483-121f"
+      },
+      "canvas/SU02d2-Recovery-Photo-cia9.dc.html": {
+        "path": "project/SU02d2-Recovery-Photo-cia9.dc.html",
+        "canvasSha256": "ab1896921c6ed18598fdecf7f642da84ca918f8ee3cd06d12c8f6e86f7be01bc",
+        "canvasVersion": "1796691483-121f"
+      },
+      "canvas/SU02e-iOS-jm5g.dc.html": {
+        "path": "project/SU02e-iOS-jm5g.dc.html",
+        "canvasSha256": "0de4268a1816affbdb03f9fb85bf3f60b0a736d3135dc162c6d9b433db6c187a",
+        "canvasVersion": "1796691483-121f"
+      },
       "canvas/TX02-Symptoms-f8og.dc.html": {
         "path": "project/TX02-Symptoms-f8og.dc.html",
         "canvasSha256": "b2033fedcb5c4e5c4c764a055b7affec2532d883f894427a5c95f57beba06172",
@@ -488,6 +532,16 @@
         "path": "project/img/waffles-adult.png",
         "canvasSha256": "7cabb1b66dd6438067404fb56918f3ee8581d368b8e5a5320e678f6664b396e1",
         "canvasVersion": "1796686635-2687"
+      },
+      "canvas/img/waffles-park.jpg": {
+        "path": "project/img/waffles-park.jpg",
+        "canvasSha256": "52b5a00b5e1fd29da052d08d8c512ea420bd9d10cd7de7eeeaf72feabb1f36ea",
+        "canvasVersion": "1796691483-121f"
+      },
+      "canvas/img/waffles-sleeping-recovery.jpg": {
+        "path": "project/img/waffles-sleeping-recovery.jpg",
+        "canvasSha256": "7f0c9a51445b1f330b5af0a6b72976373fcbc5ba06a07ab5ec8c21ccf8b300d1",
+        "canvasVersion": "1796691483-121f"
       }
     },
     "flows": {
@@ -511,7 +565,7 @@
       },
       "spec-er": {
         "start": "canvas/LPv3-Home-Mochi-Mobile-o528.dc.html",
-        "builtUpTo": "canvas/DP01c-Consent-Tablet-2wcl.dc.html",
+        "builtUpTo": "canvas/SU02e-iOS-jm5g.dc.html",
         "canvasVersion": "1796686635-2687"
       }
     },
