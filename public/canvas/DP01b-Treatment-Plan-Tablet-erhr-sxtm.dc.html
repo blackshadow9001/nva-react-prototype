@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ACME – Waffles' treatment plan (ER, tablet, vet view)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/shad/tokens.css">
+<link rel="stylesheet" href="ds/shad/components/bundle.css">
+<script src="ds/shad/components/bundle.js"></script>
+<script src="ds/shad/components/custom.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--background)}
+a:not([data-slot]){color:inherit;text-decoration:none}
+.dp{--spring:cubic-bezier(.34,1.3,.64,1);--soft:cubic-bezier(.22,1,.36,1);width:1194px;box-sizing:border-box;display:flex;flex-direction:column;overflow:clip;background:var(--background);font-family:var(--font-ui);color:var(--foreground);-webkit-font-smoothing:antialiased}
+.dp *{box-sizing:border-box}
+.dp h1,.dp h2,.dp h3,.dp p{margin:0;text-wrap:pretty}
+.dp-nav{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 calc(var(--spacing) * 8);border-bottom:1px solid var(--border);background:var(--background)}
+.dp-logo{color:var(--primary)}.dp-logo:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:20px;font-weight:600;letter-spacing:.16em}
+.dp-top{flex-shrink:0;display:flex;align-items:center;gap:calc(var(--spacing) * 4);height:52px;padding:0 calc(var(--spacing) * 8);border-bottom:1px solid var(--border);background:var(--muted)}
+@keyframes dppulse{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+.dp-main{flex:1 0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:calc(var(--spacing) * 8);padding:calc(var(--spacing) * 6) calc(var(--spacing) * 8) calc(var(--spacing) * 10)}
+.dp-col{display:flex;flex-direction:column;gap:calc(var(--spacing) * 6);min-width:0}
+.dp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:calc(var(--spacing) * 6)}
+@keyframes dpin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dp-assess{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:calc(var(--spacing) * 6);align-items:start}
+/* Diagram */
+.dp-dia{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:calc(var(--spacing) * 6)}
+.dp-stage{position:relative;height:330px;border-radius:calc(var(--radius) * 1.4);overflow:hidden;background:var(--card);box-shadow:inset 0 0 0 1px var(--border);transition:background-color .4s var(--soft)}
+.dp-stage.xray{background:var(--surface-brand)}
+.dp-stage svg.dp-svg{position:absolute;inset:0;width:100%;height:100%}
+.dp-bone{fill:var(--background);stroke:var(--accent-foreground);stroke-width:1.4;transition:fill .4s,filter .4s}
+.xray .dp-bone{fill:var(--background);stroke:var(--background);filter:drop-shadow(0 0 6px var(--background))}
+.dp-svg{transition:transform .6s var(--soft);transform-origin:52% 55%}
+.dp-svg.zoom{transform:scale(1.45)}
+.dp-expand{position:absolute;right:12px;bottom:12px}
+.dp-stage{background:var(--foreground)!important;box-shadow:inset 0 0 0 1px var(--color-black)}
+.dp-film{transition:filter .5s var(--soft)}
+.dp-stage.xray .dp-film{filter:invert(1) contrast(1.15)}
+.xb{fill:var(--color-mist-300);opacity:.7}.xb2{fill:var(--chart-5);opacity:.5}.xbl{stroke:var(--chart-5);stroke-width:4;stroke-linecap:round;opacity:.6}
+.xrib{fill:none;stroke:var(--color-mist-300);stroke-width:5;stroke-linecap:round}
+.xbone path{fill:var(--color-mist-300);opacity:.75}
+.xgas{fill:url(#dpgas);stroke:var(--muted-foreground);stroke-width:3;stroke-opacity:.55}
+.dp-stage .dp-bone{fill:var(--background)!important;stroke:var(--background)!important;stroke-width:1}
+.xhud text{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.xhud text:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){letter-spacing:.04em}
+.xtx{fill:var(--border);opacity:.85}.xtx:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:10px}.xmk{fill:var(--border)}.xmk:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;font-weight:700}
+.xray .xtx,.xray .xmk{fill:var(--foreground)}.xray .xhud rect,.xray .xhud path{stroke:var(--foreground)}
+.dp-stage .dp-ink{stroke:var(--color-amber-300)}
+.dp-hot circle.r{fill:var(--ring)}
+.dp-hot{cursor:pointer}
+.dp-hot circle.r{fill:var(--primary);stroke:var(--background);stroke-width:2.5;transition:transform .35s var(--spring);transform-box:fill-box;transform-origin:center}
+.dp-hot text{fill:var(--background);font-family:var(--font-ui);pointer-events:none}.dp-hot text:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:13px;font-weight:700}
+.dp-hot circle.halo{fill:none;stroke:var(--chart-2);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.dp-hot.on circle.r{transform:scale(1.25)}
+.dp-hot.on circle.halo{animation:dphalo 1.6s ease-out infinite}
+@keyframes dphalo{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.4)}}
+.dp-ink{fill:none;stroke:var(--color-coral-600);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.xray .dp-ink{stroke:var(--color-amber-300)}
+.dp-draw{cursor:crosshair}
+.dp-scan{position:absolute;left:0;right:0;height:80px;pointer-events:none;background:linear-gradient(180deg,transparent,color-mix(in oklch, var(--color-cyan-300) 30%, transparent));border-bottom:2px solid var(--color-cyan-300);animation:dpscan 2.4s cubic-bezier(.45,0,.55,1) 1 both}
+@keyframes dpscan{from{top:-80px}to{top:100%}}
+/* Options */
+/* Cost */
+/* Side rail */
+.dp-rail{position:sticky;top:24px;align-self:start;display:flex;flex-direction:column;gap:calc(var(--spacing) * 4)}
+@media (prefers-reduced-motion: reduce){.dp *{animation:none!important;transition:none!important}}
+
+.dp-topgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:calc(var(--spacing) * 4);align-items:stretch}
+.dp-topgrid [data-slot=item]{padding:0;border:0}
+[data-slot="card"][data-variant="emergency"] [data-slot=item-title],[data-slot="card"][data-variant="emergency"] [data-slot=item-media]{color:var(--emergency-foreground)}
+.dp-link{position:relative;margin-top:calc(var(--spacing) * -1)}
+.dp-notch{position:absolute;top:-10px;width:22px;height:22px;transform:rotate(45deg);border-radius:calc(var(--radius) * 0.6);background:var(--secondary);transition:left .35s var(--soft)}
+.dp-pathcell{display:flex}
+.dp-pathcard{flex:1;display:flex;flex-direction:column}
+.dp-pathfoot{margin-top:auto}
+.dp-sec{display:flex;flex-direction:column;gap:calc(var(--spacing) * 5);scroll-margin-top:24px}
+.dp-sec + .dp-sec{margin-top:calc(var(--spacing) * 6)}
+.dp-hit{cursor:pointer}
+.dp-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--spacing) * 4)}
+.dp-pathcell [data-slot=card]{transition:box-shadow .2s var(--soft),transform .3s var(--spring)}
+.dp-pathcell:hover [data-slot=card]{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.dp-pathcell[aria-selected="true"] [data-slot=card]{box-shadow:inset 0 0 0 2px var(--primary)}
+.dp-link{transform-origin:top center}
+.dp-exp-0{animation:dpexp0 .45s var(--soft)}.dp-exp-1{animation:dpexp1 .45s var(--soft)}.dp-exp-2{animation:dpexp2 .45s var(--soft)}
+@keyframes dpexp0{from{opacity:0;transform:translateY(-12px) scaleY(.96)}to{opacity:1;transform:none}}
+@keyframes dpexp1{from{opacity:0;transform:translateY(-12px) scaleY(.96)}to{opacity:1;transform:none}}
+@keyframes dpexp2{from{opacity:0;transform:translateY(-12px) scaleY(.96)}to{opacity:1;transform:none}}
+.dp-note [data-slot=alert]{display:flex!important;align-items:center;gap:12px}
+.dp-tip{position:absolute;width:240px;pointer-events:none;animation:dpin .3s var(--soft) both}
+@keyframes dpin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<x-import component-from-global-scope="Shad.Root">
+<div class="dp">
+  <header class="dp-nav"><a class="dp-logo" href="#home" aria-label="ACME home">ACME</a><x-import component-from-global-scope="Shad.Avatar" aria-label="Signed in as Dr. Mateo Ramirez"><x-import component-from-global-scope="Shad.AvatarFallback">MR</x-import></x-import></header>
+  <div class="dp-top">
+    <span class="ui" style="display: flex; align-items: center; gap: calc(var(--spacing) * 2); color: var(--muted-foreground)"><x-import component-from-global-scope="Shad.Icon" name="Hospital" size="{{s16}}"></x-import>ACME Emergency Hospital · Wenatchee · Exam room 2</span>
+    <span style="margin-left: auto;"></span>
+    <x-import component-from-global-scope="Shad.Button" variant="outline" size="sm" on-click="{{emailPlan}}">{{mailLabel}}</x-import>
+  </div>
+
+  <div class="dp-main">
+    <div class="dp-col">
+      <div class="dp-topgrid">
+        <x-import component-from-global-scope="Shad.Card" size="sm">
+          <x-import component-from-global-scope="Shad.CardContent">
+            <x-import component-from-global-scope="Shad.Item" size="xs">
+              <x-import component-from-global-scope="Shad.ItemMedia"><x-import component-from-global-scope="Shad.Avatar" size="lg"><x-import component-from-global-scope="Shad.AvatarImage" src="img/waffles-adult.png" alt="Waffles"></x-import><x-import component-from-global-scope="Shad.AvatarFallback">W</x-import></x-import></x-import>
+              <x-import component-from-global-scope="Shad.ItemContent"><x-import component-from-global-scope="Shad.ItemDescription">Patient number</x-import><x-import component-from-global-scope="Shad.ItemTitle" class="h4">Waffles · MRN 047-WAFF</x-import><x-import component-from-global-scope="Shad.ItemDescription">Golden retriever · 5 yrs · Intake weight 62 lb</x-import></x-import>
+            </x-import>
+          </x-import>
+        </x-import>
+      </div>
+
+      <div class="dp-head">
+        <div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 2);">
+          <span class="ui" style="color: var(--muted-foreground)">Treatment plan · Thanksgiving, Thu, Nov 27, 2031 · 9:40 PM</span>
+          <h1 class="h2" style="color: var(--foreground)">Waffles' treatment plan</h1>
+        </div>
+        
+      </div>
+
+      <div id="dp-overview" class="dp-sec">
+        <x-import component-from-global-scope="Shad.Card">
+          <x-import component-from-global-scope="Shad.CardHeader">
+            <x-import component-from-global-scope="Shad.CardDescription">Assessment</x-import>
+            <x-import component-from-global-scope="Shad.CardTitle" class="h4">What happened?</x-import>
+          </x-import>
+          <x-import component-from-global-scope="Shad.CardContent">
+            <div class="dp-assess">
+              <div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 3);">
+                <p class="body" style="color: var(--foreground)">Waffles swallowed a piece of turkey bone at lunch and has vomited 4 times since 2 PM. She's tired and lethargic. Her 8:55 PM x-ray shows the bone sitting at the bottom of her stomach, right where it empties into her intestine. The bone has sharp edges, so it can scrape or puncture the stomach wall, and if it moves on it can get stuck in her intestine. Her stomach wall still looks intact, which is the good news.</p>
+                <p class="small" style="color: var(--muted-foreground)">Dr. Mateo Ramirez, Veterinary surgeon · with Dr. Kenji Li, On-call veterinarian</p>
+              </div>
+              <x-import component-from-global-scope="Shad.ItemGroup">
+                <x-import component-from-global-scope="Shad.Item" variant="muted" size="sm"><x-import component-from-global-scope="Shad.ItemContent"><x-import component-from-global-scope="Shad.ItemDescription">Given so far</x-import><x-import component-from-global-scope="Shad.ItemTitle">IV fluids, anti-nausea</x-import><x-import component-from-global-scope="Shad.ItemDescription">Resting comfortably</x-import></x-import></x-import>
+                <x-import component-from-global-scope="Shad.Item" variant="muted" size="sm"><x-import component-from-global-scope="Shad.ItemContent"><x-import component-from-global-scope="Shad.ItemDescription">Care plan</x-import><x-import component-from-global-scope="Shad.ItemTitle">PawPlans Plus</x-import><x-import component-from-global-scope="Shad.ItemDescription">Partially covers surgical removal</x-import></x-import><x-import component-from-global-scope="Shad.ItemActions"><x-import component-from-global-scope="Shad.Badge" variant="confirmation">Active</x-import></x-import></x-import>
+              </x-import>
+            </div>
+          </x-import>
+        </x-import>
+
+        <x-import component-from-global-scope="Shad.Card">
+          <x-import component-from-global-scope="Shad.CardHeader">
+            <x-import component-from-global-scope="Shad.CardTitle" class="h4">{{viewTitle}}</x-import>
+            <x-import component-from-global-scope="Shad.CardDescription">{{viewSub}}</x-import>
+            <x-import component-from-global-scope="Shad.CardAction">
+              <span style="display: flex; gap: calc(var(--spacing) * 2);">
+                <x-import component-from-global-scope="Shad.Button" size="sm" variant="{{vPin}}" on-click="{{toPin}}">Pinned view</x-import>
+                <x-import component-from-global-scope="Shad.Button" size="sm" variant="{{vXray}}" on-click="{{toXray}}">Invert</x-import>
+                
+              </span>
+            </x-import>
+          </x-import>
+          <x-import component-from-global-scope="Shad.CardContent">
+            <div class="dp-dia">
+              <div class="dp-stage {{stageCls}}">
+                <svg class="dp-svg {{zoomCls}}" viewBox="0 0 720 330" preserveAspectRatio="xMidYMid slice" aria-label="Lateral abdominal radiograph of Waffles">
+                  <defs>
+                    <filter id="dpblur6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"></feGaussianBlur></filter>
+                    <filter id="dpblur2"><feGaussianBlur stdDeviation="2.2"></feGaussianBlur></filter>
+                    <filter id="dpglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+                    <filter id="dpgrain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter>
+                    <radialGradient id="dpsoft" cx="50%" cy="60%" r="60%"><stop offset="0" style="stop-color: var(--color-mist-600)"></stop><stop offset=".7" style="stop-color: var(--color-mist-800)"></stop><stop offset="1" style="stop-color: var(--accent-foreground)"></stop></radialGradient>
+                    <radialGradient id="dpgas" cx="45%" cy="40%" r="60%"><stop offset="0" style="stop-color: var(--foreground)"></stop><stop offset=".8" style="stop-color: var(--accent-foreground)"></stop><stop offset="1" style="stop-color: var(--color-mist-700)"></stop></radialGradient>
+                    <radialGradient id="dpvig" cx="50%" cy="50%" r="70%"><stop offset=".55" stop-opacity="0" style="stop-color: var(--color-black)"></stop><stop offset="1" stop-opacity=".75" style="stop-color: var(--color-black)"></stop></radialGradient>
+                  </defs>
+                  <g class="dp-film">
+                  <rect width="720" height="330" style="fill: var(--foreground)"></rect>
+                  <path filter="url(#dpblur6)" fill="url(#dpsoft)" d="M-20 30 C 160 18 360 26 520 22 C 620 20 690 34 740 50 L 740 300 C 700 296 660 330 640 360 L 120 360 C 100 320 60 300 -20 290 Z"></path>
+                  <g filter="url(#dpblur2)"><path class="xrib" d="M40 73 C 10 145 0 235 30 315" style="opacity:0.55"></path><path class="xrib" d="M74 71 C 44 143 34 233 64 313" style="opacity:0.52"></path><path class="xrib" d="M108 69 C 78 141 68 231 98 311" style="opacity:0.48"></path><path class="xrib" d="M142 67 C 112 139 102 229 132 309" style="opacity:0.45"></path><path class="xrib" d="M176 66 C 146 138 136 228 166 308" style="opacity:0.41"></path><path class="xrib" d="M210 64 C 180 136 170 226 200 306" style="opacity:0.38"></path><path class="xrib" d="M244 63 C 214 135 204 225 234 305" style="opacity:0.34"></path><path class="xrib" d="M278 63 C 248 135 238 225 268 305" style="opacity:0.31"></path><path class="xrib" d="M312 62 C 282 134 272 224 302 304" style="opacity:0.27"></path></g>
+                  <g filter="url(#dpblur2)"><g transform="translate(-36 71.4) rotate(-2.5)"><rect x="-19" y="-11" width="38" height="22" rx="5" class="xb"></rect><path d="M-6 -11 L -2 -34 L 6 -34 L 8 -11 Z" class="xb2"></path><path d="M-14 11 L -18 24 M 14 11 L 18 22" class="xbl"></path></g><g transform="translate(10 67.6) rotate(-2.2)"><rect x="-19" y="-11" width="38" height="22" rx="5" class="xb"></rect><path d="M-6 -11 L -2 -34 L 6 -34 L 8 -11 Z" class="xb2"></path><path d="M-14 11 L -18 24 M 14 11 L 18 22" class="xbl"></path></g><g transform="translate(56 64.3) rotate(-1.9)"><rect x="-19" y="-11" width="38" height="22" rx="5" class="xb"></rect><path d="M-6 -11 L -2 -34 L 6 -34 L 8 -11 Z" class="xb2"></path><path d="M-14 11 L -18 24 M 14 11 L 18 22" class="xbl"></path></g><g transform="translate(102 61.4) rotate(-1.6)"><rect x="-19" y="-11" width="38" height="22" rx="5" class="xb"></rect><path d="M-6 -11 L -2 -34 L 6 -34 L 8 -11 Z" class="xb2"></path><path d="M-14 11 L -18 24 M 14 11 L 18 22" class="xbl"></path></g><g transform="translate(148 59.0) rotate(-1.3)"><rect x="-19" y="-11" width="38" height="22" rx="5" class="xb"></rect><path d="M-6 -11 L -2 -34 L 6 -34 L 8 -11 Z" class="xb2"></path><path d="M-14 11 L -18 24 M 14 11 L 18 22" class="xbl"></path></g><g transform="translate(194 57.1) rotate(-1.1)"><rect x="-19" y="-11" width="38" height="22" rx="5" class="xb"></rect><path d="M-6 -11 L -2 -34 L 6 -34 L 8 -11 Z" class="xb2"></path><path d="M-14 11 L -18 24 M 14 11 L 18 22" class="xbl"></path></g><g transform="translate(240 55.6) rotate(-0.8)"><rect x="-19" y="-11" width="38" height="22" rx="5" class="xb"></rect><path d="M-6 -11 L -2 -34 L 6 -34 L 8 -11 Z" class="xb2"></path><path d="M-14 11 L -18 24 M 14 11 L 18 22" class="xbl"></path></g><g transform="translate(286 54.6) rotate(-0.5)"><rect x="-19" y="-11" width="38" height="22" rx="5" class="xb"></rect><path d="M-6 -11 L -2 -34 L 6 -34 L 8 -11 Z" class="xb2"></path><path d="M-14 11 L -18 24 M 14 11 L 18 22" class="xbl"></path></g><g transform="translate(332 54.1) rotate(-0.2)"><rect x="-19" y="-11" width="38" height="22" rx="5" class="xb"></rect><path d="M-6 -11 L -2 -34 L 6 -34 L 8 -11 Z" class="xb2"></path><path d="M-14 11 L -18 24 M 14 11 L 18 22" class="xbl"></path></g><g transform="translate(378 54.0) rotate(0.1)"><rect x="-19" y="-11" width="38" height="22" rx="5" class="xb"></rect><path d="M-6 -11 L -2 -34 L 6 -34 L 8 -11 Z" class="xb2"></path><path d="M-14 11 L -18 24 M 14 11 L 18 22" class="xbl"></path></g><g transform="translate(424 54.5) rotate(0.4)"><rect x="-19" y="-11" width="38" height="22" rx="5" class="xb"></rect><path d="M-6 -11 L -2 -34 L 6 -34 L 8 -11 Z" class="xb2"></path><path d="M-14 11 L -18 24 M 14 11 L 18 22" class="xbl"></path></g><g transform="translate(470 55.3) rotate(0.7)"><rect x="-19" y="-11" width="38" height="22" rx="5" class="xb"></rect><path d="M-6 -11 L -2 -34 L 6 -34 L 8 -11 Z" class="xb2"></path><path d="M-14 11 L -18 24 M 14 11 L 18 22" class="xbl"></path></g><g transform="translate(516 56.7) rotate(1.0)"><rect x="-19" y="-11" width="38" height="22" rx="5" class="xb"></rect><path d="M-6 -11 L -2 -34 L 6 -34 L 8 -11 Z" class="xb2"></path><path d="M-14 11 L -18 24 M 14 11 L 18 22" class="xbl"></path></g><g transform="translate(562 58.5) rotate(1.3)"><rect x="-19" y="-11" width="38" height="22" rx="5" class="xb"></rect><path d="M-6 -11 L -2 -34 L 6 -34 L 8 -11 Z" class="xb2"></path><path d="M-14 11 L -18 24 M 14 11 L 18 22" class="xbl"></path></g><g transform="translate(608 60.8) rotate(1.6)"><rect x="-19" y="-11" width="38" height="22" rx="5" class="xb"></rect><path d="M-6 -11 L -2 -34 L 6 -34 L 8 -11 Z" class="xb2"></path><path d="M-14 11 L -18 24 M 14 11 L 18 22" class="xbl"></path></g><g transform="translate(654 63.6) rotate(1.9)"><rect x="-19" y="-11" width="38" height="22" rx="5" class="xb"></rect><path d="M-6 -11 L -2 -34 L 6 -34 L 8 -11 Z" class="xb2"></path><path d="M-14 11 L -18 24 M 14 11 L 18 22" class="xbl"></path></g><g transform="translate(700 66.8) rotate(2.2)"><rect x="-19" y="-11" width="38" height="22" rx="5" class="xb"></rect><path d="M-6 -11 L -2 -34 L 6 -34 L 8 -11 Z" class="xb2"></path><path d="M-14 11 L -18 24 M 14 11 L 18 22" class="xbl"></path></g><g transform="translate(746 70.6) rotate(2.5)"><rect x="-19" y="-11" width="38" height="22" rx="5" class="xb"></rect><path d="M-6 -11 L -2 -34 L 6 -34 L 8 -11 Z" class="xb2"></path><path d="M-14 11 L -18 24 M 14 11 L 18 22" class="xbl"></path></g></g>
+                  <g filter="url(#dpblur2)" class="xbone"><path d="M652 30 C 690 40 720 70 730 110 L 730 170 C 704 150 676 118 660 88 C 650 66 646 44 652 30 Z"></path><path d="M612 250 C 626 240 650 244 660 262 L 690 340 L 650 340 L 626 278 C 618 270 610 262 612 250 Z" style="opacity:.8"></path></g>
+                  <path class="xgas" filter="url(#dpblur2)" d="M298 176 C 290 126 340 100 392 108 C 444 116 474 156 464 200 C 454 240 404 254 354 244 C 318 236 304 210 298 176 Z"></path>
+                  <path d="M300 150 C 330 116 400 108 446 140" fill="none" stroke-width="10" stroke-linecap="round" filter="url(#dpblur2)" opacity=".8" style="stroke: var(--foreground)"></path>
+                  <g filter="url(#dpblur2)"><path d="M492 150 C 493 145 497 132 500 122 C 503 112 506 91 513 88 C 519 85 530 105 538 105 C 546 104 554 88 561 88 C 569 87 573 102 581 103 C 589 103 602 89 611 89 C 620 88 627 101 634 101 C 642 102 652 87 656 90 C 659 93 661 112 656 119 C 652 126 637 132 629 132 C 621 131 614 118 607 118 C 599 117 593 131 586 131 C 578 132 570 121 562 121 C 554 121 546 132 537 131 C 528 131 513 115 509 118 C 505 121 505 143 510 150 C 515 158 531 165 539 164 C 547 164 551 147 559 147 C 566 147 576 163 584 164 C 592 164 598 147 606 147 C 614 148 624 164 633 165 C 642 165 655 147 658 150 C 662 153 660 174 655 181 C 650 187 638 191 630 191 C 622 191 615 178 607 179 C 599 179 589 193 581 194 C 573 194 566 180 559 180 C 552 180 546 193 538 193 C 530 193 507 176 511 179 C 515 183 547 206 560 214 C 573 222 580 221 586 226 C 592 231 597 241 596 246 C 595 251 581 254 578 256" fill="none" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" opacity=".55" style="stroke: var(--color-mist-600)"></path><path d="M492 150 C 493 145 497 132 500 122 C 503 112 506 91 513 88 C 519 85 530 105 538 105 C 546 104 554 88 561 88 C 569 87 573 102 581 103 C 589 103 602 89 611 89 C 620 88 627 101 634 101 C 642 102 652 87 656 90 C 659 93 661 112 656 119 C 652 126 637 132 629 132 C 621 131 614 118 607 118 C 599 117 593 131 586 131 C 578 132 570 121 562 121 C 554 121 546 132 537 131 C 528 131 513 115 509 118 C 505 121 505 143 510 150 C 515 158 531 165 539 164 C 547 164 551 147 559 147 C 566 147 576 163 584 164 C 592 164 598 147 606 147 C 614 148 624 164 633 165 C 642 165 655 147 658 150 C 662 153 660 174 655 181 C 650 187 638 191 630 191 C 622 191 615 178 607 179 C 599 179 589 193 581 194 C 573 194 566 180 559 180 C 552 180 546 193 538 193 C 530 193 507 176 511 179 C 515 183 547 206 560 214 C 573 222 580 221 586 226 C 592 231 597 241 596 246 C 595 251 581 254 578 256" fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--accent-foreground)"></path></g>
+                  <g transform="translate(378 182) rotate(-28) scale(1.5)" filter="url(#dpglow)"><path class="dp-bone" d="M-20 -3 C -24 -9 -16 -12 -13 -7 L 12 -5 C 15 -11 23 -8 20 -2 C 24 3 16 8 12 3 L -13 4 C -16 9 -24 7 -20 -3 Z"></path></g>
+                  <rect width="720" height="330" filter="url(#dpgrain)" opacity=".16" style="mix-blend-mode: screen;"></rect>
+                  <rect width="720" height="330" fill="url(#dpvig)"></rect>
+                  </g>
+                  <g class="xhud">
+                    <rect x="66" y="16" width="22" height="24" rx="2" fill="none" stroke-width="1.2" style="stroke: var(--border)"></rect><text x="77" y="33" text-anchor="middle" class="xmk">L</text>
+                    <text x="100" y="26" class="xtx small">WAFFLES · MRN 047-WAFF · CANINE · F · 62 LB</text>
+                    <text x="100" y="40" class="xtx small">LAT ABDOMEN · 11/27/2031 20:55 · ACME EMERGENCY · WENATCHEE</text>
+                    <text x="654" y="26" text-anchor="end" class="xtx small">kVp 80 · mAs 10</text>
+                    <text x="654" y="40" text-anchor="end" class="xtx small">W 400 L 40</text>
+                    <path d="M70 306 H 170 M70 300 V 312 M95 303 V 309 M120 300 V 312 M145 303 V 309 M170 300 V 312" stroke-width="1.2" fill="none" style="stroke: var(--border)"></path><text x="176" y="310" class="xtx small">5 cm</text>
+                    <path d="M378 160 V 168 M378 196 V 204 M356 182 H 364 M392 182 H 400" stroke-width="1" opacity=".6" style="stroke: var(--border)"></path>
+                  </g>
+                  <path class="dp-ink" d="{{inkPaths}}" style="pointer-events: none;"></path>
+                  <g class="dp-hot {{hc1}}" onClick="{{ht1}}"><circle class="halo" cx="330" cy="168" r="13"></circle><circle class="r" cx="330" cy="168" r="13"></circle><text x="330" y="172.5" text-anchor="middle">1</text></g><g class="dp-hot {{hc2}}" onClick="{{ht2}}"><circle class="halo" cx="440" cy="222" r="13"></circle><circle class="r" cx="440" cy="222" r="13"></circle><text x="440" y="226.5" text-anchor="middle">2</text></g><g class="dp-hot {{hc3}}" onClick="{{ht3}}"><circle class="halo" cx="600" cy="74" r="13"></circle><circle class="r" cx="600" cy="74" r="13"></circle><text x="600" y="78.5" text-anchor="middle">3</text></g>
+                  <sc-if value="{{drawing}}" hint-placeholder-val="{{ false }}"><rect class="dp-draw" x="0" y="0" width="720" height="330" fill="transparent" onPointerDown="{{penDown}}" onPointerMove="{{penMove}}" onPointerUp="{{penUp}}" onPointerLeave="{{penUp}}"></rect></sc-if>
+                </svg>
+                <span class="dp-expand"><x-import component-from-global-scope="Shad.Button" variant="secondary" size="sm" on-click="{{toggleZoom}}">{{zoomLabel}}</x-import></span>
+                <sc-if value="{{scanning}}" hint-placeholder-val="{{ false }}"><span class="dp-scan" aria-hidden="true"></span></sc-if>
+                <sc-if value="{{showTip}}" hint-placeholder-val="{{ false }}"><span class="dp-tip" style="{{tipPos}}; left: 102px; top: 169px; position: absolute"><x-import component-from-global-scope="Shad.Card" size="sm"><x-import component-from-global-scope="Shad.CardHeader"><x-import component-from-global-scope="Shad.CardTitle">{{tipTitle}}</x-import><x-import component-from-global-scope="Shad.CardDescription">{{tipBody}}</x-import></x-import></x-import></span></sc-if>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 2);">
+                <sc-for list="{{spots}}" as="h" hint-placeholder-count="3"><div class="dp-hit" onClick="{{h.tap}}"><x-import component-from-global-scope="Shad.Item" variant="{{h.variant}}" size="sm"><x-import component-from-global-scope="Shad.ItemMedia"><x-import component-from-global-scope="Shad.Avatar" size="sm"><x-import component-from-global-scope="Shad.AvatarFallback">{{h.n}}</x-import></x-import></x-import><x-import component-from-global-scope="Shad.ItemContent"><x-import component-from-global-scope="Shad.ItemTitle">{{h.title}}</x-import><x-import component-from-global-scope="Shad.ItemDescription">{{h.sub}}</x-import></x-import></x-import></div></sc-for>
+                <div style="margin-top: auto;">
+                  <x-import component-from-global-scope="Shad.Button" variant="outline" full-width="{{yes}}" on-click="{{goOptions}}">See treatment options</x-import>
+                </div>
+              </div>
+            </div>
+          </x-import>
+        </x-import>
+      </div>
+
+      <div id="dp-options" class="dp-sec">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: calc(var(--spacing) * 4);"><h2 class="h3" style="color: var(--foreground)">Three ways to treat Waffles tonight</h2></div><p class="ui" style="color: var(--muted-foreground)">All-in estimates at ACME Emergency Hospital, covering about 85% of cases like Waffles'. PawPlans Plus partially covers surgical removal. The other paths aren't covered. No surprise add-ons.</p>
+        <div class="dp-paths" role="tablist" aria-label="Treatment paths">
+          <sc-for list="{{paths}}" as="p" hint-placeholder-count="3"><div class="dp-hit dp-pathcell" role="tab" aria-selected="{{p.on}}" tabindex="0" onClick="{{p.tap}}"><x-import component-from-global-scope="Shad.Card" variant="{{p.cardVariant}}" class="dp-pathcard">
+            <x-import component-from-global-scope="Shad.CardHeader">
+              <x-import component-from-global-scope="Shad.CardDescription"><span style="display: flex; align-items: center; gap: calc(var(--spacing) * 2); min-height: 32px;">{{p.label}}</span></x-import>
+              <x-import component-from-global-scope="Shad.CardTitle">{{p.title}}</x-import>
+            </x-import>
+            <x-import component-from-global-scope="Shad.CardContent"><p class="ui" style="color: var(--muted-foreground)">{{p.blurb}}</p></x-import>
+            <x-import component-from-global-scope="Shad.CardFooter" class="dp-pathfoot">
+              <span style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 1);">
+                <span class="small" style="color: var(--muted-foreground)">{{p.cover}}</span>
+              </span>
+            </x-import>
+          </x-import></div></sc-for>
+        </div>
+        <sc-if value="{{hasSel}}" hint-placeholder-val="{{yes}}"><div class="dp-link {{expCls}}" role="tabpanel"><span class="dp-notch" style="{{notchPos}}" aria-hidden="true"></span>
+        <x-import component-from-global-scope="Shad.Card" variant="secondary">
+          <x-import component-from-global-scope="Shad.CardHeader"><x-import component-from-global-scope="Shad.CardDescription"><span style="display: flex; align-items: center; gap: calc(var(--spacing) * 2);"><x-import component-from-global-scope="Shad.Icon" name="ArrowUp" size="{{s14}}"></x-import>Details for {{selLabel}}</span></x-import><x-import component-from-global-scope="Shad.CardTitle" class="h4">{{selTitle}}</x-import></x-import>
+          <x-import component-from-global-scope="Shad.CardContent">
+            <x-import component-from-global-scope="Shad.ItemGroup">
+              <sc-for list="{{rows}}" as="r" hint-placeholder-count="5"><x-import component-from-global-scope="Shad.Item" size="sm"><x-import component-from-global-scope="Shad.ItemMedia" variant="icon"><x-import component-from-global-scope="Shad.Icon" name="{{r.icon}}" size="{{s18}}"></x-import></x-import><x-import component-from-global-scope="Shad.ItemContent"><x-import component-from-global-scope="Shad.ItemDescription">{{r.k}}</x-import><x-import component-from-global-scope="Shad.ItemTitle" style="{{r.st}}">{{r.v}}</x-import><sc-if value="{{r.hasNote}}" hint-placeholder-val="{{yes}}"><x-import component-from-global-scope="Shad.ItemDescription">{{r.note}}</x-import></sc-if><sc-if value="{{r.bar}}" hint-placeholder-val="{{ false }}"><span style="display: block; max-width: 360px; margin-top: calc(var(--spacing) * 1);"><x-import component-from-global-scope="Shad.Progress" value="{{r.pct}}"></x-import></span></sc-if></x-import></x-import></sc-for>
+            </x-import>
+          </x-import>
+          <x-import component-from-global-scope="Shad.CardFooter" style="justify-content: flex-end;"><x-import component-from-global-scope="Shad.Button" size="lg" href="DP01c-Consent-Tablet-2wcl.dc.html">Proceed with this treatment</x-import></x-import>
+        </x-import>
+        </div></sc-if>
+        <div class="dp-note"><x-import component-from-global-scope="Shad.Alert" variant="info">
+          <x-import component-from-global-scope="Shad.Icon" name="Info" size="{{s16}}"></x-import>
+          <x-import component-from-global-scope="Shad.AlertDescription">We won't make her vomit because a sharp bone can tear her esophagus on the way back up.</x-import>
+        </x-import></div>
+      </div>
+    </div>
+
+    
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1194, "height": 1589}, "tab": {"editor": "enum", "options": ["overview", "options"], "default": "overview", "section": "Screen"}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: null, spot: 0, view: 'pin', ink: [], cur: null, path: null, ins: false, approved: false, mailed: false, secs: 2 * 3600 + 18 * 60, scan: false, zoom: false }; }
+  componentDidMount() { var self = this; this.t = setInterval(function () { self.setState({ secs: Math.max(0, self.state.secs - 1) }); }, 1000); }
+  componentWillUnmount() { clearInterval(this.t); clearTimeout(this.st); }
+  renderVals() {
+    var self = this, st = this.state;
+    var tab = st.tab || this.props.tab || 'overview';
+    var jump = function (v) { self.setState({ tab: v }); var el = document.getElementById('dp-' + v); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; var setTab = jump;
+    var hh = Math.floor(st.secs / 3600), mm = Math.floor((st.secs % 3600) / 60), ss = st.secs % 60;
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var S = [
+      { n: 1, x: 330, y: 168, title: 'Turkey bone', sub: 'About 4 cm, sharp edges, sitting at the stomach outlet', tip: 'This is what we need to remove. Its edges are what make waiting risky.' },
+      { n: 2, x: 440, y: 222, title: 'Stomach wall', sub: 'Irritated but intact, no sign of a puncture', tip: 'The lining is inflamed, which is why she keeps vomiting. No tear so far.' },
+      { n: 3, x: 600, y: 74, title: 'Small intestine', sub: 'Still clear, where we want to keep it', tip: 'If the bone moves here it can lodge in a narrow loop. That is the situation we want to avoid.' }
+    ];
+    var spots = S.map(function (s, i) { var on = st.spot === i; return { variant: on ? 'muted' : 'default', n: s.n, x: s.x, y: s.y, ty: s.y + 4.5, title: s.title, sub: s.sub, on: on ? 'true' : 'false', cls: on ? 'on' : '', tap: function () { self.setState({ spot: i }); } }; });
+    var cs = S[st.spot];
+    var view = st.view, drawing = view === 'draw';
+    var toView = function (v) { return function () { self.setState({ view: v, scan: v === 'xray' }); clearTimeout(self.st); if (v === 'xray') self.st = setTimeout(function () { self.setState({ scan: false }); }, 2500); }; };
+    var pt = function (e) { var svg = e.currentTarget.ownerSVGElement || e.currentTarget; var r = svg.getBoundingClientRect(); return [Math.round((e.clientX - r.left) * 720 / r.width), Math.round((e.clientY - r.top) * 330 / r.height)]; };
+    var penDown = function (e) { var p = pt(e); self.setState({ cur: [p] }); };
+    var penMove = function (e) { if (!self.state.cur) return; var p = pt(e); self.setState({ cur: self.state.cur.concat([p]) }); };
+    var penUp = function () { if (!self.state.cur) return; self.setState({ ink: self.state.ink.concat([self.state.cur]), cur: null }); };
+    var toD = function (a) { return a.map(function (p, i) { return (i ? 'L' : 'M') + p[0] + ' ' + p[1]; }).join(' '); };
+    var all = st.ink.concat(st.cur ? [st.cur] : []);
+    var inkPaths = all.filter(function (a) { return a.length > 1; }).map(toD).join(' ') || 'M0 0';
+    var P = [
+      { label: 'Path 1', title: 'Surgical removal (gastrotomy)', blurb: 'A planned surgery tonight to open the stomach, take the bone out cleanly and close everything back up.', rec: true, lo: 4500, hi: 7500, items: 'ER exam + x-rays + anesthesia + surgery + overnight stay + meds',
+        rows: [['Info', 'What it is', 'A 60–90 minute surgery under general anesthesia. A small incision on her belly, the stomach is opened, the bone removed, both layers closed.', ''], ['CalendarClock', 'What to expect', 'Surgery can start around 10:30 PM. She stays overnight on fluids and pain relief, with discharge tomorrow afternoon.', 'Ready for pickup Fri, Nov 28 · about 2:00 PM'], ['HeartPulse', 'Recovery', 'Quiet at home for 10–14 days: soft food in small meals, leash walks only, a cone to protect the stitches.', 'Dr. Desai checks her incision at Thorndale in about 10 days'], ['Receipt', 'Cost range', '$4,500–$7,500 all-in', 'Includes ER exam, x-rays, anesthesia, surgery and the overnight stay'], ['ChartColumn', 'Outcome data', '96% recover without complications in dogs Waffles’ age and size', 'From ACME network cases, 2023–2026', 96]] },
+      { label: 'Path 2', title: 'Endoscopic retrieval', blurb: 'A flexible camera goes in through her mouth and a small grasper pulls the bone back out. No incision.', rec: false, lo: 2100, hi: 3400, items: 'ER exam + x-rays + anesthesia + endoscopy + recovery',
+        rows: [['Info', 'What it is', 'A 45–60 minute procedure under general anesthesia using a scope through the mouth.', ''], ['CalendarClock', 'What to expect', 'Usually home the same night if it works. If the bone is wedged or its edges catch, we switch to surgery during the same anesthesia.', 'About 1 in 3 sharp bones end up needing surgery anyway'], ['HeartPulse', 'Recovery', '2–3 days of bland food and rest.', ''], ['Receipt', 'Cost range', '$2,100–$3,400', 'Surgery costs are added if we need to switch'], ['ChartColumn', 'Outcome data', '64% removed by scope alone for sharp bones at the stomach outlet', 'From ACME network cases, 2023–2026', 64]] },
+      { label: 'Path 3', title: 'Monitor overnight', blurb: 'IV fluids and repeat x-rays to see whether the bone moves on by itself.', rec: false, warn: true, lo: 600, hi: 1200, items: 'Overnight observation + repeat x-rays + fluids',
+        rows: [['Info', 'What it is', 'We keep her on fluids and anti-nausea medication and take new x-rays every 4–6 hours.', ''], ['CalendarClock', 'What to expect', 'A sharp bone rarely passes safely. If it moves into the intestine, surgery gets longer and harder.', ''], ['HeartPulse', 'Recovery', 'Depends on where the bone ends up.', ''], ['Receipt', 'Cost range', '$600–$1,200 for tonight', 'Surgery costs are added if it doesn’t pass'], ['ChartColumn', 'Outcome data', '22% pass on their own for bones this size', 'From ACME network cases, 2023–2026', 22]] }
+    ];
+    var money = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+    var oop = function (n) { return n * 0.0867; };
+    var range = function (lo, hi) { return money(lo) + '–' + money(hi); };
+    var paths = P.map(function (p, i) { return { id: 'dp-path-' + i, val: String(i), cardVariant: st.path === i ? 'secondary' : 'default', rec: false, cover: p.rec ? 'Partially covered by PawPlans Plus' : 'Not covered by PawPlans Plus', amt: (st.ins ? range(oop(p.lo), oop(p.hi)) + '/mo' : range(p.lo, p.hi)), amtNote: st.ins ? 'Monthly, over 12 months with Scratch Pay' : 'All-in estimate', tags: [{ v: 'outline', l: 'Not covered by PawPlans Plus' }, { v: 'secondary', l: 'Scratch Pay eligible' }], cdesc: (p.rec ? 'Recommended. ' : (p.warn ? 'Not advised. ' : '')) + p.blurb + (st.ins ? ' Over 12 months with Scratch Pay.' : ' All-in estimate.') + ' Not covered by PawPlans Plus.', label: p.label, title: p.title, blurb: p.blurb, warn: !!p.warn, on: st.path === i ? 'true' : 'false', tap: function () { self.setState({ path: i, approved: false }); } }; });
+    var hasSel = st.path !== null, sp = P[hasSel ? st.path : 0];
+    var rows = sp.rows.slice(0, 4).map(function (r) { return { icon: r[0], k: r[1], v: r[2], st: r[1] === 'Cost range' ? 'font-weight: 700;' : '', note: r[3], hasNote: !!r[3], bar: !!r[4], pct: r[4] || 0 }; });
+    var costs = P.map(function (p, i) {
+      var tags = [{ v: 'outline', l: 'Not covered by PawPlans Plus' }, { v: 'secondary', l: 'Eligible for Scratch Pay' }];
+      return { title: p.label + ' · ' + p.title, tags: tags, items: p.items, amt: st.ins ? range(oop(p.lo), oop(p.hi)) + '/mo' : range(p.lo, p.hi), amtNote: st.ins ? 'Over 12 months with Scratch Pay' : 'Total estimate', variant: st.path === i ? 'outline' : 'default', cls: '', tap: function () { self.setState({ path: i, approved: false }); } };
+    });
+    var steps = [
+      { t: 'Arrived at ER', d: '8:20 PM · triage with Dr. Kenji Li', cls: 'done' },
+      { t: 'X-rays and fluids', d: '8:55 PM · bone found in stomach', cls: 'done' },
+      { t: 'Options with Dr. Ramirez', d: 'Now · ask anything', cls: 'now' },
+      { t: 'Your decision', d: 'We start treatment once you choose a path', cls: '' },
+      { t: 'Recovery update', d: 'We text you when she wakes up', cls: '' }
+    ].map(function (x) { x.icon = x.cls === 'done' ? 'CircleCheck' : (x.cls === 'now' ? 'CircleDot' : 'Circle'); return x; });
+    var team = [{ i: 'MR', n: 'Dr. Mateo Ramirez', r: 'Veterinary surgeon' }, { i: 'KL', n: 'Dr. Kenji Li', r: 'On-call veterinarian' }, { i: 'KK', n: 'Keala Kelani', r: 'Financial specialist' }];
+    var v = function (k) { return view === k ? 'secondary' : 'outline'; };
+    return {
+      tab: tab, setTab: setTab, isOverview: tab === 'overview', isOptions: tab === 'options', isCost: tab === 'cost',
+      goOptions: function () { jump('options'); }, goCost: function () { jump('cost'); },
+      clock: hh + ':' + pad(mm) + ':' + pad(ss),
+      spots: spots, showTip: !drawing && !st.zoom, tipTitle: cs.n + '. ' + cs.title, tipBody: cs.tip, tipPos: 'left: ' + Math.max(cs.x - 50 - 250, 12) + 'px; top: ' + Math.max(cs.y - 46, 12) + 'px;',
+      viewTitle: 'Lateral radiograph · Abdomen', viewSub: drawing ? 'Draw on the image to point things out' : (view === 'xray' ? 'Inverted to make the bone easier to see' : 'Taken 8:55 PM · Dr. Kenji Li'),
+      stageCls: view === 'xray' ? 'xray' : '', scanning: st.scan, drawing: drawing,
+      vPin: v('pin'), vXray: v('xray'), vDraw: v('draw'), toPin: toView('pin'), toXray: toView('xray'), toDraw: toView('draw'),
+      clearInk: function () { self.setState({ ink: [], cur: null }); }, noInk: st.ink.length === 0,
+      penDown: penDown, penMove: penMove, penUp: penUp, inkPaths: inkPaths,
+      paths: paths, rows: rows, costs: costs, ins: st.ins, toggleIns: function () { self.setState({ ins: !self.state.ins }); },
+      selTitle: sp.title, hasSel: hasSel, selLabel: sp.label, expCls: hasSel ? 'dp-exp-' + st.path : '', notchPos: 'left: calc(' + ((hasSel ? st.path : 0) * 2 + 1) + ' * (100% - 32px) / 6 + ' + ((hasSel ? st.path : 0) * 16) + 'px - 12px);', pathVal: String(st.path), setPath: function (v) { self.setState({ path: Number(v), approved: false }); }, selRange: range(sp.lo, sp.hi), selOop: range(oop(sp.lo), oop(sp.hi)) + '/mo', oopLabel: 'Or monthly with Scratch Pay',
+      approve: function () { self.setState({ approved: true }); }, approved: st.approved, notApproved: !st.approved, cantApprove: false,
+      emailPlan: function () { self.setState({ mailed: true }); }, mailLabel: st.mailed ? 'Sent to Lucy' : 'Email plan to Lucy', mailIcon: st.mailed ? 'Check' : 'Mail',
+      steps: steps, team: team, zoomCls: st.zoom ? 'zoom' : '', zoomIcon: st.zoom ? 'ZoomOut' : 'ZoomIn', zoomLabel: st.zoom ? 'Zoom out' : 'Zoom in', toggleZoom: function () { self.setState({ zoom: !self.state.zoom }); }, hc1: spots[0].cls, hc2: spots[1].cls, hc3: spots[2].cls, ht1: spots[0].tap, ht2: spots[1].tap, ht3: spots[2].tap,
+      yes: true, s12: 12, s14: 14, s16: 16, s18: 18, s20: 20 };
+  }
+}
+</script>
+</body>
+</html>

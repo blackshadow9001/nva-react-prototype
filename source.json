@@ -25,6 +25,8 @@
     "canvas/CH-T3-01-quj0-mochi-swb-7kao.dc.html": "d88453a2c10cf095318e32e0ad82690c26e99d732ab4c7bb058a9fa185f8bb69",
     "canvas/CH-T3-01-quj0-waffles-swb-ik1k.dc.html": "0ae1d2148ba63b8774d290c2914c0940dffc47259954514065c0275da21cf100",
     "canvas/CH-T3-02-kqbv.dc.html": "7b9cbf6e3bd4a4b57e4449e09bc1f46a3e1a832314b094f30dc2d4471b9a575d",
+    "canvas/DP01b-Treatment-Plan-Tablet-erhr-sxtm.dc.html": "4a289cde3bfa522c4ead1810ddd0fc1b906a1ae518f10de28fce4e96966d74c4",
+    "canvas/DP01c-Consent-Tablet-2wcl.dc.html": "63fa6e7d2cc1b19b44c59e0eb16b30e410757ecc77f7a812a12a83eb76bd05ad",
     "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge.dc.html": "1bae421c816c8bbfb38f66bc42d138081ae95e7ceba9657cf48489d983a490f5",
     "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-puo8-54gj.dc.html": "783acc5913d5b572346ce9c2d957e1189d7ff5c73b38bcbc178c3afd6ff1748c",
     "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.dc.html": "e9e33f59350637a7b480cb6a7f2a1d92224d324502e8f0c94d9933b4ed756f7d",
@@ -152,6 +154,7 @@
     "img/story-meet-mochi.jpg": "789eacc84e5c8e3cf070e14b3f00dc4da8e7ed289d0a2aa321b685a9c9710d06",
     "img/story-meet-waffles.jpg": "578ebf6746be0591ed88777e90f6c71a6b4ea318c5c00c66ecfecd3c97a3357b",
     "img/story-thanksgiving.jpg": "52b5a00b5e1fd29da052d08d8c512ea420bd9d10cd7de7eeeaf72feabb1f36ea",
+    "img/story-vet-tablet.webp": "6fa55de6e108f8566e62eb5e117a21ab4239699c8830a09d57e5d247db508dd8",
     "img/story-years-later.jpg": "04a19edec62d963ce54d41ac6a40a3fef248d44f8a86bf97c7a15352798dc1d1",
     "mini/IG01-Meet.png": "af761db2250f0e4ea2057d53c70afb5f6a51c368b72305c253ec60d15352b94c",
     "mini/IG02-Reading_b.png": "eb0a127a6f39725a7c39c6d00edb671d1a8d95ab0d0609ffc2105345c49c4d3e",
@@ -187,6 +190,8 @@
     "mini/canvas/CH-T3-01-quj0-waffles-swb-ik1k_c.png": "3d195049c46f47dd90a4eca5ca6ab8c7f590dc26401de8ed5ffffc6505c8d106",
     "mini/canvas/CH-T3-02-kqbv.png": "861b6797fb59df51bf569e5333869dae866be548bdf80665b658ea5adc490c39",
     "mini/canvas/CH-T3-02-kqbv_c.png": "07a9fce8f392a5956fb27a88920833be236f8faec12588be68818ed3cad32027",
+    "mini/canvas/DP01b-Treatment-Plan-Tablet-erhr-sxtm.png": "db51b21b49dddd26532f33bd3863c83bb3a5ae0b86f89e80fd0891ed206aa3cb",
+    "mini/canvas/DP01c-Consent-Tablet-2wcl.png": "df136731f6263884c8cfa91ebc9e407557d1c176395972f2bf84145affe8239f",
     "mini/canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge.png": "0f8a8fa602777beb01166c4158babd314e6aabe0b06bb750fa0865ec9c29ce53",
     "mini/canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge_c.png": "9fe3465f1561f4c3d063ab9f6b09ac10c3c8a3fdac4b643cb7a2547eeb25ea1f",
     "mini/canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-puo8-54gj.png": "b779075bd4649a1ca7993eb8c225bd0f93f6f3072c892d09cf71abdd3a8b64cd",
@@ -366,6 +371,16 @@
         "path": "project/CH-T3-02-kqbv.dc.html",
         "canvasSha256": "37833f1a96787be92d22b27ba94f0f9bf1ee0a61258957e250b73e45a5df0e3a"
       },
+      "canvas/DP01b-Treatment-Plan-Tablet-erhr-sxtm.dc.html": {
+        "path": "project/DP01b-Treatment-Plan-Tablet-erhr-sxtm.dc.html",
+        "canvasSha256": "4a289cde3bfa522c4ead1810ddd0fc1b906a1ae518f10de28fce4e96966d74c4",
+        "canvasVersion": "1796691483-121f"
+      },
+      "canvas/DP01c-Consent-Tablet-2wcl.dc.html": {
+        "path": "project/DP01c-Consent-Tablet-2wcl.dc.html",
+        "canvasSha256": "63fa6e7d2cc1b19b44c59e0eb16b30e410757ecc77f7a812a12a83eb76bd05ad",
+        "canvasVersion": "1796691483-121f"
+      },
       "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge.dc.html": {
         "path": "project/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge.dc.html",
         "canvasSha256": "56d8ea70c915351a40b0463c8bf6e96c43f1451110d384477c44b2cc52b41a0b"
@@ -496,7 +511,7 @@
       },
       "spec-er": {
         "start": "canvas/LPv3-Home-Mochi-Mobile-o528.dc.html",
-        "builtUpTo": "canvas/TX04b-AlmostThere-ztst.dc.html",
+        "builtUpTo": "canvas/DP01c-Consent-Tablet-2wcl.dc.html",
         "canvasVersion": "1796686635-2687"
       }
     },
