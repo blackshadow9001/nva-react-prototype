@@ -37,7 +37,7 @@
     "canvas/PB03-Matches-Desktop-b7rs-2s9f.dc.html": "4fc98188b47a7697cbad0130492a0baca66617c1c15b6f619cdc38a6f4116e8a",
     "canvas/PB04-Requested-Desktop-7rss-mtx2.dc.html": "1294c369dd2a7a4833fe822e2883f81b55b21c219ee004eb74285f21dcbd0b7f",
     "canvas/TX02-Symptoms-f8og.dc.html": "b2033fedcb5c4e5c4c764a055b7affec2532d883f894427a5c95f57beba06172",
-    "canvas/TX03-Photo-v4gz.dc.html": "8fd77e7b0c63a436aeaf95736fc4981d65ff865579f7a932176ba6448abbb305",
+    "canvas/TX03-Photo-v4gz.dc.html": "aced48078de02846b4dda6dd261f5235b533d3e986e8718dd0400f6aeb67b33f",
     "canvas/TX03b-Confirm-xw54.dc.html": "634973815db189d6475e0c69e39cf68e9b6620c7c5a1634d0543e24fb2d3158d",
     "canvas/TX04-OnTheWay-r7je.dc.html": "64802dda85c608d519643e6963f227b36aec9193da7f674ff9b0877047fad511",
     "canvas/TX04b-AlmostThere-ztst.dc.html": "5cfcde6f04259e9980bd8cdc6a91b5a6016a2146ee9918ec7a9a7798c83bb080",
@@ -211,7 +211,7 @@
     "mini/canvas/PB04-Requested-Desktop-7rss-mtx2.png": "91880d4253dffae84dbb22d34647a4de340fb0a320e5ea759e382f6ba2143daf",
     "mini/canvas/PB04-Requested-Desktop-7rss-mtx2_c.png": "57885bb75162f57db1762147e39e8320b66a8f939bf6fce4bcf40c83cad6e291",
     "mini/canvas/TX02-Symptoms-f8og.png": "5d17da055762c4b55057085be6b4ed4b113253fac3e8abff20f446cfa998ec8c",
-    "mini/canvas/TX03-Photo-v4gz.png": "cd9f18a862edfe69458e58bf613e7f5509e8786bdb972eae4b120ca270613f07",
+    "mini/canvas/TX03-Photo-v4gz.png": "d38b71558bde80922334670130519e3d13af619c91ada6dbc2dab280bd147179",
     "mini/canvas/TX03b-Confirm-xw54.png": "92dbb488c01033b5bb13ab0cc2b5db497f0b73dbd33a20b5779f07a090a76d55",
     "mini/canvas/TX04-OnTheWay-r7je.png": "33b1d86fb0828fdacf92d892b38c220e45eeda2d1eccb605eae202d6f4e59cf5",
     "mini/canvas/TX04b-AlmostThere-ztst.png": "b691e38e0116ae64740a786074babe98082cd5a66d5ee02e37a10857530a5499",
@@ -500,6 +500,6 @@
         "canvasVersion": "1796686635-2687"
       }
     },
-    "changes": "/_blob/<id> image references rewritten to img/<id>.<ext>; screens keep the walkthrough filenames (ALIAS in steps.ts maps the Master Prototype names); CH-T3-01 gets one CSS rule (.ct-panel:has(>.mg){animation:none}) so the Manage panel shows above the sticky nav when scrolled; VS00c carousel arrows: disabled flags made booleans (atStart/atEnd were the strings \"true\"/\"false\", so both arrows were always disabled); PB01 quiz: whatever the answers, the cat sketch stays highlighted throughout; once all five are answered it is the only one highlighted, the panel names the cat, and the last message counts cats; the stray canvas text label \"Your text here\" removed from CH-T3-01-28rz-z1az, CH-T3-01-quj0-1pet-srq7 and CH-T3-01-quj0-mochi-resources-h9wh; TX04 (on the way) also moves on by itself when it is the screen on show in the presentation (the canvas only does so when focused or opened from TX03b)"
+    "changes": "/_blob/<id> image references rewritten to img/<id>.<ext>; screens keep the walkthrough filenames (ALIAS in steps.ts maps the Master Prototype names); CH-T3-01 gets one CSS rule (.ct-panel:has(>.mg){animation:none}) so the Manage panel shows above the sticky nav when scrolled; VS00c carousel arrows: disabled flags made booleans (atStart/atEnd were the strings \"true\"/\"false\", so both arrows were always disabled); PB01 quiz: whatever the answers, the cat sketch stays highlighted throughout; once all five are answered it is the only one highlighted, the panel names the cat, and the last message counts cats; the stray canvas text label \"Your text here\" removed from CH-T3-01-28rz-z1az, CH-T3-01-quj0-1pet-srq7 and CH-T3-01-quj0-mochi-resources-h9wh; TX04 (on the way) also moves on by itself when it is the screen on show in the presentation (the canvas only does so when focused or opened from TX03b); TX03 (Lucy sends a photo): the long reply shows on its own for 4.5 s before the clinic options, the chat then keeps the start of the reply in view, and picking a clinic scrolls \"Select this location\" into view"
   }
 }

@@ -169,6 +169,7 @@ Links to screens outside the walkthrough no longer show a message; they are igno
 | 50 | screen | Spec/ER-4 · Chat informs the hospital | No click required: moves on to 51 by itself after about 11 seconds. |
 | 51 | screen | Spec/ER-5 · Lucy is almost at the hospital | Tap anywhere leads to the vet’s tablet on the canvas, which isn’t built yet, so it does nothing for now. |
 
+- TX03 change: the long reply after Lucy’s photo now shows on its own for 4.5 seconds before the hospital options appear; the chat then scrolls so the start of the reply stays in view with the options below it, and picking a hospital scrolls “Select this location” into view.
 - TX04 change: the canvas screen only moves on by itself when it has focus or was opened from TX03b; in the presentation it also does so while it is the screen on show.
 
 ## Carried over as-is (same as the artifact)
