@@ -224,6 +224,10 @@ Brought over from the updated artifact, keeping every interaction this build alr
   - IG01/IG02/IG06 keep the newer master-canvas styling.
 - **Not updated:** the overview miniatures of the changed screens are the earlier renders; the differences are too small to see at that size.
 
+## Pet Fit Quiz: the cat is the match throughout
+
+- From the first answer on, the cat is the highlighted match (underlined, with its title in the panel), whatever is picked. Before, the cat stayed bright but the “best match” marker followed the highest-scoring animal until the last question.
+
 ## Open questions
 
 - Should the prototype screens later be rebuilt as native React screens? They currently run unchanged on the canvas runtime inside the device iframes, which is what keeps them identical.
