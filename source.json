@@ -14,14 +14,23 @@
     "IG06-Booked.dc.html": "779fccaa8ece7523e2b299e263a1f7ab4b8385b4ae7b0c0bfdb62bbf4f18f90c",
     "canvas/CH-T2-02-sodq-iyhb-hm4k.dc.html": "dcde7b30eb6e6d90d09ea18496a5681c3c5d4ce84cadac366b39aff5baef4268",
     "canvas/CH-T3-01-28rz-z1az-res.dc.html": "7afa13838afe787319cd10e5579d22ece5418e709ea0eaab9c54d29ad90c4c37",
-    "canvas/CH-T3-01-28rz-z1az.dc.html": "1f7f069fcdcf340cc80133226f9ad710efd66e3ce7249a0ddf450e9b249e8d96",
+    "canvas/CH-T3-01-28rz-z1az.dc.html": "ad7d03f8b661dfc0aca637297637000685cf0a079c01520bb693053ef2440bbc",
     "canvas/CH-T3-01-28rz.dc.html": "37aab46af12ffb348aa4dc2ea219521bbecedabbf44707550efc2922800eb066",
+    "canvas/CH-T3-01-quj0-1pet-srq7.dc.html": "0443aea50420b184f257968d04fb3ae946d13b02591a3dc9ade2fc002ff07c14",
+    "canvas/CH-T3-01-quj0-ap1-zh3z.dc.html": "daa0dc593b8b9bf93d043eca5b4458cb7765db7b37ecae673ad46ec18e772fd7",
+    "canvas/CH-T3-01-quj0-ap2-q6hs.dc.html": "7c2340c336c095007ddaf9bf9beb684036bdf66a0e8e00a4047fecec222ee134",
+    "canvas/CH-T3-01-quj0-ap4-cf0p.dc.html": "33a888eebd7585214c870410bbbdc65c0a0406f08a673b0cfba1f19bff58a91e",
+    "canvas/CH-T3-01-quj0-ap5-iszi.dc.html": "e540820d2ca3098508bac239f499e4d3dd2a64481cab1e63d7896e2ea59c09c5",
+    "canvas/CH-T3-01-quj0-mochi-resources-h9wh.dc.html": "fc780fd557caf224dfee8ff544d199741359ca2cebe44b1b67dbb5ea57d6f3da",
+    "canvas/CH-T3-01-quj0-mochi-swb-7kao.dc.html": "d88453a2c10cf095318e32e0ad82690c26e99d732ab4c7bb058a9fa185f8bb69",
+    "canvas/CH-T3-01-quj0-waffles-swb-ik1k.dc.html": "0ae1d2148ba63b8774d290c2914c0940dffc47259954514065c0275da21cf100",
     "canvas/CH-T3-02-kqbv.dc.html": "7b9cbf6e3bd4a4b57e4449e09bc1f46a3e1a832314b094f30dc2d4471b9a575d",
     "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge.dc.html": "1bae421c816c8bbfb38f66bc42d138081ae95e7ceba9657cf48489d983a490f5",
     "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-puo8-54gj.dc.html": "783acc5913d5b572346ce9c2d957e1189d7ff5c73b38bcbc178c3afd6ff1748c",
     "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.dc.html": "e9e33f59350637a7b480cb6a7f2a1d92224d324502e8f0c94d9933b4ed756f7d",
     "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k.dc.html": "61ea100ee3fdcca07302573e970c63c32bb6ac0924b45fd70500845b5517f082",
     "canvas/LPv3-F3-Home-Mobile.dc.html": "e2b9798bab6697b5ce7e325633d685e4a860b6d19771207aadc7dafed0c7eaf6",
+    "canvas/LPv3-Home-Mochi-ipnu-swvk-q1j8-kcb9.dc.html": "952bede2f47c44c739e24d2fd76c1eb3eaaeeb4ad5b86efb9e081a0c5d238142",
     "canvas/PB01-Drafted-Desktop-s2rd-ll3q.dc.html": "f76bc8633662a65f4bf05b600c122fa64fcfc7882fa7837f4cb156c589db4c24",
     "canvas/PB02-Matching-Desktop-8rl7-ac89.dc.html": "295e90bc1219b73f28f116101cee010663f9872bbc21c4d521e5c43b9d7b580a",
     "canvas/PB03-Matches-Desktop-b7rs-2s9f.dc.html": "4fc98188b47a7697cbad0130492a0baca66617c1c15b6f619cdc38a6f4116e8a",
@@ -41,13 +50,17 @@
     "canvas/img/0205fa2a692712084dc39f9583d090ba.png": "a34b166b413f7dac33d8676ba2bc9ceaed8b9cfb5304fa0531e7a9b839149662",
     "canvas/img/02267c95991ec190d83ff6aafdc86af2.webp": "99c261849cefdb927bb2912e9bf8751c67003e4eec6d9339cb8bfe7891243044",
     "canvas/img/0635eab8efccf052198ca392ab27d3df.jpg": "261c395a4a78a1c233b24823814dabde956a7adb649104b651bc305b66a451fc",
+    "canvas/img/06fab9a5b05baf583d1f14b7567e2c4e.jpg": "5c3107dd2964a998d6fb2af379e8e481d7fe788908550fac81ed36cb397b024c",
     "canvas/img/08305adf03f8690d9dcfed812d3476e9.webp": "8e25ee029aaefccf3d97bf0d17f277931e4d7faca4eef903614efe7b4df81b40",
     "canvas/img/08e27d43007733f291f8ed465fdd35fd.jpg": "fbdcccc6f2f49c15441a960f156b0e0b7a35a13e8e5e346c4243e26e0a081498",
+    "canvas/img/0bbcd9886d26f4ae49be28af9e8d509f.jpg": "93de37e10333941cee5aaeef6f4f3ff26fdf807387314c3badc0903ce2edc1c1",
     "canvas/img/1515e126a3817b797604391fdd229096.png": "59618010fba1dc1974fa087aa5b696aae236e410678fdcfcfbf5658c33371cbd",
     "canvas/img/18d251c1209d754f7b42113a7d395ffb.jpg": "a57b2c3f225d762e07ec7b24d767e1467b7ef3364fde5c2fc70a2da0c48cd71c",
     "canvas/img/199da50a7059e4a09195df2119889fef.jpg": "3a45045f2aab4410eda226f4c7ff9d955a01fc7094b711ee064121a3181afb46",
+    "canvas/img/1e128a30e2f89c82bb963735500f2dea.jpg": "09198e69344c69f2069baa6b8b0059a6dc33d442fe7b893e666a9583157b4392",
     "canvas/img/31506d9793e398fb51396eca63a71741.webp": "9a33047c8beee39220e60ad652e8adcf75777372782d57eea76de6c4f5b44c6e",
     "canvas/img/32c1ad020677c60278a59d6062d953f6.jpg": "9b14922c8fb82174764173c35132527205435553c3b97daa82e01400b0debc15",
+    "canvas/img/345b56bcc031be720572e919a3e32a93.webp": "a8cbfef0e47b6798ea2a54c512936d637244c9317fbb0b098a723424dad965f1",
     "canvas/img/494ffcb5e6865b54cd2936d2a08e71f3.jpg": "3ba82fb7a90afdc2bfc1565387ff82d7313ff3c7e0dd9e087de3b274856d6160",
     "canvas/img/4ff92b4d07da987fe3d49c95cb45e236.jpg": "59d43150172cecd88b2f27f89367e03006ffce7060876506e6651c12a90a60f2",
     "canvas/img/52ed764b213c5c76dd52a7d17df32bfe.jpg": "ab3d2793c4e96af98f3496780b9d9fa76e46cb4bcb4034799f516c1e08be670e",
@@ -72,6 +85,7 @@
     "canvas/img/art-first-30-days.jpg": "540fc328408e19a7de410b197d22f011beac941c9c5fe14c798db2f85677dc97",
     "canvas/img/art-g-brushing.jpg": "3a45045f2aab4410eda226f4c7ff9d955a01fc7094b711ee064121a3181afb46",
     "canvas/img/art-vet-visit.jpg": "a57b2c3f225d762e07ec7b24d767e1467b7ef3364fde5c2fc70a2da0c48cd71c",
+    "canvas/img/b02330bff0f98d786e2024f981dc55b6.jpg": "7beae1b878f7db3d4abb511362e40b99f3ef875f57704d4bd70e2637da19d7cc",
     "canvas/img/b73fec09bb6b4279f128bf1e17ab0844.webp": "b343d55fb1914b442f1d28dca84f01df36a0a2bb29c7f0750399895999e0a333",
     "canvas/img/baac803613df62f38fcfe46184af428c.jpg": "426be031c57be9339ade3f875f4797b791c22cc7ab90a73ff4b01a784c732834",
     "canvas/img/bc269e6bd01195243b9c31dae83be325.jpg": "a57b2c3f225d762e07ec7b24d767e1467b7ef3364fde5c2fc70a2da0c48cd71c",
@@ -128,6 +142,7 @@
     "img/story-few-days-pass.jpg": "8b99c6927247c412390d5a95eca0e7175483c5364d59d26b23ef029683991462",
     "img/story-finding-a-vet.jpg": "bec38ea5ed6d0e1a25fbd806eef1da62e59e618542802b8054253b431d5d3a45",
     "img/story-first-visit.jpg": "7c83f3a912947aada103e33328c9872f15426659d04e8febde05e8de02e7b616",
+    "img/story-meet-mochi.jpg": "789eacc84e5c8e3cf070e14b3f00dc4da8e7ed289d0a2aa321b685a9c9710d06",
     "img/story-meet-waffles.jpg": "578ebf6746be0591ed88777e90f6c71a6b4ea318c5c00c66ecfecd3c97a3357b",
     "img/story-years-later.jpg": "04a19edec62d963ce54d41ac6a40a3fef248d44f8a86bf97c7a15352798dc1d1",
     "mini/IG01-Meet.png": "af761db2250f0e4ea2057d53c70afb5f6a51c368b72305c253ec60d15352b94c",
@@ -146,6 +161,22 @@
     "mini/canvas/CH-T3-01-28rz-z1az_c.png": "b6abc58b01e4ec5ffc40b649b61e9d48704541b803039bd0be54b6a908f6fde8",
     "mini/canvas/CH-T3-01-28rz.png": "8c8a2d85c43091065ab5f80b89021817b6fd5544327d7e5b3ef54117d6a58f70",
     "mini/canvas/CH-T3-01-28rz_c.png": "07a9fce8f392a5956fb27a88920833be236f8faec12588be68818ed3cad32027",
+    "mini/canvas/CH-T3-01-quj0-1pet-srq7.png": "8e4028702002b57026f5b214169b7a7bc9cb4cddf721a2c9fffe982f4efb09e6",
+    "mini/canvas/CH-T3-01-quj0-1pet-srq7_c.png": "e8ec466536f98f1626c6843c4e496b1706049c41234b019bbc4a20e80f963e9f",
+    "mini/canvas/CH-T3-01-quj0-ap1-zh3z.png": "b918ff8598b7a4f76b297a2d3e4f5ca080ab9b51effa7c9dd5c104cd433dde58",
+    "mini/canvas/CH-T3-01-quj0-ap1-zh3z_c.png": "4db95ec4f876185a6d2e5fe2b0422ecf1f6537733d90b77a7296c219b003ce03",
+    "mini/canvas/CH-T3-01-quj0-ap2-q6hs.png": "c5d85b189701b60b1019e16fbe4ea874cb88146040a9d96237c0fa1a038d7ffa",
+    "mini/canvas/CH-T3-01-quj0-ap2-q6hs_c.png": "9879918761c91837732af5d5b39c81f0923dfe901ad28d707985a3b7df1f8173",
+    "mini/canvas/CH-T3-01-quj0-ap4-cf0p.png": "439c17ec0fc2b6435a92ddcc84f1175758eecb97d2b50bce984c5e07e05912ce",
+    "mini/canvas/CH-T3-01-quj0-ap4-cf0p_c.png": "f8efde4b007cac7dfd5763e16ed89ad9b72ef3e080593569ad4bba4dd0930165",
+    "mini/canvas/CH-T3-01-quj0-ap5-iszi.png": "a6fbc9f665cdb0755b3b28faffdab173b54f003c102cfe005b52396735c3a927",
+    "mini/canvas/CH-T3-01-quj0-ap5-iszi_c.png": "a17a2f0dd3f70cd95f72dc413cbe41d4e21233159db3c76f64e811e25915aef6",
+    "mini/canvas/CH-T3-01-quj0-mochi-resources-h9wh.png": "645d0b9e34d49e973328b2e182ef1e914d98aa887d512a6d4ea03ba19054ab59",
+    "mini/canvas/CH-T3-01-quj0-mochi-resources-h9wh_c.png": "151c2a2c917cdb2beb3615cd24533b903467ad97822051638d95434285abdc52",
+    "mini/canvas/CH-T3-01-quj0-mochi-swb-7kao.png": "97c47ee0092e19d83aa5e5e783a4dc2468d902d0760407531287489a1a8a1f42",
+    "mini/canvas/CH-T3-01-quj0-mochi-swb-7kao_c.png": "1e4f7c90915cb318ec3396a83e8f0c551bf2fdfdfb65aa2ad7c6b774ace2849a",
+    "mini/canvas/CH-T3-01-quj0-waffles-swb-ik1k.png": "da325efa6abce60517db3404b359965f6a669a47a6f6c3c3a8e2ead939056b8c",
+    "mini/canvas/CH-T3-01-quj0-waffles-swb-ik1k_c.png": "3d195049c46f47dd90a4eca5ca6ab8c7f590dc26401de8ed5ffffc6505c8d106",
     "mini/canvas/CH-T3-02-kqbv.png": "861b6797fb59df51bf569e5333869dae866be548bdf80665b658ea5adc490c39",
     "mini/canvas/CH-T3-02-kqbv_c.png": "07a9fce8f392a5956fb27a88920833be236f8faec12588be68818ed3cad32027",
     "mini/canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge.png": "0f8a8fa602777beb01166c4158babd314e6aabe0b06bb750fa0865ec9c29ce53",
@@ -159,6 +190,8 @@
     "mini/canvas/LPv3-F3-Home-Mobile_b.png": "b89afa9b23d5b915a00277c3bfae5ba64d10b68be94cf6e256a728c9887e8a2d",
     "mini/canvas/LPv3-F3-Home-Mobile_m.png": "caf5d75f252c7529fc30672e4cf6bb21355094bf23ad25c809d3fce8ca7ac986",
     "mini/canvas/LPv3-F3-Home-Mobile_t.png": "294246f0aaaaefb8817d31f990dbb1161ecfe1334a489f9a8bebb18849fadf33",
+    "mini/canvas/LPv3-Home-Mochi-ipnu-swvk-q1j8-kcb9.png": "e9bba531adcdb9cb54e34a49f22f330c26f74a7c0dc0971833e030f95cd9fe43",
+    "mini/canvas/LPv3-Home-Mochi-ipnu-swvk-q1j8-kcb9_c.png": "86551577e7bb0e226324b819780da1ecd5eddf3ecdf03cef960827fbdf59f188",
     "mini/canvas/PB01-Drafted-Desktop-s2rd-ll3q.png": "155f648e265d4a92fc85072381b4639138515286f32a8c92985111c8d0507ce5",
     "mini/canvas/PB01-Drafted-Desktop-s2rd-ll3q_c.png": "5bc346d1bf9be1b004c87f75872f6f670e322f846d64d0d3a6af7446f33ed433",
     "mini/canvas/PB02-Matching-Desktop-8rl7-ac89.png": "4f3a6a6b6b3fe2c5639647ba52ffe67ab1b5fdf1e9dc8dbe13bc09e288e7b439",
@@ -274,6 +307,46 @@
         "path": "project/CH-T3-01-28rz.dc.html",
         "canvasSha256": "32b50dba4499e719181dacaba2ddb2934c419ade4977fbe2f6ae99ea6842f948"
       },
+      "canvas/CH-T3-01-quj0-1pet-srq7.dc.html": {
+        "path": "project/CH-T3-01-quj0-1pet-srq7.dc.html",
+        "canvasSha256": "63b58fd3bff19bd88ba09496558839b50e718d7a71cd67b8b6808f61dd8cea3a",
+        "canvasVersion": "1796685115-5bdf"
+      },
+      "canvas/CH-T3-01-quj0-ap1-zh3z.dc.html": {
+        "path": "project/CH-T3-01-quj0-ap1-zh3z.dc.html",
+        "canvasSha256": "95675ad0738a76db2a10da7bed7f00005f21eaf34f893662558fdf4c929e6907",
+        "canvasVersion": "1796685115-5bdf"
+      },
+      "canvas/CH-T3-01-quj0-ap2-q6hs.dc.html": {
+        "path": "project/CH-T3-01-quj0-ap2-q6hs.dc.html",
+        "canvasSha256": "42f7f0f70e7551243e6f16dbd0cca383b45ac1f42311ce300fad593c1a2eec68",
+        "canvasVersion": "1796685115-5bdf"
+      },
+      "canvas/CH-T3-01-quj0-ap4-cf0p.dc.html": {
+        "path": "project/CH-T3-01-quj0-ap4-cf0p.dc.html",
+        "canvasSha256": "cbe271d69fbaa976ac7fcf6657747f2c5c6dd1a50c38f59f330a2f4e3ff246ec",
+        "canvasVersion": "1796685115-5bdf"
+      },
+      "canvas/CH-T3-01-quj0-ap5-iszi.dc.html": {
+        "path": "project/CH-T3-01-quj0-ap5-iszi.dc.html",
+        "canvasSha256": "3636121e3bbe7348bc75f66f065ece201dc7819da1ac071974b744edb86070b6",
+        "canvasVersion": "1796685115-5bdf"
+      },
+      "canvas/CH-T3-01-quj0-mochi-resources-h9wh.dc.html": {
+        "path": "project/CH-T3-01-quj0-mochi-resources-h9wh.dc.html",
+        "canvasSha256": "537f2bbbbf84d3a070bd893d1044c882684f358c9305391fa59a3aa93957ce38",
+        "canvasVersion": "1796685115-5bdf"
+      },
+      "canvas/CH-T3-01-quj0-mochi-swb-7kao.dc.html": {
+        "path": "project/CH-T3-01-quj0-mochi-swb-7kao.dc.html",
+        "canvasSha256": "0b9f521024204c64fa2af5b977a0c9d7edf8a24be539d38fea958f8fe3557451",
+        "canvasVersion": "1796685115-5bdf"
+      },
+      "canvas/CH-T3-01-quj0-waffles-swb-ik1k.dc.html": {
+        "path": "project/CH-T3-01-quj0-waffles-swb-ik1k.dc.html",
+        "canvasSha256": "01a71ea09150228cef161ab0bb48a14a5b215f44b3de862f03eb5080b2586ed9",
+        "canvasVersion": "1796685115-5bdf"
+      },
       "canvas/CH-T3-02-kqbv.dc.html": {
         "path": "project/CH-T3-02-kqbv.dc.html",
         "canvasSha256": "37833f1a96787be92d22b27ba94f0f9bf1ee0a61258957e250b73e45a5df0e3a"
@@ -297,6 +370,11 @@
       "canvas/LPv3-F3-Home-Mobile.dc.html": {
         "path": "project/LPv3-F3-Home-Mobile-NoSignIn.dc.html",
         "canvasSha256": "f251c84f7962854a2574c53800e0c668a07b05db2af68cfa41f8c63cf818e438"
+      },
+      "canvas/LPv3-Home-Mochi-ipnu-swvk-q1j8-kcb9.dc.html": {
+        "path": "project/LPv3-Home-Mochi-ipnu-swvk-q1j8-kcb9.dc.html",
+        "canvasSha256": "5631a5f8ebca111b6d80427af1d5f4fdbffae904afe3f17d8c9bbf3f6eba1258",
+        "canvasVersion": "1796685115-5bdf"
       },
       "canvas/PB01-Drafted-Desktop-s2rd-ll3q.dc.html": {
         "path": "project/PB01-Drafted-Desktop-s2rd-ll3q.dc.html",
@@ -360,8 +438,13 @@
       "pet-fit-quiz": {
         "start": "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge.dc.html",
         "end": "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-puo8-54gj.dc.html"
+      },
+      "adopting-mochi": {
+        "start": "canvas/CH-T3-01-quj0-1pet-srq7.dc.html",
+        "end": "canvas/LPv3-Home-Mochi-ipnu-swvk-q1j8-kcb9.dc.html",
+        "canvasVersion": "1796685115-5bdf"
       }
     },
-    "changes": "/_blob/<id> image references rewritten to img/<id>.<ext>; screens keep the walkthrough filenames (ALIAS in steps.ts maps the Master Prototype names); CH-T3-01 gets one CSS rule (.ct-panel:has(>.mg){animation:none}) so the Manage panel shows above the sticky nav when scrolled; VS00c carousel arrows: disabled flags made booleans (atStart/atEnd were the strings \"true\"/\"false\", so both arrows were always disabled); PB01 quiz: whatever the answers, the cat sketch stays highlighted throughout; once all five are answered it is the only one highlighted, the panel names the cat, and the last message counts cats"
+    "changes": "/_blob/<id> image references rewritten to img/<id>.<ext>; screens keep the walkthrough filenames (ALIAS in steps.ts maps the Master Prototype names); CH-T3-01 gets one CSS rule (.ct-panel:has(>.mg){animation:none}) so the Manage panel shows above the sticky nav when scrolled; VS00c carousel arrows: disabled flags made booleans (atStart/atEnd were the strings \"true\"/\"false\", so both arrows were always disabled); PB01 quiz: whatever the answers, the cat sketch stays highlighted throughout; once all five are answered it is the only one highlighted, the panel names the cat, and the last message counts cats; the stray canvas text label \"Your text here\" removed from CH-T3-01-28rz-z1az, CH-T3-01-quj0-1pet-srq7 and CH-T3-01-quj0-mochi-resources-h9wh"
   }
 }

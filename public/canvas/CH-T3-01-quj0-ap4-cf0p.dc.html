@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ACME · Add a pet · 3 Clinic</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/shad/tokens.css">
+<link rel="stylesheet" href="ds/shad/components/bundle.css">
+<script src="ds/shad/components/bundle.js"></script>
+<script src="ds/shad/components/custom.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--card)}
+a:not([data-slot]){color:inherit;text-decoration:none}
+.ap{--forest:var(--primary);--lime:var(--accent-3);--lime-soft:var(--secondary);--cream:var(--muted);--paper:var(--background);--line:var(--border);--spring:cubic-bezier(.34,1.3,.64,1);font-family:var(--font-ui);-webkit-font-smoothing:antialiased;color:var(--foreground);background:var(--cream);height:900px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden}
+.ap *{box-sizing:border-box}
+.ap h1,.ap h2{text-wrap:balance}.ap h1:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small),.ap h2:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:600;letter-spacing:-.025em}.ap p{text-wrap:pretty}
+/* hero, same forest band as the vet finder onboarding */
+.ap-hero{position:relative;display:flex;flex-direction:column;background:var(--forest);color:var(--primary-foreground);overflow:hidden}
+.ap-flute{position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,color-mix(in oklch, var(--card) 7%, transparent) 0 14px,transparent 14px 30px,color-mix(in oklch, var(--foreground) 5%, transparent) 30px 34px);opacity:.6}
+.ap-hbar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:28px 40px}.ap-logo:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;font-weight:600;letter-spacing:.18em}
+.ap-hbody{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:0 64px 64px}
+.ap-glass{background:linear-gradient(135deg,color-mix(in oklch, var(--card) 16%, transparent),color-mix(in oklch, var(--card) 6%, transparent));border:1px solid color-mix(in oklch, var(--card) 20%, transparent);box-shadow:inset 0 1px 0 color-mix(in oklch, var(--card) 18%, transparent);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}
+.ap-cam{position:relative;display:flex;align-items:center;justify-content:center}
+.ap-ring{position:absolute;width:300px;height:300px;border-radius:9999px;border:1.5px dashed color-mix(in oklch, var(--accent-3) 50%, transparent);animation:apbreathe 3.6s ease-in-out infinite}
+.ap-orb{position:relative;display:flex;align-items:center;justify-content:center;width:220px;height:220px;border-radius:9999px;color:var(--lime)}
+.ap-photo{position:relative;width:100%;max-width:520px;height:440px;border-radius:calc(var(--radius) * 2.6);overflow:hidden;box-shadow:0 30px 60px -30px color-mix(in oklch, var(--color-black) 50%, transparent)}
+.ap-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.ap-tint{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 40%,color-mix(in oklch, var(--surface-brand) 55%, transparent) 100%)}
+.ap-dots{position:absolute;inset:0;background-image:radial-gradient(circle,color-mix(in oklch, var(--secondary) 85%, transparent) 1.6px,transparent 2.2px);background-size:14px 14px;-webkit-mask-image:radial-gradient(circle at 55% 45%,transparent 90px,var(--color-black) 150px,transparent 200px);mask-image:radial-gradient(circle at 55% 45%,transparent 90px,var(--color-black) 150px,transparent 200px);opacity:.8}
+.ap-scanpill{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:9999px;background:color-mix(in oklch, var(--foreground) 55%, transparent);color:var(--primary-foreground);white-space:nowrap;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.ap-scanpill:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:600}
+.ap-scanpill svg{color:var(--lime)}
+.ap-hcap{display:inline-flex;align-items:center;gap:8px;color:color-mix(in oklch, var(--primary-foreground) 80%, transparent)}
+.ap-hcap svg{color:var(--lime)}
+/* health card building on the hero */
+.ap-card{width:100%;max-width:420px;border-radius:calc(var(--radius) * 2.6);background:var(--card);color:var(--foreground);overflow:hidden;box-shadow:0 30px 60px -30px color-mix(in oklch, var(--color-black) 55%, transparent);transform:rotate(-1.5deg)}
+.ap-card.done{transform:none;animation:apsettle .6s var(--spring) both}
+.ap-cph{height:200px}.ap-cph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.ap-cb{display:flex;flex-direction:column;gap:12px;padding:18px 22px 22px}
+.ap-cey{display:inline-flex;align-items:center;gap:6px;color:var(--forest)}.ap-cey:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:600}
+.ap-cn{margin:0}.ap-cn.empty{color:var(--color-mist-300)}
+.ap-cf{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:0}
+.ap-cf div{display:flex;flex-direction:column;gap:2px}
+.ap-cf dt{color:var(--muted-foreground)}.ap-cf dd{margin:0}.ap-cf dd:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:600}
+.ap-cf dd.empty{width:70%;height:14px;margin-top:3px;border-radius:calc(var(--radius) * 0.6);background:var(--muted)}
+.ap-cf dd.new{animation:apnew 1.6s ease both}
+/* sheet */
+.ap-sheet{display:flex;flex-direction:column;background:var(--paper)}
+.ap-sbar{display:flex;align-items:center;justify-content:space-between;padding:24px 40px}
+.ap-step{display:flex;align-items:center;gap:12px;color:var(--muted-foreground)}
+.ap-scroll{flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:0 96px 0 72px;max-width:640px}
+.ap-rise>*{animation:aprise .6s var(--spring) both}.ap-rise>*:nth-child(2){animation-delay:.06s}.ap-rise>*:nth-child(3){animation-delay:.12s}.ap-rise>*:nth-child(4){animation-delay:.18s}
+.ap-hd{display:flex;flex-direction:column;gap:10px}
+.ap-hd .ap-ey{color:var(--forest)}.ap-hd .ap-ey:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:600}
+.ap-hd h1{margin:0}.ap-hd p{margin:0;color:var(--muted-foreground)}
+.ap-foot{display:flex;flex-direction:column;gap:10px;padding:16px 96px 40px 72px;max-width:640px}
+/* photo picker, from IG01 */
+.pk-lab{display:flex;align-items:center;justify-content:space-between}
+.pk-row{display:flex;gap:10px;flex-wrap:wrap}
+.pk-tile{position:relative;flex:0 0 auto;width:96px;height:96px;padding:0;border-radius:calc(var(--radius) * 1.8);overflow:hidden;cursor:pointer;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--foreground);transition:transform .4s var(--spring)}
+.pk-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pk-tile[aria-checked="true"]{box-shadow:0 0 0 3px var(--primary)}
+.pk-sel{position:absolute;top:6px;right:6px;display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:9999px;border:1.5px solid var(--background);background:color-mix(in oklch, var(--color-black) 18%, transparent);color:var(--primary-foreground)}
+.pk-tile[aria-checked="true"] .pk-sel{background:var(--primary);border-color:var(--primary)}
+/* AI reading rows, from IG02 */
+.rd{display:flex;flex-direction:column;gap:14px}
+.rd-row{display:flex;align-items:center;gap:12px}
+.rd-ic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius);background:var(--lime-soft);color:var(--forest);flex-shrink:0}
+.rd-tx{flex:1;display:flex;flex-direction:column;gap:2px}
+.rd-k{display:flex;align-items:center;gap:8px;color:var(--muted-foreground)}.rd-v:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:600}
+.ap-name{color:var(--foreground);background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:10px 16px;width:100%;outline:none}.ap-name:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font:inherit;font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.02em}
+.ap-name:focus{border-color:var(--primary)}
+.ap-lab{display:flex;flex-direction:column;gap:8px}.ap-lab>span:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:600}
+.ap [data-slot="radio-group"]{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ap [data-slot="field"]{gap:10px;padding:12px 14px;min-height:0}
+.ap [data-slot="field-description"]:empty{display:none}
+.ap-clin [data-slot="radio-group"]{grid-template-columns:1fr}
+.ap-sw{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:calc(var(--radius) * 1.8);background:var(--cream)}
+.ap-sw>div{flex:1;display:flex;flex-direction:column;gap:2px}.ap-sw b:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:600}.ap-sw span{color:var(--muted-foreground)}
+.ap-hh{display:flex;align-items:center;gap:12px;padding:12px 16px 12px 12px;border-radius:9999px;background:var(--cream)}
+.ap-hh .av{display:flex}.ap-hh img{width:40px;height:40px;border-radius:9999px;object-fit:cover;box-shadow:0 0 0 3px var(--paper)}.ap-hh img+img{margin-left:-12px}
+.ap-next{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.ap-next li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:calc(var(--radius) * 1.8);border:1px solid var(--line)}
+.ap-next .rd-ic{width:36px;height:36px}
+.ap-next li div{flex:1;display:flex;flex-direction:column}.ap-next b:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:600}.ap-next small{color:var(--muted-foreground)}
+@keyframes aprise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes apsettle{0%{transform:scale(.97)}55%{transform:scale(1.015)}100%{transform:scale(1)}}
+@keyframes apbreathe{0%,100%{transform:scale(.94);opacity:.6}50%{transform:scale(1.04);opacity:1}}
+@keyframes apnew{0%{background:var(--lime-soft);box-shadow:0 0 0 6px var(--lime-soft)}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
+@media (prefers-reduced-motion: reduce){.ap-ring,.ap-rise>*,.ap-card.done,.ap-cf dd.new{animation:none}}
+/* hero on the secondary background, no stripes */
+.ap-hero{background:var(--secondary);color:var(--secondary-foreground)}
+.ap-hcap{color:var(--secondary-foreground)}
+.ap-hcap svg{color:var(--primary)}
+.ap-glass{background:color-mix(in oklch, var(--card) 70%, transparent);border:1px solid color-mix(in oklch, var(--primary) 14%, transparent);box-shadow:0 20px 40px -24px color-mix(in oklch, var(--surface-brand) 30%, transparent)}
+.ap-orb{color:var(--primary)}
+.ap-ring{border-color:color-mix(in oklch, var(--primary) 35%, transparent)}
+.ap-card,.ap-photo{box-shadow:0 30px 60px -30px color-mix(in oklch, var(--surface-brand) 35%, transparent)}
+.ap-glow{background:radial-gradient(circle,color-mix(in oklch, var(--card) 75%, transparent) 0,transparent 62%)}
+.ap-seal{box-shadow:0 0 0 6px var(--secondary),0 12px 24px -8px color-mix(in oklch, var(--color-black) 25%, transparent);background:var(--primary);color:var(--primary-foreground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Shad.Root">
+<div class="ap">
+<section class="ap-hero"><div class="ap-hbar"><span class="ap-logo">ACME</span></div><div class="ap-hbody"><span class="ap-hcap ui"><x-import component-from-global-scope="Shad.Icon" name="Sparkles" size="{{s14}}"></x-import>One last detail</span><div class="ap-card"><div class="ap-cph"><img src="img/a080097a1d77477c572e8eb0156d2625.jpg" alt="Mochi, a gray domestic shorthair cat"></div><div class="ap-cb"><span class="ap-cey small"><x-import component-from-global-scope="Shad.Icon" name="HeartPulse" size="{{s14}}"></x-import>Pet health card</span><h2 class="ap-cn h4">Mochi</h2><dl class="ap-cf"><div><dt class="small">Type</dt><dd class="label">Cat</dd></div><div><dt class="small">Breed</dt><dd class="label">Domestic shorthair</dd></div><div><dt class="small">Born</dt><dd class="label">May 12, 2025</dd></div><div><dt class="small">Sex</dt><dd class="label">Male</dd></div><div><dt class="small">Clinic</dt><dd class="new label">Thorndale</dd></div><div><dt class="small">Member ID</dt><dd class="new label">Coming soon</dd></div></dl></div></div></div></section>
+<section class="ap-sheet">
+<div class="ap-sbar"><div class="ap-step small"><x-import component-from-global-scope="Custom.Pagination" total="4" current="3" label="Add a pet"></x-import><span class="small">3 of 4</span></div><x-import component-from-global-scope="Shad.Button" variant="ghost" size="sm" href="CH-T3-01-quj0-1pet-srq7.dc.html"><x-import component-from-global-scope="Shad.Icon" name="X" size="{{s16}}"></x-import>Not now</x-import></div>
+<div class="ap-scroll ap-rise"><div class="ap-hd"><span class="ap-ey label">Almost there</span><h1 class="h2">Who would you like to look after Mochi?</h1><p class="lead">Keeping both pets at one clinic means one place for everything.</p></div><div class="ap-clin"><x-import component-from-global-scope="Shad.RadioGroup" default-value="th" aria-label="Clinic"><x-import component-from-global-scope="Custom.ChoiceCard" title="Thorndale Veterinary Clinic" description="Same team as Waffles · 1.3 mi" icon="Hospital" value="th"></x-import><x-import component-from-global-scope="Custom.ChoiceCard" title="Another clinic" description="We’ll ask them to share his records" icon="Building2" value="other"></x-import><x-import component-from-global-scope="Custom.ChoiceCard" title="Not sure" description="We’ll help you find the right clinic nearby" icon="CalendarPlus" value="none"></x-import></x-import></div><div class="ap-sw"><div><b class="label">Bring in his past records</b><span class="small">Vaccines and visit notes, with your permission</span></div><x-import component-from-global-scope="Shad.Switch" default-checked="{{yes}}" aria-label="Bring in his past records"></x-import></div></div>
+<div class="ap-foot"><x-import component-from-global-scope="Shad.Button" size="lg" href="CH-T3-01-quj0-ap5-iszi.dc.html" full-width="{{yes}}">Add Mochi to the family</x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" size="lg" href="CH-T3-01-quj0-ap2-q6hs.dc.html" full-width="{{yes}}">Back</x-import></div>
+</section>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 900}}'>
+class Component extends DCLogic {
+  renderVals() { return { yes: true, no: false, s12: 12, s14: 14, s16: 16, s18: 18, s20: 20, s24: 24, s28: 28, s32: 32, s56: 56 }; }
+}
+</script>
+</body>
+</html>

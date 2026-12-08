@@ -134,6 +134,27 @@ Links to screens outside the walkthrough no longer show a message; they are igno
 
 - Whatever Lucy picks, the cat sketch stays highlighted through all five questions (the other sketches fade as the answers rule them out). Once all five are answered only the cat is highlighted, the panel title and summary describe the cat, and the last message reads “N cats near you fit everything you told me”. The chat’s replies to each answer still follow that answer. This covers the canvas request “no matter which option they select, the illustration panel on the right always has the cat”.
 
+## Flow 4 · Adopting Mochi (steps 35–44, Stage 2)
+
+**Source:** canvas Master Prototype (version `1796685115-5bdf`), title note “Stage 2: Adopting Mochi”. All screens on the MacBook.
+
+| # | Kind | Content | What happens |
+| --- | --- | --- | --- |
+| 35 | narrative | Meeting Mochi | “Lucy visits Mochi at the shelter. They immediately bond.” / “She adopts Mochi quickly; and adds him into ACME which goes smoothly as they handle the rest.” With the photo of Mochi. |
+| 36 | screen | My pet care · One pet (START) | “Add a pet”, above Waffles’ card → 37. |
+| 37 | screen | Add a pet · Meet | “Use this photo” → 38. “Not now” does nothing. |
+| 38 | screen | Add a pet · About them | “Confirm and continue” → 39. |
+| 39 | screen | Add a pet · Clinic | “Add Mochi to the family” → 40. |
+| 40 | screen | Add a pet · Welcome | “Confirm booking”, then “Go to Mochi’s care” → 41. |
+| 41 | screen | My pet care · Mochi · Pet switcher | Resources → 42 (Starter Kit). Waffles toggle → 43. ACME logo → 44. |
+| 42 | screen | My pet care · Mochi · Resources | Starter-kit checklist works in place. Waffles toggle → 43, Health and appointments → 41, ACME logo → 44. |
+| 43 | screen | My pet care · Waffles · Pet switcher | Mochi toggle → 41, ACME logo → 44. |
+| 44 | screen | Home · Mochi added (END) | End of the walkthrough; its links into care records do nothing. |
+
+- Links back to earlier steps (“Not now”, “Back”, “Back to home”) and into Stage 1 screens do nothing, so the walkthrough stays linear.
+- Mochi is “he” throughout, on the narrative slide and on the canvas screens.
+- A stray canvas text label (“Your text here”) is removed from three screens: steps 28, 36 and 42.
+
 ## Carried over as-is (same as the artifact)
 
 
