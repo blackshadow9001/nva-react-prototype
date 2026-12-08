@@ -259,6 +259,12 @@ Brought over from the updated artifact, keeping every interaction this build alr
 - **Top-left title:** now just the flow name. It updates as the story moves through Vet Finder → Continuum of Care → Pet Fit Quiz → Adopting Mochi → Spec/ER.
 - **Not updated:** the overview miniatures still show the earlier text.
 
+## Final touches
+
+- **Screen 19:** “Annual wellness exam” (and the chat chip “What happens at her annual checkup?”).
+- **Screen 31:** the Waffles avatar beside Mochi is the adult Waffles from her care hub, not the puppy photo.
+- **Screen 36:** the page frame is now phone height (it was 2,127 px, so the whole page scrolled away under the chat bar). It scrolls exactly like screen 1: the nav hides, the chat bar stays pinned to the end, and the nav returns on scroll-up.
+
 ## Open questions
 
 - Should the prototype screens later be rebuilt as native React screens? They currently run unchanged on the canvas runtime inside the device iframes, which is what keeps them identical.

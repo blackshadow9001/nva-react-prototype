@@ -840,7 +840,7 @@ h1,h2,h3,p{text-wrap:balance}
 </div></section>
 <section class="sec appt" aria-label="Coming up for Waffles" style="padding-top: 50px"><div class="w">
 <div class="bh"><h2 class="h3">Next for Waffles</h2><x-import component-from-global-scope="Shad.Button" variant="ghost" href="#appointments">View all appointments<x-import component-from-global-scope="Shad.Icon" name="ArrowRight" size="{{s16}}"></x-import></x-import></div>
-<x-import component-from-global-scope="Shad.Card" class="cu syc"><x-import component-from-global-scope="Shad.Card" class="cu-row syc"><x-import component-from-global-scope="Custom.DateTile" month="Nov" day="4" size="lg"></x-import><div class="cu-tx"><x-import component-from-global-scope="Shad.Badge" variant="confirmation">Booked · in 12 days</x-import><p class="mid t lead">Yearly wellness exam</p><p class="body sub">Tue, Nov 4 at 6:00 PM · Thorndale, Dr. Desai · Covered by her Dog &amp; Cat Core+ plan</p></div><div class="cu-acts"><x-import component-from-global-scope="Shad.Button" variant="outline" size="lg" href="#add-to-calendar"><x-import component-from-global-scope="Shad.Icon" name="CalendarPlus" size="{{s16}}"></x-import>Add to calendar</x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" size="lg" href="#manage-appointment">Manage</x-import></div></x-import></x-import>
+<x-import component-from-global-scope="Shad.Card" class="cu syc"><x-import component-from-global-scope="Shad.Card" class="cu-row syc"><x-import component-from-global-scope="Custom.DateTile" month="Nov" day="4" size="lg"></x-import><div class="cu-tx"><x-import component-from-global-scope="Shad.Badge" variant="confirmation">Booked · in 12 days</x-import><p class="mid t lead">Annual wellness exam</p><p class="body sub">Tue, Nov 4 at 6:00 PM · Thorndale, Dr. Desai · Covered by her Dog &amp; Cat Core+ plan</p></div><div class="cu-acts"><x-import component-from-global-scope="Shad.Button" variant="outline" size="lg" href="#add-to-calendar"><x-import component-from-global-scope="Shad.Icon" name="CalendarPlus" size="{{s16}}"></x-import>Add to calendar</x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" size="lg" href="#manage-appointment">Manage</x-import></div></x-import></x-import>
 </div></section>
 <section class="sec bento-sec" aria-label="Waffles health snapshot"><div class="w">
 <div class="bh"><h2 class="h3">Waffles health snapshot</h2><x-import component-from-global-scope="Shad.Button" variant="ghost" href="CH-T3-01-28rz-z1az.dc.html">Open My Pet Care<x-import component-from-global-scope="Shad.Icon" name="ArrowRight" size="{{s16}}"></x-import></x-import></div>
@@ -1074,7 +1074,7 @@ class Component extends DCLogic {
     if (nv) this.tipT = setTimeout(function () { self.setState({ tip: null }); }, 3000);
   }
   renderVals() {
-    var self = this, st = this.state, SUG = ["I'm looking for another friend for Waffles", "Would Waffles get along with a cat?", "Indoor games for a rainy day", "What happens at her yearly checkup?"];
+    var self = this, st = this.state, SUG = ["I'm looking for another friend for Waffles", "Would Waffles get along with a cat?", "Indoor games for a rainy day", "What happens at her annual checkup?"];
     var layout = (this.props['Lately layout'] ?? 'Timeline');
     var pet = st.pet || 'All';
     var area = st.area || 0, on = !!st.snapOn, hold = !!st.snapPause;
