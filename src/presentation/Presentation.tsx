@@ -187,7 +187,14 @@ function Chrome() {
       <div className="pop" id="finish" role="dialog" aria-label="Device finish">
         <h4>iPhone</h4><div className="row" data-k="phone"><button className="sw" data-v="silver" type="button"><i style={{ background: 'linear-gradient(135deg,#f4f5f6,#b9bcc0)' }}></i>Silver</button><button className="sw" data-v="blue" type="button"><i style={{ background: 'linear-gradient(135deg,#5d6d88,#1b2436)' }}></i>Deep Blue</button><button className="sw" data-v="orange" type="button"><i style={{ background: 'linear-gradient(135deg,#ffb27a,#b9531f)' }}></i>Cosmic Orange</button></div>
       </div>
-      <div className="overview" id="overview" role="dialog" aria-label="All screens"><div className="ov-in"><h3>All screens</h3><p className="sub">Every flow, chapter and screen. Open a chapter, scroll any screen, and click one to jump straight to it.</p><div id="ovBody"></div></div></div>
+      <div className="overview" id="overview" role="dialog" aria-label="All screens">
+        <button className="ov-back" id="ovBack" type="button" aria-label="Back to the story (Esc)"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></button>
+        <div className="ov-in">
+          <div className="ov-head"><div><h3>All screens</h3><p className="sub">Every flow, chapter and screen. Open a chapter, scroll any screen, and click one to jump straight to it.</p></div>
+            <button className="btn ghost ov-start" id="ovStart" type="button">{restartIcon}Start over</button></div>
+          <div id="ovBody"></div>
+        </div>
+      </div>
       <aside className="notes" id="notes" aria-label="Presenter notes"></aside>
       <div className="tip" id="tip"></div>
       <div className="toast" id="toast" role="status"></div>

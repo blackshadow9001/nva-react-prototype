@@ -623,10 +623,13 @@ export function startPresentation(): () => void {
   const progBtns: HTMLButtonElement[] = [];
   (function buildProg() {
     const p = $('prog'); p.innerHTML = '';
+    // The ticks sit on a track that slides inside a fixed-width window, so the current step stays centred
+    // however many steps the story has; the window fades out at both ends into the arrows.
+    const track = document.createElement('div'); track.className = 'prog-track'; p.appendChild(track);
     let group: HTMLElement | null = null, gch: number | string | null = null;
     STEPS.forEach((s, i) => {
       const ch = s.ch === undefined ? (s.kind === 'title' ? 't' : 'e') : s.ch;
-      if (ch !== gch) { group = document.createElement('div'); group.className = 'ch'; p.appendChild(group); gch = ch; }
+      if (ch !== gch) { group = document.createElement('div'); group.className = 'ch'; track.appendChild(group); gch = ch; }
       const b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<i></i>';
       if (s.kind !== 'screen') b.classList.add('sc');
       b.setAttribute('aria-label', (i + 1) + '. ' + stepTitle(s));
@@ -639,8 +642,25 @@ export function startPresentation(): () => void {
     const t = $('tip'); if (!el) { t.classList.remove('on'); return; }
     const r = el.getBoundingClientRect(); t.textContent = text || ''; t.style.left = (r.left + r.width / 2) + 'px'; t.style.top = (r.top - 40) + 'px'; t.classList.add('on');
   }
+  /* Slide the tick track so the current step sits in the middle of the timeline window. */
+  function placeProg(animate: boolean) {
+    const p = $('prog'), track = p.firstElementChild as HTMLElement | null, b = progBtns[cur];
+    if (!track || !b) return;
+    const vw = p.clientWidth, tw = track.scrollWidth, over = tw > vw + 1;
+    let x = (vw - tw) / 2;
+    if (over) { const cx = b.offsetLeft + b.offsetWidth / 2; x = Math.min(0, Math.max(vw - tw, vw / 2 - cx)); }
+    track.style.transition = animate ? '' : 'none';
+    track.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+    p.classList.toggle('over', over);
+    p.classList.toggle('at-start', over && x > -2);
+    p.classList.toggle('at-end', over && x < vw - tw + 2);
+    if (!animate) { void track.offsetWidth; track.style.transition = ''; }
+  }
+  on(window, 'resize', () => placeProg(false));
+  let progPlaced = false;
   function renderChrome() {
     progBtns.forEach((b, j) => { b.classList.toggle('cur', j === cur); b.classList.toggle('done', j < cur); });
+    placeProg(progPlaced); progPlaced = true;
     ($('prev') as HTMLButtonElement).disabled = cur <= 0; ($('next') as HTMLButtonElement).disabled = cur >= STEPS.length - 1;
     const s = STEPS[cur], screens = STEPS.filter((x) => x.kind === 'screen'), n = screens.indexOf(s);
     $('where').innerHTML = s.ch !== undefined ? '<b>' + esc(CH[s.ch].t) + '</b>' + (n >= 0 ? '  ·  Screen ' + (n + 1) + ' of ' + screens.length : '') : '';
@@ -727,7 +747,7 @@ export function startPresentation(): () => void {
     FLOWS.forEach((f, fi) => {
       const chs = flowChapters(f, fi), nScr = f.draft ? 0 : chs.reduce((a, c) => a + c.items.length, 0);
       const fo = !!ovFlows[fi];
-      out += '<div class="ov-fwrap' + (fo ? ' open' : '') + (f.draft ? ' draft' : '') + '"><button class="ov-flow" type="button" data-f="' + fi + '" aria-expanded="' + fo + '"><span><i></i><b>Flow ' + (fi + 1) + ' · ' + esc(f.n) + '</b>' + (f.draft ? '<em class="ov-pill">In design</em>' : '') + '</span><span>' + chs.length + ' chapters · ' + (f.draft ? 'screens in design' : nScr + ' screens') + '<span class="ov-tog" aria-hidden="true">' + chev + '</span></span></button><div class="ov-fbody"><div>';
+      out += '<div class="ov-fwrap' + (fo ? ' open' : '') + (f.draft ? ' draft' : '') + '"><button class="ov-flow" type="button" data-f="' + fi + '" aria-expanded="' + fo + '"><span><i></i><b>Flow ' + (fi + 1) + ' · ' + esc(f.n) + '</b>' + (f.draft ? '<em class="ov-pill">In design</em>' : '') + '</span><span>' + chs.length + (chs.length === 1 ? ' chapter · ' : ' chapters · ') + (f.draft ? 'screens in design' : nScr + ' screens') + '<span class="ov-tog" aria-hidden="true">' + chev + '</span></span></button><div class="ov-fbody"><div>';
       chs.forEach((ch, ci) => {
         const open = ovOpen === ch.key, here = !ch.draft && curCh === ch.c;
         const strip = ch.draft
@@ -818,6 +838,8 @@ export function startPresentation(): () => void {
     on(b, 'click', () => { if (b.dataset.act === 'overview') toggleOverview(true); if (b.dataset.act === 'restart') go(1); });
   });
   on($('overview'), 'click', (e: Event) => { if (e.target === $('overview')) toggleOverview(false); });
+  on($('ovBack'), 'click', () => toggleOverview(false));
+  on($('ovStart'), 'click', () => { toggleOverview(false); go(0); });
   document.querySelectorAll<HTMLElement>('.dock .ib').forEach((b) => { on(b, 'mouseenter', () => tip(b, b.getAttribute('aria-label') || '')); on(b, 'mouseleave', () => tip(null)); });
 
   setFinish('phone', store('phone') || 'silver'); setFinish('mac', store('mac') || 'silver');

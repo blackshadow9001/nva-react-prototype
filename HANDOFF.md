@@ -194,6 +194,12 @@ Links to screens outside the walkthrough no longer show a message; they are igno
 - Links inside screens to screens outside this walkthrough (CH-T2-*, LP03) show “That screen sits outside this walkthrough”.
 - Fonts (Onest) load from Google Fonts via `ds/shad/tokens.css`.
 
+## Housekeeping: overview buttons and timeline
+
+- **“All screens” overview:** a round back arrow at the top left closes the overview and returns to the current step (Esc still works). A “Start over” button beside the title closes it and goes to the title slide (step 1).
+- **Timeline (bottom dock):** the whole dock is capped at about 75% of the screen width and stays centred. The ticks sit in a sliding track: the current tick is kept in the middle, and the ticks fade out towards the previous and next arrows (no fade at the very start or end). On next/prev the track glides over in 0.7s and the new current tick does a small pop. Reduced-motion turns both off.
+- Overview counts say “1 chapter” instead of “1 chapters”.
+
 ## Open questions
 
 - Should the End card be added to the step list?
