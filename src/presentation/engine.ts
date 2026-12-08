@@ -488,7 +488,7 @@ export function startPresentation(): () => void {
   }
   function fillChapter(s: Step) {
     const c = CH[s.ch!];
-    $('chN').textContent = c.n; $('chK').textContent = s.k!; $('chT').textContent = c.t; $('chP').textContent = s.p!;
+    $('chK').textContent = s.k!; $('chT').textContent = c.t; $('chP').textContent = s.p!;
     $('chImg').style.backgroundImage = 'url("' + s.img + '")';
     $('chM').innerHTML = (s.meta || []).map((m) => '<span class="chip">' + ICON[m[0]] + esc(m[1]) + '</span>').join('');
   }

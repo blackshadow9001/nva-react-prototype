@@ -119,9 +119,8 @@ function Cards() {
       <section className="card" id="cChap" aria-label="Chapter">
         <div className="cols">
           <div>
-            <div className="chapnum in" id="chN"></div>
             <div className="kicker in d1" id="chK"></div>
-            <h1 className="hero in d2" id="chT" style={{ fontSize: 'clamp(56px,7vw,112px)' }}></h1>
+            <h1 className="hero in d2" id="chT" style={{ fontSize: 'clamp(64px,8.4vw,136px)' }}></h1>
             <p className="lede in d3" id="chP"></p>
             <div className="meta in d4" id="chM"></div>
           </div>
