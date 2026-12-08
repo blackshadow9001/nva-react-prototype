@@ -178,7 +178,7 @@ function Chrome() {
         <button className="ib" id="next" type="button" aria-label="Next (→)"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" /></svg></button>
         <span className="sep"></span>
         <button className="ib" data-act="overview" type="button" aria-label="All screens (G)"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" /></svg></button>
-        <button className="ib" id="bReplay" type="button" aria-label="Replay this screen (R)">{restartIcon}</button>
+        <button className="ib" id="bStart" type="button" aria-label="Start over">{restartIcon}</button>
         <button className="ib" id="bNotes" type="button" aria-label="Presenter notes (N)" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg></button>
         <button className="ib" id="bFinish" type="button" aria-label="Device finish"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor" /></svg></button>
         <button className="ib" id="bFull" type="button" aria-label="Full screen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" /></svg></button>

@@ -664,7 +664,7 @@ export function startPresentation(): () => void {
     ($('prev') as HTMLButtonElement).disabled = cur <= 0; ($('next') as HTMLButtonElement).disabled = cur >= STEPS.length - 1;
     const s = STEPS[cur], screens = STEPS.filter((x) => x.kind === 'screen'), n = screens.indexOf(s);
     $('where').innerHTML = s.ch !== undefined ? '<b>' + esc(CH[s.ch].t) + '</b>' + (n >= 0 ? '  ·  Screen ' + (n + 1) + ' of ' + screens.length : '') : '';
-    ($('bReplay') as HTMLButtonElement).disabled = s.kind !== 'screen';
+    ($('bStart') as HTMLButtonElement).disabled = cur <= 0;
   }
   function renderNotes() {
     const s = STEPS[cur], up = STEPS[cur + 1];
@@ -829,7 +829,7 @@ export function startPresentation(): () => void {
   on($('goBtn'), 'click', () => next());
 
   on($('bNotes'), 'click', () => setOpt('notes', !opts.notes));
-  on($('bReplay'), 'click', replay);
+  on($('bStart'), 'click', () => go(0));
   on($('bFull'), 'click', fullscreen);
   on($('bFinish'), 'click', (e: Event) => { e.stopPropagation(); $('finish').classList.toggle('on'); });
   on(document, 'click', (e: Event) => { const t = e.target as Element; if (!t.closest('#finish') && !t.closest('#bFinish')) $('finish').classList.remove('on'); });

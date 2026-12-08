@@ -204,6 +204,7 @@ Links to screens outside the walkthrough no longer show a message; they are igno
 
 - The “Finding a vet” chapter slide no longer shows the large outlined “01”; the title is a little larger and leads the slide.
 - The browser tab now reads “Waffles 2.0”.
+- The circular-arrow button in the dock is now “Start over” (back to the title slide; greyed out on the title slide itself). The R key still replays the current screen.
 
 ## Open questions
 
