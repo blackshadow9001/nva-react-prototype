@@ -51,7 +51,7 @@ a:not([data-slot]){color:inherit;text-decoration:none}
   <div class="cs-scrim">
     <div class="cs-modal" role="dialog" aria-modal="true" aria-labelledby="cs-title">
       <sc-if value="{{notSigned}}" hint-placeholder-val="{{yes}}">
-        <div class="cs-hd"><h2 id="cs-title" class="h4" style="margin: 0">Consent for Waffles' treatment</h2><p class="ui" style="color: var(--muted-foreground)">Waffles · MRN 047-WAFF · Thu, Nov 27 · ACME Emergency Hospital, Wenatchee</p></div>
+        <div class="cs-hd"><h2 id="cs-title" class="h4" style="margin: 0">Consent for Waffles' treatment</h2><p class="ui" style="color: var(--muted-foreground)">Waffles · MRN 047-WAFF · Thu, Nov 27 · Redwood Falls Emergency Veterinary Hospital</p></div>
         <div class="cs-bd">
           <x-import component-from-global-scope="Shad.Item" variant="muted"><x-import component-from-global-scope="Shad.ItemMedia" variant="icon"><x-import component-from-global-scope="Shad.Icon" name="Stethoscope" size="{{s18}}"></x-import></x-import><x-import component-from-global-scope="Shad.ItemContent"><x-import component-from-global-scope="Shad.ItemDescription">Selected plan</x-import><x-import component-from-global-scope="Shad.ItemTitle">Path 1 · Surgical removal (gastrotomy)</x-import><x-import component-from-global-scope="Shad.ItemDescription">Estimate <b class="label" style="color: var(--foreground)">$4,500–$7,500</b> · Partially covered by PawPlans Plus</x-import></x-import></x-import>
           <sc-for list="{{checks}}" as="c" hint-placeholder-count="3"><label class="cs-ck"><span class="cb"><x-import component-from-global-scope="Shad.Checkbox" checked="{{c.on}}" on-checked-change="{{c.tap}}"></x-import></span><span class="ui" style="color: var(--foreground)">{{c.text}}</span></label></sc-for>
@@ -76,7 +76,7 @@ class Component extends DCLogic {
   renderVals() {
     var self = this, st = this.state;
     var T = [
-      ['Authorize surgery', 'I authorize Dr. Mateo Ramirez and the ACME Emergency team to remove the bone from Waffles’ stomach under general anesthesia.'],
+      ['Authorize surgery', 'I authorize Dr. Mateo Ramirez and the Redwood Falls Emergency team to remove the bone from Waffles’ stomach under general anesthesia.'],
       ['Understand risks', 'I understand the risks, including reactions to anesthesia, bleeding and infection. If the team finds something unexpected, they will call me before doing more, unless it’s an emergency.'],
       ['Accept estimate', 'I accept the estimate of $4,500–$7,500 and agree to pay for the care provided, less what PawPlans Plus covers.']
     ];

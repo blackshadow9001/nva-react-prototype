@@ -228,6 +228,37 @@ Brought over from the updated artifact, keeping every interaction this build alr
 
 - From the first answer on, the cat is the highlighted match (underlined, with its title in the panel), whatever is picked. Before, the cat stayed bright but the “best match” marker followed the highest-scoring animal until the last question.
 
+## Review feedback round (copy, scrolling, narrative clicks, flow title)
+
+- **Copy:**
+  - “Done.” on IG06.
+  - “(DHPP vaccine)” on IG05 and the first home.
+  - “The Brooks Family” everywhere.
+  - “Remember to bring these items:” on VS02.
+  - “Leash and collar” on VS02 and VS00c.
+  - “Waffles’ first wellness exam” on VS05c.
+  - The chat chips read “Is her growth on track?” and “Remind me what the results were from her last vet visit?” on every care tab and home.
+  - “Suggest training for Waffles?” on CH-T2-02.
+  - “Would a new cat be good for Waffles?”.
+  - The quiz’s “Faded sketches…” note is removed.
+  - “Annual wellness exam” on Ready for Mochi.
+  - “ACME certified pet sitter” and “then to her home the following morning” on the narrative slides.
+  - Screen 50 has the new Waffles’ wording.
+  - Screen 51 reads “Waffles’ surgery”, “Vomiting two times or more in a 24 hour period”, and has its subtitle in sentence case.
+  - The IG05 reasons are bullet points.
+- **Hospital:**
+  - Every Spec/ER screen, from the clinic choice (TX03) to the care plan (VS05d), now names **Redwood Falls Emergency Veterinary Hospital**. The short form is “Redwood Falls Emergency”.
+  - The walkthrough step and hint on TX03 use the new name.
+  - The feedback listed eight screens. The others in between (TX03, TX04b, SU02b3, SU02c) were changed too, so the hospital doesn’t change name mid-story.
+- **Dr. Ramirez’s team** uploaded the recovery photo (SU02d).
+- **TX03 timing:** the clinic cards now come about 2.75 s after the long reply, down from 4.5 s.
+- **Mobile homes (screens 1 and 36):** scrolling down hides the top nav and folds the “How can we help” panel into a slim chat bar that stays at the top. Scrolling up brings the nav back. It works like the laptop homes, and nothing below jumps.
+- **Care-record tabs:** switching tabs keeps your place on the page, so only the tab content changes. This applies on screens 16–18 and the same tabs in flows 3 and 4. It’s handled by the presentation (`carry` in `engine.ts`).
+- **Screen 50 (post-surgery home):** uses the same header fold as the other homes. Content no longer shifts while scrolling (311 px before, 0 px now).
+- **Narrative slides (chapter and cut cards only):** a “Click anywhere to advance” note appears under the device hand-off, and a click anywhere on the slide moves on.
+- **Top-left title:** now just the flow name. It updates as the story moves through Vet Finder → Continuum of Care → Pet Fit Quiz → Adopting Mochi → Spec/ER.
+- **Not updated:** the overview miniatures still show the earlier text.
+
 ## Open questions
 
 - Should the prototype screens later be rebuilt as native React screens? They currently run unchanged on the canvas runtime inside the device iframes, which is what keeps them identical.

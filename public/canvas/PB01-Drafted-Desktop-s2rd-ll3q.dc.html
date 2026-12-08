@@ -420,7 +420,7 @@ return {
   history, cur, hasCur: !done, isDone: done, traits,
   curCls: 'pv-turn cx-now ' + ((done ? STEPS.length : curIdx) % 2 ? 'cx-b' : 'cx-a'),
   traitCount: answered + ' of ' + STEPS.length,
-  sideNote: 'Faded sketches don’t fit what you’ve told us so far.',
+  sideNote: '',
   lastReact: lastOpt ? lastOpt.react : '',
   ...(() => {
     const keys = order.filter((k) => ans[k]);

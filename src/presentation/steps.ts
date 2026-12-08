@@ -354,7 +354,7 @@ export const STEPS: Step[] = [
      Sign and approve). Then back to Lucy's phone during surgery: Spec/ER-8 to Spec/ER-13 (anywhere / View details / anywhere /
      View photo / anywhere / anywhere). Then home on the laptop: Spec/ER-14 (View full care plan) and Spec/ER-15, where the flow ends. */
   { kind: 'cut', ch: 7, img: IMG.park, bg: IMG.park, k: 'Thanksgiving', from: 'mac', to: 'phone',
-    lines: ['Lucy travels to her parents’ house for Thanksgiving.', '|She takes Waffles with her and leaves Mochi in the care of an NVA Certified pet sitter.'],
+    lines: ['Lucy travels to her parents’ house for Thanksgiving.', '|She takes Waffles with her and leaves Mochi in the care of an ACME certified pet sitter.'],
     notes: ['Stage 2, Spec/ER: an emergency away from home.', 'Everything in this part happens on Lucy’s phone.'] },
   { kind: 'screen', ch: 7, device: 'phone', file: 'canvas/LPv3-Home-Mochi-Mobile-o528.dc.html', bg: IMG.park,
     eye: 'Home, on her phone', t: 'Something’s wrong', p: 'Waffles is unwell at Lucy’s parents’ house. Lucy opens ACME on her phone and goes straight to the chat.',
@@ -366,8 +366,8 @@ export const STEPS: Step[] = [
     notes: ['The conversation plays on its own.', 'Tap “Take a photo”.'] },
   { kind: 'screen', ch: 7, device: 'phone', file: 'canvas/TX03-Photo-v4gz.dc.html', bg: IMG.adult,
     eye: 'Chat', t: 'Two emergency options nearby', p: 'From the photo and her answers, ACME says Waffles should be seen now and finds the two best options in the network.',
-    next: 'Choose ACME Emergency', hints: [{ sel: '[role=radio][aria-label^="ACME Emergency"]' }, { text: 'Select this location' }],
-    notes: ['Tap the radio button on ACME Emergency & Specialty Hospital.', 'Then “Select this location”.'] },
+    next: 'Choose Redwood Falls Emergency', hints: [{ sel: '[role=radio][aria-label^="Redwood Falls Emergency"]' }, { text: 'Select this location' }],
+    notes: ['Tap the radio button on Redwood Falls Emergency Veterinary Hospital.', 'Then “Select this location”.'] },
   { kind: 'screen', ch: 7, device: 'phone', file: 'canvas/TX03b-Confirm-xw54.dc.html', bg: IMG.adult,
     eye: 'Chat', t: 'Records go ahead of her', p: 'Lucy agrees to share Waffles’ records so the hospital team is ready when they arrive.',
     next: 'Confirm and leave now', pick: 'Confirm and leave now',
@@ -419,7 +419,7 @@ export const STEPS: Step[] = [
     next: 'Tap anywhere',
     notes: ['Spec/ER-13. Tap anywhere on the screen.'] },
   { kind: 'cut', ch: 7, img: IMG.awake, bg: IMG.awake, k: 'Back home', from: 'phone', to: 'mac',
-    lines: ['Lucy picks up Waffles from the hospital and brings her back to her parents’ house, then back home the following morning.', '|Back home, Lucy opens her laptop.'],
+    lines: ['Lucy picks up Waffles from the hospital and brings her back to her parents’ house, then to her home the following morning.', '|Back home, Lucy opens her laptop.'],
     notes: ['Transition to the laptop.'] },
   { kind: 'screen', ch: 7, device: 'mac', file: 'canvas/LP-PostSurgery-Desktop-vyh9.dc.html', bg: IMG.awake, clock: 'Sat Nov 29  9:12 AM', url: 'acme.com',
     eye: 'Home, after surgery', t: 'Day 2 at home', p: 'Home now leads with Waffles’ recovery: today’s incision check, her feeding and meds, and her stitch-removal visit.',

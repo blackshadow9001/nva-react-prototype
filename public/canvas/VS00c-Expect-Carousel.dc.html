@@ -477,7 +477,7 @@ class Component extends DCLogic {
     qs = qs.map(function (q, k) { return Object.assign({}, q, { k: k }); }).filter(function (q) { return !removed[q.k]; }).map(function (q) { return Object.assign({}, q, { removeLabel: 'Delete question: ' + q.text, remove: function () { var n = Object.assign({}, self.state.removed || {}); n[q.k] = true; self.setState({ removed: n }); } }); });
     var items = [
       { icon: 'FileText', label: 'Adoption or breeder papers', note: 'So Dr. Desai can see which shots she has had.', on: false },
-      { icon: 'Dog', label: 'Leash and her lime collar', note: 'The lobby gets busy around 6.', on: true },
+      { icon: 'Dog', label: 'Leash and collar', note: 'The lobby gets busy around 6.', on: true },
       { icon: 'Bone', label: 'A few small, soft treats', note: 'I will use them during her shots.', on: false },
       { icon: 'CloudRain', label: 'A towel', note: 'Rain is likely, and it smells like home.', on: false },
       { icon: 'Camera', label: 'A photo of her food bowl', note: 'So we can check her portions.', on: false }

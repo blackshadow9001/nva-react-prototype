@@ -379,3 +379,17 @@ body.notes-on .wrap{--nshift:1}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:1000px){.cap{display:none}.cols{grid-template-columns:1fr}.photo,.trio{display:none}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+
+/* Narrative slides (chapter and cut): a click anywhere moves the story on, and a quiet note says so */
+#cCut.on,#cChap.on{cursor:pointer}
+.adv{display:flex;align-items:center;gap:8px;margin-top:22px;font-size:14px;font-weight:500;letter-spacing:.01em;color:var(--txt-3)}
+.adv svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card.on .adv{transition-delay:1.9s}
+.card.on .adv svg{animation:advNudge 2.4s ease-in-out 2.6s infinite}
+@keyframes advNudge{0%,70%,100%{transform:none}80%{transform:translate(2px,2px) scale(.92)}90%{transform:none}}
+@media (prefers-reduced-motion:reduce){.card.on .adv svg{animation:none}}
+
+/* top-left flow name: a soft cross-fade when the story moves into the next flow */
+#flowName{display:inline-block;transition:opacity .26s ease,transform .26s ease}
+#flowName.swap{opacity:0;transform:translateY(-4px)}
+@media (prefers-reduced-motion:reduce){#flowName{transition:none}}

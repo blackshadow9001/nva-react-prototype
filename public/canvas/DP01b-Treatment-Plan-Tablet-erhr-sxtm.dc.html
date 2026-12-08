@@ -97,7 +97,7 @@ a:not([data-slot]){color:inherit;text-decoration:none}
 <div class="dp">
   <header class="dp-nav"><a class="dp-logo" href="#home" aria-label="ACME home">ACME</a><x-import component-from-global-scope="Shad.Avatar" aria-label="Signed in as Dr. Mateo Ramirez"><x-import component-from-global-scope="Shad.AvatarFallback">MR</x-import></x-import></header>
   <div class="dp-top">
-    <span class="ui" style="display: flex; align-items: center; gap: calc(var(--spacing) * 2); color: var(--muted-foreground)"><x-import component-from-global-scope="Shad.Icon" name="Hospital" size="{{s16}}"></x-import>ACME Emergency Hospital · Wenatchee · Exam room 2</span>
+    <span class="ui" style="display: flex; align-items: center; gap: calc(var(--spacing) * 2); color: var(--muted-foreground)"><x-import component-from-global-scope="Shad.Icon" name="Hospital" size="{{s16}}"></x-import>Redwood Falls Emergency Veterinary Hospital · Exam room 2</span>
     <span style="margin-left: auto;"></span>
     <x-import component-from-global-scope="Shad.Button" variant="outline" size="sm" on-click="{{emailPlan}}">{{mailLabel}}</x-import>
   </div>
@@ -210,7 +210,7 @@ a:not([data-slot]){color:inherit;text-decoration:none}
       </div>
 
       <div id="dp-options" class="dp-sec">
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: calc(var(--spacing) * 4);"><h2 class="h3" style="color: var(--foreground)">Three ways to treat Waffles tonight</h2></div><p class="ui" style="color: var(--muted-foreground)">All-in estimates at ACME Emergency Hospital, covering about 85% of cases like Waffles'. PawPlans Plus partially covers surgical removal. The other paths aren't covered. No surprise add-ons.</p>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: calc(var(--spacing) * 4);"><h2 class="h3" style="color: var(--foreground)">Three ways to treat Waffles tonight</h2></div><p class="ui" style="color: var(--muted-foreground)">All-in estimates at Redwood Falls Emergency Veterinary Hospital, covering about 85% of cases like Waffles'. PawPlans Plus partially covers surgical removal. The other paths aren't covered. No surprise add-ons.</p>
         <div class="dp-paths" role="tablist" aria-label="Treatment paths">
           <sc-for list="{{paths}}" as="p" hint-placeholder-count="3"><div class="dp-hit dp-pathcell" role="tab" aria-selected="{{p.on}}" tabindex="0" onClick="{{p.tap}}"><x-import component-from-global-scope="Shad.Card" variant="{{p.cardVariant}}" class="dp-pathcard">
             <x-import component-from-global-scope="Shad.CardHeader">

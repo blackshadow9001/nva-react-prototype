@@ -106,7 +106,7 @@ function Cards() {
       <section className="card" id="cTitle" aria-label="Title">
         <div className="cols">
           <div>
-            <div className="kicker in">Stage 1 · Vet Finder</div>
+            <div className="kicker in">Vet Finder</div>
             <h1 className="hero in d1">Meet<br /><em>Waffles.</em></h1>
             <p className="lede in d2">Ten weeks old, brand new to Lucy’s family and about to meet her first vet. Follow them from a single photo to a care plan, across phone and laptop.</p>
             <div className="acts in d3"><button className="btn" id="begin" type="button">Begin the story{arrowRight}</button><button className="btn ghost" data-act="overview" type="button">All screens</button></div>
@@ -123,6 +123,7 @@ function Cards() {
             <h1 className="hero in d2" id="chT" style={{ fontSize: 'clamp(64px,8.4vw,136px)' }}></h1>
             <p className="lede in d3" id="chP"></p>
             <div className="meta in d4" id="chM"></div>
+            <div className="adv in" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 9l10.5 4.2-4.6 1.5-1.5 4.6z" /><path d="M5.5 3.5v2M3.5 5.5h2M9 3.6l-.8 1.4M3.6 9l1.4-.8" /></svg>Click anywhere to advance</div>
           </div>
           <div className="photo p-chap in d2"><div className="ph" id="chImg"></div></div>
         </div>
@@ -135,6 +136,7 @@ function Cards() {
             <div className="kicker in" id="cutK"></div>
             <p className="lines" id="cutL"></p>
             <div className="handoff in d5" id="cutH"></div>
+            <div className="adv in" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 9l10.5 4.2-4.6 1.5-1.5 4.6z" /><path d="M5.5 3.5v2M3.5 5.5h2M9 3.6l-.8 1.4M3.6 9l1.4-.8" /></svg>Click anywhere to advance</div>
           </div>
           <div className="photo p-cut in d1"><div className="ph" id="cutImg"></div><video id="cutVid" muted playsInline style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'none' }}></video></div>
         </div>
@@ -170,7 +172,7 @@ function Cards() {
 function Chrome() {
   return (
     <>
-      <div className="top" id="top"><div className="brand"><b>ACME</b><i></i><span>Stage 1 · Vet Finder</span></div><div className="where" id="where"></div></div>
+      <div className="top" id="top"><div className="brand"><b>ACME</b><i></i><span id="flowName">Vet Finder</span></div><div className="where" id="where"></div></div>
       <nav className="dock" id="dock" aria-label="Presentation controls">
         <button className="ib" id="prev" type="button" aria-label="Previous (←)"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" /></svg></button>
         <div className="prog" id="prog"></div>
