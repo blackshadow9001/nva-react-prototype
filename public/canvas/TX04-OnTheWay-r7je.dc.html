@@ -86,7 +86,7 @@ class Component extends DCLogic {
   renderVals() {
     var s = this.state.step;
     var leg = [{ dist: '2.4 mi', eta: '8 min', clock: '4:43' }, { dist: '1.2 mi', eta: '4 min', clock: '4:47' }, { dist: '0.3 mi', eta: '1 min', clock: '4:50' }][s];
-    var h = { name: 'ACME Emergency & Specialty Hospital', dist: leg.dist, eta: leg.eta, arrive: '4:51 PM' };
+    var h = { name: 'Redwood Falls Emergency Veterinary Hospital', dist: leg.dist, eta: leg.eta, arrive: '4:51 PM' };
     return { h: h, clock: leg.clock, yes: true, no: false, s12: 12, s14: 14, s16: 16, s18: 18, s20: 20, s22: 22, s24: 24, s28: 28, s32: 32 };
   }
 }

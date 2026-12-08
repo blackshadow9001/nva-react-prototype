@@ -77,7 +77,7 @@ h1,h2,h3,p{margin:0;text-wrap:balance}
 <script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
 class Component extends DCLogic {
   renderVals() {
-    var h = { name: 'ACME Emergency & Specialty Hospital', dist: '0.3 mi', eta: 'Arriving now', arrive: '4:51 PM' };
+    var h = { name: 'Redwood Falls Emergency Veterinary Hospital', dist: '0.3 mi', eta: 'Arriving now', arrive: '4:51 PM' };
     var goNext = function (e) { if (e && e.target && e.target.closest && e.target.closest('a.go')) return; var a = document.querySelector('a.go'); if (a) a.click(); };
     return { goNext: goNext, h: h, clock: '4:50', yes: true, no: false, s12: 12, s14: 14, s16: 16, s18: 18, s20: 20, s22: 22, s24: 24, s28: 28, s32: 32 };
   }

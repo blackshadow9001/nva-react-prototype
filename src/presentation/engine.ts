@@ -242,6 +242,15 @@ export function startPresentation(): () => void {
 
   /* Load a screen into the device's back frame, then cross-fade when it has rendered.
      If that screen was already prepared in the back frame (see prepare), just cross-fade. */
+  /* Tabs that are separate screens (the care record): keep the viewer's place on the page when switching,
+     so only the tab content changes. Set by the go-rule click, used once by the next load of that file. */
+  let carry: { file: string; y: number } | null = null;
+  function carryTo(frame: HTMLIFrameElement, file: string, then: () => void) {
+    const c = carry; carry = null;
+    if (!c || c.file !== file || !c.y) { then(); return; }
+    try { frame.contentWindow!.scrollTo({ top: c.y, behavior: 'instant' as ScrollBehavior }); } catch (e) { /* cross-origin */ }
+    later(then, 380); // let the page's header settle at that scroll position before it is shown
+  }
   function load(k: Device, file: string, force: boolean, done?: () => void) {
     const d = DEV[k];
     if (d.file === file && !force) { if (done) done(); return; }
@@ -249,7 +258,7 @@ export function startPresentation(): () => void {
     d.pre = null; d.loading = token; d.file = file;
     if (pre) {
       if (!force && pre.file === file) {
-        const show = () => { if (d.loading === token) { restartAnimations(pre.frame); swap(d, pre.frame, front, done); } };
+        const show = () => { if (d.loading === token) carryTo(pre.frame, file, () => { if (d.loading === token) { restartAnimations(pre.frame); swap(d, pre.frame, front, done); } }); };
         if (pre.ready) show(); else pre.onReady = show;
         return;
       }
@@ -257,7 +266,7 @@ export function startPresentation(): () => void {
     }
     const back = backFrame(d);
     back.classList.remove('on');
-    render(back, file, () => d.loading === token, () => later(() => { if (d.loading === token) swap(d, back, front, done); }, 40));
+    render(back, file, () => d.loading === token, () => later(() => { if (d.loading === token) carryTo(back, file, () => { if (d.loading === token) swap(d, back, front, done); }); }, 40));
   }
 
   /* Start rendering the screen the viewer is about to open (pointer on its link, or pressing the action that
@@ -321,7 +330,7 @@ export function startPresentation(): () => void {
         const text = el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : '';
         const label = el ? (el.getAttribute('aria-label') || '').trim() : '';
         const rule = el && s.go.find((r) => text.indexOf(r.text) === 0 || label === r.text);
-        if (rule && rule.to !== s.file) { e.preventDefault(); e.stopPropagation(); route(rule.to); return; }
+        if (rule && rule.to !== s.file) { e.preventDefault(); e.stopPropagation(); carry = { file: rule.to, y: win.scrollY || 0 }; route(rule.to); return; }
       }
       // Canvas annotation "Can click anywhere on this": any click carries the story forward.
       if (onShow && s.tap === 'anywhere') { e.preventDefault(); e.stopPropagation(); const at = cur; later(() => { if (cur === at) next(); }, 60); return; }
@@ -658,7 +667,7 @@ export function startPresentation(): () => void {
     if (!animate) { void track.offsetWidth; track.style.transition = ''; }
   }
   on(window, 'resize', () => placeProg(false));
-  let progPlaced = false;
+  let progPlaced = false, flowNamed = false;
   function renderChrome() {
     progBtns.forEach((b, j) => { b.classList.toggle('cur', j === cur); b.classList.toggle('done', j < cur); });
     placeProg(progPlaced); progPlaced = true;
@@ -666,6 +675,13 @@ export function startPresentation(): () => void {
     const s = STEPS[cur], screens = STEPS.filter((x) => x.kind === 'screen'), n = screens.indexOf(s);
     $('where').innerHTML = s.ch !== undefined ? '<b>' + esc(CH[s.ch].t) + '</b>' + (n >= 0 ? '  ·  Screen ' + (n + 1) + ' of ' + screens.length : '') : '';
     ($('bStart') as HTMLButtonElement).disabled = cur <= 0;
+    // Top-left title follows the flow the story is in (Vet Finder, Continuum of Care, Pet Fit Quiz, ...).
+    const fl = s.ch !== undefined ? FLOWS.find((f) => f.ch.indexOf(s.ch!) >= 0) : null, name = fl ? fl.n : FLOWS[0].n, fn = $('flowName');
+    if (fn.textContent !== name) {
+      if (!flowNamed) fn.textContent = name;
+      else { fn.classList.add('swap'); later(() => { fn.textContent = name; fn.classList.remove('swap'); }, 260); }
+    }
+    flowNamed = true;
   }
   function renderNotes() {
     const s = STEPS[cur], up = STEPS[cur + 1];
@@ -834,6 +850,13 @@ export function startPresentation(): () => void {
   on($('bFull'), 'click', fullscreen);
   on($('bFinish'), 'click', (e: Event) => { e.stopPropagation(); $('finish').classList.toggle('on'); });
   on(document, 'click', (e: Event) => { const t = e.target as Element; if (!t.closest('#finish') && !t.closest('#bFinish')) $('finish').classList.remove('on'); });
+  /* Narrative slides only (chapter and cut cards): a click anywhere on the slide advances the story. */
+  ['cCut', 'cChap'].forEach((id) => on($(id), 'click', (e: Event) => {
+    const s = STEPS[cur], t = e.target as Element;
+    if (!s || (s.kind !== 'cut' && s.kind !== 'chapter') || !$(id).classList.contains('on')) return;
+    if (t.closest('a,button,input,select,textarea')) return;
+    next();
+  }));
   document.querySelectorAll<HTMLElement>('.pop .sw').forEach((b) => on(b, 'click', () => setFinish((b.parentNode as HTMLElement).dataset.k!, b.dataset.v!)));
   document.querySelectorAll<HTMLElement>('[data-act]').forEach((b) => {
     on(b, 'click', () => { if (b.dataset.act === 'overview') toggleOverview(true); if (b.dataset.act === 'restart') go(0); });
