@@ -155,9 +155,9 @@ Links to screens outside the walkthrough no longer show a message; they are igno
 - Mochi is “he” throughout, on the narrative slide and on the canvas screens.
 - A stray canvas text label (“Your text here”) is removed from three screens: steps 28, 36 and 42.
 
-## Flow 5 · Spec/ER (steps 45–61, Stage 2, iPhone, iPad, iPhone)
+## Flow 5 · Spec/ER (steps 45–64, Stage 2, iPhone, iPad, iPhone, MacBook)
 
-**Source:** canvas Master Prototype (version `1796686635-2687`), title note “Stage 2: Spec/ER”. Built up to Spec/ER-13; Spec/ER-14 onwards (back home on the laptop) is not built yet.
+**Source:** canvas Master Prototype (version `1796686635-2687`), title note “Stage 2: Spec/ER”. Complete: from the Thanksgiving narrative to Spec/ER-15.
 
 | # | Kind | Content | What happens |
 | --- | --- | --- | --- |
@@ -177,7 +177,10 @@ Links to screens outside the walkthrough no longer show a message; they are igno
 | 58 | screen · iPhone | Spec/ER-10 · Surgery tracker, step by step | Tap anywhere → 59. |
 | 59 | screen · iPhone | Spec/ER-11 · Waffles is sleeping (lock screen) | “View photo” → 60. |
 | 60 | screen · iPhone | Spec/ER-12 · Recovery photo in Waffles’ profile | Tap anywhere → 61. |
-| 61 | screen · iPhone | Spec/ER-13 · Ready to go home at 2 PM (lock screen) | Tapping leads to the laptop screens (Spec/ER-14), not built yet, so it does nothing for now. |
+| 61 | screen · iPhone | Spec/ER-13 · Ready to go home at 2 PM (lock screen) | Tap anywhere → 62. |
+| 62 | narrative | Back home | “Lucy picks up Waffles from the hospital and brings her back to her parents’ house, then back home the following morning.” / “Back home, Lucy opens her laptop.” Phone → laptop. |
+| 63 | screen · MacBook | Spec/ER-14 · Home · Waffles post surgery | “View full care plan” → 64. Links into the Stage 1 care record do nothing. |
+| 64 | screen · MacBook | Spec/ER-15 · Emergency visit summary, detailed (END) | End of the Spec/ER flow and of the walkthrough. “Back to care records” does nothing. |
 
 - **iPad device:** the presentation has a third device, an iPad in landscape (1194×834 screen, `#wTablet`). It enters with the same soft 3D tilt-and-rise as the iPhone, a little slower to suit its size, and uses the iPhone’s finish colour. “All screens” draws it as a landscape tablet (MINI `d: 't'`).
 - TX03 change: the long reply after Lucy’s photo now shows on its own for 4.5 seconds before the hospital options appear; the chat then scrolls so the start of the reply stays in view with the options below it, and picking a hospital scrolls “Select this location” into view.
