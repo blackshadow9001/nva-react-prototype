@@ -22,6 +22,7 @@ export const IMG = {
   firstVisit: 'img/story-first-visit.jpg',
   yearsLater: 'img/story-years-later.jpg',
   meetMochi: 'img/story-meet-mochi.jpg',
+  thanksgiving: 'img/story-thanksgiving.jpg',
 } as const;
 
 export type ImgKey = keyof typeof IMG;
@@ -47,6 +48,8 @@ export const CH = [
   { n: '01', t: 'Pet Fit Quiz', img: IMG.yearsLater },
   /* Flow 4 · Adopting Mochi (canvas "Master Prototype" page, Stage 2) */
   { n: '01', t: 'Adopting Mochi', img: IMG.meetMochi },
+  /* Flow 5 · Spec/ER (canvas "Master Prototype" page, Stage 2) */
+  { n: '01', t: 'Spec/ER', img: IMG.thanksgiving },
 ];
 
 /* Flows in the "All screens" overview. Flow 2 onwards add a new entry here, listing their chapters.
@@ -58,12 +61,13 @@ export const FLOWS: Flow[] = [
   { n: 'Continuum of Care', ch: [4] },
   { n: 'Pet Fit Quiz', ch: [5] },
   { n: 'Adopting Mochi', ch: [6] },
+  { n: 'Spec/ER', ch: [7] },
 ];
 
 /* Miniature screens for the overview (pre-rendered in public/mini at 2x their on-screen size).
    d: p = iPhone, m = MacBook. For a phone with a scrolling middle: t/h/b = top, scroll area and bottom heights,
    mh = full height of the scrolling part. For a MacBook: H = full page height. */
-export const MINI: Record<string, { d: 'p' | 'm'; t?: number; h?: number; b?: number; mh?: number; H?: number }> = {"canvas/LPv3-F3-Home-Mobile":{"d":"p","t":44,"h":691,"b":109,"mh":5801},"IG01-Meet":{"d":"p"},"IG02-Reading":{"d":"p","t":320,"h":348,"b":176,"mh":727},"IG05-Chat":{"d":"p"},"IG06-Booked":{"d":"p","t":164,"h":509,"b":171,"mh":669},"canvas/VS01-Reminder":{"d":"p"},"canvas/VS02-DayOf":{"d":"p"},"canvas/VS03-Arrival":{"d":"p"},"canvas/VS04-Summary":{"d":"p"},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k":{"d":"m","H":2481},"canvas/VS05c-PostVisit-Desktop":{"d":"m","H":2485},"canvas/VS06-Concierge-Tablet":{"d":"m","H":852},"canvas/VS06b-Concierge-Benefits":{"d":"m","H":852},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr":{"d":"m","H":2217},"canvas/CH-T3-01-28rz":{"d":"m","H":3784},"canvas/CH-T3-02-kqbv":{"d":"m","H":3651},"canvas/CH-T2-02-sodq-iyhb-hm4k":{"d":"m","H":2612},"canvas/VS00c-Expect-Carousel":{"d":"m","H":2926},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge":{"d":"m","H":1945},"canvas/CH-T3-01-28rz-z1az":{"d":"m","H":3688},"canvas/CH-T3-01-28rz-z1az-res":{"d":"m","H":3023},"canvas/PB01-Drafted-Desktop-s2rd-ll3q":{"d":"m","H":1279},"canvas/PB02-Matching-Desktop-8rl7-ac89":{"d":"m","H":1251},"canvas/PB03-Matches-Desktop-b7rs-2s9f":{"d":"m","H":1565},"canvas/PB04-Requested-Desktop-7rss-mtx2":{"d":"m","H":1453},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-puo8-54gj":{"d":"m","H":2121},"canvas/CH-T3-01-quj0-1pet-srq7":{"d":"m","H":4086},"canvas/CH-T3-01-quj0-ap1-zh3z":{"d":"m","H":900},"canvas/CH-T3-01-quj0-ap2-q6hs":{"d":"m","H":900},"canvas/CH-T3-01-quj0-ap4-cf0p":{"d":"m","H":900},"canvas/CH-T3-01-quj0-ap5-iszi":{"d":"m","H":900},"canvas/CH-T3-01-quj0-mochi-swb-7kao":{"d":"m","H":3668},"canvas/CH-T3-01-quj0-mochi-resources-h9wh":{"d":"m","H":2898},"canvas/CH-T3-01-quj0-waffles-swb-ik1k":{"d":"m","H":4090},"canvas/LPv3-Home-Mochi-ipnu-swvk-q1j8-kcb9":{"d":"m","H":2533}};
+export const MINI: Record<string, { d: 'p' | 'm'; t?: number; h?: number; b?: number; mh?: number; H?: number }> = {"canvas/LPv3-F3-Home-Mobile":{"d":"p","t":44,"h":691,"b":109,"mh":5801},"IG01-Meet":{"d":"p"},"IG02-Reading":{"d":"p","t":320,"h":348,"b":176,"mh":727},"IG05-Chat":{"d":"p"},"IG06-Booked":{"d":"p","t":164,"h":509,"b":171,"mh":669},"canvas/VS01-Reminder":{"d":"p"},"canvas/VS02-DayOf":{"d":"p"},"canvas/VS03-Arrival":{"d":"p"},"canvas/VS04-Summary":{"d":"p"},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k":{"d":"m","H":2481},"canvas/VS05c-PostVisit-Desktop":{"d":"m","H":2485},"canvas/VS06-Concierge-Tablet":{"d":"m","H":852},"canvas/VS06b-Concierge-Benefits":{"d":"m","H":852},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr":{"d":"m","H":2217},"canvas/CH-T3-01-28rz":{"d":"m","H":3784},"canvas/CH-T3-02-kqbv":{"d":"m","H":3651},"canvas/CH-T2-02-sodq-iyhb-hm4k":{"d":"m","H":2612},"canvas/VS00c-Expect-Carousel":{"d":"m","H":2926},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge":{"d":"m","H":1945},"canvas/CH-T3-01-28rz-z1az":{"d":"m","H":3688},"canvas/CH-T3-01-28rz-z1az-res":{"d":"m","H":3023},"canvas/PB01-Drafted-Desktop-s2rd-ll3q":{"d":"m","H":1279},"canvas/PB02-Matching-Desktop-8rl7-ac89":{"d":"m","H":1251},"canvas/PB03-Matches-Desktop-b7rs-2s9f":{"d":"m","H":1565},"canvas/PB04-Requested-Desktop-7rss-mtx2":{"d":"m","H":1453},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-puo8-54gj":{"d":"m","H":2121},"canvas/CH-T3-01-quj0-1pet-srq7":{"d":"m","H":4086},"canvas/CH-T3-01-quj0-ap1-zh3z":{"d":"m","H":900},"canvas/CH-T3-01-quj0-ap2-q6hs":{"d":"m","H":900},"canvas/CH-T3-01-quj0-ap4-cf0p":{"d":"m","H":900},"canvas/CH-T3-01-quj0-ap5-iszi":{"d":"m","H":900},"canvas/CH-T3-01-quj0-mochi-swb-7kao":{"d":"m","H":3668},"canvas/CH-T3-01-quj0-mochi-resources-h9wh":{"d":"m","H":2898},"canvas/CH-T3-01-quj0-waffles-swb-ik1k":{"d":"m","H":4090},"canvas/LPv3-Home-Mochi-ipnu-swvk-q1j8-kcb9":{"d":"m","H":2533},"canvas/LPv3-Home-Mochi-Mobile-o528":{"d":"p"},"canvas/TX02-Symptoms-f8og":{"d":"p"},"canvas/TX03-Photo-v4gz":{"d":"p"},"canvas/TX03b-Confirm-xw54":{"d":"p"},"canvas/TX04-OnTheWay-r7je":{"d":"p"},"canvas/TX04b-AlmostThere-ztst":{"d":"p"}};
 
 export type Device = 'phone' | 'mac';
 export type Hint = { sel?: string; text?: string };
@@ -321,6 +325,38 @@ export const STEPS: Step[] = [
     eye: 'Home', t: 'A household of two', p: 'Home now looks after both: Waffles’ annual exam, Mochi’s first visit and tips for the two of them.',
     inert: ['CH-T3-01-quj0-waffles-swb-ik1k.dc.html', 'CH-T2-02-sodq-iyhb-hm4k.dc.html', 'CH-T3-02-kqbv.dc.html'],
     notes: ['End of the Adopting Mochi flow.'] },
+
+  /* ---------- Flow 5 · Spec/ER (Stage 2), on the phone ----------
+     From the canvas "Master Prototype" page, title note "Stage 2: Spec/ER": "Flow starts here" at Home · Mochi added · Mobile,
+     built up to Spec/ER-5 (Lucy is almost at the hospital). Lime-green annotations: Chat box → Take a photo → radio button
+     on ACME emergency, then Select this location → Confirm and leave now → no click required → anywhere on the screen.
+     The tablet part (Spec/ER-6 onwards) is not built yet. */
+  { kind: 'cut', ch: 7, img: IMG.thanksgiving, bg: IMG.thanksgiving, k: 'Thanksgiving', from: 'mac', to: 'phone',
+    lines: ['Lucy travels to her parents’ house for Thanksgiving.', '|She takes Waffles with her and leaves Mochi in the care of an NVA Certified pet sitter.'],
+    notes: ['Stage 2, Spec/ER: an emergency away from home.', 'Everything in this part happens on Lucy’s phone.'] },
+  { kind: 'screen', ch: 7, device: 'phone', file: 'canvas/LPv3-Home-Mochi-Mobile-o528.dc.html', bg: IMG.thanksgiving,
+    eye: 'Home, on her phone', t: 'Something’s wrong', p: 'Waffles is unwell at Lucy’s parents’ house. Lucy opens ACME on her phone and goes straight to the chat.',
+    next: 'Tap the chat box', inert: ['CH-T3-01-quj0-waffles-swb-ik1k.dc.html'],
+    notes: ['Start of the Spec/ER flow.', 'Tap the chat box (“Ask anything about Waffles and Mochi”).'] },
+  { kind: 'screen', ch: 7, device: 'phone', file: 'canvas/TX02-Symptoms-f8og.dc.html', bg: IMG.thanksgiving,
+    eye: 'Chat', t: 'Describing what’s wrong', p: 'Lucy types Waffles’ symptoms. ACME asks a few quick questions, then for a photo.',
+    next: 'Take a photo', pick: 'Take a photo',
+    notes: ['The conversation plays on its own.', 'Tap “Take a photo”.'] },
+  { kind: 'screen', ch: 7, device: 'phone', file: 'canvas/TX03-Photo-v4gz.dc.html', bg: IMG.thanksgiving,
+    eye: 'Chat', t: 'Two emergency options nearby', p: 'From the photo and her answers, ACME says Waffles should be seen now and finds the two best options in the network.',
+    next: 'Choose ACME Emergency', hints: [{ sel: '[role=radio][aria-label^="ACME Emergency"]' }, { text: 'Select this location' }],
+    notes: ['Tap the radio button on ACME Emergency & Specialty Hospital.', 'Then “Select this location”.'] },
+  { kind: 'screen', ch: 7, device: 'phone', file: 'canvas/TX03b-Confirm-xw54.dc.html', bg: IMG.thanksgiving,
+    eye: 'Chat', t: 'Records go ahead of her', p: 'Lucy agrees to share Waffles’ records so the hospital team is ready when they arrive.',
+    next: 'Confirm and leave now', pick: 'Confirm and leave now',
+    notes: ['Tap “Confirm and leave now”.'] },
+  { kind: 'screen', ch: 7, device: 'phone', file: 'canvas/TX04-OnTheWay-r7je.dc.html', bg: IMG.thanksgiving,
+    eye: 'On the way', t: 'The hospital knows they’re coming', p: 'Directions, a live arrival time and updates from the hospital as Lucy drives.',
+    next: 'No tap needed',
+    notes: ['No click required: the trip plays on its own and moves on after about 11 seconds.'] },
+  { kind: 'screen', ch: 7, device: 'phone', file: 'canvas/TX04b-AlmostThere-ztst.dc.html', bg: IMG.thanksgiving,
+    eye: 'Arriving', t: 'The team is at the door', p: 'Trained intake staff are waiting at the front door for Waffles.',
+    notes: ['Built up to here. The next screens (the vet’s tablet, from Spec/ER-6) are not built yet, so tapping does nothing for now.'] },
 ];
 /* Links in a screen that point at an older copy of a screen. */
 export const ALIAS: Record<string, string> = {

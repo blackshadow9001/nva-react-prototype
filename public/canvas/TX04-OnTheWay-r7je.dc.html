@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ACME · Thanksgiving ER · 4 On the way (mobile)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/shad/tokens.css">
+<link rel="stylesheet" href="ds/shad/components/bundle.css">
+<script src="ds/shad/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--background)}
+a:not([data-slot]){color:inherit;text-decoration:none}a:not([data-slot]):hover{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0;text-wrap:balance}
+.tx{--eo:cubic-bezier(.22,1,.36,1);--sp:cubic-bezier(.34,1.3,.64,1);position:relative;width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;font-family:var(--font-ui);color:var(--foreground);background:var(--background);-webkit-font-smoothing:antialiased}
+.tx *{box-sizing:border-box}
+.tx p,.tx span{text-wrap:pretty}
+.tx .sb{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 calc(var(--spacing) * 5.5) 0 calc(var(--spacing) * 8);color:var(--foreground)}.tx .sb:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:15px;font-weight:600}
+.tx .sb span:last-child{display:flex;align-items:center;gap:calc(var(--spacing) * 1.5)}
+.tx .nav{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 calc(var(--spacing) * 4);border-bottom:1px solid var(--border);background:var(--background)}
+.tx .logo{color:var(--primary)}.tx .logo:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:20px;font-weight:600;letter-spacing:.16em}
+.tx .util{display:flex;align-items:center;gap:calc(var(--spacing) * 2)}
+.tx .me{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--primary);color:var(--primary-foreground)}.tx .me:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px;font-weight:600}
+.tx .scr{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+.tx .scr::-webkit-scrollbar{display:none}
+.tx .chrome{flex-shrink:0;display:flex;flex-direction:column;gap:calc(var(--spacing) * 1.5);padding:calc(var(--spacing) * 2) calc(var(--spacing) * 3) calc(var(--spacing) * 4.5);background:var(--card);border-top:1px solid var(--border);color:var(--foreground)}
+.tx .url{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 calc(var(--spacing) * 3);border-radius:var(--radius);background:var(--muted)}
+.tx .url span{display:flex;align-items:center;gap:calc(var(--spacing) * 1.25)}.tx .url span:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px}
+.tx .tools{display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 calc(var(--spacing) * 3)}
+.tx .er-pill{display:inline-flex;align-items:center;gap:calc(var(--spacing) * 1.5);align-self:flex-start;padding:calc(var(--spacing) * 1.5) calc(var(--spacing) * 3);border-radius:9999px;background:var(--color-coral-100);color:var(--color-coral-900)}.tx .er-pill:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:12px;line-height:16px;font-weight:600}
+.tx .live{position:relative;display:inline-flex;width:8px;height:8px;border-radius:50%;background:currentColor}
+.tx .live::after{content:"";position:absolute;inset:0;border-radius:50%;background:currentColor;animation:txping 1.6s var(--eo) infinite}
+@keyframes txping{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.8);opacity:0}}
+@keyframes txin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tx .pop{animation:txin .45s var(--eo) both}
+.tx a:focus-visible,.tx button:focus-visible{outline:2px solid var(--ring);outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.tx *,.tx *::before,.tx *::after{animation:none!important;transition:none!important}}
+
+.tx .mapwrap{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--sidebar)}
+.tx .mapwrap svg{position:absolute;inset:0;width:100%;height:100%}
+.tx .st{stroke:var(--border);stroke-width:8;fill:none;stroke-linecap:round}
+.tx .st2{stroke:var(--border);stroke-width:4;fill:none}
+.tx .river{fill:var(--color-cyan-100)}
+.tx .park{fill:var(--wellness-card)}
+.tx .rt-bg{stroke:var(--color-coral-200);stroke-width:10;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tx .rt{stroke:var(--emergency);stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:8 10;animation:txdash 1s linear infinite}
+@keyframes txdash{to{stroke-dashoffset:-18}}
+.tx .car{fill:var(--primary);stroke:var(--background);stroke-width:3}
+.tx .home{fill:var(--background);stroke:var(--primary);stroke-width:3}
+.tx .dest{fill:var(--emergency)}
+.tx .lbl{fill:var(--color-mist-700)}.tx .lbl:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font:600 11px var(--font-ui)}
+.tx .upd{position:absolute;left:calc(var(--spacing) * 3);right:calc(var(--spacing) * 3);top:calc(var(--spacing) * 3);display:flex;gap:calc(var(--spacing) * 2.5);align-items:flex-start;box-shadow:var(--shadow-lg);border-radius:var(--radius);z-index:3}
+.tx .upd.a1{animation:txdown .6s var(--eo) 1.2s both,txup .5s var(--eo) 5s forwards}
+.tx .upd.a2{animation:txdown .6s var(--eo) 7.8s both}
+@keyframes txdown{from{transform:translateY(calc(-100% - 24px))}to{transform:none}}
+@keyframes txup{from{transform:none}to{transform:translateY(calc(-100% - 24px))}}
+.tx .upd>*{flex:1}
+.tx .mark{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--secondary);color:var(--primary);flex-shrink:0}
+.tx .sheet{flex-shrink:0;display:flex;flex-direction:column;gap:calc(var(--spacing) * 3);padding:calc(var(--spacing) * 4);border-radius:calc(var(--radius) * 2.2) calc(var(--radius) * 2.2) 0 0;background:var(--card);box-shadow:0 -8px 24px -16px color-mix(in oklch, var(--foreground) 30%, transparent);margin-top:calc(var(--spacing) * -5);position:relative;z-index:2}
+.tx .grab{width:36px;height:4px;margin:0 auto;border-radius:9999px;background:var(--border)}
+.tx .dest-row{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--spacing) * 3)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Shad.Root">
+<div class="tx">
+<div class="sb" aria-hidden="true"><span class="label">{{clock}}</span><span><x-import component-from-global-scope="Shad.Icon" name="Signal" size="{{s16}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="Wifi" size="{{s16}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="BatteryMedium" size="{{s20}}"></x-import></span></div>
+<header class="nav"><a class="logo" href="#home" aria-label="ACME home">ACME</a><div class="util"><x-import component-from-global-scope="Shad.Button" variant="destructive" size="icon" href="#urgent-help" aria-label="Urgent help"><x-import component-from-global-scope="Shad.Icon" name="PhoneCall" size="{{s18}}"></x-import></x-import><a class="me label" href="#account" aria-label="Lucy's account">L</a></div></header>
+<div class="mapwrap"><svg viewBox="0 0 390 474" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Directions to {{h.name}}"><rect class="park" x="190" y="230" width="90" height="80" rx="8"></rect><path class="river" d="M330,0 C350,120 320,260 358,474 L390,474 L390,0 Z"></path><path class="st" d="M0,330 L330,330"></path><path class="st" d="M0,190 L330,190"></path><path class="st" d="M60,0 L60,474"></path><path class="st" d="M170,0 L170,474"></path><path class="st" d="M300,0 L300,474"></path><path class="st2" d="M0,96 L330,96"></path><path class="st2" d="M0,430 L330,430"></path><path class="st2" d="M110,0 L110,474"></path><path class="st2" d="M240,0 L240,474"></path><mask id="tx04-rtm" maskUnits="userSpaceOnUse" x="0" y="0" width="390" height="474"><path d="M60,430 L60,330 L170,330 L170,190 L300,190 L300,96" pathLength="1000" fill="none" stroke-width="16" stroke-dasharray="1000 1000" stroke-dashoffset="0" style="stroke: var(--background)"><animate attributeName="stroke-dashoffset" from="0" to="-965" dur="9.5s" begin="0s" fill="freeze"></animate></path></mask><g mask="url(#tx04-rtm)"><path class="rt-bg" d="M60,430 L60,330 L170,330 L170,190 L300,190 L300,96"></path><path class="rt" d="M60,430 L60,330 L170,330 L170,190 L300,190 L300,96"></path></g><circle class="home" cx="60" cy="430" r="8"></circle><text class="lbl small" x="74" y="452">Parents' house</text><g transform="translate(300,96)"><circle class="dest" r="13"></circle><path d="M-2,-6.5h4v4.5h4.5v4h-4.5v4.5h-4v-4.5h-4.5v-4h4.5z" style="fill: var(--emergency-foreground);"></path></g><defs><clipPath id="tx04-wav"><circle r="13"></circle></clipPath></defs><g aria-label="Waffles"><circle r="16" style="fill: var(--background); stroke: var(--primary); stroke-width: 2.5; filter: drop-shadow(0 2px 4px color-mix(in oklch, var(--color-black) 25%, transparent));"></circle><image href="img/waffles-adult.png" x="-13" y="-13" width="26" height="26" preserveAspectRatio="xMidYMid slice" clip-path="url(#tx04-wav)"></image><animateMotion dur="9.5s" begin="0s" fill="freeze" path="M60,430 L60,330 L170,330 L170,190 L300,190 L300,116"></animateMotion></g></svg><div class="upd a1" role="status"><x-import component-from-global-scope="Shad.Alert" variant="success"><x-import component-from-global-scope="Shad.AlertDescription"><b class="label">Hospital has been informed that you are on your way.</b> Waffles's profile has been shared.</x-import></x-import></div><div class="upd a2" role="status"><x-import component-from-global-scope="Shad.Alert" variant="success"><x-import component-from-global-scope="Shad.AlertDescription"><b class="label">Trained intake staff are waiting at the front door for Waffles.</b></x-import></x-import></div></div>
+<div class="sheet" style="flex-direction: row; align-items: center; gap: calc(var(--spacing) * 3); padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4); margin-top: calc(var(--spacing) * -4);">
+<a class="dest-row" id="tx04-next" href="TX04b-AlmostThere-ztst.dc.html" style="flex: 1; min-width: 0; justify-content: flex-start;"><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0;"><span style="display: flex; align-items: center; gap: calc(var(--spacing) * 2);"><span class="label" style="color: var(--foreground)">{{h.eta}} · {{h.dist}} · arrive {{h.arrive}}</span></span><span class="small" style="color: var(--muted-foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{h.name}}</span></span></a>
+<x-import component-from-global-scope="Shad.Button" variant="outline" size="icon-lg" href="#call-hospital" aria-label="Call the hospital"><x-import component-from-global-scope="Shad.Icon" name="PhoneCall" size="{{s18}}"></x-import></x-import>
+</div>
+<div class="chrome" aria-hidden="true"><div class="url"><x-import component-from-global-scope="Shad.Icon" name="Type" size="{{s18}}"></x-import><span class="body"><x-import component-from-global-scope="Shad.Icon" name="Lock" size="{{s14}}"></x-import>acme.com</span><x-import component-from-global-scope="Shad.Icon" name="RotateCw" size="{{s18}}"></x-import></div><div class="tools"><x-import component-from-global-scope="Shad.Icon" name="ChevronLeft" size="{{s20}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="ChevronRight" size="{{s20}}" style="opacity: .4"></x-import><x-import component-from-global-scope="Shad.Icon" name="Share" size="{{s20}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="BookOpen" size="{{s20}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="Copy" size="{{s20}}"></x-import></div></div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: 0 }; this.tm = []; }
+  componentDidMount() { var self = this; this.tm = [[5000, 1], [8000, 2]].map(function (p) { return setTimeout(function () { self.setState({ step: p[1] }); }, p[0]); });
+    this.tm.push(setTimeout(function () { try { if (document.hasFocus() || /TX03b/.test(document.referrer) || (window.frameElement && window.frameElement.classList.contains('on'))) { /* presentation: also when this is the screen on show */ var a = document.getElementById('tx04-next'); if (a) a.click(); } } catch (e) {} }, 11000)); }
+  componentWillUnmount() { this.tm.forEach(clearTimeout); }
+  renderVals() {
+    var s = this.state.step;
+    var leg = [{ dist: '2.4 mi', eta: '8 min', clock: '4:43' }, { dist: '1.2 mi', eta: '4 min', clock: '4:47' }, { dist: '0.3 mi', eta: '1 min', clock: '4:50' }][s];
+    var h = { name: 'ACME Emergency & Specialty Hospital', dist: leg.dist, eta: leg.eta, arrive: '4:51 PM' };
+    return { h: h, clock: leg.clock, yes: true, no: false, s12: 12, s14: 14, s16: 16, s18: 18, s20: 20, s22: 22, s24: 24, s28: 28, s32: 32 };
+  }
+}
+</script>
+</body>
+</html>

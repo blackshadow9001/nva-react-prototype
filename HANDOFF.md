@@ -155,6 +155,22 @@ Links to screens outside the walkthrough no longer show a message; they are igno
 - Mochi is “he” throughout, on the narrative slide and on the canvas screens.
 - A stray canvas text label (“Your text here”) is removed from three screens: steps 28, 36 and 42.
 
+## Flow 5 · Spec/ER (steps 45–51, Stage 2, on the iPhone)
+
+**Source:** canvas Master Prototype (version `1796686635-2687`), title note “Stage 2: Spec/ER”. Built up to Spec/ER-5; the tablet part (Spec/ER-6 onwards) is not built yet.
+
+| # | Kind | Content | What happens |
+| --- | --- | --- | --- |
+| 45 | narrative | Thanksgiving | “Lucy travels to her parents’ house for Thanksgiving.” / “She takes Waffles with her and leaves Mochi in the care of an NVA Certified pet sitter.” Laptop → phone. |
+| 46 | screen | Home · Mochi added · Mobile (START) | The chat box → 47. Waffles’ care link does nothing. |
+| 47 | screen | Spec/ER-1 · Lucy types in Waffles’ symptoms | The chat plays on its own; “Take a photo” → 48. |
+| 48 | screen | Spec/ER-2 · Lucy sends a photo | Radio button on ACME Emergency & Specialty Hospital, then “Select this location” → 49. |
+| 49 | screen | Spec/ER-3 · Lucy confirms the clinic | “Confirm and leave now” → 50. |
+| 50 | screen | Spec/ER-4 · Chat informs the hospital | No click required: moves on to 51 by itself after about 11 seconds. |
+| 51 | screen | Spec/ER-5 · Lucy is almost at the hospital | Tap anywhere leads to the vet’s tablet on the canvas, which isn’t built yet, so it does nothing for now. |
+
+- TX04 change: the canvas screen only moves on by itself when it has focus or was opened from TX03b; in the presentation it also does so while it is the screen on show.
+
 ## Carried over as-is (same as the artifact)
 
 

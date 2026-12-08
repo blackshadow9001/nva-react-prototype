@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ACME · Landing page · Signed in · Mochi added (mobile)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/shad/tokens.css">
+<link rel="stylesheet" href="ds/shad/components/bundle.css">
+<script src="ds/shad/components/bundle.js"></script>
+<script src="ds/shad/components/custom.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--background)}
+a:not([data-slot]){color:inherit;text-decoration:none}
+.m{--eo:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.3,.64,1);position:relative;width:390px;height:844px;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column;font-family:var(--font-ui);color:var(--foreground);background:var(--background);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.m *{box-sizing:border-box}
+.m p,.m h1,.m h2{margin:0;text-wrap:pretty}
+.m .px{padding:0 20px}
+.m .mscroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;scrollbar-width:none}
+.m .mscroll::-webkit-scrollbar{display:none}
+.tsb{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 22px 0 32px;color:var(--foreground);background:var(--background)}.tsb:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:15px;font-weight:600}
+.tsb span:last-child{display:flex;align-items:center;gap:6px}
+.tnav{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 16px;border-bottom:1px solid var(--border);background:var(--background)}
+.tnav .tlogo{color:var(--primary)}.tnav .tlogo:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:20px;font-weight:600;letter-spacing:.16em}
+.tnav .tutil{display:flex;align-items:center;gap:8px}
+.tnav .tme{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--primary);color:var(--primary-foreground)}.tnav .tme:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px;font-weight:600}
+.tbc{flex-shrink:0;display:flex;flex-direction:column;gap:6px;padding:8px 12px 18px;background:var(--card);border-top:1px solid var(--border);color:var(--foreground)}
+.tbc .turl{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 12px;border-radius:var(--radius);background:var(--muted)}
+.tbc .turl span{display:flex;align-items:center;gap:5px}.tbc .turl span:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px}
+.tbc .ttools{display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 12px}
+/* header */
+.m .nav{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:8px;height:64px;padding:0 12px 0 20px;background:var(--background)}
+.m .logo{color:var(--primary);margin-right:auto}.m .logo:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:20px;font-weight:600;letter-spacing:.16em}
+.m .urg{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;background:var(--color-coral-100);color:var(--color-coral-900)}
+.m .me{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;background:var(--primary);color:var(--primary-foreground)}.m .me:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:15px;font-weight:600}
+/* hero */
+.m .hero{padding:44px 20px 44px;background:var(--secondary);border-radius:0 0 calc(var(--radius) * 2.6) calc(var(--radius) * 2.6);display:flex;flex-direction:column;gap:16px}
+.m .h-top{display:flex;align-items:center;gap:14px}
+.m .h-pic{width:64px;height:64px;flex-shrink:0;border-radius:var(--radius);object-fit:cover;object-position:50% 40%;box-shadow:var(--shadow-lg)}
+.m .h-hi{display:block;color:var(--primary)}.m .h-hi:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;line-height:20px;font-weight:700}
+.m .h1{color:var(--foreground)}.m .h1:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:24px;line-height:28px;font-weight:800;letter-spacing:-.03em}
+.m .prompt{display:flex;align-items:center;gap:8px;min-height:64px;padding:8px 8px 8px 18px;border-radius:calc(var(--radius) * 2.6);background:var(--background);box-shadow:0 20px 44px -26px color-mix(in oklch, var(--primary) 60%, transparent)}
+.m .p-ic{display:flex;color:var(--primary)}
+.m .field{position:relative;flex:1;min-width:0;display:flex;align-items:center;height:48px}
+.m .input{width:100%;height:48px;border:0;outline:none;background:transparent;color:var(--foreground)}.m .input:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font:inherit;font-size:16px}
+.m .ghost{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none;overflow:hidden}
+.m .ghost-t{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--primary)}.m .ghost-t:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px}
+.m .chips{display:flex;gap:8px;margin:0 -20px;padding:2px 20px;overflow-x:auto;scrollbar-width:none}
+.m .chips::-webkit-scrollbar{display:none}
+.m .chips [data-slot=button]{flex-shrink:0}
+.lv-sug-a{animation:sugA 4.4s ease forwards}.lv-sug-b{animation:sugB 4.4s ease forwards}
+@keyframes sugA{0%{opacity:0;transform:translateY(8px)}10%,86%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
+@keyframes sugB{0%{opacity:0;transform:translateY(8px)}10%,86%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
+/* sections */
+.m .sec{padding-top:40px}
+.m .bh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+.m .h2{color:var(--foreground)}.m .h2:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.02em}
+.m .q{display:inline-flex;align-items:center;gap:4px;color:var(--primary);white-space:nowrap}.m .q:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;font-weight:600}
+/* coming up */
+.m .cu{padding:0}
+.m .cu-lane{display:flex;flex-direction:column;gap:12px;padding:18px}
+.m .cu-lane + .cu-lane{border-top:1px solid var(--border)}
+.m .cu-row{display:flex;align-items:flex-start;gap:12px}
+.m .av-date{display:flex;flex-direction:column;align-items:center;width:52px;flex-shrink:0;overflow:hidden;border-radius:var(--radius);background:var(--secondary)}
+.m .av-mo{align-self:stretch;padding:3px 0;text-align:center;text-transform:uppercase;background:var(--primary);color:var(--primary-foreground)}.m .av-mo:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:11px;font-weight:700;letter-spacing:.08em}
+.m .av-d{padding:2px 0 6px;color:var(--foreground)}.m .av-d:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:22px;line-height:26px;font-weight:800}
+.m .cu-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.m .cu-who{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.m .cu-who img{width:24px;height:24px;border-radius:999px;object-fit:cover}
+.m .cu-t{color:var(--foreground)}.m .cu-t:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:17px;line-height:24px;font-weight:600}
+.m .cu-s{color:var(--muted-foreground)}.m .cu-s:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;line-height:20px}
+.m .cu-acts{display:flex;align-items:center;gap:16px;padding-left:64px}
+/* at a glance */
+.m .gp-row{display:flex;flex-direction:column;gap:12px}
+.m .gp-row + .gp-row{margin-top:20px;padding-top:20px;border-top:1px solid var(--border)}
+.m .gp-pet{display:flex;align-items:center;gap:12px}
+.m .gp-pet img{width:44px;height:44px;border-radius:999px;object-fit:cover}
+.m .gp-pt{flex:1;min-width:0;display:flex;flex-direction:column}
+.m .gp-meta{color:var(--muted-foreground)}
+.m .tiles{display:flex;gap:10px;margin:0 -20px;padding:2px 20px 4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none}
+.m .tiles::-webkit-scrollbar{display:none}
+.m .tiles>a{flex:0 0 148px;scroll-snap-align:start;display:flex}
+.m .hs{--k:var(--primary);flex:1;display:flex;flex-direction:column;gap:16px;min-height:132px;padding:16px;border-radius:var(--radius);background:var(--sidebar);box-shadow:none;border:0}
+.m .hs.k-coral{--k:var(--emergency)}.m .hs.k-amber{--k:var(--color-amber-700)}.m .hs.k-leaf{--k:var(--wellness)}.m .hs.k-sky{--k:var(--color-sky-700)}
+.m .hs-hd{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.m .hs-cat{display:inline-flex;align-items:center;gap:6px;color:var(--k)}.m .hs-cat:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;font-weight:700}
+.m .hs-when{color:var(--muted-foreground);white-space:nowrap}.m .hs-when:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:12px}
+.m .hs-vwrap{display:flex;flex-direction:column;gap:2px;margin-top:auto}
+.m .hs-val{white-space:nowrap}.m .hs-val:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:28px;line-height:32px;font-weight:700;letter-spacing:-.03em}
+.m .hs-val small{margin-left:3px;color:var(--muted-foreground)}.m .hs-val small:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;font-weight:600;letter-spacing:0}
+.m .gp-st{color:var(--foreground)}.m .gp-st:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:700}
+/* good for you */
+.m .gfy{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:calc(var(--radius) * 2.2);background:var(--secondary);color:var(--foreground)}
+.m .gfy-top{display:flex;align-items:flex-start;gap:14px}
+.m .gfy-ic{display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0;border-radius:999px;background:var(--info-subtle);color:var(--primary)}
+.m .gfy-t{flex:1;color:var(--foreground)}.m .gfy-t:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:17px;line-height:24px;font-weight:600}
+/* reads */
+.m .ar-row{display:flex;gap:12px;margin:0 -20px;padding:2px 20px 4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none}
+.m .ar-row::-webkit-scrollbar{display:none}
+.m .ar-row>*{flex:0 0 280px;scroll-snap-align:start;display:flex}
+.m .ar{flex:1;display:flex;flex-direction:column;padding:0;gap:0;overflow:hidden}
+.m .ar-img{display:block;height:156px;overflow:hidden;background:var(--muted)}
+.m .ar-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.m .ar-b{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 18px 18px;flex:1}
+.m .ar-t{color:var(--foreground)}.m .ar-t:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:17px;line-height:23px;font-weight:600}
+.m .ar-x{color:var(--muted-foreground)}.m .ar-x:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;line-height:20px}
+.m .ar-m{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:6px;color:var(--muted-foreground)}.m .ar-m:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:13px;font-weight:600}/* */
+.m .foot{margin-top:auto;padding-top:48px}
+.m a:focus-visible,.m button:focus-visible,.m input:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.m *{animation:none!important}}
+
+.m .ar-row [data-slot="blog-card"]{flex:1;width:100%}
+
+/* Hero chat field only: lighter shadow at rest, gentle lift on hover or focus */
+.m .hero .prompt{box-shadow:0 10px 24px -18px color-mix(in oklch, var(--surface-brand) 28%, transparent),0 0 0 1px color-mix(in oklch, var(--surface-brand) 6%, transparent);transition:box-shadow .3s cubic-bezier(.22,1,.36,1)}
+.m .hero .prompt:hover,.m .hero .prompt:focus-within{box-shadow:0 16px 32px -20px color-mix(in oklch, var(--surface-brand) 34%, transparent),0 0 0 1px color-mix(in oklch, var(--surface-brand) 6%, transparent)}
+@media (prefers-reduced-motion: reduce){.m .hero .prompt{transition:none}}
+.m .prompt{padding-top:4px;padding-bottom:4px;min-height:0}/* */
+</style>
+</helmet>
+<x-import component-from-global-scope="Shad.Root">
+<div class="m" style="height: 2127px">
+<div class="tsb" aria-hidden="true"><span class="label">9:41</span><span><x-import component-from-global-scope="Shad.Icon" name="Signal" size="{{s16}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="Wifi" size="{{s16}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="BatteryMedium" size="{{s20}}"></x-import></span></div>
+<header class="tnav"><a class="tlogo" href="#home" aria-label="ACME home">ACME</a><div class="tutil"><x-import component-from-global-scope="Shad.Button" variant="destructive" size="icon" href="#urgent-help" aria-label="Urgent help"><x-import component-from-global-scope="Shad.Icon" name="PhoneCall" size="{{s18}}"></x-import></x-import><a class="tme" href="#account" aria-label="Lucy's account">L</a></div></header>
+<div class="mscroll">
+
+<section class="hero" aria-label="Ask about Waffles and Mochi">
+  <div class="h-top"><img class="h-pic" src="img/1e128a30e2f89c82bb963735500f2dea.jpg" alt="Selfie of Lucy with Waffles and Mochi"><div><span class="h-hi label">Good morning, Lucy</span><h1 class="h4">What's on your mind for Waffles &amp;&nbsp;Mochi?</h1></div></div>
+  <div class="ci-host" style="position: relative; flex: 1; min-width: 0; width: 100%" onInput="{{ask.onInput}}"><a href="TX02-Symptoms-f8og.dc.html" aria-label="Open chat" style="position: absolute; inset: 0; z-index: 3; border-radius: inherit;"></a><x-import component-from-global-scope="Custom.ChatInput" size="mobile" label="Ask anything about Waffles and Mochi" suggestion="{{ask.text}}" href="#ask"></x-import></div>
+  <div class="chips" role="group" aria-label="Quick starts"><x-import component-from-global-scope="Shad.Button" variant="outline" href="#prep-checklist">Get ready for Waffles’ second shots</x-import><x-import component-from-global-scope="Shad.Button" variant="outline" href="#book-first-visit">Book Mochi’s first visit</x-import><x-import component-from-global-scope="Shad.Button" variant="outline" href="#intro">Introducing Mochi to Waffles</x-import><x-import component-from-global-scope="Shad.Button" variant="outline" href="#rainy-play">Rainy-day play for a puppy and a cat</x-import></div>
+</section>
+
+<section class="sec px" aria-label="Coming up for Waffles and Mochi">
+  <div class="bh"><h2 class="lead" style="font-size: 24px; line-height: 1.33; font-weight: 800; letter-spacing: -0.36px; font-style: normal; font-family: &quot;Onest&quot;, ui-sans-serif, system-ui, sans-serif">Coming up</h2><x-import component-from-global-scope="Shad.Button" variant="ghost" href="#appointments">View all<x-import component-from-global-scope="Shad.Icon" name="ArrowRight" size="{{s16}}"></x-import></x-import></div>
+  <x-import component-from-global-scope="Shad.Card" class="cu">
+    <div class="cu-lane"><div class="cu-row"><x-import component-from-global-scope="Custom.DateTile" month="Nov" day="27" size="sm"></x-import><div class="cu-tx"><div class="cu-who"><img src="img/a080097a1d77477c572e8eb0156d2625.jpg" alt=""><span class="label">Mochi</span><x-import component-from-global-scope="Shad.Badge" variant="confirmation">Booked</x-import></div><p class="cu-t h5">Video call with Mochi’s pet sitter</p><p class="cu-s ui">Thanksgiving, Thu, Nov 27, 2031 · 10:00 AM · 15 min with Jess Moreno</p></div></div><div class="cu-acts"><x-import component-from-global-scope="Shad.Button" variant="outline" href="#join-call">Add to calendar</x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" href="#reschedule">Reschedule</x-import></div></div>
+  </x-import>
+</section>
+
+<section class="sec px" aria-label="Waffles and Mochi at a glance">
+  <div class="bh"><h2 class="lead" style="font-size: 24px; line-height: 1.33; font-weight: 800; letter-spacing: -0.36px; font-style: normal; font-family: &quot;Onest&quot;, ui-sans-serif, system-ui, sans-serif">At a glance</h2><x-import component-from-global-scope="Shad.Button" variant="ghost" href="CH-T3-01-quj0-waffles-swb-ik1k.dc.html">My Pet Care</x-import></div>
+  <div class="gp-row"><div class="gp-pet"><img src="img/6c7cbd1dd08a0ef4b83fbc6d7ec7ccfd.jpg" alt=""><div class="gp-pt"><span class="label">Waffles</span><span class="small gp-meta">Golden retriever puppy</span></div><x-import component-from-global-scope="Shad.Button" variant="outline" size="icon" href="CH-T3-01-quj0-waffles-swb-ik1k.dc.html" aria-label="Waffles' care"><x-import component-from-global-scope="Shad.Icon" name="ArrowRight" size="{{s16}}"></x-import></x-import></div>
+    <div class="tiles"><sc-for list="{{wTiles}}" as="t" hint-placeholder-count="5"><a href="{{t.href}}"><x-import component-from-global-scope="Shad.Card" class="hs {{t.k}}"><span class="hs-hd"><span class="hs-cat"><x-import component-from-global-scope="Shad.Icon" name="{{t.icon}}" size="{{s14}}"></x-import>{{t.cat}}</span><span class="hs-when">{{t.when}}</span></span><span class="hs-vwrap"><span class="hs-val">{{t.v}}<small>{{t.u}}</small></span><span class="small" style="color: var(--muted-foreground)">{{t.note}}</span></span></x-import></a></sc-for></div></div>
+  <div class="gp-row"><div class="gp-pet"><img src="img/a080097a1d77477c572e8eb0156d2625.jpg" alt=""><div class="gp-pt"><span class="label">Mochi</span><span class="small gp-meta">Cat · just joined</span></div><x-import component-from-global-scope="Shad.Button" variant="outline" size="icon" href="#mochi-care" aria-label="Mochi's care"><x-import component-from-global-scope="Shad.Icon" name="ArrowRight" size="{{s16}}"></x-import></x-import></div>
+    <div class="tiles"><sc-for list="{{mTiles}}" as="t" hint-placeholder-count="5"><a href="{{t.href}}"><x-import component-from-global-scope="Shad.Card" class="hs {{t.k}}"><span class="hs-hd"><span class="hs-cat"><x-import component-from-global-scope="Shad.Icon" name="{{t.icon}}" size="{{s14}}"></x-import>{{t.cat}}</span></span><span class="hs-vwrap"><span class="ui gp-st">{{t.st}}</span><span class="small" style="color: var(--muted-foreground)">{{t.note}}</span></span></x-import></a></sc-for></div></div>
+</section>
+
+<section class="sec px" aria-label="Good for you too">
+  <div class="gfy"><div class="gfy-top"><span class="gfy-ic" aria-hidden="true"><x-import component-from-global-scope="Shad.Icon" name="HeartHandshake" size="{{s20}}"></x-import></span><p class="gfy-t h5">Two pets, one place. Everything for Waffles and Mochi lives here now.</p></div><x-import component-from-global-scope="Shad.Button" variant="outline" href="#household" full-width="{{yes}}">See the household</x-import></div>
+</section>
+
+<section class="sec px" aria-label="Recommended for you">
+  <div class="bh"><h2 class="lead" style="font-size: 24px; line-height: 1.33; font-weight: 800; letter-spacing: -0.36px; font-style: normal; font-family: &quot;Onest&quot;, ui-sans-serif, system-ui, sans-serif">Recommended for you</h2></div>
+  <div class="ar-row">
+    <div><x-import component-from-global-scope="Custom.BlogCard" title="Brushing your puppy's teeth, the easy way" excerpt="Start with a finger brush and 30 seconds a day." meta="For Waffles · 3 min read" href="#article-brushing" image="img/199da50a7059e4a09195df2119889fef.jpg" image-alt="A golden retriever puppy getting her teeth brushed"></x-import></div>
+    <div><x-import component-from-global-scope="Custom.BlogCard" title="Introducing a cat to your puppy, slowly" excerpt="Scent swaps first, then short visits through a gate." meta="For both · 5 min read" href="#article-intro" image="img/345b56bcc031be720572e919a3e32a93.webp" image-alt="Waffles lying down, smiling"></x-import></div>
+    <div><x-import component-from-global-scope="Custom.BlogCard" title="Mochi's welcome check-up" excerpt="A nose-to-tail exam, weight and microchip check at Thorndale." meta="Suggested appointment" href="#book-first-visit" image="img/a080097a1d77477c572e8eb0156d2625.jpg" image-alt="Mochi, a gray cat, by a window"></x-import></div>
+  </div>
+</section>
+
+<div class="foot"><x-import component-from-global-scope="Custom.SiteFooter" size="mobile" tagline="show"></x-import></div>
+</div>
+<div class="tbc" aria-hidden="true"><div class="turl"><x-import component-from-global-scope="Shad.Icon" name="Type" size="{{s18}}"></x-import><span class="body"><x-import component-from-global-scope="Shad.Icon" name="Lock" size="{{s14}}"></x-import>acme.com</span><x-import component-from-global-scope="Shad.Icon" name="RotateCw" size="{{s18}}"></x-import></div><div class="ttools"><x-import component-from-global-scope="Shad.Icon" name="ChevronLeft" size="{{s20}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="ChevronRight" size="{{s20}}" style="opacity: .4"></x-import><x-import component-from-global-scope="Shad.Icon" name="Share" size="{{s20}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="BookOpen" size="{{s20}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="Copy" size="{{s20}}"></x-import></div></div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sug: 0, typed: false }; }
+  componentDidMount() { var self = this; this.t = setInterval(function () { self.setState({ sug: self.state.sug + 1 }); }, 4400); }
+  componentWillUnmount() { clearInterval(this.t); }
+  renderVals() {
+    var self = this, st = this.state;
+    var SUG = ['What should Waffles bring to her second shots?', 'How do I introduce Mochi to Waffles?', 'Can Waffles and Mochi share a vet visit?', 'Indoor games for a puppy and a cat'];
+    var wTiles = [
+      { href: 'CH-T3-01-quj0-waffles-swb-ik1k.dc.html', k: 'k-brand', icon: 'Scale', cat: 'Weight', when: 'Nov 17', v: '14.2', u: 'lb', note: 'Within range' },
+      { href: 'CH-T3-01-quj0-waffles-swb-ik1k.dc.html', k: 'k-leaf', icon: 'Syringe', cat: 'Vaccines', when: 'Nov 17', v: '1 of 3', u: 'rounds', note: 'On schedule' },
+      { href: 'CH-T2-02-sodq-iyhb-hm4k.dc.html', k: 'k-coral', icon: 'Activity', cat: 'Activity', when: 'This week', v: '180', u: 'min', note: 'Good' },
+      { href: 'CH-T3-02-kqbv.dc.html', k: 'k-amber', icon: 'Utensils', cat: 'Food', when: 'This week', v: '2.9', u: 'lb', note: 'Normal' },
+      { href: 'CH-T3-02-kqbv.dc.html', k: 'k-sky', icon: 'Moon', cat: 'Sleep', when: 'Daily avg', v: '17', u: 'hr', note: 'Normal' }
+    ];
+    var mTiles = [
+      { href: '#book-first-visit', k: 'k-brand', icon: 'Scale', cat: 'Weight', st: 'First weigh-in', note: 'At her Dec 9 visit' },
+      { href: '#records', k: 'k-leaf', icon: 'Syringe', cat: 'Vaccines', st: 'Past records', note: 'Requested from her shelter' },
+      { href: '#add-device', k: 'k-coral', icon: 'Activity', cat: 'Activity', st: 'No tracker yet', note: 'Add a collar to see her activity' },
+      { href: '#add-device', k: 'k-amber', icon: 'Utensils', cat: 'Food', st: 'No smart bowl yet', note: 'Add one to see her meals' },
+      { href: '#add-device', k: 'k-sky', icon: 'Moon', cat: 'Sleep', st: 'No tracker yet', note: 'The same collar tracks her sleep' }
+    ];
+    return {
+      ask: { text: SUG[st.sug % SUG.length], show: !st.typed, cls: st.sug % 2 ? 'lv-sug-a' : 'lv-sug-b', onInput: function (e) { self.setState({ typed: !!(e.target && e.target.value) }); } },
+      noSubmit: function (e) { e.preventDefault(); },
+      wTiles: wTiles, mTiles: mTiles, yes: true, no: false, s14: 14, s16: 16, s18: 18, s20: 20
+    };
+  }
+}
+</script>
+</body>
+</html>
