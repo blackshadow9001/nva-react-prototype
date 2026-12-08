@@ -488,7 +488,7 @@ export function startPresentation(): () => void {
   }
   function fillChapter(s: Step) {
     const c = CH[s.ch!];
-    $('chN').textContent = c.n; $('chK').textContent = s.k!; $('chT').textContent = c.t; $('chP').textContent = s.p!;
+    $('chK').textContent = s.k!; $('chT').textContent = c.t; $('chP').textContent = s.p!;
     $('chImg').style.backgroundImage = 'url("' + s.img + '")';
     $('chM').innerHTML = (s.meta || []).map((m) => '<span class="chip">' + ICON[m[0]] + esc(m[1]) + '</span>').join('');
   }
@@ -664,7 +664,7 @@ export function startPresentation(): () => void {
     ($('prev') as HTMLButtonElement).disabled = cur <= 0; ($('next') as HTMLButtonElement).disabled = cur >= STEPS.length - 1;
     const s = STEPS[cur], screens = STEPS.filter((x) => x.kind === 'screen'), n = screens.indexOf(s);
     $('where').innerHTML = s.ch !== undefined ? '<b>' + esc(CH[s.ch].t) + '</b>' + (n >= 0 ? '  ·  Screen ' + (n + 1) + ' of ' + screens.length : '') : '';
-    ($('bReplay') as HTMLButtonElement).disabled = s.kind !== 'screen';
+    ($('bStart') as HTMLButtonElement).disabled = cur <= 0;
   }
   function renderNotes() {
     const s = STEPS[cur], up = STEPS[cur + 1];
@@ -829,7 +829,7 @@ export function startPresentation(): () => void {
   on($('goBtn'), 'click', () => next());
 
   on($('bNotes'), 'click', () => setOpt('notes', !opts.notes));
-  on($('bReplay'), 'click', replay);
+  on($('bStart'), 'click', () => go(0));
   on($('bFull'), 'click', fullscreen);
   on($('bFinish'), 'click', (e: Event) => { e.stopPropagation(); $('finish').classList.toggle('on'); });
   on(document, 'click', (e: Event) => { const t = e.target as Element; if (!t.closest('#finish') && !t.closest('#bFinish')) $('finish').classList.remove('on'); });

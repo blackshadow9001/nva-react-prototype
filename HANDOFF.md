@@ -200,6 +200,12 @@ Links to screens outside the walkthrough no longer show a message; they are igno
 - **Timeline (bottom dock):** the whole dock is capped at about 75% of the screen width and stays centred. The ticks sit in a sliding track: the current tick is kept in the middle, and the ticks fade out towards the previous and next arrows (no fade at the very start or end). On next/prev the track glides over in 0.7s and the new current tick does a small pop. Reduced-motion turns both off.
 - Overview counts say “1 chapter” instead of “1 chapters”.
 
+## Chapter slide and tab title
+
+- The “Finding a vet” chapter slide no longer shows the large outlined “01”; the title is a little larger and leads the slide.
+- The browser tab now reads “Waffles 2.0”.
+- The circular-arrow button in the dock is now “Start over” (back to the title slide; greyed out on the title slide itself). The R key still replays the current screen.
+
 ## Open questions
 
 - Should the End card be added to the step list?
