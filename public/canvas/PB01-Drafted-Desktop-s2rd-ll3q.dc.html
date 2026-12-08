@@ -246,6 +246,16 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .pv-umsg[data-slot=bubble]{align-self:flex-end;max-width:560px;padding:0;border-radius:0;background:none;color:inherit}
 .pv-mark{background:var(--secondary);color:var(--primary)}
 [data-slot=bubble][data-variant=ghost] [data-slot=bubble-content]{padding:0;background:transparent;border-radius:0;color:var(--foreground)}
+
+/* Presentation: the panel arrives without squashing the conversation. The layout is fixed at its final
+   columns from the start; the conversation simply glides left (transform only) as the panel slides in. */
+.cx-grid,.cx-grid.pre{grid-template-columns:minmax(0,1fr) 420px;column-gap:28px;transition:none}
+.cx-grid>.cx-convo{transition:transform .9s cubic-bezier(.65,0,.35,1) .35s;will-change:transform}
+.cx-grid.pre>.cx-convo{transform:translateX(224px)}
+/* Answer cards stack vertically so they always read cleanly beside the panel */
+.pv-choices [data-slot="radio-group"]{grid-template-columns:minmax(0,1fr);gap:10px}
+.pv-choices [data-slot="radio-group"]:has(> :nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (prefers-reduced-motion: reduce){.cx-grid>.cx-convo{transition:none}}
 </style>
 </helmet>
 <x-import component-from-global-scope="Shad.Root">

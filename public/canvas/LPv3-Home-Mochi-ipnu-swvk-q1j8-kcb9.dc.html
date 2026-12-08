@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="ds/shad/components/bundle.css">
 <script src="ds/shad/components/bundle.js"></script>
 <script src="ds/shad/components/custom.js"></script>
+<style>/* Mochi's welcome check-up card: frame on his face */
+.ar-grid img[src$="a080097a1d77477c572e8eb0156d2625.jpg"]{object-position:50% 12%!important}</style>
 </head>
 <body>
 <x-dc>
@@ -23,7 +25,8 @@ h1,h2,h3,p{text-wrap:balance}
 .lv p{margin:0}
 
 /* nav */
-.lv .nav{position:sticky;top:0;z-index:8;background:var(--background)}
+.lv .nav,.lv [data-slot=site-header]{position:sticky;top:0;z-index:8;background:var(--background)}
+.lv{overflow-anchor:none}
 .lv .navrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;height:88px}
 .lv .logo{justify-self:start;color:var(--primary)}.lv .logo:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:20px;font-weight:600;letter-spacing:.16em}
 .lv .links{display:flex;gap:4px;padding:6px;border-radius:999px;background:var(--muted)}
@@ -40,9 +43,9 @@ h1,h2,h3,p{text-wrap:balance}
 
 /* hero: the collapsing prompt bar */
 .lv .hero{--p:0;position:sticky;top:88px;z-index:6;background:var(--secondary);padding:calc(56px - 42px*var(--p)) 0 calc(64px - 50px*var(--p));border-radius:0 0 calc(56px - 28px*var(--p)) calc(56px - 28px*var(--p));box-shadow:0 16px 30px -22px color-mix(in oklch, var(--surface-brand) calc(var(--p)*70%), transparent)}
-.lv .h-top{max-height:calc((1 - var(--p))*44px);opacity:calc(1 - var(--p)*2.2);overflow:hidden}
+.lv .h-top{max-height:calc((1 - var(--p))*44px);opacity:calc(1 - var(--p)*4);overflow:hidden}
 .lv .date{display:flex;align-items:center;gap:10px;margin:0 0 18px;color:var(--primary)}.lv .date:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:15px;font-weight:600}
-.lv .h-head{max-height:calc((1 - var(--p))*180px);opacity:calc(1 - var(--p)*1.8);transform:translateY(calc(var(--p)*-14px));overflow:hidden;padding-bottom:calc((1 - var(--p))*32px)}
+.lv .h-head{max-height:calc((1 - var(--p))*180px);opacity:calc(1 - var(--p)*3);transform:translateY(calc(var(--p)*-28px));overflow:hidden;padding-bottom:calc((1 - var(--p))*32px)}
 .lv .h1{margin:0;max-width:960px;color:var(--foreground)}.lv .h1:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:64px;line-height:68px;font-weight:800;letter-spacing:-.045em}
 .lv .h-row{display:flex;align-items:center;gap:calc(var(--p)*12px)}
 .lv .wchip{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;max-width:calc(var(--p)*280px);height:44px;padding:0 calc(var(--p)*16px);overflow:hidden;white-space:nowrap;border-radius:999px;background:var(--background);color:var(--primary);opacity:var(--p)}.lv .wchip:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;font-weight:600}
@@ -57,7 +60,7 @@ h1,h2,h3,p{text-wrap:balance}
 .lv .send{display:flex;align-items:center;justify-content:center;width:calc(64px - 20px*var(--p));height:calc(64px - 20px*var(--p));border-radius:999px;background:var(--primary);color:var(--primary-foreground);transition:transform .4s var(--hv-spring)}
 .lv .send:hover{transform:translateY(-2px) rotate(-8deg)}
 .lv .send:active{transform:scale(.92)}
-.lv .h-chips{max-height:calc((1 - var(--p))*140px);opacity:calc(1 - var(--p)*2.5);margin-top:calc((1 - var(--p))*20px);overflow:hidden;padding:2px}
+.lv .h-chips{max-height:calc((1 - var(--p))*140px);opacity:calc(1 - var(--p)*4);margin-top:calc((1 - var(--p))*20px);overflow:hidden;padding:2px}
 .lv .chips{display:flex;flex-wrap:wrap;gap:10px}
 .lv .chip{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--background);color:var(--foreground);transition:transform .4s var(--hv-spring)}.lv .chip:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:15px;font-weight:600}
 .lv .chip.er{background:var(--color-coral-100);color:var(--color-coral-900)}
@@ -805,7 +808,6 @@ h1,h2,h3,p{text-wrap:balance}
 /* scroll: no chip; the blue band stays, sticks to the top of the frame, and the ask bar keeps the full width (matches the Photo right board) */
 .lv .wchip{display:none}
 .lv .h-row{gap:0}
-.lv section.hero{top:0}
 
 /* Syrup text styles keep their own tracking inside tracked numbers */
 :where(.body,.ui,.label,.small){letter-spacing:0}
@@ -950,29 +952,60 @@ class Component extends DCLogic {
     for (var i = 0; i < 8; i++) { var x = ((ax * u + bx) * u + cx) * u - t, d = (3 * ax * u + 2 * bx) * u + cx; if (Math.abs(x) < 1e-5 || Math.abs(d) < 1e-6) break; u = Math.min(1, Math.max(0, u - x / d)); }
     return ((ay * u + by) * u + cy) * u;
   }
-  // The prompt bar collapses with the page's scroll: 0 at the top, fully slim after 320px.
+  // The prompt bar collapses as the page scrolls, scrubbed 1:1 with the scroll and smoothed (GSAP-style scrub).
+  // The page's height never changes: the hero's lost height is given back as margin, so nothing below jumps.
   initCollapse() {
-    var self = this;
-    this.cTick = function () { if (self.cRaf) return; self.cRaf = requestAnimationFrame(function () { self.cRaf = 0; self.applyCollapse(); }); };
-    try { window.addEventListener('scroll', this.cTick, { passive: true }); } catch (e) {}
-    this.applyCollapse();
+    var self = this; this.cP = 0; this.cLast = 0; this.cH0 = 0; this.cRange = 300;
+    this.cMeasure = function () {
+      var hero = document.querySelector('.hero'); if (!hero) return;
+      var prev = hero.style.getPropertyValue('--p') || '0', mb = hero.style.marginBottom;
+      hero.style.marginBottom = '0px';
+      hero.style.setProperty('--p', '0'); self.cH0 = hero.offsetHeight;
+      hero.style.setProperty('--p', '1'); var h1 = hero.offsetHeight;
+      hero.style.setProperty('--p', prev); hero.style.marginBottom = mb;
+      self.cRange = Math.min(160, Math.max(120, self.cH0 - h1)); self.cGap0 = null; /* quick: fully folded within ~160px of scroll */
+      self.cTick();
+    };
+    this.cTick = function () { if (!self.cRaf) self.cRaf = requestAnimationFrame(self.cFrame); };
+    this.cFrame = function (ts) {
+      self.cRaf = 0;
+      var hero = document.querySelector('.hero'); if (!hero) return;
+      if (!self.cH0) self.cMeasure();
+      var y = window.scrollY || (document.documentElement && document.documentElement.scrollTop) || 0;
+      var rm = self.reduce(), target = rm ? (y > 80 ? 1 : 0) : Math.min(1, Math.max(0, y / self.cRange));
+      if (!rm && self.cMinY === y) target = Math.max(target, self.cMin); /* hold the folded amount the content needs, so the bar settles instead of twitching */
+      var dt = self.cLast ? Math.min(64, ts - self.cLast) : 16.67; self.cLast = ts;
+      var k = rm ? 1 : 1 - Math.pow(1 - 0.2, dt / 16.67);
+      self.cP += (target - self.cP) * k;
+      if (Math.abs(target - self.cP) < 0.0006) self.cP = target;
+      var p = rm ? self.cP : 0.5 - 0.5 * Math.cos(Math.PI * self.cP);
+      hero.style.setProperty('--p', p.toFixed(4));
+      hero.style.marginBottom = Math.max(0, self.cH0 - hero.offsetHeight) + 'px';
+      // Quick collapse, as on Health and treatments: the bar folds as soon as scrolling starts and never
+      // sits over the content below it (it collapses a little further this frame whenever it would).
+      var nx = self.cNx; if (!nx || !nx.isConnected) { nx = hero.nextElementSibling; while (nx && !nx.offsetHeight) nx = nx.nextElementSibling; self.cNx = nx; }
+      // The gap the page starts with is the limit, and only once scrolling has begun, so the bar is perfectly still at rest.
+      if (self.cGap0 == null && nx && y <= 0) self.cGap0 = Math.max(0, nx.getBoundingClientRect().top - hero.getBoundingClientRect().bottom);
+      var lim = Math.min(8, self.cGap0 == null ? 8 : self.cGap0);
+      if (nx && !rm && y > 0) {
+        for (var g = 0; g < 30 && p < 1 && hero.getBoundingClientRect().bottom > nx.getBoundingClientRect().top - lim + 0.5; g++) {
+          p = Math.min(1, p + 0.035); hero.style.setProperty('--p', p.toFixed(4));
+          hero.style.marginBottom = Math.max(0, self.cH0 - hero.offsetHeight) + 'px';
+          self.cP = Math.max(self.cP, Math.acos(1 - 2 * p) / Math.PI);
+        }
+        if (g) { self.cMin = self.cP; self.cMinY = y; }
+      }
+      if (rm) hero.classList.add('rm'); else hero.classList.remove('rm');
+      if (self.cP !== target) self.cRaf = requestAnimationFrame(self.cFrame); else self.cLast = 0;
+    };
+    try {
+      window.addEventListener('scroll', this.cTick, { passive: true });
+      window.addEventListener('resize', this.cMeasure);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { self.cMeasure(); });
+    } catch (e) {}
+    this.cMeasure(); setTimeout(this.cMeasure, 250);
   }
-  killCollapse() { try { window.removeEventListener('scroll', this.cTick); } catch (e) {} try { cancelAnimationFrame(this.cRaf); } catch (e) {} this.cRaf = 0; }
-  // Smoothed: the scroll sets a target over 320px with a gentle ease-in-out, and --p glides toward it each frame,
-  // so wheel jumps don't snap the header.
-  applyCollapse() {
-    var self = this, hero = document.querySelector('.hero'); if (!hero) return;
-    var y = window.scrollY || (document.documentElement && document.documentElement.scrollTop) || 0;
-    var rm = this.reduce(), t = Math.min(1, Math.max(0, y / 320));
-    var target = rm ? (y > 80 ? 1 : 0) : t * t * (3 - 2 * t);
-    if (rm) { hero.classList.add('rm'); this.cP = target; hero.style.setProperty('--p', target.toFixed(4)); return; }
-    hero.classList.remove('rm');
-    var cur = typeof this.cP === 'number' ? this.cP : target, next = cur + (target - cur) * 0.16;
-    if (Math.abs(target - next) < 0.002) next = target;
-    this.cP = next; hero.style.setProperty('--p', next.toFixed(4));
-    if (next !== target && !this.cRaf) this.cRaf = requestAnimationFrame(function () { self.cRaf = 0; self.applyCollapse(); });
-  }
-
+  killCollapse() { try { window.removeEventListener('scroll', this.cTick); window.removeEventListener('resize', this.cMeasure); cancelAnimationFrame(this.cRaf); } catch (e) {} }
   ask(list) {
     var self = this, st = this.state, tick = st.sug || 0, text = list[tick % list.length];
     return {

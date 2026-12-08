@@ -155,13 +155,12 @@ function Cards() {
       <section className="card" id="cEnd" aria-label="End">
         <div className="cols">
           <div>
-            <div className="kicker in">Stage 1 · Vet Finder</div>
+            <div className="kicker in">Back home</div>
             <h1 className="hero in d1" style={{ fontSize: 'clamp(56px,7vw,116px)' }}>Waffles is in <em>good hands.</em></h1>
-            <p className="lede in d2">One photo became a profile, a booked visit, a prepared owner and a care plan. Every step picks up where the last one left off, on whichever device Lucy has in hand.</p>
-            <div className="stats in d3"><div><b>15</b><span>screens</span></div><div><b>2</b><span>devices</span></div><div><b>1</b><span>continuous journey</span></div></div>
-            <div className="acts in d4"><button className="btn" data-act="restart" type="button">{restartIcon}Watch again</button><button className="btn ghost" data-act="overview" type="button">All screens</button></div>
+            <p className="lede in d2">From her first puppy check-up to emergency surgery, and now recovering at home with Mochi beside her. Every step picks up where the last one left off, on whichever device is in hand.</p>
+            <div className="acts in d3"><button className="btn" data-act="restart" type="button">{restartIcon}Watch again</button><button className="btn ghost" data-act="overview" type="button">All screens</button></div>
           </div>
-          <div className="trio in d2"><div className="photo a"><div className="ph" data-img="greet"></div></div><div className="photo b"><div className="ph" data-img="exam"></div></div><div className="photo c"><div className="ph" data-img="desk"></div></div></div>
+          <div className="trio in d2"><div className="photo a"><div className="ph" data-img="meet"></div></div><div className="photo b"><div className="ph" data-img="cozy"></div></div><div className="photo c"><div className="ph" data-img="family"></div></div></div>
         </div>
       </section>
     </>
