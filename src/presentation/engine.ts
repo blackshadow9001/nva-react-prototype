@@ -90,8 +90,10 @@ export function startPresentation(): () => void {
   const DEV: Record<Device, Dev> = {
     phone: mk('phone', 'wPhone', 'phone', 'phoneScreen', 422, 876, 390, 844),
     mac: mk('mac', 'wMac', 'mac', 'macScreen', 1770, 1150, 1440, 852),
+    tablet: mk('tablet', 'wTablet', 'tablet', 'tabletScreen', 1250, 890, 1194, 834),
   };
-  (['phone', 'mac'] as Device[]).forEach((k) => {
+  const DEVICES: Device[] = ['phone', 'mac', 'tablet'];
+  DEVICES.forEach((k) => {
     const d = DEV[k];
     on(d.pill, 'click', () => { if (d.pillTarget) d.pillTarget.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
     // Safety net: if the screen on show navigates by itself (a script, a redirect, a link the presentation
@@ -125,9 +127,9 @@ export function startPresentation(): () => void {
     let areaR = 32;
     if (opts.notes) areaR = 400;
     body.style.setProperty('--capl', capL + 'px'); body.style.setProperty('--capw', capW + 'px');
-    (['phone', 'mac'] as Device[]).forEach((k) => {
+    DEVICES.forEach((k) => {
       const d = DEV[k], aw = W - areaL - areaR, ah = H - areaT - areaB;
-      const s = Math.min(aw / d.w, ah / d.h, k === 'phone' ? 1.25 : 1.2);
+      const s = Math.min(aw / d.w, ah / d.h, k === 'phone' ? 1.25 : k === 'tablet' ? 1.1 : 1.2);
       const x = areaL + (aw - d.w * s) / 2;
       const y = areaT + (ah - d.h * s) / 2;
       (d.wrap.style as any).zoom = s.toFixed(4); d.wrap.style.left = (Math.round(x) / s).toFixed(2) + 'px'; d.wrap.style.top = (Math.round(y) / s).toFixed(2) + 'px';
@@ -138,7 +140,7 @@ export function startPresentation(): () => void {
   on(window, 'resize', layout);
 
   const LIFT = document.body.dataset.macEnter === 'lift';
-  const WAKE: Record<Device, number> = { phone: 420, mac: 1800 };
+  const WAKE: Record<Device, number> = { phone: 420, mac: 1800, tablet: 900 };
   /* Lift and zoom: the laptop holds its place, the lid lifts and the whole device zooms in around the screen. */
   const MAC_LID = 1500, MAC_ZOOM = 1750, MAC_K0 = 0.58;
   function bezier(x1: number, y1: number, x2: number, y2: number) { return function (t: number) { let u = t; for (let i = 0; i < 8; i++) { const x = 3 * (1 - u) * (1 - u) * u * x1 + 3 * (1 - u) * u * u * x2 + u * u * u - t, dd = 3 * (1 - u) * (1 - u) * x1 + 6 * (1 - u) * u * (x2 - x1) + 3 * u * u * (1 - x2); if (Math.abs(x) < 1e-6 || !dd) break; u = Math.min(1, Math.max(0, u - x / dd)); } return 3 * (1 - u) * (1 - u) * u * y1 + 3 * (1 - u) * u * u * y2 + u * u * u; }; }
@@ -175,7 +177,7 @@ export function startPresentation(): () => void {
     d.el.classList.remove('out', 'rest'); d.wrap.classList.remove('rest');
     if (k === 'mac') macIntro();
     void d.el.offsetWidth; d.el.classList.add('in');
-    cancel(d.restT); d.restT = later(() => { if (d.shown) { d.el.classList.add('rest'); d.wrap.classList.add('rest'); repaint(d); } }, k === 'mac' ? MAC_ZOOM + 30 : 1250);
+    cancel(d.restT); d.restT = later(() => { if (d.shown) { d.el.classList.add('rest'); d.wrap.classList.add('rest'); repaint(d); } }, k === 'mac' ? MAC_ZOOM + 30 : k === 'tablet' ? 1500 : 1250);
     wake(d);
   }
   /* Chrome can skip repainting an iframe that was composited inside a 3D layer; nudge it once the device settles flat. */
@@ -428,7 +430,7 @@ export function startPresentation(): () => void {
 
     const nxEl = $('nx'), last = cur === lastScreen();
     if (target) {
-      const lbl = label(target), verb = s.device === 'phone' ? 'Tap' : 'Click';
+      const lbl = label(target), verb = s.device === 'mac' ? 'Click' : 'Tap';
       $('nxT').innerHTML = 'Next: ' + verb + ' <b>' + (lbl === 'the notification' || lbl === 'her name' ? esc(lbl) : '“' + esc(lbl) + '”') + '</b>';
       nxEl.classList.remove('stuck');
     } else if (!last) {
@@ -494,7 +496,7 @@ export function startPresentation(): () => void {
     $('cutK').textContent = s.k!;
     $('cutL').innerHTML = s.lines!.map((l, i) => { const soft = l.charAt(0) === '|'; return '<span' + (soft ? ' class="soft"' : '') + ' style="transition-delay:' + (0.25 + i * 0.55) + 's">' + esc(soft ? l.slice(1) : l) + '</span>'; }).join('');
     $('cutImg').style.backgroundImage = 'url("' + s.img + '")';
-    const dv = (k?: Device) => (k === 'mac' ? ICON.laptop : ICON.phone), nm = (k?: Device) => (k === 'mac' ? 'Laptop' : 'Phone');
+    const dv = (k?: Device) => (k === 'mac' ? ICON.laptop : k === 'tablet' ? ICON.tablet : ICON.phone), nm = (k?: Device) => (k === 'mac' ? 'Laptop' : k === 'tablet' ? 'Tablet' : 'Phone');
     $('cutH').innerHTML = s.from === s.to ? dv(s.to) + '<span>Still on her ' + nm(s.to).toLowerCase() + '</span>' : dv(s.from) + '<span>' + nm(s.from) + '</span><span class="ar"></span>' + dv(s.to) + '<span>' + nm(s.to) + '</span>';
     const v = $('cutVid') as HTMLVideoElement;
     if (s.video) { v.src = s.video; v.style.display = 'block'; v.currentTime = 0; v.play().catch(() => {}); }
@@ -518,7 +520,7 @@ export function startPresentation(): () => void {
   function caption(s: Step) {
     const c = $('cap'); c.classList.remove('on');
     later(() => {
-      const dv = s.device === 'mac' ? ICON.laptop + 'MacBook Air' : ICON.phone + 'iPhone';
+      const dv = s.device === 'mac' ? ICON.laptop + 'MacBook Air' : s.device === 'tablet' ? ICON.tablet + 'iPad' : ICON.phone + 'iPhone';
       $('capEye').innerHTML = '<span>' + esc(CH[s.ch!].n + ' · ' + s.eye) + '</span><span class="dv">' + dv + '</span>';
       $('capT').textContent = s.t!; $('capP').textContent = s.p!;
       $('nxT').innerHTML = s.next ? 'Next: <b>' + esc(s.next) + '</b>' : '';
@@ -541,20 +543,20 @@ export function startPresentation(): () => void {
 
     if (s.kind === 'screen') {
       showCard(null);
-      const dev = s.device!, other: Device = dev === 'phone' ? 'mac' : 'phone';
+      const dev = s.device!, others = DEVICES.filter((k) => k !== dev);
       const fromCard = prevKind && prevKind !== 'screen';
-      const delay = DEV[other].shown ? 520 : (fromCard && dev === 'mac' ? (LIFT ? 200 : 420) : 0);
-      devOut(other);
+      const delay = others.some((k) => DEV[k].shown) ? 520 : (fromCard && dev === 'mac' ? (LIFT ? 200 : 420) : 0);
+      others.forEach(devOut);
       if (dev === 'mac') { $('clock').textContent = s.clock || ''; $('url').textContent = s.url || 'acme.com'; }
       const d = DEV[dev];
       if (!d.shown) d.screen.classList.remove('awake');
       load(dev, s.file!, false);
       later(() => { if (cur === i) devIn(dev); }, delay);
-      warmOther(i, other);
+      others.forEach((k) => warmOther(i, k));
       prefetchAhead(i);
       caption(s);
     } else {
-      devOut('phone'); devOut('mac');
+      DEVICES.forEach(devOut);
       $('cap').classList.remove('on');
       if (s.kind === 'chapter') fillChapter(s);
       if (s.kind === 'cut') fillCut(s);
@@ -668,6 +670,12 @@ export function startPresentation(): () => void {
       return '<span class="dvw" style="width:' + W + 'px;height:' + H + 'px"><span class="mi-frame" style="transform:scale(' + k + ')"><i class="pb" style="left:-3px;top:178px;height:34px"></i><i class="pb" style="left:-3px;top:244px;height:64px"></i><i class="pb" style="left:-3px;top:322px;height:64px"></i><i class="pb" style="right:-3px;top:270px;height:104px"></i><span class="body"><span class="bz"></span></span></span>' +
         '<span class="mi-scr" style="left:' + 16 * k + 'px;top:' + 16 * k + 'px;width:' + 390 * k + 'px;height:' + 844 * k + 'px;border-radius:' + 54 * k + 'px">' + sc + '<i class="mi-isl" style="top:' + 11 * k + 'px;width:' + 126 * k + 'px;height:' + 37 * k + 'px;margin-left:' + -63 * k + 'px;border-radius:' + 20 * k + 'px"></i></span></span>';
     }
+    if (m.d === 't') {
+      // iPad, landscape: a 1194x834 screen in a 28px aluminium-and-glass frame (1250x890).
+      const k = 420 / 1250, W = 1250 * k, H = 890 * k;
+      return '<span class="dvw" style="width:' + W + 'px;height:' + H + 'px"><span class="mi-tab" style="border-radius:' + 46 * k + 'px;padding:' + 3 * k + 'px"><span class="bz" style="border-radius:' + 43 * k + 'px"></span></span>' +
+        '<span class="mi-scr" style="left:' + 28 * k + 'px;top:' + 28 * k + 'px;width:' + 1194 * k + 'px;height:' + 834 * k + 'px;border-radius:' + 18 * k + 'px"><img src="' + src(n) + '" alt="" decoding="async" style="top:0;height:' + 834 * k + 'px"></span></span>';
+    }
     const q = OV.mw / 1770, pg = m.H! > 852 ? '<div class="mi-sc" style="top:' + 80 * q + 'px;height:' + 852 * q + 'px"><img src="' + src(n) + '" alt="" decoding="async" style="height:' + m.H! * q + 'px"></div>' : '<img src="' + src(n) + '" alt="" decoding="async" style="top:' + 80 * q + 'px;height:' + 852 * q + 'px">';
     return '<span class="dvw" style="width:' + 1770 * q + 'px;height:' + 1150 * q + 'px"><span class="mi-scr" style="left:' + 164.5 * q + 'px;top:' + 109 * q + 'px;width:' + 1440 * q + 'px;height:' + 932 * q + 'px"><img src="' + src(n + '_c') + '" alt="" decoding="async" style="top:0;height:' + 80 * q + 'px">' + pg + '</span>' +
       '<img class="mi-lid" src="img/mac-lid.png" alt="" style="top:0;width:' + 1770 * q + 'px;height:' + 1101 * q + 'px"><img class="mi-base" src="img/mac-base.png" alt="" style="top:' + 1101 * q + 'px;width:' + 1770 * q + 'px;height:' + 49 * q + 'px"></span>';
@@ -724,7 +732,7 @@ export function startPresentation(): () => void {
         const open = ovOpen === ch.key, here = !ch.draft && curCh === ch.c;
         const strip = ch.draft
           ? (ch.items as Device[]).map((d, j) => '<span class="ov-it draft" style="transition-delay:' + (j * 45) + 'ms"><span class="st">' + miniDraft(d) + '</span><span class="cap"><b>Screen in design</b>' + (d === 'mac' ? 'MacBook Air' : 'iPhone') + '</span></span>').join('')
-          : (ch.items as number[]).map((i, j) => { const s = STEPS[i]; return '<button class="ov-it' + (i === cur ? ' cur' : '') + '" type="button" data-i="' + i + '" style="transition-delay:' + (j * 45) + 'ms"><span class="st">' + mini(s.file!) + '</span><span class="cap"><b>' + esc(s.t) + '</b>' + (s.device === 'mac' ? 'MacBook Air' : 'iPhone') + '</span></button>'; }).join('');
+          : (ch.items as number[]).map((i, j) => { const s = STEPS[i]; return '<button class="ov-it' + (i === cur ? ' cur' : '') + '" type="button" data-i="' + i + '" style="transition-delay:' + (j * 45) + 'ms"><span class="st">' + mini(s.file!) + '</span><span class="cap"><b>' + esc(s.t) + '</b>' + (s.device === 'mac' ? 'MacBook Air' : s.device === 'tablet' ? 'iPad' : 'iPhone') + '</span></button>'; }).join('');
         out += '<div class="ov-row' + (open ? ' open' : '') + '"><button class="ov-chb" type="button" data-k="' + ch.key + '" aria-expanded="' + open + '"><span class="ph" style="background-image:url(\'' + ch.img + '\')"></span><span>' + (here ? '<span class="ov-here">You are here</span>' : '') + '<b>' + esc(ch.t) + '</b><small>Chapter ' + (ci + 1) + ' · ' + (ch.draft ? 'in design' : ch.items.length + ' screens') + '</small><span class="ov-story">' + esc(ch.story) + '</span></span><span class="ov-tog" aria-hidden="true">' + chev + '</span></button>' +
           '<div class="ov-body"><div><div class="ov-strip">' + strip + '</div></div></div></div>';
       });
@@ -755,7 +763,7 @@ export function startPresentation(): () => void {
   function closeOverlays() { toggleOverview(false); $('finish').classList.remove('on'); }
   function setOpt(k: 'hints' | 'notes', v: boolean) {
     opts[k] = v;
-    if (k === 'hints') { if (!v) { clearHint(DEV.phone); clearHint(DEV.mac); } toast(v ? 'Tap hints on' : 'Tap hints off'); }
+    if (k === 'hints') { if (!v) DEVICES.forEach((k2) => clearHint(DEV[k2])); toast(v ? 'Tap hints on' : 'Tap hints off'); }
     if (k === 'notes') { $('bNotes').classList.toggle('on', v); $('bNotes').setAttribute('aria-pressed', String(v)); $('notes').classList.toggle('on', v); layout(); }
   }
   function fullscreen() {

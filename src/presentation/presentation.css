@@ -71,6 +71,23 @@ body.letterbox .lb{height:8.5vh}
 .pb-vd{left:-3px;top:322px;height:64px}
 .pb-pwr{right:-3px;top:270px;height:104px;background:linear-gradient(270deg,var(--p-lo),var(--p-hi) 45%,var(--p-mid))}
 .pb-cam{right:-2px;top:540px;height:62px;width:4px;background:linear-gradient(270deg,#0b0c0e,#3a3d42 55%,#18191c);box-shadow:inset 1px 0 0 rgba(255,255,255,.28),0 0 0 .5px rgba(0,0,0,.6)}
+/* iPad, landscape: 1194x834 screen, 28px frame (4px aluminium edge + 24px black glass), 1250x890 overall */
+.tablet{width:1250px;height:890px;opacity:0;transform:translate3d(0,110px,0) rotateX(20deg) rotateY(14deg) scale(.9);transition:transform 1.35s var(--ease),opacity .8s ease}
+.tablet.in{opacity:1;transform:none}
+.tablet.out{opacity:0;transform:translate3d(0,70px,0) scale(.94);transition:transform .5s var(--ease-io),opacity .4s ease}
+.tb-body{position:absolute;inset:0;border-radius:46px;padding:4px;
+  background:linear-gradient(90deg,var(--p-edge) 0%,var(--p-hi) .6%,var(--p-mid) 1.8%,var(--p-hi) 50%,var(--p-mid) 98.2%,var(--p-hi) 99.4%,var(--p-edge) 100%);
+  box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--p-hi) 80%,white),inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(0,0,0,.35),0 0 0 .6px rgba(0,0,0,.7),
+    0 90px 130px -55px rgba(0,0,0,.9),0 45px 80px -40px rgba(0,0,0,.7)}
+.tb-bezel{position:relative;width:100%;height:100%;border-radius:42px;background:#000;padding:24px;box-shadow:inset 0 0 0 1px #1a1a1a,inset 0 0 0 2px #050505}
+.tb-screen{position:relative;width:1194px;height:834px;border-radius:18px;overflow:hidden;background:#000;isolation:isolate}
+.tb-cam{position:absolute;left:50%;top:9px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#3b4c6b 0,#141b28 45%,#05070b 70%)}
+.tb-btn{position:absolute;height:5px;border-radius:2px;background:linear-gradient(180deg,var(--p-lo),var(--p-hi) 45%,var(--p-mid));box-shadow:0 0 0 .5px rgba(0,0,0,.45)}
+.tb-top{top:-3px;right:120px;width:64px}
+.tb-vu{top:-3px;left:110px;width:54px}.tb-vd{top:-3px;left:172px;width:54px}
+.tablet .contact{left:6%;right:6%;bottom:-44px}
+.mi-tab{position:absolute;inset:0;background:linear-gradient(90deg,var(--p-edge) 0%,var(--p-hi) 1%,var(--p-mid) 3%,var(--p-hi) 50%,var(--p-mid) 97%,var(--p-hi) 99%,var(--p-edge) 100%)}
+.mi-tab .bz{display:block;width:100%;height:100%;background:#000}
 .island{position:absolute;left:50%;top:11px;width:126px;height:37px;margin-left:-63px;border-radius:20px;background:#000;z-index:6;box-shadow:0 0 0 .5px rgba(255,255,255,.04)}
 .island i{position:absolute;right:13px;top:12px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#3b4c6b 0,#141b28 45%,#05070b 70%)}
 .island i:after{content:"";position:absolute;left:3px;top:3px;width:3px;height:3px;border-radius:50%;background:rgba(160,190,255,.35)}

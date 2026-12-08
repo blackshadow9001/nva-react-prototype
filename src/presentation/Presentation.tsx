@@ -34,6 +34,23 @@ function Phone() {
   );
 }
 
+/* iPad (landscape), for the screens Lucy and the vet go through together at the hospital. */
+function Tablet() {
+  return (
+    <div className="wrap persp" id="wTablet">
+      <div className="dev tablet" id="tablet">
+        <i className="tb-btn tb-top"></i><i className="tb-btn tb-vu"></i><i className="tb-btn tb-vd"></i>
+        <div className="tb-body"><div className="tb-bezel"><div className="tb-screen screen" id="tabletScreen">
+          <iframe className="fr" title="Prototype screen on iPad"></iframe><iframe className="fr" title="Prototype screen on iPad"></iframe>
+          <div className="hl"><button className="pill" type="button">{chevronDown}<span></span></button></div>
+          <div className="glare"></div><div className="wake"></div>
+        </div><i className="tb-cam"></i></div></div>
+        <div className="contact"></div>
+      </div>
+    </div>
+  );
+}
+
 function Mac() {
   return (
     <div className="wrap persp" id="wMac">
@@ -186,6 +203,7 @@ export default function Presentation() {
       <Ambient />
       <Phone />
       <Mac />
+      <Tablet />
       <Caption />
       <Cards />
       <Chrome />

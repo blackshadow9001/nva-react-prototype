@@ -155,9 +155,9 @@ Links to screens outside the walkthrough no longer show a message; they are igno
 - Mochi is “he” throughout, on the narrative slide and on the canvas screens.
 - A stray canvas text label (“Your text here”) is removed from three screens: steps 28, 36 and 42.
 
-## Flow 5 · Spec/ER (steps 45–51, Stage 2, on the iPhone)
+## Flow 5 · Spec/ER (steps 45–54, Stage 2, iPhone then iPad)
 
-**Source:** canvas Master Prototype (version `1796686635-2687`), title note “Stage 2: Spec/ER”. Built up to Spec/ER-5; the tablet part (Spec/ER-6 onwards) is not built yet.
+**Source:** canvas Master Prototype (version `1796686635-2687`), title note “Stage 2: Spec/ER”. Built up to Spec/ER-7; Spec/ER-8 onwards (back on Lucy’s phone during surgery) is not built yet.
 
 | # | Kind | Content | What happens |
 | --- | --- | --- | --- |
@@ -167,8 +167,12 @@ Links to screens outside the walkthrough no longer show a message; they are igno
 | 48 | screen | Spec/ER-2 · Lucy sends a photo | Radio button on ACME Emergency & Specialty Hospital, then “Select this location” → 49. |
 | 49 | screen | Spec/ER-3 · Lucy confirms the clinic | “Confirm and leave now” → 50. |
 | 50 | screen | Spec/ER-4 · Chat informs the hospital | No click required: moves on to 51 by itself after about 11 seconds. |
-| 51 | screen | Spec/ER-5 · Lucy is almost at the hospital | Tap anywhere leads to the vet’s tablet on the canvas, which isn’t built yet, so it does nothing for now. |
+| 51 | screen | Spec/ER-5 · Lucy is almost at the hospital | Tap anywhere → 52. |
+| 52 | narrative | At the hospital | “The doctors have checked Waffles. The vet comes out to find Lucy and explains what the examination found: Waffles swallowed a turkey bone, and the obstruction will need to be removed.” / “Lucy’s phone gives way to the vet’s iPad as they go through what happens next.” Phone → tablet. |
+| 53 | screen · iPad | Spec/ER-6 · Treatment plan (tablet, vet view) | The Path 1 card, then “Proceed with this treatment” → 54. |
+| 54 | screen · iPad | Spec/ER-7 · Consent to treat (tablet) | The signature field, then “Sign and approve”: leads to Lucy’s phone during surgery (Spec/ER-8), not built yet, so it does nothing for now. “Cancel” does nothing. |
 
+- **iPad device:** the presentation has a third device, an iPad in landscape (1194×834 screen, `#wTablet`). It enters with the same soft 3D tilt-and-rise as the iPhone, a little slower to suit its size, and uses the iPhone’s finish colour. “All screens” draws it as a landscape tablet (MINI `d: 't'`).
 - TX03 change: the long reply after Lucy’s photo now shows on its own for 4.5 seconds before the hospital options appear; the chat then scrolls so the start of the reply stays in view with the options below it, and picking a hospital scrolls “Select this location” into view.
 - TX04 change: the canvas screen only moves on by itself when it has focus or was opened from TX03b; in the presentation it also does so while it is the screen on show.
 
