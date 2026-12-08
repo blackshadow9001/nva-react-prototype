@@ -155,9 +155,9 @@ Links to screens outside the walkthrough no longer show a message; they are igno
 - Mochi is “he” throughout, on the narrative slide and on the canvas screens.
 - A stray canvas text label (“Your text here”) is removed from three screens: steps 28, 36 and 42.
 
-## Flow 5 · Spec/ER (steps 45–54, Stage 2, iPhone then iPad)
+## Flow 5 · Spec/ER (steps 45–61, Stage 2, iPhone, iPad, iPhone)
 
-**Source:** canvas Master Prototype (version `1796686635-2687`), title note “Stage 2: Spec/ER”. Built up to Spec/ER-7; Spec/ER-8 onwards (back on Lucy’s phone during surgery) is not built yet.
+**Source:** canvas Master Prototype (version `1796686635-2687`), title note “Stage 2: Spec/ER”. Built up to Spec/ER-13; Spec/ER-14 onwards (back home on the laptop) is not built yet.
 
 | # | Kind | Content | What happens |
 | --- | --- | --- | --- |
@@ -170,7 +170,14 @@ Links to screens outside the walkthrough no longer show a message; they are igno
 | 51 | screen | Spec/ER-5 · Lucy is almost at the hospital | Tap anywhere → 52. |
 | 52 | narrative | At the hospital | “The doctors have checked Waffles. The vet comes out to find Lucy and explains what the examination found: Waffles swallowed a turkey bone, and the obstruction will need to be removed.” / “Lucy’s phone gives way to the vet’s iPad as they go through what happens next.” Phone → tablet. |
 | 53 | screen · iPad | Spec/ER-6 · Treatment plan (tablet, vet view) | The Path 1 card, then “Proceed with this treatment” → 54. |
-| 54 | screen · iPad | Spec/ER-7 · Consent to treat (tablet) | The signature field, then “Sign and approve”: leads to Lucy’s phone during surgery (Spec/ER-8), not built yet, so it does nothing for now. “Cancel” does nothing. |
+| 54 | screen · iPad | Spec/ER-7 · Consent to treat (tablet) | The signature field, then “Sign and approve” → 55. “Cancel” does nothing. |
+| 55 | narrative | Waiting for news | “Waffles goes into surgery, which will take a few hours.” / “Lucy hands her over to the care team and heads back to her parents’ house to wait, phone in hand and watching for updates.” Tablet → phone. |
+| 56 | screen · iPhone | Spec/ER-8 · Being prepped (lock screen) | Tap anywhere → 57. |
+| 57 | screen · iPhone | Spec/ER-9 · In surgery (lock screen) | “View details” → 58. |
+| 58 | screen · iPhone | Spec/ER-10 · Surgery tracker, step by step | Tap anywhere → 59. |
+| 59 | screen · iPhone | Spec/ER-11 · Waffles is sleeping (lock screen) | “View photo” → 60. |
+| 60 | screen · iPhone | Spec/ER-12 · Recovery photo in Waffles’ profile | Tap anywhere → 61. |
+| 61 | screen · iPhone | Spec/ER-13 · Ready to go home at 2 PM (lock screen) | Tapping leads to the laptop screens (Spec/ER-14), not built yet, so it does nothing for now. |
 
 - **iPad device:** the presentation has a third device, an iPad in landscape (1194×834 screen, `#wTablet`). It enters with the same soft 3D tilt-and-rise as the iPhone, a little slower to suit its size, and uses the iPhone’s finish colour. “All screens” draws it as a landscape tablet (MINI `d: 't'`).
 - TX03 change: the long reply after Lucy’s photo now shows on its own for 4.5 seconds before the hospital options appear; the chat then scrolls so the start of the reply stays in view with the options below it, and picking a hospital scrolls “Select this location” into view.

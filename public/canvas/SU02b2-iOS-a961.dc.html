@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ACME – Waffles is being prepped (iOS)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/shad/tokens.css">
+<link rel="stylesheet" href="ds/shad/components/bundle.css">
+<script src="ds/shad/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--card)}
+.ap{--spring:cubic-bezier(.34,1.3,.64,1);--eo:cubic-bezier(.22,1,.36,1);position:relative;width:390px;height:844px;box-sizing:border-box;overflow:hidden;font-family:var(--font-ui);-webkit-font-smoothing:antialiased;color:var(--foreground)}
+.ap *{box-sizing:border-box}
+.ap p{margin:0}
+.la{position:absolute;left:12px;right:12px;top:320px;display:flex;flex-direction:column;gap:14px;padding:16px 18px 18px;border-radius:calc(var(--radius) * 2.2);background:color-mix(in oklch, var(--surface-brand) 82%, transparent);color:var(--primary-foreground);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:0 16px 40px -18px color-mix(in oklch, var(--color-black) 60%, transparent);cursor:pointer;border:0;text-align:left}.la:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font:inherit}
+.la:active{transform:scale(.98)}
+.la-top{display:flex;align-items:center;gap:12px}
+.la-av{width:44px;height:44px;border-radius:var(--radius);object-fit:cover;object-position:50% 30%;flex-shrink:0}
+.la-ttl{display:flex;flex-direction:column;flex:1;min-width:0}
+.la-big{font-variant-numeric:tabular-nums;text-align:right}.la-big:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:28px;line-height:30px;font-weight:700;letter-spacing:-.02em}
+.la-bar{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.la-bar i{display:block;height:6px;border-radius:99px;background:color-mix(in oklch, var(--secondary) 22%, transparent);overflow:hidden;position:relative}
+.la-bar i.done{background:var(--accent-3)}
+.la-bar i.now{background:color-mix(in oklch, var(--accent-3) 35%, transparent)}
+.la-bar i.now::after{content:"";position:absolute;top:0;bottom:0;left:0;width:var(--pct);background:var(--accent-3);border-radius:99px}
+.la .live::after{display:none}
+.la-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;color:color-mix(in oklch, var(--primary-foreground) 65%, transparent)}.la-steps:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:11px;line-height:14px}
+.la-ctx{color:color-mix(in oklch, var(--primary-foreground) 85%, transparent)}.la-ctx:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:13px;line-height:18px}
+.la-steps b{color:var(--primary-foreground)}.la-steps b:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:600}
+.live{position:relative;display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent-3);margin-right:6px}
+.live::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:ping 1.6s var(--eo) infinite}
+@keyframes ping{to{transform:scale(2.6);opacity:0}}
+@keyframes ladrop{from{opacity:0;transform:translateY(-20px) scale(.96)}}
+@keyframes lashine{to{transform:translateX(100%)}}
+/* opened tracker */
+.tr{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--background);animation:trin .45s var(--eo) both}
+@keyframes trin{from{opacity:0;transform:scale(.96) translateY(24px)}}
+.tr-hero{flex-shrink:0;padding:0 20px 24px;background:var(--surface-brand);color:var(--primary-foreground);border-radius:0 0 calc(var(--radius) * 2.6) calc(var(--radius) * 2.6)}
+.tr-nav{display:flex;align-items:center;justify-content:space-between;height:52px}
+.tr-ring{position:relative;width:120px;height:120px;flex-shrink:0}
+.tr-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.tr-ring .bg{fill:none;stroke:color-mix(in oklch, var(--secondary) 18%, transparent);stroke-width:8}
+.tr-ring .fg{fill:none;stroke:var(--accent-3);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.tr-ring img{position:absolute;inset:14px;width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:50% 30%}
+.tr-body{flex:1;min-height:0;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:20px;scrollbar-width:none}
+.tl{display:flex;flex-direction:column}
+.tl-row{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:start;position:relative;padding-bottom:18px}
+.tl-row:not(:last-child)::before{content:"";position:absolute;left:13px;top:26px;bottom:2px;width:2px;background:var(--border)}
+.tl-row.done:not(:last-child)::before{background:var(--primary)}
+.tl-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--muted);color:var(--muted-foreground)}
+.tl-row.done .tl-dot{background:var(--primary);color:var(--primary-foreground)}
+.tl-row.now .tl-dot{background:var(--accent-3);color:var(--accent-3-foreground);box-shadow:0 0 0 6px color-mix(in oklch, var(--accent-3) 30%, transparent)}
+@media (prefers-reduced-motion: reduce){.ap *{animation:none!important;transition:none!important}}
+.nt{position:absolute;left:12px;right:12px;top:320px;display:flex;flex-direction:column;gap:12px;padding:14px 16px 16px;border-radius:calc(var(--radius) * 2.2);background:color-mix(in oklch, var(--card) 88%, transparent);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:0 16px 40px -18px color-mix(in oklch, var(--color-black) 50%, transparent);color:var(--foreground)}
+.nt-hd{display:flex;align-items:center;gap:8px}
+.nt-app{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:calc(var(--radius) * 0.6);background:var(--primary);color:var(--primary-foreground)}.nt-app:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:10px;font-weight:700;letter-spacing:.04em}
+.nt-row{display:flex;gap:12px;align-items:flex-start}
+.nt-ph{width:64px;height:64px;flex-shrink:0;border-radius:var(--radius);object-fit:cover;object-position:50% 30%}
+.vp-notif{position:relative;display:flex;flex-direction:column;gap:6px;width:100%;box-sizing:border-box;padding:14px 16px;border-radius:calc(var(--radius) * 1.4);text-align:left;color:var(--foreground);background:color-mix(in oklch, var(--card) 78%, transparent);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:0 10px 30px -14px color-mix(in oklch, var(--foreground) 50%, transparent);animation:vpdrop .7s cubic-bezier(.34,1.3,.64,1) .5s both}
+@keyframes vpdrop{from{opacity:0;transform:translateY(-24px) scale(.96)}to{opacity:1;transform:none}}
+.app-ic{display:flex;align-items:center;justify-content:center;width:38px;height:38px;flex-shrink:0;border-radius:calc(var(--radius) * 0.8);background:var(--primary);color:var(--accent-3)}
+@media (prefers-reduced-motion: reduce){.vp-notif{animation:none}}
+</style>
+</helmet>
+<x-import component-from-global-scope="Shad.Root">
+<div class="ap">
+  <img src="img/waffles-park.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: saturate(.9);">
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in oklch, var(--foreground) 55%, transparent) 0%, color-mix(in oklch, var(--foreground) 15%, transparent) 40%, color-mix(in oklch, var(--foreground) 55%, transparent) 100%);"></div>
+  <div aria-hidden="true" style="position: relative; z-index: 2; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px 0 32px; font-size: 15px; font-weight: 600; color: var(--primary-foreground);"><span class="label">10:18</span><span style="display: flex; align-items: center; gap: 6px;"><x-import component-from-global-scope="Shad.Icon" name="Signal" size="{{s18}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="Wifi" size="{{s18}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="BatteryMedium" size="{{s22}}"></x-import></span></div>
+  <div style="position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 56px; color: var(--primary-foreground); text-align: center;"><span class="label" style="display: flex; align-items: center; gap: 6px; opacity: .9"><x-import component-from-global-scope="Shad.Icon" name="Lock" size="{{s14}}"></x-import>Thursday, November 27</span><span class="display">10:18</span></div>
+  <a href="SU02b3-iOS-xux5.dc.html" aria-label="Continue" style="position: absolute; inset: 0; z-index: 3;"></a>
+  <div style="position: absolute; left: 12px; right: 12px; top: 320px; z-index: 4; display: flex; flex-direction: column; gap: 10px;">
+    <div class="vp-notif" role="group" aria-label="Notification from ACME"><a href="SU02b3-iOS-xux5.dc.html" aria-label="Open notification" style="position: absolute; inset: 0; z-index: 0;"></a>
+      <span style="display: flex; align-items: center; gap: 10px; width: 100%;"><span class="app-ic" aria-hidden="true"><svg width="16" height="19" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M2 2h22v13c0 6.5-4.8 10.8-11 13C6.8 25.8 2 21.5 2 15V2z"></path><path d="M6.5 16.5L13 5.5l6.5 11"></path></svg></span><span style="display: flex; flex-direction: column; flex-grow: 1; min-width: 0;"><span class="small" style="display: flex; justify-content: space-between; color: var(--muted-foreground)"><strong class="small" style=" color: var(--foreground)">ACME Emergency · Wenatchee</strong>now</span><span class="label">Waffles is being prepped for surgery</span></span></span>
+      <span class="ui" style=" padding-left: 48px">You signed consent at 10:05 PM. Anesthesia is starting and her IV fluids are running. Surgery begins around 10:30 PM.</span>
+      <span style="position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; gap: 8px; padding-left: 48px; margin-top: 4px;"><x-import component-from-global-scope="Shad.Button" variant="outline" size="sm" full-width="{{yes}}" href="SU02b3-iOS-xux5.dc.html">View details</x-import></span>
+    </div>
+    <span class="small" style="align-self: center; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9999px; background: color-mix(in oklch, var(--foreground) 35%, transparent); color: color-mix(in oklch, var(--primary-foreground) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px)"><x-import component-from-global-scope="Shad.Icon" name="Globe" size="{{s12}}"></x-import>Update from ACME Emergency, Wenatchee</span>
+  </div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center;"><span style="width: 134px; height: 5px; border-radius: 6px; background: color-mix(in oklch, var(--card) 85%, transparent);"></span></div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() { return { yes: true, no: false, s12: 12, s14: 14, s18: 18, s22: 22 }; }
+}
+</script>
+</body>
+</html>

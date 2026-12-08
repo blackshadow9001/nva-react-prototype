@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ACME – Waffles' recovery photo (mobile web)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/shad/tokens.css">
+<link rel="stylesheet" href="ds/shad/components/bundle.css">
+<script src="ds/shad/components/bundle.js"></script>
+<script src="ds/shad/components/custom.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--background)}
+a:not([data-slot]){color:inherit;text-decoration:none}
+.wb{position:relative;width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;font-family:var(--font-ui);color:var(--foreground);background:var(--background);-webkit-font-smoothing:antialiased}
+.wb *{box-sizing:border-box}
+.wb p,.wb h1,.wb h2{margin:0;text-wrap:pretty}
+.sb{flex-shrink:0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 32px;background:var(--muted)}.sb:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:15px;font-weight:600}
+.url{flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;margin:0 12px 8px;border-radius:var(--radius);background:var(--card);box-shadow:inset 0 0 0 1px var(--border);color:var(--foreground)}.url:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:15px}
+.chrome{flex-shrink:0;background:var(--muted);padding-bottom:0}
+.scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.nav{display:flex;align-items:center;gap:8px;height:60px;padding:0 12px 0 20px}
+.logo{margin-right:auto;color:var(--primary)}.logo:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:20px;font-weight:600;letter-spacing:.16em}
+.me{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;background:var(--primary);color:var(--primary-foreground)}.me:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;font-weight:600}
+.hero{margin:0 12px;padding:20px;border-radius:calc(var(--radius) * 1.4);background:var(--surface-brand);color:var(--primary-foreground);display:flex;flex-direction:column;gap:16px}
+.h-top{display:flex;align-items:center;gap:14px}
+.h-top img{width:56px;height:56px;border-radius:var(--radius);object-fit:cover;object-position:50% 30%}
+.muted-l{color:var(--surface-brand-muted)}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent-3);margin-right:6px}
+.bar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.bar i{height:6px;border-radius:99px;background:color-mix(in oklch, var(--secondary) 22%, transparent)}
+.bar i.done{background:var(--accent-3)}
+.bar i.now{background:linear-gradient(90deg,var(--accent-3) 40%,color-mix(in oklch, var(--accent-3) 35%, transparent) 40%)}
+.eta{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.sec{padding:28px 20px 0}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.st{display:flex;flex-direction:column}
+.step{position:relative;display:grid;grid-template-columns:28px 1fr;gap:12px;padding-bottom:16px}
+.step:not(:last-child)::before{content:"";position:absolute;left:13px;top:30px;bottom:0;width:2px;background:var(--border)}
+.step.done:not(:last-child)::before{background:var(--primary)}
+.dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--muted);color:var(--muted-foreground)}.dot:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:12px;font-weight:700}
+.step.done .dot{background:var(--primary);color:var(--primary-foreground)}
+.step.now .dot{background:var(--accent-3);color:var(--accent-3-foreground);box-shadow:0 0 0 5px color-mix(in oklch, var(--accent-3) 30%, transparent)}
+.s-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;width:100%;padding:3px 0 0;border:0;background:none;text-align:left;color:inherit;cursor:pointer}.s-hd:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font:inherit}
+.s-tt{display:flex;flex-direction:column;gap:2px}
+.s-bd{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.vit{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vit > div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:var(--radius);background:var(--muted)}.vit b:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:18px;line-height:22px;font-weight:700}
+.chev{flex-shrink:0;color:var(--muted-foreground);transition:transform .2s}
+.chev.open{transform:rotate(180deg)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.foot{margin-top:32px}
+.tsb{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 22px 0 32px;color:var(--foreground);background:var(--background)}.tsb:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:15px;font-weight:600}
+.tsb span:last-child{display:flex;align-items:center;gap:6px}
+.tnav{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 16px;border-bottom:1px solid var(--border);background:var(--background)}
+.tnav .tlogo{color:var(--primary)}.tnav .tlogo:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:20px;font-weight:600;letter-spacing:.16em}
+.tnav .tutil{display:flex;align-items:center;gap:8px}
+.tnav .tme{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--primary);color:var(--primary-foreground)}.tnav .tme:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px;font-weight:600}
+.tbc{flex-shrink:0;display:flex;flex-direction:column;gap:6px;padding:8px 12px 18px;background:var(--card);border-top:1px solid var(--border);color:var(--foreground)}
+.tbc .turl{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 12px;border-radius:var(--radius);background:var(--muted)}
+.tbc .turl span{display:flex;align-items:center;gap:5px}.tbc .turl span:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px}
+.tbc .ttools{display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 12px}
+
+.pf{display:flex;align-items:center;gap:14px;padding:4px 20px 20px}
+.pf img{width:56px;height:56px;border-radius:999px;object-fit:cover;object-position:50% 30%}
+.tabs{display:flex;gap:6px;padding:0 20px 16px;overflow-x:auto;scrollbar-width:none}
+.ph{margin:0 12px;border-radius:calc(var(--radius) * 1.4);overflow:hidden;background:var(--card);box-shadow:inset 0 0 0 1px var(--border)}
+.ph img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.ph-b{display:flex;flex-direction:column;gap:10px;padding:16px}
+.ph-by{display:flex;align-items:center;gap:10px}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.more img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius)}
+.hero .rph{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Shad.Root">
+<div class="wb">
+  <div class="tsb" aria-hidden="true"><span class="label">11:47</span><span><x-import component-from-global-scope="Shad.Icon" name="Signal" size="{{s16}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="Wifi" size="{{s16}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="BatteryMedium" size="{{s20}}"></x-import></span></div>
+  <header class="tnav"><a class="tlogo" href="#home" aria-label="ACME home">ACME</a><div class="tutil"><x-import component-from-global-scope="Shad.Button" variant="destructive" size="icon" href="#urgent-help" aria-label="Urgent help"><x-import component-from-global-scope="Shad.Icon" name="PhoneCall" size="{{s18}}"></x-import></x-import><a class="tme label" href="#account" aria-label="Lucy's account">L</a></div></header>
+  <div class="scroll">
+
+    <section style="padding: 0 12px;" aria-label="Waffles' recovery photo">
+      <x-import component-from-global-scope="Shad.Card">
+        <img src="img/waffles-sleeping-recovery.jpg" alt="Waffles asleep in a recovery kennel after surgery, wearing a cone, with an IV in her front leg" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover;">
+        <x-import component-from-global-scope="Shad.CardHeader"><x-import component-from-global-scope="Shad.CardDescription">Thu, Nov 27 · 11:44 PM</x-import><x-import component-from-global-scope="Shad.CardTitle" class="h4">Waffles is sleeping</x-import></x-import>
+        <x-import component-from-global-scope="Shad.CardContent"><div style="display: flex; flex-direction: column; gap: 8px;"><p class="ui" style="color: var(--foreground)">She's sleeping off the anesthesia and her vitals are steady. We'll keep her overnight for observation and send you an update in the morning.</p><span class="small" style="color: var(--muted-foreground)">Dr. Mateo Ramirez, veterinary surgeon</span></div></x-import>
+      </x-import>
+    </section>
+
+    <div class="foot"><x-import component-from-global-scope="Custom.SiteFooter" size="mobile" tagline="hide"></x-import></div>
+  </div>
+  <div class="tbc" aria-hidden="true"><div class="turl"><x-import component-from-global-scope="Shad.Icon" name="Type" size="{{s18}}"></x-import><span class="body"><x-import component-from-global-scope="Shad.Icon" name="Lock" size="{{s14}}"></x-import>acme.com</span><x-import component-from-global-scope="Shad.Icon" name="RotateCw" size="{{s18}}"></x-import></div><div class="ttools"><x-import component-from-global-scope="Shad.Icon" name="ChevronLeft" size="{{s20}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="ChevronRight" size="{{s20}}" style="opacity: .4"></x-import><x-import component-from-global-scope="Shad.Icon" name="Share" size="{{s20}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="BookOpen" size="{{s20}}"></x-import><x-import component-from-global-scope="Shad.Icon" name="Copy" size="{{s20}}"></x-import></div></div>
+  <a href="SU02e-iOS-jm5g.dc.html" aria-label="Continue" style="position: absolute; inset: 0; z-index: 20;"></a>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() { return { yes: true, no: false, s14: 14, s16: 16, s18: 18, s20: 20, s22: 22 }; }
+}
+</script>
+</body>
+</html>
