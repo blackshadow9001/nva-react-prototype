@@ -172,7 +172,7 @@ function Cards() {
 function Chrome() {
   return (
     <>
-      <div className="top" id="top"><div className="brand"><b>ACME</b><i></i><span id="flowName">Vet Finder</span></div><div className="where" id="where"></div></div>
+      <div className="top" id="top"><div className="brand"><b>ACME</b><i></i><span id="flowName">Stage 1 · Vet Finder</span></div><div className="where" id="where"></div></div>
       <nav className="dock" id="dock" aria-label="Presentation controls">
         <button className="ib" id="prev" type="button" aria-label="Previous (←)"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" /></svg></button>
         <div className="prog" id="prog"></div>
