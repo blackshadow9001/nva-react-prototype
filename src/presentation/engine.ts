@@ -675,8 +675,8 @@ export function startPresentation(): () => void {
     const s = STEPS[cur], screens = STEPS.filter((x) => x.kind === 'screen'), n = screens.indexOf(s);
     $('where').innerHTML = s.ch !== undefined ? '<b>' + esc(CH[s.ch].t) + '</b>' + (n >= 0 ? '  ·  Screen ' + (n + 1) + ' of ' + screens.length : '') : '';
     ($('bStart') as HTMLButtonElement).disabled = cur <= 0;
-    // Top-left title follows the flow the story is in (Vet Finder, Continuum of Care, Pet Fit Quiz, ...).
-    const fl = s.ch !== undefined ? FLOWS.find((f) => f.ch.indexOf(s.ch!) >= 0) : null, name = fl ? fl.n : FLOWS[0].n, fn = $('flowName');
+    // Top-left title stays the same throughout the presentation (Round 4 feedback).
+    const name = 'Stage 1 · Vet Finder', fn = $('flowName');
     if (fn.textContent !== name) {
       if (!flowNamed) fn.textContent = name;
       else { fn.classList.add('swap'); later(() => { fn.textContent = name; fn.classList.remove('swap'); }, 260); }
