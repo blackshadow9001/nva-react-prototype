@@ -290,6 +290,7 @@ Brought over from the updated artifact, keeping every interaction this build alr
   - `canvas/VOL02-Volunteer-Chat-Desktop.dc.html` (`-7nty-cc4i`): chat; click "Go to the ACME volunteer page".
   - `canvas/VOL03-ACME-Corporate-Volunteer.dc.html` (`-ujm7-vj3j`): the corporate volunteer page; no click, scroll and continue.
   - `canvas/VOL04-Home-Prototype-Ends.dc.html` (`-2ux8-6m5e-u8ei`, "Prototype Ends"): the same home screen again, so the walkthrough ends where the branch began. A separate file because the engine finds steps by file.
+- On VOL03, “My pet care” in the footer moves on to VOL04 (`adv: 'a.cp-back-a'`, the hidden link the footer clicks).
 - Links back to earlier screens are inert on these steps. Four corporate-page photos copied in as `canvas/img/<id>.jpg`. Overview miniatures rendered for all four.
 
 ## Open questions
