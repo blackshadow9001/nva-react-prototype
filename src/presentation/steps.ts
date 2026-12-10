@@ -72,13 +72,14 @@ export const CH = [
 /* Flows in the "All screens" overview. Flow 2 onwards add a new entry here, listing their chapters.
    A placeholder flow can use { n, draft: true, ch: [{ t, img, items: ['phone' | 'mac', ...] }] }. */
 export type DraftChapter = { t: string; img: string; items: Device[] };
-export type Flow = { n: string; draft?: boolean; ch: (number | DraftChapter)[] };
+/* stage: the canvas's stages (Master Prototype): Stage 1 = Vet Finder + Continuum of Care; Stage 2 = Pet Fit Quiz, Adopting Mochi, Spec/ER. */
+export type Flow = { n: string; stage: number; draft?: boolean; ch: (number | DraftChapter)[] };
 export const FLOWS: Flow[] = [
-  { n: 'Vet Finder', ch: [0, 1, 2, 3] },
-  { n: 'Continuum of Care', ch: [4] },
-  { n: 'Pet Fit Quiz', ch: [5] },
-  { n: 'Adopting Mochi', ch: [6] },
-  { n: 'Spec/ER', ch: [7] },
+  { n: 'Vet Finder', stage: 1, ch: [0, 1, 2, 3] },
+  { n: 'Continuum of Care', stage: 1, ch: [4] },
+  { n: 'Pet Fit Quiz', stage: 2, ch: [5] },
+  { n: 'Adopting Mochi', stage: 2, ch: [6] },
+  { n: 'Spec/ER', stage: 2, ch: [7] },
 ];
 
 /* Miniature screens for the overview (pre-rendered in public/mini at 2x their on-screen size).
