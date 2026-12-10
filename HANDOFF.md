@@ -298,6 +298,11 @@ Brought over from the updated artifact, keeping every interaction this build alr
 - **Screen 7 (IG06, booked in chat):** the bubble colours now follow the canvas (IG06-Booked-7t9j). Lucy’s “Confirm visit” is the light grey (muted) bubble, and ACME’s reply is plain text with no bubble (ghost), as on screen 6. Nothing else on the screen changed.
 - **“Waiting for news” slide:** Lucy now waits at the ACME clinic (was “NVA clinic”).
 
+## Screen 11 way on; last NVA
+
+- **Screen 11 (BR03, back to her visit):** the light blue visit panel (`section.vx-band`) is the way on. Any click inside it, including its buttons, moves to the next slide (step option `tapIn` in `steps.ts`, handled in `engine.ts`). The panel shows a pointer cursor; clicks outside it do nothing.
+- **Thanksgiving slide:** Mochi stays at an ACME pet resort (was NVA). There is no “NVA” left in any screen, slide or caption.
+
 ## Open questions
 
 - Should the prototype screens later be rebuilt as native React screens? They currently run unchanged on the canvas runtime inside the device iframes, which is what keeps them identical.

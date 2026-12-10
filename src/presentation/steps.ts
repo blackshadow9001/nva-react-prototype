@@ -125,6 +125,8 @@ export interface Step {
   notes?: string[];
   /* From the canvas annotations ("Can click anywhere on this"): any click on the screen moves the story on. */
   tap?: 'anywhere';
+  /* A part of the screen where any click carries the story forward (selector inside the screen). */
+  tapIn?: string;
   /* The screen draws its own browser window: hide the MacBook's Safari bar on this step. */
   bare?: boolean;
   /* From the canvas annotations: after pressing this action, move on once the screen's own animation has played. */
@@ -200,9 +202,10 @@ export const STEPS: Step[] = [
   /* A carbon copy of BR01, shown after the clinic tab is closed. Its own file, because the engine tells steps apart by file. */
   { kind: 'screen', ch: 1, device: 'mac', file: 'canvas/BR03-Browser-Tab1-Return.dc.html', bg: IMG.sun, clock: 'Wed Nov 11  9:44 AM', bare: true,
     eye: 'Her first visit', t: 'Back to her visit', p: 'Closing the clinic’s tab brings Lucy back to her visit on ACME.',
+    next: 'Click the visit panel', tapIn: 'section.vx-band',
     block: ['View clinic website'],
     inert: ['VS06-Concierge-Tablet-995j.dc.html', 'VS01-Reminder-78yx.dc.html'],
-    notes: ['The same visit page as before, after closing the clinic’s tab.', 'No click needed: continue with the next arrow.'] },
+    notes: ['The same visit page as before, after closing the clinic’s tab.', 'Click anywhere on the light blue visit panel to continue.'] },
 
   { kind: 'cut', ch: 1, img: IMG.dayBefore, bg: IMG.dayBefore, k: 'The day before', from: 'mac', to: 'phone',
     lines: ['It’s the day before the appointment.', '|Lucy’s phone lights up with a reminder from ACME.'],
@@ -380,7 +383,7 @@ export const STEPS: Step[] = [
      Sign and approve). Then back to Lucy's phone during surgery: Spec/ER-8 to Spec/ER-13 (anywhere / View details / anywhere /
      View photo / anywhere / anywhere). Then home on the laptop: Spec/ER-14 (View full care plan) and Spec/ER-15, where the flow ends. */
   { kind: 'cut', ch: 7, img: IMG.park, bg: IMG.park, k: 'Thanksgiving', from: 'mac', to: 'phone',
-    lines: ['Lucy travels to her parents’ house for Thanksgiving.', '|She takes Waffles with her and leaves Mochi in the care of an NVA pet resort.'],
+    lines: ['Lucy travels to her parents’ house for Thanksgiving.', '|She takes Waffles with her and leaves Mochi in the care of an ACME pet resort.'],
     notes: ['Stage 2, Spec/ER: an emergency away from home.', 'Everything in this part happens on Lucy’s phone.'] },
   { kind: 'screen', ch: 7, device: 'phone', file: 'canvas/LPv3-Home-Mochi-Mobile-o528.dc.html', bg: IMG.park,
     eye: 'Home, on her phone', t: 'Something’s wrong', p: 'Waffles is unwell at Lucy’s parents’ house. Lucy opens ACME on her phone and goes straight to the chat.',
