@@ -772,7 +772,7 @@ export function startPresentation(): () => void {
     FLOWS.forEach((f, fi) => {
       const chs = flowChapters(f, fi), nScr = f.draft ? 0 : chs.reduce((a, c) => a + c.items.length, 0);
       const fo = !!ovFlows[fi];
-      out += '<div class="ov-fwrap' + (fo ? ' open' : '') + (f.draft ? ' draft' : '') + '"><button class="ov-flow" type="button" data-f="' + fi + '" aria-expanded="' + fo + '"><span><i></i><b>Flow ' + (fi + 1) + ' · ' + esc(f.n) + '</b>' + (f.draft ? '<em class="ov-pill">In design</em>' : '') + '</span><span>' + chs.length + (chs.length === 1 ? ' chapter · ' : ' chapters · ') + (f.draft ? 'screens in design' : nScr + ' screens') + '<span class="ov-tog" aria-hidden="true">' + chev + '</span></span></button><div class="ov-fbody"><div>';
+      out += '<div class="ov-fwrap' + (fo ? ' open' : '') + (f.draft ? ' draft' : '') + '"><button class="ov-flow" type="button" data-f="' + fi + '" aria-expanded="' + fo + '"><span><i></i><b>Stage ' + f.stage + ' · ' + esc(f.n) + '</b>' + (f.draft ? '<em class="ov-pill">In design</em>' : '') + '</span><span>' + chs.length + (chs.length === 1 ? ' chapter · ' : ' chapters · ') + (f.draft ? 'screens in design' : nScr + ' screens') + '<span class="ov-tog" aria-hidden="true">' + chev + '</span></span></button><div class="ov-fbody"><div>';
       chs.forEach((ch, ci) => {
         const open = ovOpen === ch.key, here = !ch.draft && curCh === ch.c;
         const strip = ch.draft
