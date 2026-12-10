@@ -479,7 +479,7 @@ export const STEPS: Step[] = [
     notes: ['Volunteer-3. No click required: scroll the page, then continue. “My pet care” in the footer also moves on to the next screen.'] },
   { kind: 'screen', ch: 7, device: 'mac', file: 'canvas/VOL04-Home-Prototype-Ends.dc.html', bg: IMG.cozy, clock: 'Sat Nov 29  4:40 PM', url: 'acme.com',
     eye: 'Home', t: 'Back where she started', p: 'Lucy is back on her ACME home page, where Waffles’ recovery is still front and centre.',
-    inert: ['VOL02-Volunteer-Chat-Desktop-7nty.dc.html', 'VS05d-Emergency-Detail-Desktop-c65a.dc.html', 'CH-T3-01-28rz.dc.html', 'CH-T3-02-kqbv.dc.html', 'CH-T2-02-sodq-iyhb-hm4k.dc.html'],
+    inert: ['VOL02-Volunteer-Chat-Desktop-7nty.dc.html', 'VOL03-ACME-Corporate-Volunteer-ujm7.dc.html', 'VS05d-Emergency-Detail-Desktop-c65a.dc.html', 'CH-T3-01-28rz.dc.html', 'CH-T3-02-kqbv.dc.html', 'CH-T2-02-sodq-iyhb-hm4k.dc.html'],
     notes: ['Volunteer-3 · Home · Prototype Ends (same screen as Volunteer-1). End of the walkthrough.'] },
   { kind: 'end', ch: 7, bg: IMG.cozy, t: 'Waffles is in good hands',
     notes: ['Closing card: Waffles back home, recovering, with Mochi beside her.', 'End of the walkthrough.'] },

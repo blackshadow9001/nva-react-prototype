@@ -303,6 +303,11 @@ Brought over from the updated artifact, keeping every interaction this build alr
 - **Screen 11 (BR03, back to her visit):** the light blue visit panel (`section.vx-band`) is the way on. Any click inside it, including its buttons, moves to the next slide (step option `tapIn` in `steps.ts`, handled in `engine.ts`). The panel shows a pointer cursor; clicks outside it do nothing.
 - **Thanksgiving slide:** Mochi stays at an ACME pet resort (was NVA). There is no “NVA” left in any screen, slide or caption.
 
+## Canvas update 1796928113-093c
+
+- **“See all articles”:** now a ghost button with an arrow in the articles heading on seven homes: Vet Finder-14, Pet Fit start and end, the Mochi home, post-surgery, Volunteer-1 and Prototype Ends. Before, it was an empty link.
+- **Prototype Ends home (VOL04):** the third article is now “Volunteer with ACME” (For you · 4 min read), replacing “Helping your dog get used to the cone”, as on the canvas. On this last screen the card does not move the story (inert).
+
 ## Open questions
 
 - Should the prototype screens later be rebuilt as native React screens? They currently run unchanged on the canvas runtime inside the device iframes, which is what keeps them identical.
