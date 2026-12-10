@@ -418,7 +418,7 @@ export const STEPS: Step[] = [
     next: 'Signature field', hints: [{ sel: '.cs-sig' }, { text: 'Sign and approve' }], inert: ['DP01b-Treatment-Plan-Tablet-erhr-sxtm.dc.html'],
     notes: ['Tap the signature field to sign as Lucy.', 'Then “Sign and approve”.'] },
   { kind: 'cut', ch: 7, img: IMG.waiting, bg: IMG.waiting, pos: '28% 50%', k: 'Waiting for news', from: 'tablet', to: 'phone',
-    lines: ['Waffles goes into surgery, which will take a few hours.', '|Lucy hands her over to the care team and waits at the NVA clinic, phone in hand and watching for updates.'],
+    lines: ['Waffles goes into surgery, which will take a few hours.', '|Lucy hands her over to the care team and waits at the ACME clinic, phone in hand and watching for updates.'],
     notes: ['Transition back to the phone: updates from the hospital arrive on Lucy’s lock screen.'] },
   { kind: 'screen', ch: 7, device: 'phone', file: 'canvas/SU02b2-iOS-a961.dc.html', bg: IMG.park,
     eye: 'Lock screen, 10:18 PM', t: 'Being prepped', p: 'The hospital lets Lucy know Waffles is being prepped, and when surgery will start.',
