@@ -458,7 +458,7 @@ export const STEPS: Step[] = [
     notes: ['Spec/ER-15.'] },
   /* Extra: Corporate Website (canvas "Master Prototype" page, Branch: Volunteering). Ends back on the home screen it starts from. */
   { kind: 'cut', ch: 7, img: IMG.cozy, bg: IMG.cozy, k: 'Giving back', from: 'mac', to: 'mac',
-    lines: ['Back home with Waffles, Lucy wonders how she could give back.', '|She asks the home ask bar whether she can volunteer at her local ACME clinic.'],
+    lines: ['Back home with Waffles, Lucy wonders how she could give back.', '|She turns to ACME to find out if she can volunteer at her local clinic.'],
     notes: ['Extra: Corporate Website. Branch: Volunteering.'] },
   { kind: 'screen', ch: 7, device: 'mac', file: 'canvas/VOL01-Home-Volunteer-Ask.dc.html', bg: IMG.cozy, clock: 'Sat Nov 29  4:30 PM', url: 'acme.com',
     eye: 'Home', t: 'A question for the ask bar', p: 'Lucy asks whether she can volunteer at her local ACME clinic. The question is already typed in.',
