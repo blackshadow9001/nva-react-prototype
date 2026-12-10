@@ -270,6 +270,7 @@ Brought over from the updated artifact, keeping every interaction this build alr
 - **Two new screens before the home page:** Google search, typing (`canvas/GS01-Search-Typing-Mobile.dc.html`; tap "search" or a suggestion) and the results (`canvas/GS02-Search-Results-Mobile.dc.html`; tap the ACME result). Both from the canvas copies `-avcq` and `-c383`. Overview miniatures rendered from them (`mini/canvas/GS01…`, `GS02…`).
 - **Home page replaced** with the canvas copy `LPv3-F3-Home-Mobile-NoSignIn-o76i-4u5v`, which adds the Log in menu (Pet Parent login, DVM login). The menu opens and closes; its items do nothing, per the canvas note. Kept from the previous version: the header fold into the slim chat bar on scroll, and the 14 px heading-to-chat-bar spacing. The filename stays `canvas/LPv3-F3-Home-Mobile.dc.html`; `ALIAS` maps `LPv3-F3-Home-Mobile-NoSignIn-o76i.dc.html` (the results screen's link) to it.
 - The walkthrough now starts: title, chapter one, search, results, home.
+- **Chat bar fold matched to screen 8** (laptop home): the phone home's fold now uses screen 8's smoothing (0.2 per 60 Hz frame, frame-rate independent), sine ease-in-out, a 120–160 px fold range taken from the bar's height, the 28 px headline lift, and the guard that keeps the bar off the content below. The nav hide/show was already identical.
 
 ## Vet Finder-6: visit page in a browser, clinic website in a new tab (canvas version `1796895611-1016`)
 
