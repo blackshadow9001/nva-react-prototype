@@ -307,7 +307,10 @@
     "mini/canvas/VOL03-ACME-Corporate-Volunteer.png": "bfb06db4dc104bb11aec5967164f5dbc75bea0dda998d0401a52be0c3cb14d40",
     "mini/canvas/VOL03-ACME-Corporate-Volunteer_c.png": "7a0eacea6bad965321dd4dd218db7f0a0cbbb14dc5cd4b51ef765b7bfcef5fb5",
     "mini/canvas/VOL04-Home-Prototype-Ends.png": "4b5464a939f934119f15cd5726055778a1156b5e5d832a51c64dc7caa953ae12",
-    "mini/canvas/VOL04-Home-Prototype-Ends_c.png": "511b1b9b833551643ce186395e46e7745ff0e3402a154053c474af6c0f7afc0b"
+    "mini/canvas/VOL04-Home-Prototype-Ends_c.png": "511b1b9b833551643ce186395e46e7745ff0e3402a154053c474af6c0f7afc0b",
+    "canvas/BR03-Browser-Tab1-Return.dc.html": "ce8399c17d5b2a1a53691d89660e18a25b3c04ab0d318d00e0557b205f953225",
+    "mini/canvas/BR03-Browser-Tab1-Return.png": "c5f2e79d0fa95d9e39f25272caf2f68cae9d1193119d00616213935fd0964e61",
+    "mini/canvas/BR03-Browser-Tab1-Return_c.png": "d09576aee8b7b27599af71e9cc186327d3f984eea7a39312958fb5d16e845b48"
   },
   "updatedFromCanvas": {
     "IG02-Reading.dc.html": {
@@ -657,6 +660,12 @@
         "canvasSha256": "8986ac9f6c83d228145f2714843c3148774522305d17fff9e101dfef6c216883",
         "canvasVersion": "1796907442-059f",
         "note": "/_blob/<id> image references rewritten to img/<id>.<ext>"
+      },
+      "canvas/BR03-Browser-Tab1-Return.dc.html": {
+        "path": "project/BR01-Browser-Tab1-VetFinder-qq4v.dc.html",
+        "canvasSha256": "27295c213c45861ea49b51680a282072126ae416fe17538f709ee12b230f4e7f",
+        "canvasVersion": "1796895611-1016",
+        "note": "/_blob/<id> image references rewritten to img/<id>.<ext>; \"What to expect\" arrows: atStart/atEnd changed from the strings 'true'/'false' to booleans so the arrows enable; BR03 is a byte-for-byte copy of BR01, shown after the clinic tab is closed"
       }
     },
     "flows": {
