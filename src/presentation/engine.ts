@@ -336,6 +336,12 @@ export function startPresentation(): () => void {
         const rule = el && s.go.find((r) => text.indexOf(r.text) === 0 || label === r.text);
         if (rule && rule.to !== s.file) { e.preventDefault(); e.stopPropagation(); carry = { file: rule.to, y: win.scrollY || 0 }; route(rule.to); return; }
       }
+      // Controls that would leave this step's place in the story do nothing here (BR03's "View clinic website").
+      if (onShow && s.block && t && t.closest) {
+        const el = t.closest('a,button,[role="button"],[data-slot="button"]');
+        const text = el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : '';
+        if (el && s.block.some((b) => text.indexOf(b) === 0)) { e.preventDefault(); e.stopPropagation(); return; }
+      }
       // Canvas annotation "Can click anywhere on this": any click carries the story forward.
       if (onShow && s.tap === 'anywhere') { e.preventDefault(); e.stopPropagation(); const at = cur; later(() => { if (cur === at) next(); }, 60); return; }
       // Canvas annotation: after this action, move on once the screen has played its response.

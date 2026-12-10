@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Browser prototype</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/shad/tokens.css">
+<link rel="stylesheet" href="ds/shad/components/bundle.css">
+<script src="ds/shad/components/bundle.js"></script>
+<script src="ds/shad/components/custom.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+
+body{margin:0;background:var(--background)}
+.bw{width:1440px;height:100vh;display:flex;flex-direction:column;overflow:hidden;font-family:var(--font-ui);background:var(--muted)}
+.bw-strip{display:flex;align-items:flex-end;gap:calc(var(--spacing) * 1);height:44px;flex-shrink:0;padding:0 calc(var(--spacing) * 3)}
+.bw-dots{display:flex;align-items:center;gap:calc(var(--spacing) * 2);height:100%;padding:0 calc(var(--spacing) * 3) 0 calc(var(--spacing) * 1)}
+.bw-dots i{display:block;width:12px;height:12px;border-radius:50%}
+.bw-dots i:nth-child(1){background:var(--color-coral-400)}.bw-dots i:nth-child(2){background:var(--color-amber-300)}.bw-dots i:nth-child(3){background:var(--color-leaf-300)}
+.bw-tab{position:relative;display:flex;align-items:center;gap:calc(var(--spacing) * 2);width:240px;height:36px;overflow:hidden;padding:0 calc(var(--spacing) * 1.5) 0 calc(var(--spacing) * 3);border-radius:var(--radius) var(--radius) 0 0;color:var(--muted-foreground);cursor:default;user-select:none}
+.bw-tab:hover{background:color-mix(in oklch, var(--background) 55%, transparent)}
+.bw-tab[aria-selected="true"]{background:var(--background);color:var(--foreground)}
+.bw-tab .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bw-tab .fav{display:flex;color:var(--primary)}
+.bw-tab .x{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;color:var(--muted-foreground);cursor:pointer}
+.bw-tab .x:hover{background:var(--muted);color:var(--foreground)}
+.bw-bar{position:relative;display:flex;align-items:center;gap:calc(var(--spacing) * 1);height:48px;flex-shrink:0;padding:0 calc(var(--spacing) * 3);background:var(--background);border-bottom:1px solid var(--border)}
+.bw-url{flex:1;display:flex;align-items:center;gap:calc(var(--spacing) * 2);height:34px;margin:0 calc(var(--spacing) * 2);padding:0 calc(var(--spacing) * 4);border-radius:9999px;background:var(--muted);color:var(--muted-foreground)}
+.bw-url b{font-weight:500;color:var(--foreground)}
+.bw-load{position:absolute;left:0;bottom:-1px;height:2px;width:0;opacity:0;background:var(--primary);pointer-events:none}
+.bw-view{position:relative;flex:1;min-height:0;background:var(--background)}
+.bw-pg{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;background:var(--background)}
+.bw-pg.off{visibility:hidden;pointer-events:none}
+.bw-blank{position:absolute;inset:0;background:var(--background);visibility:hidden;pointer-events:none}
+.bw-blank.on{visibility:visible}
+
+
+html{background:var(--surface-brand)}
+a:not([data-slot]){color:inherit;text-decoration:none}a:hover{color:inherit;text-decoration:none}
+h1,h2,h3,h4{text-wrap:balance}p{text-wrap:pretty}
+.vx{--spring:cubic-bezier(.34,1.3,.64,1);--soft:cubic-bezier(.22,1,.36,1);font-family:var(--font-ui);color:var(--foreground);-webkit-font-smoothing:antialiased}
+.vx *{box-sizing:border-box}
+.vx .vx-band{background:var(--secondary);border-radius:0 0 56px 56px;padding:32px 128px 64px}
+.vx .vx-back{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 10px;border-radius:999px;background:var(--card);color:var(--primary);transition:transform .4s var(--spring)}.vx .vx-back:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;font-weight:600}
+.vx .vx-back:hover svg{transform:translateX(-3px)}.vx .vx-back svg{transition:transform .35s var(--spring)}
+.vx .vx-back:active{transform:scale(.96);transition-duration:.12s}
+.vx .vx-date{display:flex;align-items:center;gap:10px;margin:20px 0 20px;color:var(--secondary-foreground)}.vx .vx-date:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:15px;font-weight:600}
+.vx .vx-sec{padding:56px 128px 0}
+.vx .vx-sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+.vx .vx-h2{margin:0;color:var(--foreground)}.vx .vx-h2:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:36px;line-height:42px;font-weight:700;letter-spacing:-.025em}
+.vx .vx-tile{position:relative;display:flex;flex-direction:column;gap:12px;padding:28px;border-radius:calc(var(--radius) * 2.6);overflow:hidden}
+.vx .t-deep{background:var(--surface-brand);color:var(--surface-brand-foreground)}
+.vx .t-card{background:var(--card);color:var(--foreground);box-shadow:0 20px 44px -28px color-mix(in oklch, var(--primary) 55%, transparent)}
+.vx .t-muted{background:var(--muted);color:var(--foreground)}
+.vx .t-tint{background:var(--info-subtle);color:var(--primary)}
+.vx .vx-eye{text-transform:uppercase}.vx .vx-eye:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:13px;font-weight:700;letter-spacing:.08em}
+.vx .vx-big{margin:0}.vx .vx-big:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.02em}
+.vx .vx-mid{margin:0}.vx .vx-mid:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em}
+.vx .vx-p{margin:0}.vx .vx-p:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px;line-height:24px}
+.vx .vx-sm{margin:0}.vx .vx-sm:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;line-height:20px}
+.vx .vx-soft{color:var(--primary)}
+.vx .vx-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-shrink:0;min-height:48px;padding:0 22px;border:0;border-radius:999px;cursor:pointer;background:var(--card);color:var(--foreground);transition:transform .4s var(--spring),background-color .25s var(--soft),box-shadow .3s var(--soft)}.vx .vx-pill:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font:inherit;font-size:15px;font-weight:600}
+.vx .vx-pill:hover{transform:translateY(-2px)}.vx .vx-pill:active{transform:scale(.96);transition-duration:.12s}
+.vx .vx-pill svg{transition:transform .4s var(--spring)}.vx .vx-pill:hover .vx-go{transform:translateX(3px)}
+.vx .vx-pill.dark{background:var(--primary);color:var(--primary-foreground)}
+.vx .vx-pill.sun{background:var(--accent-5);color:var(--accent-5-foreground)}
+.vx .vx-pill.soft{background:var(--secondary);color:var(--secondary-foreground)}
+.vx .vx-pill.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.vx .vx-pill.sm{min-height:40px;padding:0 16px}.vx .vx-pill.sm:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px}
+.vx-compose{display:flex;align-items:center;gap:4px;min-height:64px;box-sizing:border-box;padding:8px 8px 8px 24px;border-radius:calc(var(--radius) * 2.6);background:var(--card);transition:box-shadow .2s var(--soft)}
+.vx-compose:focus-within{box-shadow:0 0 0 2px var(--ring)}
+.vx-compose input[type=text]{flex:1;min-width:0;height:48px;padding:0;border:0;outline:0;background:transparent;color:var(--foreground)}.vx-compose input[type=text]:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font:inherit;font-size:16px}
+.vx-compose input[type=text]::placeholder{color:var(--muted-foreground)}
+.vx .vx-leaf{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;height:32px;padding:0 14px;border-radius:999px;background:var(--wellness-subtle);color:var(--foreground)}.vx .vx-leaf:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:13px;font-weight:600}
+.vx .vx-ok{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:999px;background:var(--success-subtle);color:var(--success)}.vx .vx-ok:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:13px;font-weight:600}
+.vx .vx-ic{display:flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:999px}
+.vx .vx-lift{transition:transform .4s var(--spring),box-shadow .35s var(--soft)}
+.vx .vx-lift:hover{transform:translateY(-3px);box-shadow:0 18px 36px -22px color-mix(in oklch, var(--surface-brand) 45%, transparent)}
+.vx .vx-pet{display:block;border-radius:999px;object-fit:cover;flex-shrink:0}
+.vx .vx-count{font-variant-numeric:tabular-nums;display:inline-block;animation:vxpop .9s .25s var(--spring) both}.vx .vx-count:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:96px;line-height:.9;font-weight:800;letter-spacing:-.06em}
+.vx .vx-fact{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:calc(var(--radius) * 2.2);background:color-mix(in oklch, var(--surface-brand-foreground) 10%, transparent);transition:background-color .25s var(--soft),transform .4s var(--spring)}
+.vx .vx-fact:hover{background:color-mix(in oklch, var(--surface-brand-foreground) 16%, transparent);transform:translateY(-2px)}
+.vx .vx-row{display:flex;align-items:center;gap:14px}
+.vx .vx-person{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:0 -12px;border-radius:calc(var(--radius) * 1.8);transition:background-color .25s var(--soft)}
+.vx .vx-person:hover{background:var(--muted)}
+.vx .vx-person img{transition:transform .45s var(--spring)}.vx .vx-person:hover img{transform:scale(1.08) rotate(-3deg)}
+/* timeline */
+.vx .vx-tl{position:relative;padding:20px 28px 28px;border-radius:calc(var(--radius) * 2.6);background:var(--muted)}
+.vx .vx-track{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.vx .vx-bar{position:absolute;left:8.333%;right:8.333%;top:73px;height:6px;border-radius:6px;background:color-mix(in oklch, var(--foreground) 10%, transparent)}
+.vx .vx-prog{position:absolute;left:0;top:0;bottom:0;border-radius:calc(var(--radius) * 0.6);background:var(--primary);transition:width var(--dur,.8s) cubic-bezier(.65,0,.35,1) var(--delay,0s)}
+.vx .vx-col{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding-top:64px}
+.vx .vx-mile{position:relative;display:flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:0;border-radius:999px;background:transparent;cursor:pointer}
+.vx .vx-mile::before{content:'';position:absolute;inset:-10px;border-radius:999px}
+.vx .vx-mdot{display:block;width:18px;height:18px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 3px color-mix(in oklch, var(--foreground) 22%, transparent);transition:transform .45s var(--spring),background-color .3s var(--soft),box-shadow .3s var(--soft)}
+.vx .vx-mile:hover .vx-mdot{transform:scale(1.25)}
+.vx .vx-mile:active .vx-mdot{transform:scale(.9);transition-duration:.12s}
+.vx .vx-mile.done .vx-mdot,.vx .vx-mile.on .vx-mdot{background:var(--primary);box-shadow:inset 0 0 0 3px var(--primary)}
+.vx .vx-mile.on .vx-mdot{animation:vxmile 1.8s ease-out infinite}
+.vx .vx-stem{width:2px;height:18px;background:color-mix(in oklch, var(--foreground) 12%, transparent);transition:background-color .3s}
+.vx .vx-col:has(.on) .vx-stem,.vx .vx-col:has(.done) .vx-stem{background:color-mix(in oklch, var(--primary) 45%, transparent)}
+.vx .vx-step{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 6px;border:0;background:transparent;color:var(--foreground);text-align:center;cursor:pointer}.vx .vx-step:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font:inherit}
+.vx .vx-dot{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:999px;background:var(--card);color:var(--primary);transition:transform .45s var(--spring),background-color .3s var(--soft),color .3s var(--soft),box-shadow .3s var(--soft)}
+.vx .vx-step:hover .vx-dot{transform:translateY(-3px)}
+.vx .vx-step:active .vx-dot{transform:scale(.92);transition-duration:.12s}
+.vx .vx-step.done .vx-dot{background:var(--surface-brand-muted);color:var(--secondary-foreground)}
+.vx .vx-step.on .vx-dot{background:var(--primary);color:var(--primary-foreground);transform:scale(1.08);box-shadow:0 12px 24px -12px color-mix(in oklch, var(--primary) 70%, transparent)}
+.vx .vx-step.on .vx-dot svg{animation:vxwiggle .6s var(--spring)}
+.vx .vx-time{color:var(--primary)}.vx .vx-time:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:13px;font-weight:700;letter-spacing:.04em}.vx .vx-st:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:15px;line-height:20px;font-weight:600}
+.vx .vx-step:focus-visible,.vx .vx-mile:focus-visible{outline:none}.vx .vx-step:focus-visible .vx-dot,.vx .vx-mile:focus-visible .vx-mdot{outline:2px solid var(--primary);outline-offset:4px}
+.vx .vx-pup{position:absolute;z-index:2;top:19px;width:88px;height:55px;margin-left:-44px;\1cubic-bezier(.65,0,.35,1) var(--delay,0s)}
+.vx .vx-pupflip{width:100%;height:100%;overflow:visible;transform-origin:50% 60%;transition:transform .4s cubic-bezier(.65,0,.35,1)}
+.vx .vx-pup.left .vx-pupflip{transform:scaleX(-1)}
+.vx .vx-pupbody{transform-box:view-box;transform-origin:50% 100%}
+.vx .vx-pup.walk .vx-pupbody{animation:vxgallop .46s linear var(--delay,0s) infinite}
+@keyframes vxgallop{0%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-5px) rotate(-2.5deg)}50%{transform:translateY(-1px) rotate(0deg)}75%{transform:translateY(-4px) rotate(2deg)}100%{transform:translateY(0) rotate(0deg)}}
+.vx .vx-pup.rest .vx-pupbody{animation:vxland .55s cubic-bezier(.34,1.18,.64,1) both}
+.vx .pup-leg{transform-box:view-box}
+.vx .pup-lf{transform-origin:70px 38px}.vx .pup-lfb{transform-origin:66px 38px}.vx .pup-lb{transform-origin:41px 39px}.vx .pup-lbb{transform-origin:38px 38px}
+.vx .vx-pup.walk .pup-lf,.vx .vx-pup.walk .pup-lfb{animation:vxgalA .28s ease-in-out infinite alternate}
+.vx .vx-pup.walk .pup-lb,.vx .vx-pup.walk .pup-lbb{animation:vxgalB .28s ease-in-out infinite alternate}
+@keyframes vxgalA{from{transform:rotate(-14deg)}to{transform:rotate(12deg)}}
+@keyframes vxgalB{from{transform:rotate(12deg)}to{transform:rotate(-14deg)}}
+.vx .pup-tail{transform-box:view-box;transform-origin:104px 162px}
+.vx .vx-pup.rest .pup-tail{animation:vxwag .16s .25s ease-in-out 8 alternate}
+.vx .vx-pup.walk .pup-tail{animation:vxwag .3s ease-in-out infinite alternate}
+.vx .pup-eye{transform-box:fill-box;transform-origin:center;animation:vxblink 4.5s infinite}
+.vx .pup-ear{transform-box:fill-box;transform-origin:50% 0}
+.vx .vx-pup.walk .pup-ear{animation:vxearw .24s ease-in-out infinite alternate}
+.vx .vx-pup.rest .pup-ear{animation:vxear 4s ease-in-out infinite}
+.vx .pup-heart{transform-box:fill-box;transform-origin:center;opacity:0}
+.vx .vx-pup.rest .pup-heart{animation:vxheart 1.3s .2s var(--spring) both}
+.vx .vx-pup.left .pup-heart{display:none}
+@keyframes vxwag{from{transform:rotate(-14deg)}to{transform:rotate(22deg)}}
+@keyframes vxheart{0%{opacity:0;transform:translateY(4px) scale(.4)}35%{opacity:1;transform:translateY(-2px) scale(1.1)}75%{opacity:1;transform:translateY(-6px) scale(1)}100%{opacity:0;transform:translateY(-10px) scale(.9)}}
+@keyframes vxmile{0%{box-shadow:inset 0 0 0 3px var(--primary),0 0 0 0 color-mix(in oklch, var(--primary) 45%, transparent)}70%{box-shadow:inset 0 0 0 3px var(--primary),0 0 0 10px color-mix(in oklch, var(--primary) 0%, transparent)}100%{box-shadow:inset 0 0 0 3px var(--primary),0 0 0 0 color-mix(in oklch, var(--primary) 0%, transparent)}}
+.vx .vx-detail{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px;align-items:stretch;margin-top:28px;padding:28px;border-radius:calc(var(--radius) * 2.6);background:var(--card)}
+.vx .vx-detail.nophoto{grid-template-columns:minmax(0,1fr) 280px}
+.vx .vxA{animation:vxpanelA .55s var(--spring) both}.vx .vxB{animation:vxpanelB .55s var(--spring) both}
+.vx .vx-tip{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:calc(var(--radius) * 1.8);background:var(--muted)}.vx .vx-tip:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;line-height:20px;font-weight:600}
+.vx .vx-art{position:relative;border-radius:calc(var(--radius) * 2.2);overflow:hidden;background:var(--secondary);display:flex;align-items:center;justify-content:center;min-height:180px}
+.vx .vx-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vx .vx-art .vx-bigic{display:flex;align-items:center;justify-content:center;width:96px;height:96px;border-radius:999px;background:var(--card);color:var(--primary);animation:vxfloat 5s ease-in-out infinite}
+/* upload */
+.vx .vx-drop{flex:1.3;display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:calc(var(--radius) * 2.2);background:var(--card);box-shadow:inset 0 0 0 2px color-mix(in oklch, var(--primary) 25%, transparent);cursor:pointer;transition:box-shadow .3s var(--soft),transform .4s var(--spring)}
+.vx .vx-drop:hover{box-shadow:inset 0 0 0 2px var(--primary);transform:translateY(-2px)}
+.vx .vx-drop:hover .vx-upic{animation:vxhop .6s var(--spring)}
+/* lists */
+.vx .kit-items{display:flex;flex-direction:column;gap:8px}
+.vx .kit-it{position:relative;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;border-radius:calc(var(--radius) * 1.4);background:var(--secondary);text-align:left;color:inherit;cursor:pointer;box-shadow:inset 0 0 0 1px color-mix(in oklch, var(--foreground) 6%, transparent);transition:transform .2s ease,box-shadow .2s ease}.vx .kit-it:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font:inherit}
+.vx .kit-it:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px var(--secondary-foreground)}
+.vx .kit-it:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.vx .kit-it[aria-checked="true"]{opacity:.55}
+.vx .kit-it[aria-checked="true"]:hover{opacity:.8}
+.vx .kit-it[aria-checked="true"] .kit-itx b{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:var(--foreground)}
+.vx .kit-iic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius);background:var(--card);color:var(--primary);flex-shrink:0}
+.vx .kit-itx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.vx .kit-itx b:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:600}
+.vx .kit-itx .small{color:var(--muted-foreground)}
+.vx .kit-st{flex-shrink:0;display:flex;align-items:center;pointer-events:none}
+.vx .vx-check{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:calc(var(--radius) * 2.2);background:var(--card);cursor:pointer;transition:transform .4s var(--spring),background-color .3s var(--soft)}
+.vx .vx-check:hover{transform:translateX(3px)}
+.vx .vx-check:has([data-checked]){background:var(--wellness-subtle)}
+.vx .vx-check:has([data-checked]) .vx-cklabel{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:color-mix(in oklch, var(--foreground) 40%, transparent)}
+.vx .vx-check:has([data-checked]) .vx-ckic{animation:vxpop .5s var(--spring)}
+.vx .vx-q{display:flex;align-items:flex-start;gap:14px;padding:16px;border-radius:calc(var(--radius) * 2.2);background:var(--card)}
+.vx .vx-sug{display:flex;align-items:center;gap:12px;width:100%;padding:10px 10px 10px 16px;border:0;border-radius:999px;background:var(--card);color:var(--foreground);text-align:left;cursor:pointer;transition:transform .4s var(--spring),background-color .25s var(--soft)}.vx .vx-sug:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font:inherit}
+.vx .vx-sug:hover{transform:translateY(-2px)}.vx .vx-sug:active{transform:scale(.98);transition-duration:.12s}
+.vx .vx-sug[aria-pressed="true"],.vx .vx-sug[data-on="true"]{background:var(--primary);color:var(--primary-foreground);animation:vxsettle .45s var(--spring)}
+.vx .vx-sug .vx-addic{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;background:var(--secondary);color:var(--primary);flex-shrink:0;transition:transform .45s var(--spring),background-color .25s}
+.vx .vx-sug[data-on="true"] .vx-addic,.vx .vx-sug[aria-pressed="true"] .vx-addic{transform:rotate(135deg);background:var(--accent-3);color:var(--foreground)}
+.vx .vx-input{flex:1;min-width:0;height:52px;padding:0 20px;border:0;border-radius:999px;background:var(--card);color:var(--foreground);outline:none;transition:box-shadow .3s var(--soft)}.vx .vx-input:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font:inherit;font-size:16px}
+.vx .vx-input:focus{box-shadow:0 0 0 3px color-mix(in oklch, var(--primary) 35%, transparent)}
+.vx .vx-iconbtn{display:flex;align-items:center;justify-content:center;width:52px;height:52px;flex-shrink:0;border:0;border-radius:999px;background:var(--card);color:var(--foreground);cursor:pointer;transition:transform .4s var(--spring)}
+.vx .vx-iconbtn:hover{transform:rotate(-12deg)}.vx .vx-iconbtn:active{transform:scale(.92)}
+.vx .vx-note{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:calc(var(--radius) * 2.2);background:var(--secondary);color:var(--primary)}
+.vx .vx-note:hover .vx-bell{animation:vxring .8s ease-in-out}
+.vx .vx-rise>*{animation:vxrise .7s var(--spring) both}
+.vx .vx-rise>*:nth-child(2){animation-delay:.08s}.vx .vx-rise>*:nth-child(3){animation-delay:.16s}.vx .vx-rise>*:nth-child(4){animation-delay:.24s}.vx .vx-rise>*:nth-child(5){animation-delay:.32s}
+.vx a:focus-visible,.vx button:focus-visible,.vx input:focus-visible,.vx label:focus-within{outline:2px solid var(--primary);outline-offset:3px}
+@keyframes vxrise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes vxpop{0%{opacity:0;transform:scale(.5)}100%{opacity:1;transform:scale(1)}}
+@keyframes vxsettle{0%{transform:scale(.97)}55%{transform:scale(1.02)}100%{transform:scale(1)}}
+@keyframes vxwiggle{0%{transform:rotate(0) scale(1)}30%{transform:rotate(-14deg) scale(1.15)}60%{transform:rotate(8deg)}100%{transform:none}}
+@keyframes vxbob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@keyframes vxland{0%{transform:translateY(-4px)}40%{transform:translateY(0) scale(1.03,.96)}100%{transform:none}}
+@keyframes vxlegA{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+@keyframes vxlegB{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@keyframes vxtail{from{transform:rotate(-12deg)}to{transform:rotate(16deg)}}
+@keyframes vxblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes vxear{0%,45%,100%{transform:rotate(0)}52%{transform:rotate(-10deg)}60%{transform:rotate(3deg)}66%{transform:rotate(0)}}
+@keyframes vxearw{from{transform:rotate(-8deg)}to{transform:rotate(6deg)}}
+@keyframes vxshadow{from{transform:scaleX(1)}to{transform:scaleX(.86)}}
+@keyframes vxpanelA{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes vxpanelB{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes vxfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes vxhop{0%{transform:none}40%{transform:translateY(-6px)}100%{transform:none}}
+@keyframes vxring{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+
+.vx .vx-arrow{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border:0;border-radius:999px;background:var(--muted);color:var(--foreground);cursor:pointer;transition:transform .4s var(--spring),background-color .25s var(--soft),opacity .25s}
+.vx .vx-arrow.dark{background:var(--primary);color:var(--primary-foreground)}
+.vx .vx-arrow:hover{transform:translateY(-2px)}.vx .vx-arrow:active{transform:scale(.92);transition-duration:.12s}
+.vx .vx-arrow[aria-disabled="true"]{opacity:.35;cursor:default;transform:none}
+.vx .vx-car{overflow:hidden;border-radius:calc(var(--radius) * 2.6)}
+.vx .vx-cartrack{display:flex;gap:20px;transition:transform .7s cubic-bezier(.22,1,.36,1);will-change:transform}
+.vx .vx-slide{flex:0 0 100%;display:flex;flex-direction:row;border-radius:calc(var(--radius) * 2.6);background:var(--muted);overflow:hidden;cursor:pointer;opacity:.55;transform:scale(.97);transform-origin:center;transition:opacity .45s var(--soft),transform .6s var(--spring),box-shadow .45s var(--soft)}
+.vx .vx-slide:hover{opacity:.55}
+.vx .vx-slide.on{opacity:1;transform:none;box-shadow:none;cursor:default}
+.vx .vx-slimg{position:relative;flex:0 0 54%;min-height:440px;overflow:hidden}
+.vx .vx-slimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.vx .vx-slide.on .vx-slimg img{transform:scale(1)}
+.vx .vx-slnum{position:absolute;left:20px;top:20px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;background:var(--card);color:var(--primary);box-shadow:0 6px 16px -8px color-mix(in oklch, var(--foreground) 40%, transparent)}.vx .vx-slnum:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px;font-weight:800}
+.vx .vx-slide.on .vx-slnum{background:var(--primary);color:var(--primary-foreground);animation:vxpop .5s var(--spring)}
+.vx .vx-slbody{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:40px 44px}
+.vx .vx-slide.on .vx-slbody>*{animation:vxrise .55s var(--spring) both}
+.vx .vx-slide.on .vx-slbody>*:nth-child(2){animation-delay:.05s}.vx .vx-slide.on .vx-slbody>*:nth-child(3){animation-delay:.1s}.vx .vx-slide.on .vx-slbody>*:nth-child(4){animation-delay:.15s}
+.vx .vx-cardots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.vx .vx-cardot{display:flex;flex-direction:column;gap:8px;padding:6px 0;border:0;background:transparent;color:var(--primary);text-align:left;cursor:pointer}.vx .vx-cardot:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font:inherit}
+.vx .vx-cardot-bar{display:block;height:6px;border-radius:6px;background:color-mix(in oklch, var(--foreground) 10%, transparent);overflow:hidden;position:relative}
+.vx .vx-cardot-bar::after{content:'';position:absolute;inset:0;border-radius:calc(var(--radius) * 0.6);background:var(--primary);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.vx .vx-cardot.done .vx-cardot-bar::after,.vx .vx-cardot.on .vx-cardot-bar::after{transform:scaleX(1)}
+.vx .vx-cardot.done .vx-cardot-bar::after{opacity:.45}
+.vx .vx-cardot.on .vx-cardot-bar::after{transition:none;transform:scaleX(0)}
+.vx .vx-cardots.play.r0 .vx-cardot.on .vx-cardot-bar::after{animation:vxfill 7s linear both}
+.vx .vx-cardots.play.r1 .vx-cardot.on .vx-cardot-bar::after{animation:vxfill2 7s linear both}
+@keyframes vxfill2{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes vxfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.vx .vx-cardot-t{transition:color .25s}.vx .vx-cardot-t:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;font-weight:600}
+.vx .vx-cardot.on .vx-cardot-t{color:var(--foreground)}
+.vx .vx-cardot:hover .vx-cardot-t{color:var(--foreground)}
+@media (prefers-reduced-motion: reduce){.vx *,.vx *::before,.vx *::after{animation:none!important;transition:none!important}}
+.tbh *{box-sizing:border-box}
+.tbh .lv-wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 48px;box-sizing:border-box}
+.tbh .lv-nav{position:relative;z-index:5;background:var(--background)}
+.tbh .lv-navrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;height:88px}
+.tbh .lv-logo{justify-self:start;display:flex;align-items:center;gap:10px;color:var(--primary)}.tbh .lv-logo:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:20px;font-weight:700;letter-spacing:.16em}
+.tbh .lv-links{display:flex;gap:4px;padding:6px;border-radius:999px;background:var(--muted)}
+.tbh .lv-link{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:999px;color:var(--foreground)}.tbh .lv-link:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:15px;font-weight:600}
+.tbh .lv-link:hover{background:var(--background);color:var(--foreground)}
+.tbh .lv-link[aria-current="page"],.tbh .lv-link[aria-current="page"]:hover{background:var(--primary);color:var(--primary-foreground)}
+.lv button.lv-link{border:0;background:transparent;cursor:pointer}.lv button.lv-link:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font:inherit;font-size:15px;font-weight:600}
+.tbh .lv-util{justify-self:end;display:flex;align-items:center;gap:16px}
+.tbh .lv-urgent,.tbh .lv-urgent:hover{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:var(--emergency-subtle);color:var(--emergency);box-shadow:inset 0 0 0 1px color-mix(in oklch, var(--emergency) 25%, transparent)}.tbh .lv-urgent:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small),.tbh .lv-urgent:hover:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;font-weight:600}
+.tbh .lv-vetlink,.tbh .lv-vetlink:hover{color:var(--secondary-foreground);text-decoration:underline;text-underline-offset:3px}.tbh .lv-vetlink:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small),.tbh .lv-vetlink:hover:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:13px;font-weight:500}
+.tbh .lv-me,.tbh .lv-me:hover{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;background:var(--primary);color:var(--primary-foreground)}.tbh .lv-me:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small),.tbh .lv-me:hover:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:700;font-size:16px}
+/* Global header v2 */
+.lv-link{padding:0 18px}
+.lv-link[aria-current="page"],.tbh .lv-link[aria-current="page"],.tbh .lv-link[aria-current="page"]:hover{background:var(--background)!important;color:var(--primary)!important;box-shadow:inset 0 0 0 1px var(--border)}
+.lv-book{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:var(--card);color:var(--foreground);box-shadow:inset 0 0 0 1px var(--border)}.lv-book:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;font-weight:600}
+.lv-book:hover{background:var(--muted)}
+.lv-navrow{grid-template-columns:auto 1fr auto!important}
+.lv-links{justify-self:center}
+.lv-urgent,.lv-book{white-space:nowrap}
+.lv-me{flex-shrink:0}
+
+/* Syrup component alignment */
+:where(.syc){all:revert}
+.vx-cardot-bar::after{display:none}
+.vx-cardots.play .vx-cardot.on [role=progressbar]>div{animation:syfill 7s linear both}
+.vx-cardot.done [role=progressbar]>div{opacity:.45}
+@keyframes syfill{from{width:0}to{width:100%}}
+.sy1{grid-column: span 2 !important;height: 0 !important;min-height: 100% !important;padding: 32px !important;gap: 0 !important;justify-content: space-between !important;background-color: var(--secondary-foreground) !important}
+.sy2{padding: 28px !important;gap: 18px !important}
+.sy3{background-color: var(--surface-brand-foreground) !important}
+.sy4{flex-direction: row !important;align-items: center !important;gap: 28px !important;padding: 28px 32px !important;background-color: var(--info-subtle) !important}
+.sy5{gap: 16px !important}
+.sy6{gap: 16px !important}
+.sy7{padding: 0 !important;margin-top: 12px !important;background: transparent !important;gap: 10px !important;justify-content: center !important}
+.vx-compose{min-height:72px;padding-top:12px;padding-bottom:12px}
+.vx-appt{display:flex;align-items:center;gap:calc(var(--spacing) * 6);padding-top:calc(var(--spacing) * 6);margin-top:auto;border-top:1px solid color-mix(in oklch, var(--surface-brand-foreground) 22%, transparent)}
+.vx-appt dl{flex:1;margin:0;display:flex;gap:calc(var(--spacing) * 6)}
+.vx-appt dl>div{display:flex;flex-direction:column;gap:2px}
+.vx-appt dl>div+div{padding-left:calc(var(--spacing) * 6);border-left:1px solid color-mix(in oklch, var(--surface-brand-foreground) 22%, transparent)}
+.vx-appt dt{opacity:.85}.vx-appt dd.h5{white-space:nowrap}.vx-appt dd{margin:0}.vx-appt dd.vx-sm{opacity:.85}
+
+
+
+h1,h2,h3,p,dl,dd,ul,ol{margin:0}
+.cl{--spring:cubic-bezier(.34,1.3,.64,1);--soft:cubic-bezier(.22,1,.36,1);width:1440px;box-sizing:border-box;font-family:var(--font-ui);color:var(--foreground);background:var(--background);-webkit-font-smoothing:antialiased}
+.cl *{box-sizing:border-box}
+.cl a:not([data-slot]){color:inherit;text-decoration:none}
+.cl-hdr{position:sticky;top:0;z-index:20;background:var(--background);border-bottom:1px solid var(--border)}
+/* bands follow the other screens: secondary hero with rounded foot, 128px gutters */
+.cl-util{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--spacing) * 5);min-height:40px;padding:calc(var(--spacing) * 1.5) calc(var(--spacing) * 32);background:var(--surface-brand);color:var(--surface-brand-foreground)}
+.cl-util nav{display:flex;gap:calc(var(--spacing) * 5)}
+.cl .cl-util a{color:var(--surface-brand-foreground)}.cl .cl-util a:hover{text-decoration:underline;text-underline-offset:3px}.cl .cl-util a.cl-util-er{color:var(--surface-brand-muted);font-weight:700}
+.cl-hd{display:flex;align-items:center;gap:calc(var(--spacing) * 6);min-height:76px;padding:calc(var(--spacing) * 3) calc(var(--spacing) * 32)}
+.cl-logo{display:flex;align-items:center;gap:calc(var(--spacing) * 3)}
+.cl-logo-ic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--secondary);color:var(--primary)}
+.cl-nav{flex:1;display:flex;flex-wrap:nowrap;justify-content:center;gap:0}
+.cl-hsearch{width:220px;flex-shrink:0}
+.cl-band{background:var(--secondary);border-radius:0 0 calc(var(--radius) * 5.6) calc(var(--radius) * 5.6);padding:calc(var(--spacing) * 8) calc(var(--spacing) * 32) calc(var(--spacing) * 16)}
+.cl-sec{padding:calc(var(--spacing) * 16) calc(var(--spacing) * 32) 0}
+.cl-sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:calc(var(--spacing) * 6);margin-bottom:calc(var(--spacing) * 6)}
+.cl-sechead>div{display:flex;flex-direction:column;gap:calc(var(--spacing) * 2);max-width:720px}
+.cl-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:calc(var(--spacing) * 12);align-items:center;margin-top:calc(var(--spacing) * 6)}
+.cl-hero-tx{display:flex;flex-direction:column;gap:calc(var(--spacing) * 4)}
+/* Breadcrumbs sit on the dark hero, so use the inverse text color */
+#top [data-slot="breadcrumb-list"],#top [data-slot="breadcrumb-link"],#top [data-slot="breadcrumb-page"],#top [data-slot="breadcrumb-separator"]{color:var(--primary-foreground)}
+#top [data-slot="breadcrumb-link"]{opacity:.8}
+#top [data-slot="breadcrumb-link"]:hover{opacity:1;color:var(--primary-foreground)}
+.cl-acts{display:flex;flex-wrap:wrap;gap:calc(var(--spacing) * 3);margin-top:calc(var(--spacing) * 2)}
+.cl-photo{margin:0;border-radius:calc(var(--radius) * 2.6);overflow:hidden;aspect-ratio:4/3;background:var(--muted);box-shadow:var(--shadow-md)}
+.cl-photo img{display:block;width:100%;height:100%;object-fit:cover}
+/* quick actions: whole card is the link */
+.cl-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--spacing) * 5)}
+.cl-q{display:flex;flex-direction:column;gap:calc(var(--spacing) * 2);height:100%;padding:calc(var(--spacing) * 6);border-radius:calc(var(--radius) * 2.2);background:var(--card);box-shadow:inset 0 0 0 1px var(--border);transition:transform .4s var(--spring),box-shadow .25s var(--soft)}
+.cl-q:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--border),var(--shadow-md)}
+.cl-q.er{background:var(--color-coral-50);box-shadow:none}
+.cl-ic{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--secondary);color:var(--primary);margin-bottom:calc(var(--spacing) * 2)}
+.cl-q.er .cl-ic{background:var(--card);color:var(--destructive)}
+/* welcome */
+.cl-two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:calc(var(--spacing) * 14);align-items:center}
+.cl-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--spacing) * 4)}
+.cl-stat{display:flex;flex-direction:column;gap:calc(var(--spacing) * 1);padding:calc(var(--spacing) * 5);border-radius:calc(var(--radius) * 1.4);background:var(--muted)}
+/* services */
+.cl-tools{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--spacing) * 4);margin-bottom:calc(var(--spacing) * 6)}
+.cl-filters{display:flex;flex-wrap:wrap;gap:calc(var(--spacing) * 2)}
+.cl-search{width:320px}
+.cl-svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--spacing) * 5)}
+.cl-svc ul{padding-left:calc(var(--spacing) * 5);display:flex;flex-direction:column;gap:calc(var(--spacing) * 1)}
+/* visit */
+.cl-visit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:calc(var(--spacing) * 5)}
+.cl-map{position:relative;min-height:320px;border-radius:calc(var(--radius) * 1.4);overflow:hidden;background:var(--muted);box-shadow:inset 0 0 0 1px var(--border)}
+.cl-map svg{position:absolute;inset:0;width:100%;height:100%}
+.cl-map .land{fill:var(--color-leaf-50)}.cl-map .water{stroke:var(--info-subtle)}.cl-map .road{stroke:var(--card)}.cl-map .blk{fill:var(--color-leaf-100)}.cl-map .pin{fill:var(--primary)}.cl-map .pin-dot{fill:var(--card)}.cl-map .lbl{fill:var(--muted-foreground)}
+.cl-today td{font-weight:700;color:var(--primary)}
+/* team */
+.cl-team{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(var(--spacing) * 4)}
+.cl-vet{display:flex;flex-direction:column;align-items:center;text-align:center;gap:calc(var(--spacing) * 2);padding:calc(var(--spacing) * 6) calc(var(--spacing) * 4);border-radius:calc(var(--radius) * 1.4);background:var(--card);box-shadow:inset 0 0 0 1px var(--border)}
+.cl-vet [data-slot=avatar]{width:72px;height:72px;margin-bottom:calc(var(--spacing) * 2)}
+.cl-vet [data-slot=avatar-fallback]{background:var(--secondary);color:var(--secondary-foreground);font-weight:700;font-size:22px}
+/* forms */
+.cl-forms{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:calc(var(--spacing) * 6);align-items:start}
+.cl-row{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--spacing) * 4)}
+.cl-form{display:flex;flex-direction:column;gap:calc(var(--spacing) * 4)}
+.cl-steps{list-style:none;padding:0;display:flex;flex-direction:column;gap:calc(var(--spacing) * 3);counter-reset:s}
+.cl-steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:calc(var(--spacing) * 3);align-items:start}
+.cl-steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--secondary);color:var(--secondary-foreground);font-weight:700;font-size:14px}
+.cl-err{color:var(--destructive)}
+/* reviews */
+.cl-ph{display:flex;align-items:center;justify-content:center;text-align:center;min-height:140px;padding:calc(var(--spacing) * 6);border-radius:calc(var(--radius) * 1.4);border:1px dashed var(--border);background:var(--muted);color:var(--muted-foreground)}
+.cl-badges{display:flex;flex-wrap:wrap;gap:calc(var(--spacing) * 3);margin-top:calc(var(--spacing) * 6)}
+.cl-end{height:calc(var(--spacing) * 16)}
+@media (prefers-reduced-motion: reduce){.cl *{transition:none!important}}
+
+</style>
+</helmet>
+<x-import component-from-global-scope="Shad.Root"><a id="go-careteam" href="CT01-Care-Team-Waffles.dc.html" hidden=""></a>
+<div class="bw"><div class="bw-strip" role="tablist" aria-label="Browser tabs"><span class="bw-dots" aria-hidden="true"><i></i><i></i><i></i></span><sc-for list="{{bwTabs}}" as="t" hint-placeholder-count="2"><div class="bw-tab" id="{{t.id}}" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}"><span class="fav"><span class="bw-ic"><x-import component-from-global-scope="Shad.Icon" name="{{t.icon}}" size="{{s14}}"></x-import></span><span class="bw-spin" style="display: none;"><x-import component-from-global-scope="Shad.Icon" name="LoaderCircle" size="{{s14}}"></x-import></span></span><span class="t small">{{t.title}}</span><sc-if value="{{t.closable}}" hint-placeholder-val="{{no}}"><span class="x" role="button" aria-label="Close tab" onClick="{{t.close}}"><x-import component-from-global-scope="Shad.Icon" name="X" size="{{s12}}"></x-import></span></sc-if></div></sc-for><span id="bw-plus" style="margin-bottom: 4px;"><x-import component-from-global-scope="Shad.Button" variant="ghost" size="icon-sm" aria-label="New tab"><x-import component-from-global-scope="Shad.Icon" name="Plus" size="{{s16}}"></x-import></x-import></span></div><div class="bw-bar"><x-import component-from-global-scope="Shad.Button" variant="ghost" size="icon-sm" aria-label="Back" on-click="{{bwBack}}" disabled="{{bwNoBack}}"><x-import component-from-global-scope="Shad.Icon" name="ArrowLeft" size="{{s16}}"></x-import></x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" size="icon-sm" aria-label="Forward" on-click="{{bwFwd}}" disabled="{{bwNoFwd}}"><x-import component-from-global-scope="Shad.Icon" name="ArrowRight" size="{{s16}}"></x-import></x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" size="icon-sm" aria-label="Reload"><x-import component-from-global-scope="Shad.Icon" name="RotateCw" size="{{s16}}"></x-import></x-import><div class="bw-url ui" aria-label="Address"><x-import component-from-global-scope="Shad.Icon" name="Lock" size="{{s14}}"></x-import><span class="bw-addr"><b>{{bwHost}}</b>{{bwPath}}</span></div><x-import component-from-global-scope="Shad.Button" variant="ghost" size="icon-sm" aria-label="Bookmark"><x-import component-from-global-scope="Shad.Icon" name="Star" size="{{s16}}"></x-import></x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" size="icon-sm" aria-label="Browser menu"><x-import component-from-global-scope="Shad.Icon" name="EllipsisVertical" size="{{s16}}"></x-import></x-import><span class="bw-load" aria-hidden="true"></span></div><div class="bw-view"><div id="bw-vf" class="{{vfCls}}">
+<div class="vx" style="width: 1440px; height: 2926px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: var(--background)">
+  <div class="tbh" style="flex-shrink: 0; border-bottom: 1px solid var(--border);">
+<x-import component-from-global-scope="Custom.SiteHeader" state="logged-in" page="my-pet-care"></x-import>
+  </div>
+  <main style="flex: 1; min-height: 0; overflow-y: auto;">
+    <section class="vx-band" aria-label="Waffles' first visit">
+      <x-import component-from-global-scope="Shad.Button" variant="ghost" href="LPv3-F1-Home-Desktop-nfp2-aglr-i53k-wagh.dc.html"><x-import component-from-global-scope="Shad.Icon" name="ChevronLeft" size="{{s18}}"></x-import>Back to appointments</x-import>
+      <p class="vx-date"></p>
+      <div class="vx-rise" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch;">
+        <x-import component-from-global-scope="Shad.Card" class="vx-tile t-deep syc sy1">
+          <div style="display: flex; align-items: center; gap: 24px;">
+            <img class="vx-pet" src="img/ebe71e8ed7a8651fc9f975773ebc04bd.jpg" alt="Waffles, a Golden Retriever puppy" style="width: 128px; height: 128px; object-fit: cover; object-position: 50% 28%; box-shadow: 0 0 0 6px color-mix(in oklch, var(--surface-brand-foreground) 18%, transparent);">
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px;">
+              <x-import component-from-global-scope="Shad.Badge" variant="confirmation" style="align-self: flex-start;"><x-import component-from-global-scope="Shad.Icon" name="Check" size="{{s12}}"></x-import>Confirmed</x-import>
+              <h1 class="h2" style="margin: 0">Waffles' first visit</h1>
+              <p class="vx-p body" style="opacity: .9">Golden Retriever · 10 weeks · 14.2 lb · Fremont</p>
+              <span style="display: flex; align-items: center; gap: 8px;"><x-import component-from-global-scope="Shad.Icon" name="BadgeCheck" size="{{s18}}" style="color: var(--accent-3);"></x-import><span class="vx-sm ui" style="opacity: .9">Her profile is pre-filled and shared with Dr. Desai</span></span>
+            </div>
+            <x-import component-from-global-scope="Shad.Button" variant="secondary" size="lg" href="CH-T3-01-28rz.dc.html" style="align-self: center; flex-shrink: 0;">View prefilled profile<x-import component-from-global-scope="Shad.Icon" name="ArrowRight" size="{{s16}}"></x-import></x-import>
+          </div>
+          <div class="vx-appt">
+            <dl>
+              <div><dt class="vx-sm ui">When</dt><dd class="vx-mid h5">Tue, Nov 17 · 6:00 PM</dd><dd class="vx-sm ui">About 30 minutes</dd></div>
+              <div><dt class="vx-sm ui">Leave by</dt><dd class="vx-mid h5">5:45 PM</dd><dd class="vx-sm ui">4 days to go</dd></div>
+              <div><dt class="vx-sm ui">Estimated cost</dt><dd class="vx-mid h5">About $150–$220</dd><dd class="vx-sm ui">Exam and first shots</dd></div>
+            </dl>
+            <x-import component-from-global-scope="Shad.Button" variant="inverse" size="lg" href="VS01-Reminder-78yx.dc.html" style="flex-shrink: 0;"><x-import component-from-global-scope="Shad.Icon" name="CalendarPlus" size="{{s18}}"></x-import>Add to calendar</x-import>
+          </div>
+        </x-import>
+        <x-import component-from-global-scope="Shad.Card" class="vx-tile t-card syc sy2">
+          <div style="display: flex; flex-direction: column; gap: 6px;"><span class="label" style="color: var(--primary);">Your clinic</span><h2 class="h4" style="margin: 0; color: var(--foreground);">Thorndale Veterinary Clinic</h2><span class="vx-row" style="align-items: flex-start; gap: 10px; margin-top: 4px;"><x-import component-from-global-scope="Shad.Icon" name="MapPin" size="{{s18}}" style="color: var(--primary); flex-shrink: 0; margin-top: 2px;"></x-import><span style="display: flex; flex-direction: column;"><span class="vx-p body" style="color: var(--foreground);">3512 Fremont Ave N, Seattle, WA 98103</span><span class="vx-sm ui" style="color: var(--muted-foreground);">1.2 mi · 8 min drive</span></span></span></div><div style="display: flex; flex-direction: column; gap: 8px;"><x-import component-from-global-scope="Shad.Button" variant="outline" size="lg" on-click="{{bwOpen}}" full-width="{{yes}}">View clinic website<x-import component-from-global-scope="Shad.Icon" name="ExternalLink" size="{{s16}}"></x-import></x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" size="lg" full-width="{{yes}}"><x-import component-from-global-scope="Shad.Icon" name="Navigation" size="{{s18}}"></x-import>Get directions</x-import></div><div style="display: flex; flex-direction: column; gap: 4px; padding-top: 16px; border-top: 1px solid var(--border);">
+            <div style="display: flex; align-items: center; justify-content: space-between;"><span class="label" style="margin: 0; color: var(--primary); text-transform: none">Her care team</span><x-import component-from-global-scope="Shad.Button" variant="ghost" size="sm" href="#care-team">Know more<x-import component-from-global-scope="Shad.Icon" name="ArrowRight" size="{{s14}}"></x-import></x-import></div>
+            <div class="vx-person"><img class="vx-pet" src="img/4ff92b4d07da987fe3d49c95cb45e236.jpg" alt="Dr. Anjali Desai, GP Veterinarian" style="width: 44px; height: 44px; object-position: 50% 20%;"><span style="display: flex; flex-direction: column;"><span class="vx-p body">Dr. Anjali Desai, GP Veterinarian</span><span class="vx-sm vx-soft ui">Veterinarian</span></span></div>
+            <div class="vx-person"><img class="vx-pet" src="img/0635eab8efccf052198ca392ab27d3df.jpg" alt="Marcus Lee, Veterinary Technician" style="width: 44px; height: 44px; object-position: 50% 30%;"><span style="display: flex; flex-direction: column;"><span class="vx-p body">Marcus Lee, Veterinary Technician</span><span class="vx-sm vx-soft ui">Veterinary technician</span></span></div>
+          </div>
+        </x-import>
+      </div>
+    </section>
+    <section class="vx-sec" id="vx-exp" aria-labelledby="vx-exp-h">
+      <div class="vx-sechead"><div style="display: flex; flex-direction: column; gap: 6px;"><h2 id="vx-exp-h" class="vx-h2 h3">What to expect</h2><span class="vx-sm vx-soft ui">About 30 minutes, start to finish</span></div><div style="display: flex; align-items: center; gap: 12px;"><span class="vx-p" style="font-weight: 600; color: var(--primary); font-variant-numeric: tabular-nums;" aria-live="polite">{{car.count}}</span><x-import component-from-global-scope="Shad.Button" variant="outline" size="icon-lg" type="button" aria-label="Previous step" on-click="{{car.prev}}" disabled="{{car.atStart}}"><x-import component-from-global-scope="Shad.Icon" name="ArrowLeft" size="{{s20}}"></x-import></x-import><x-import component-from-global-scope="Shad.Button" variant="outline" size="icon-lg" type="button" aria-label="Next step" on-click="{{car.next}}" disabled="{{car.atEnd}}"><x-import component-from-global-scope="Shad.Icon" name="ArrowRight" size="{{s20}}"></x-import></x-import></div></div>
+      <div class="vx-cardots {{car.play}}" role="tablist" aria-label="Choose a step"><sc-for list="{{slides}}" as="sl" hint-placeholder-count="6"><button type="button" role="tab" class="vx-cardot {{sl.cls}}" aria-selected="{{sl.sel}}" aria-label="{{sl.aria}}" onClick="{{sl.go}}"><x-import component-from-global-scope="Shad.Progress" class="vx-cardot-bar" value="{{sl.pv}}"></x-import><span class="vx-cardot-t">{{sl.title}}</span></button></sc-for></div>
+      <div class="vx-car" role="region" aria-roledescription="carousel" aria-label="Visit steps">
+        <div class="vx-cartrack" style="transform: translateX({{car.x}});">
+          <sc-for list="{{slides}}" as="sl" hint-placeholder-count="6"><x-import component-from-global-scope="Shad.Card" class="vx-slide {{sl.cls}} syc sy3" role="group" aria-roledescription="slide" aria-label="{{sl.aria}}" on-click="{{sl.go}}">
+            <div class="vx-slimg"><img src="{{sl.img}}" alt="{{sl.alt}}"><span class="vx-slnum">{{sl.n}}</span></div>
+            <div class="vx-slbody">
+              <x-import component-from-global-scope="Shad.Badge" variant="default"><x-import component-from-global-scope="Shad.Icon" name="Clock" size="{{s12}}" style="color: var(--primary-foreground)"></x-import>{{sl.time}} · {{sl.len}} · with {{sl.who}}</x-import>
+              <h3 class="vx-big h4" style="color: var(--foreground)">{{sl.title}}</h3>
+              <p class="vx-p">{{sl.body}}</p>
+              <div style="display: flex; flex-direction: column; gap: 8px; margin-top: auto;"><sc-for list="{{sl.tips}}" as="tp" hint-placeholder-count="2"><span class="vx-tip" style="background: var(--card);"><span class="vx-ic" style="width: 28px; height: 28px; background: var(--secondary); color: var(--primary);"><x-import component-from-global-scope="Shad.Icon" name="{{tp.icon}}" size="{{s14}}"></x-import></span>{{tp.text}}</span></sc-for></div>
+            </div>
+          </x-import></sc-for>
+        </div>
+      </div>
+    </section>
+    <section class="vx-sec">
+      <x-import component-from-global-scope="Shad.Card" class="vx-tile t-tint vx-lift syc sy4">
+        <span class="vx-ic" style="width: 64px; height: 64px; background: var(--primary); color: var(--primary-foreground);"><x-import component-from-global-scope="Shad.Icon" name="PiggyBank" size="{{s28}}"></x-import></span>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px;"><span class="vx-sm label" style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px; background: var(--accent-1); color: var(--foreground); white-space: nowrap; align-self: flex-start"><x-import component-from-global-scope="Shad.Icon" name="Tag" size="{{s14}}"></x-import>Save 10% with PawPlans</span><h2 class="vx-big h4" style="color: var(--foreground)">Plan for Waffles' care costs, without surprises</h2><p class="vx-sm ui">The financial advisor can show what her first year may cost and the easiest ways to pay, from PawPlans to monthly payments.</p></div>
+        <div style="display: flex; align-items: center; gap: 10px;"><x-import component-from-global-scope="Shad.Button" variant="outline" size="lg" href="VS06-Concierge-Tablet-995j.dc.html"><x-import component-from-global-scope="Shad.Icon" name="Sparkles" size="{{s16}}"></x-import>Open financial assistant</x-import></div>
+      </x-import>
+    </section>
+    <section class="vx-sec" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch;">
+      <x-import component-from-global-scope="Shad.Card" class="vx-tile t-muted syc sy5" aria-label="What to bring">
+        
+        <h2 class="vx-big h4" style="color: var(--foreground); margin-top: 8px">What to bring</h2>
+        <div class="vx-row" style="align-items: flex-start;"><img class="vx-pet" src="img/0635eab8efccf052198ca392ab27d3df.jpg" alt="Marcus Lee, Veterinary Technician" style="width: 44px; height: 44px; object-position: 50% 30%;"><span style="display: flex; flex-direction: column; gap: 4px;"><span class="vx-p body">Lucy, here's what I recommend bringing to make sure Waffles' visit goes smoothly.</span><span class="vx-sm vx-soft ui">Marcus Lee, Veterinary Technician · Thorndale</span></span></div>
+        <div class="kit-items">
+          <sc-for list="{{items}}" as="it" hint-placeholder-count="5"><div class="kit-it" role="checkbox" tabindex="0" aria-checked="{{it.have}}" onClick="{{it.toggle}}"><span class="kit-iic"><x-import component-from-global-scope="Shad.Icon" name="{{it.icon}}" size="{{s20}}"></x-import></span><span class="kit-itx"><b class="body">{{it.label}}</b><span class="small">{{it.note}}</span></span><span class="kit-st" aria-hidden="true"><x-import component-from-global-scope="Shad.Checkbox" checked="{{it.chk}}" tabindex="-1"></x-import></span></div></sc-for>
+        </div>
+        <x-import component-from-global-scope="Shad.Alert" class="vx-note syc sy7"><span class="vx-bell" style="display: flex; color: var(--primary);"><x-import component-from-global-scope="Shad.Icon" name="BellRing" size="{{s20}}"></x-import></span><span class="vx-p ui" style=" color: var(--foreground)">We'll send you timely reminders, so you don't have to worry.</span></x-import><div style="display: flex; gap: 8px; margin-top: auto;"><x-import component-from-global-scope="Shad.Button" variant="outline"><x-import component-from-global-scope="Shad.Icon" name="Share2" size="{{s16}}"></x-import>Share checklist</x-import><x-import component-from-global-scope="Shad.Button" variant="outline"><x-import component-from-global-scope="Shad.Icon" name="Printer" size="{{s16}}"></x-import>Print checklist</x-import></div>
+      </x-import>
+      <x-import component-from-global-scope="Shad.Card" class="vx-tile t-muted syc sy6" aria-label="Questions for Dr. Desai">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;"><h2 class="vx-big h4" style="color: var(--foreground)">Questions for Dr. Desai</h2><x-import component-from-global-scope="Shad.Badge" variant="confirmation"><x-import component-from-global-scope="Shad.Icon" name="Check" size="{{s12}}"></x-import>Sent Nov 13</x-import></div>
+        <div class="vx-row" style="align-items: flex-start;"><span class="vx-ic" style="width: 44px; height: 44px; background: var(--secondary); color: var(--primary);"><x-import component-from-global-scope="Shad.Icon" name="Sparkles" size="{{s20}}"></x-import></span><p class="vx-p body">I wasn't able to answer these questions you asked last week, so I've sent them to Dr. Anjali Desai. She'll answer them for you at Waffles' visit.</p></div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <sc-for list="{{qs}}" as="q" hint-placeholder-count="2"><x-import component-from-global-scope="Shad.Item" class="vx-q syc"><span class="vx-ic" style="width: 40px; height: 40px; background: var(--secondary); color: var(--primary);"><x-import component-from-global-scope="Shad.Icon" name="{{q.icon}}" size="{{s18}}"></x-import></span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0;"><span class="body" style="color: var(--foreground);">{{q.text}}</span><span class="vx-soft ui">{{q.src}}</span></span><x-import component-from-global-scope="Shad.Button" variant="ghost" size="icon-lg" class="ml-auto shrink-0" title="Delete question" aria-label="{{q.removeLabel}}" on-click="{{q.remove}}"><x-import component-from-global-scope="Shad.Icon" name="Trash2" size="{{s18}}"></x-import></x-import></x-import></sc-for>
+        </div>
+        <h3 class="vx-mid h5" style="color: var(--foreground); margin-top: 8px">Add your own questions</h3>
+        
+        <span class="vx-soft small">Suggested for Golden Retriever puppies</span>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <sc-for list="{{sugg}}" as="g" hint-placeholder-count="3"><div class="vx-sug" data-on="{{g.on}}"><button type="button" aria-pressed="{{g.on}}" onClick="{{g.toggle}}" style="display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; padding: 0; border: 0; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer;"><span style="display: flex; color: inherit;"><x-import component-from-global-scope="Shad.Icon" name="{{g.icon}}" size="{{s18}}"></x-import></span><span class="body" style="flex: 1; min-width: 0; color: inherit;">{{g.text}}</span><span class="vx-addic" aria-hidden="true"><x-import component-from-global-scope="Shad.Icon" name="Plus" size="{{s18}}"></x-import></span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">{{g.label}}</span></button><x-import component-from-global-scope="Shad.Button" variant="ghost" size="icon-lg" class="shrink-0" style="color: inherit" title="Delete suggestion" aria-label="{{g.removeLabel}}" on-click="{{g.remove}}"><x-import component-from-global-scope="Shad.Icon" name="Trash2" size="{{s18}}"></x-import></x-import></div></sc-for>
+        </div><form onSubmit="{{noSubmit}}" class="vx-compose"><input id="vs00b-q" class="body" type="text" aria-label="Your question for Dr. Desai" placeholder="Enter a question for Dr. Desai"><input id="vs00b-q-file" type="file" multiple="" accept="image/*,video/*,application/pdf" tabindex="-1" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><div style="display: flex; align-items: center; gap: 4px; flex-shrink: 0;"><x-import component-from-global-scope="Shad.Button" type="button" variant="ghost" size="icon-lg" title="Attach a photo or file" aria-label="Attach a photo or file" on-click="{{pickFile}}"><x-import component-from-global-scope="Shad.Icon" name="Paperclip" size="{{s18}}"></x-import></x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" size="icon-lg" type="button" aria-label="Start voice input"><x-import component-from-global-scope="Shad.Icon" name="Mic" size="{{s18}}"></x-import></x-import><x-import component-from-global-scope="Shad.Button" type="submit" size="icon-lg" title="Add question" aria-label="Add question"><x-import component-from-global-scope="Shad.Icon" name="ArrowUp" size="{{s18}}"></x-import></x-import></div></form>
+      </x-import>
+    </section>
+  <div style="margin-top: 120px;"><x-import component-from-global-scope="Custom.SiteFooter"></x-import></div>
+  </main>
+</div>
+</div><div id="bw-cl" class="{{clCls}}">
+<div class="cl">
+  <div class="cl-util"><span class="small">Acme Veterinary Clinic · prototype, all names, numbers and addresses are placeholders</span><nav aria-label="Quick links"><a class="small" href="#book">Book</a><a class="small" href="#refill">Refill a prescription</a><a class="small" href="#visit">Call (555) 010-0123</a><a class="small cl-util-er" href="#emergency">Emergency</a></nav></div>
+  <header class="cl-hdr"><div class="cl-hd"><a class="cl-logo" href="#top" aria-label="Acme Veterinary Clinic home"><span class="cl-logo-ic"><x-import component-from-global-scope="Shad.Icon" name="PawPrint" size="{{s20}}"></x-import></span><span style="display: flex; flex-direction: column;"><b class="small" style="margin: 0; color: var(--primary); font-weight: 600; letter-spacing: .16em;">ACME</b><span class="h5" style="margin: 0; color: var(--foreground); font-size: 18px; line-height: 1.33; font-weight: 700; letter-spacing: -0.18px; font-style: normal; font-family: &quot;Onest&quot;, ui-sans-serif, system-ui, sans-serif">Thorndale Veterinary Clinic</span></span></a><nav class="cl-nav" aria-label="Main"><x-import component-from-global-scope="Shad.Button" variant="ghost" href="#services">Services</x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" href="#hotel">Pet hotel</x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" href="#visit">Hours and location</x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" href="#team">Our team</x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" href="#new">New clients</x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" href="#refill">Pharmacy</x-import></nav><div class="cl-hsearch" onInput="{{onSearch}}"><x-import component-from-global-scope="Shad.InputGroup"><x-import component-from-global-scope="Shad.InputGroupAddon"><x-import component-from-global-scope="Shad.Icon" name="Search" size="{{s16}}"></x-import></x-import><x-import component-from-global-scope="Shad.InputGroupInput" placeholder="Search services" aria-label="Search services"></x-import></x-import></div></div></header>
+
+  <!-- hero -->
+  <section class="cl-band" id="top" aria-label="Acme Veterinary Clinic" style="background-color: var(--primary, #044f59)">
+    <x-import component-from-global-scope="Shad.Breadcrumb"><x-import component-from-global-scope="Shad.BreadcrumbList"><x-import component-from-global-scope="Shad.BreadcrumbItem"><x-import component-from-global-scope="Shad.BreadcrumbLink" href="LPv3-F1-Home-Desktop-nfp2-aglr-i53k-wagh.dc.html">Home</x-import></x-import><x-import component-from-global-scope="Shad.BreadcrumbSeparator"></x-import><x-import component-from-global-scope="Shad.BreadcrumbItem"><x-import component-from-global-scope="Shad.BreadcrumbLink" href="#find-care">Find care</x-import></x-import><x-import component-from-global-scope="Shad.BreadcrumbSeparator"></x-import><x-import component-from-global-scope="Shad.BreadcrumbItem"><x-import component-from-global-scope="Shad.BreadcrumbPage">Thorndale Veterinary Clinic</x-import></x-import></x-import></x-import>
+    <div class="cl-hero">
+      <div class="cl-hero-tx">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;"></div>
+        <h1 class="h1" style="margin: 0; color: var(--inverse, #ffffff); width: 576px">Thorndale Veterinary Clinic</h1>
+        <p class="lead" style="color: var(--inverse, #ffffff)">Superior care for every whisker, paw and tail. Wellness exams, surgery, dentistry, an in-house pharmacy and a pet hotel, all under one roof. Same-day sick visits and walk-in urgent care during open hours.</p>
+        <div class="cl-acts">
+          <x-import component-from-global-scope="Shad.Button" size="lg" href="#book" variant="secondary"><x-import component-from-global-scope="Shad.Icon" name="CalendarPlus" size="{{s16}}"></x-import>Book an appointment</x-import>
+          <x-import component-from-global-scope="Shad.Button" variant="outline" size="lg" href="#visit"><x-import component-from-global-scope="Shad.Icon" name="Phone" size="{{s16}}"></x-import>Call or text us</x-import>
+        </div>
+        <span class="small" style="color: var(--inverse, #ffffff)">123 Example Avenue, Anytown, NJ 07000</span>
+      </div>
+      <figure class="cl-photo" style="height: 326px; width: 582px"><img src="img/c0e05899b4ca59673ef320a670bc431f.webp" alt="An orange and white cat resting on a rug at home, with a golden retriever relaxing on a dog bed behind him"></figure>
+    </div>
+  </section>
+
+  <!-- quick actions -->
+  <section class="cl-sec" aria-label="Quick actions">
+    <div class="cl-quick">
+      <a class="cl-q" href="#book"><span class="cl-ic"><x-import component-from-global-scope="Shad.Icon" name="CalendarDays" size="{{s20}}"></x-import></span><b class="h5" style="color: var(--foreground);">Book a visit</b><span class="ui" style="color: var(--muted-foreground);">Wellness, sick visits, vaccines and follow-ups.</span></a>
+      <a class="cl-q" href="#hotel"><span class="cl-ic"><x-import component-from-global-scope="Shad.Icon" name="House" size="{{s20}}"></x-import></span><b class="h5" style="color: var(--foreground);">Pet hotel and spa</b><span class="ui" style="color: var(--muted-foreground);">Boarding, daycare play and grooming.</span></a>
+      <a class="cl-q" href="#certs"><span class="cl-ic"><x-import component-from-global-scope="Shad.Icon" name="Globe" size="{{s20}}"></x-import></span><b class="h5" style="color: var(--foreground);">Travel certificates</b><span class="ui" style="color: var(--muted-foreground);">Domestic and international health papers.</span></a>
+      <a class="cl-q er" href="#emergency" style="background-color: var(--destructive-subtle, #fff3f3)"><span class="cl-ic"><x-import component-from-global-scope="Shad.Icon" name="Siren" size="{{s20}}"></x-import></span><b class="h5" style="color: var(--foreground);">Urgent care</b><span class="ui" style="color: var(--muted-foreground);">Walk-ins seen during open hours. Call ahead.</span></a>
+    </div>
+  </section>
+
+  <!-- welcome -->
+  <section class="cl-sec" aria-label="About the clinic">
+    <div class="cl-two">
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <h2 class="h2" style="color: var(--foreground);">Welcome to Thorndale Veterinary Clinic</h2>
+        <p class="lead" style="color: var(--muted-foreground);">A full-service animal hospital caring for dogs, cats and their families since 1990.</p>
+        <p class="body" style="color: var(--foreground);">Our doctors and certified veterinary technicians practise low-stress handling: quiet exam rooms, separate cat and dog waiting areas, treats on hand and no rushing. We explain every option and estimate before we begin, so you can decide with confidence.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <dl class="cl-stats" aria-label="Clinic at a glance">
+          <div class="cl-stat"><dd class="h2" style="color: var(--primary);">7</dd><dt class="ui" style="color: var(--muted-foreground);">days a week open</dt></div>
+          <div class="cl-stat"><dd class="h2" style="color: var(--primary);">6</dd><dt class="ui" style="color: var(--muted-foreground);">veterinarians on staff</dt></div>
+          <div class="cl-stat"><dd class="h2" style="color: var(--primary);">On-site</dd><dt class="ui" style="color: var(--muted-foreground);">lab, X-ray and ultrasound</dt></div>
+          <div class="cl-stat"><dd class="h2" style="color: var(--primary);">24</dd><dt class="ui" style="color: var(--muted-foreground);">suite pet hotel</dt></div>
+        </dl>
+        <span class="small" style="color: var(--muted-foreground);">Sample figures for the prototype.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- services -->
+  <section class="cl-sec" id="services" aria-label="Services">
+    <div class="cl-sechead"><div><h2 class="h2" style="color: var(--foreground);">Services for every stage of life</h2><p class="lead" style="color: var(--muted-foreground);">From first puppy shots to senior comfort care.</p></div></div>
+    <div class="cl-tools">
+      <div class="cl-filters" role="group" aria-label="Filter services"><sc-for list="{{cats}}" as="c" hint-placeholder-count="6"><x-import component-from-global-scope="Shad.Toggle" variant="outline" size="sm" pressed="{{c.on}}" on-pressed-change="{{c.pick}}">{{c.label}}</x-import></sc-for></div>
+      <div class="cl-search" onInput="{{onSearch}}"><x-import component-from-global-scope="Shad.InputGroup"><x-import component-from-global-scope="Shad.InputGroupAddon"><x-import component-from-global-scope="Shad.Icon" name="Search" size="{{s16}}"></x-import></x-import><x-import component-from-global-scope="Shad.InputGroupInput" placeholder="Search services" aria-label="Search services"></x-import></x-import></div>
+    </div>
+    <sc-if value="{{hasSvc}}" hint-placeholder-val="{{yes}}">
+      <div class="cl-svc"><sc-for list="{{svc}}" as="s" hint-placeholder-count="6">
+        <x-import component-from-global-scope="Shad.Card">
+          <x-import component-from-global-scope="Shad.CardHeader"><x-import component-from-global-scope="Shad.Badge" variant="secondary" style="align-self: flex-start;">{{s.c}}</x-import><x-import component-from-global-scope="Shad.CardTitle">{{s.t}}</x-import><x-import component-from-global-scope="Shad.CardDescription"><span data-content="vet-approved" title="[vet-approved content]">{{s.d}}</span></x-import></x-import>
+          <x-import component-from-global-scope="Shad.CardContent"><ul class="ui" style="color: var(--foreground);"><sc-for list="{{s.l}}" as="x" hint-placeholder-count="3"><li>{{x.t}}</li></sc-for></ul></x-import>
+        </x-import>
+      </sc-for></div>
+    </sc-if>
+    <sc-if value="{{noSvc}}" hint-placeholder-val="{{no}}">
+      <x-import component-from-global-scope="Shad.Empty"><x-import component-from-global-scope="Shad.EmptyHeader"><x-import component-from-global-scope="Shad.EmptyTitle">No services match “{{query}}”</x-import><x-import component-from-global-scope="Shad.EmptyDescription">Try another word, or call us and we’ll help.</x-import></x-import></x-import>
+    </sc-if>
+  </section>
+
+  <!-- hotel -->
+  <section class="cl-sec" id="hotel" aria-label="Pet hotel">
+    <div class="cl-two" style="align-items: start;">
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <h2 class="h2" style="color: var(--foreground);">Luxury pet spa and lodging</h2>
+        <p class="lead" style="color: var(--muted-foreground);">When you travel, your pet stays with people who know their medical history.</p>
+        <p class="body" style="color: var(--foreground);">Climate-controlled suites, supervised group play for social dogs, a quiet cat room away from barking, and a veterinarian on site every day. Our nursing team gives medications at no extra cost.</p>
+        <div id="certs" style="margin-top: 12px;"><x-import component-from-global-scope="Shad.Alert" variant="info"><x-import component-from-global-scope="Shad.Icon" name="Globe" size="{{s16}}"></x-import><x-import component-from-global-scope="Shad.AlertTitle">International and domestic health certificates</x-import><x-import component-from-global-scope="Shad.AlertDescription">A USDA-accredited veterinarian can examine your pet and prepare the paperwork. Requirements vary by destination, so book at least 30 days before you leave.</x-import></x-import></div>
+      </div>
+      <x-import component-from-global-scope="Shad.Card">
+        <x-import component-from-global-scope="Shad.CardHeader"><x-import component-from-global-scope="Shad.CardTitle">Lodging and activity packages</x-import><x-import component-from-global-scope="Shad.CardDescription">Sample pricing for the prototype.</x-import></x-import>
+        <x-import component-from-global-scope="Shad.CardContent"><x-import component-from-global-scope="Shad.Table"><x-import component-from-global-scope="Shad.TableBody"><sc-for list="{{prices}}" as="p" hint-placeholder-count="6"><x-import component-from-global-scope="Shad.TableRow"><x-import component-from-global-scope="Shad.TableCell">{{p.k}}</x-import><x-import component-from-global-scope="Shad.TableCell" style="text-align: right; font-weight: 700;">{{p.v}}</x-import></x-import></sc-for></x-import></x-import></x-import>
+        <x-import component-from-global-scope="Shad.CardFooter"><x-import component-from-global-scope="Shad.Button" variant="outline" size="lg" href="#book" on-click="{{pickHotel}}">Request a reservation</x-import></x-import>
+      </x-import>
+    </div>
+  </section>
+
+  <!-- visit -->
+  <section class="cl-sec" id="visit" aria-label="Hours and location">
+    <div class="cl-sechead"><div><h2 class="h2" style="color: var(--foreground);">Visit or give us a call</h2></div><x-import component-from-global-scope="Shad.Button" variant="ghost" href="#directions">Get directions<x-import component-from-global-scope="Shad.Icon" name="ArrowUpRight" size="{{s16}}"></x-import></x-import></div>
+    <div class="cl-visit">
+      <div class="cl-map" role="img" aria-label="Simplified map of the clinic location">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect class="land" width="400" height="300"></rect>
+          <path class="water" d="M0 210 Q140 170 400 230" stroke-width="26" fill="none"></path>
+          <g class="road" stroke-width="14" fill="none"><path d="M0 120 H400"></path><path d="M160 0 V300"></path><path d="M290 0 Q300 150 260 300"></path></g>
+          <g class="blk"><rect x="20" y="20" width="110" height="70" rx="8"></rect><rect x="190" y="20" width="70" height="70" rx="8"></rect><rect x="320" y="30" width="60" height="60" rx="8"></rect></g>
+          <text class="lbl" x="170" y="114" font-size="12" font-weight="700">Example Ave</text>
+          <g transform="translate(204 92)"><path class="pin" d="M0 30 C-22 4 -18 -16 0 -16 C18 -16 22 4 0 30Z"></path><circle class="pin-dot" cy="-2" r="7"></circle></g>
+        </svg>
+      </div>
+      <x-import component-from-global-scope="Shad.Card">
+        <x-import component-from-global-scope="Shad.CardHeader"><x-import component-from-global-scope="Shad.CardTitle">Contact</x-import><x-import component-from-global-scope="Shad.CardDescription">123 Example Avenue, Anytown, NJ 07000</x-import></x-import>
+        <x-import component-from-global-scope="Shad.CardContent">
+          <x-import component-from-global-scope="Shad.ItemGroup"><sc-for list="{{contact}}" as="c" hint-placeholder-count="4"><x-import component-from-global-scope="Shad.Item" size="sm"><x-import component-from-global-scope="Shad.ItemMedia" variant="icon"><x-import component-from-global-scope="Shad.Icon" name="{{c.icon}}" size="{{s16}}"></x-import></x-import><x-import component-from-global-scope="Shad.ItemContent"><x-import component-from-global-scope="Shad.ItemTitle">{{c.k}}</x-import><x-import component-from-global-scope="Shad.ItemDescription">{{c.v}}</x-import></x-import></x-import></sc-for></x-import>
+          <span class="small" style="display: block; margin-top: 8px; color: var(--muted-foreground);">Placeholder contact details.</span>
+        </x-import>
+      </x-import>
+      <x-import component-from-global-scope="Shad.Card">
+        <x-import component-from-global-scope="Shad.CardHeader"><x-import component-from-global-scope="Shad.CardTitle">Hours</x-import><x-import component-from-global-scope="Shad.CardDescription">Appointments and urgent care during these hours.</x-import></x-import>
+        <x-import component-from-global-scope="Shad.CardContent">
+          <x-import component-from-global-scope="Shad.Table"><x-import component-from-global-scope="Shad.TableBody"><sc-for list="{{hours}}" as="h" hint-placeholder-count="7"><x-import component-from-global-scope="Shad.TableRow" class="{{h.cls}}"><x-import component-from-global-scope="Shad.TableCell">{{h.d}}</x-import><x-import component-from-global-scope="Shad.TableCell" style="text-align: right;">{{h.t}}</x-import></x-import></sc-for></x-import></x-import>
+          <x-import component-from-global-scope="Shad.Accordion"><x-import component-from-global-scope="Shad.AccordionItem" value="holiday"><x-import component-from-global-scope="Shad.AccordionTrigger">Holiday hours</x-import><x-import component-from-global-scope="Shad.AccordionContent"><x-import component-from-global-scope="Shad.Table"><x-import component-from-global-scope="Shad.TableBody"><sc-for list="{{holidays}}" as="h" hint-placeholder-count="5"><x-import component-from-global-scope="Shad.TableRow"><x-import component-from-global-scope="Shad.TableCell">{{h.d}}</x-import><x-import component-from-global-scope="Shad.TableCell" style="text-align: right;">{{h.t}}</x-import></x-import></sc-for></x-import></x-import></x-import></x-import></x-import>
+        </x-import>
+      </x-import>
+    </div>
+  </section>
+
+  <!-- emergency -->
+  <section class="cl-sec" id="emergency" aria-label="Emergencies">
+    <x-import component-from-global-scope="Shad.Card" variant="emergency">
+      <x-import component-from-global-scope="Shad.CardHeader"><x-import component-from-global-scope="Shad.CardTitle" class="h3">Is it an emergency?</x-import><x-import component-from-global-scope="Shad.CardDescription"><span class="body" data-content="vet-approved" title="[vet-approved content]">Trouble breathing, collapse, bleeding that won’t stop, suspected poisoning, or straining to urinate: call us right away during open hours. After hours, go to your nearest 24-hour emergency animal hospital.</span></x-import><x-import component-from-global-scope="Shad.CardAction"><x-import component-from-global-scope="Shad.Button" variant="inverse" size="lg" href="#call"><x-import component-from-global-scope="Shad.Icon" name="PhoneCall" size="{{s16}}"></x-import>Call (555) 010-0123</x-import></x-import></x-import>
+    </x-import>
+  </section>
+
+  <!-- team -->
+  <section class="cl-sec" id="team" aria-label="Our doctors">
+    <div class="cl-sechead"><div><h2 class="h2" style="color: var(--foreground);">Meet our doctors</h2><p class="lead" style="color: var(--muted-foreground);">Placeholder profiles for the prototype.</p></div></div>
+    <div class="cl-team"><sc-for list="{{team}}" as="t" hint-placeholder-count="6"><div class="cl-vet"><x-import component-from-global-scope="Shad.Avatar" size="lg"><x-import component-from-global-scope="Shad.AvatarFallback">{{t.ini}}</x-import></x-import><b class="h5" style="color: var(--foreground);">{{t.n}}</b><span class="ui" style="color: var(--muted-foreground);">{{t.r}}</span></div></sc-for></div>
+  </section>
+
+  <!-- book + new clients + refill -->
+  <section class="cl-sec" id="book" aria-label="Book an appointment">
+    <div class="cl-forms">
+      <x-import component-from-global-scope="Shad.Card">
+        <x-import component-from-global-scope="Shad.CardHeader"><x-import component-from-global-scope="Shad.CardTitle" class="h3">Book an appointment</x-import><x-import component-from-global-scope="Shad.CardDescription">Prototype form: nothing is sent. Submitting shows the confirmation a client would see.</x-import></x-import>
+        <x-import component-from-global-scope="Shad.CardContent"><div class="cl-form">
+          <div class="cl-row">
+            <x-import component-from-global-scope="Shad.Field"><x-import component-from-global-scope="Shad.FieldLabel" for="bName">Your name</x-import><x-import component-from-global-scope="Shad.Input" id="bName" autocomplete="name"></x-import></x-import>
+            <x-import component-from-global-scope="Shad.Field"><x-import component-from-global-scope="Shad.FieldLabel" for="bPhone">Phone</x-import><x-import component-from-global-scope="Shad.Input" id="bPhone" type="tel" autocomplete="tel"></x-import></x-import>
+          </div>
+          <div class="cl-row">
+            <x-import component-from-global-scope="Shad.Field"><x-import component-from-global-scope="Shad.FieldLabel" for="bPet">Pet’s name</x-import><x-import component-from-global-scope="Shad.Input" id="bPet"></x-import></x-import>
+            <x-import component-from-global-scope="Shad.Field"><x-import component-from-global-scope="Shad.FieldLabel" for="bSpecies">Species</x-import><x-import component-from-global-scope="Shad.NativeSelect" id="bSpecies"><x-import component-from-global-scope="Shad.NativeSelectOption" value="Dog">Dog</x-import><x-import component-from-global-scope="Shad.NativeSelectOption" value="Cat">Cat</x-import><x-import component-from-global-scope="Shad.NativeSelectOption" value="Other">Other</x-import></x-import></x-import>
+          </div>
+          <div class="cl-row">
+            <x-import component-from-global-scope="Shad.Field"><x-import component-from-global-scope="Shad.FieldLabel" for="bType">Visit type</x-import><x-import component-from-global-scope="Shad.NativeSelect" id="bType" value="{{visitType}}" on-change="{{onType}}"><sc-for list="{{types}}" as="v" hint-placeholder-count="8"><x-import component-from-global-scope="Shad.NativeSelectOption" value="{{v.t}}">{{v.t}}</x-import></sc-for></x-import></x-import>
+            <x-import component-from-global-scope="Shad.Field"><x-import component-from-global-scope="Shad.FieldLabel" for="bDate">Preferred date</x-import><x-import component-from-global-scope="Shad.Input" id="bDate" type="date" min="{{today}}"></x-import></x-import>
+          </div>
+          <x-import component-from-global-scope="Shad.Field"><x-import component-from-global-scope="Shad.FieldLabel" for="bNote">What’s going on? (optional)</x-import><x-import component-from-global-scope="Shad.Textarea" id="bNote" rows="3"></x-import></x-import>
+          <label style="display: flex; align-items: center; gap: 10px;"><x-import component-from-global-scope="Shad.Checkbox" checked="{{firstVisit}}" on-checked-change="{{toggleFirst}}"></x-import><span class="ui" style="color: var(--foreground);">This is our first visit</span></label>
+          <sc-if value="{{bErr}}" hint-placeholder-val="{{no}}"><span class="ui cl-err" role="alert">{{bErr}}</span></sc-if>
+          <div><x-import component-from-global-scope="Shad.Button" size="lg" on-click="{{submitBook}}">Request appointment</x-import></div>
+          <sc-if value="{{bOk}}" hint-placeholder-val="{{no}}"><x-import component-from-global-scope="Shad.Alert" variant="success"><x-import component-from-global-scope="Shad.Icon" name="CircleCheck" size="{{s16}}"></x-import><x-import component-from-global-scope="Shad.AlertTitle">Request received (prototype)</x-import><x-import component-from-global-scope="Shad.AlertDescription">{{bOk}}</x-import></x-import></sc-if>
+        </div></x-import>
+      </x-import>
+      <div style="display: flex; flex-direction: column; gap: 24px;">
+        <x-import component-from-global-scope="Shad.Card" id="new">
+          <x-import component-from-global-scope="Shad.CardHeader"><x-import component-from-global-scope="Shad.CardTitle">New clients</x-import></x-import>
+          <x-import component-from-global-scope="Shad.CardContent"><ol class="cl-steps">
+            <li><span class="ui" style="color: var(--foreground);"><b>Request a visit</b> online or by phone. Same-week appointments are usually available.</span></li>
+            <li><span class="ui" style="color: var(--foreground);"><b>Send records</b> from your previous vet, including vaccine history.</span></li>
+            <li><span class="ui" style="color: var(--foreground);"><b>Fill in the new-patient form</b> before you arrive to skip the clipboard.</span></li>
+            <li><span class="ui" style="color: var(--foreground);"><b>Arrive 10 minutes early</b>, with dogs leashed and cats in a carrier.</span></li>
+          </ol></x-import>
+        </x-import>
+        <x-import component-from-global-scope="Shad.Card" id="refill">
+          <x-import component-from-global-scope="Shad.CardHeader"><x-import component-from-global-scope="Shad.CardTitle">Refill a prescription</x-import></x-import>
+          <x-import component-from-global-scope="Shad.CardContent"><div class="cl-form">
+            <x-import component-from-global-scope="Shad.Field"><x-import component-from-global-scope="Shad.FieldLabel" for="rPet">Pet’s name</x-import><x-import component-from-global-scope="Shad.Input" id="rPet"></x-import></x-import>
+            <x-import component-from-global-scope="Shad.Field"><x-import component-from-global-scope="Shad.FieldLabel" for="rMed">Medication</x-import><x-import component-from-global-scope="Shad.Input" id="rMed" placeholder="Name and strength"></x-import></x-import>
+            <x-import component-from-global-scope="Shad.Field"><x-import component-from-global-scope="Shad.FieldLabel" for="rHow">Pick up or ship</x-import><x-import component-from-global-scope="Shad.NativeSelect" id="rHow"><x-import component-from-global-scope="Shad.NativeSelectOption" value="Pick up at clinic">Pick up at clinic</x-import><x-import component-from-global-scope="Shad.NativeSelectOption" value="Ship to home">Ship to home</x-import></x-import></x-import>
+            <sc-if value="{{rErr}}" hint-placeholder-val="{{no}}"><span class="ui cl-err" role="alert">{{rErr}}</span></sc-if>
+            <div><x-import component-from-global-scope="Shad.Button" variant="outline" size="lg" on-click="{{submitRx}}">Request refill</x-import></div>
+            <sc-if value="{{rOk}}" hint-placeholder-val="{{no}}"><x-import component-from-global-scope="Shad.Alert" variant="success"><x-import component-from-global-scope="Shad.Icon" name="CircleCheck" size="{{s16}}"></x-import><x-import component-from-global-scope="Shad.AlertTitle">Refill requested (prototype)</x-import><x-import component-from-global-scope="Shad.AlertDescription">{{rOk}}</x-import></x-import></sc-if>
+          </div></x-import>
+        </x-import>
+      </div>
+    </div>
+  </section>
+
+  <!-- reviews -->
+  <section class="cl-sec" aria-label="Client reviews">
+    <div class="cl-sechead"><div><h2 class="h2" style="color: var(--foreground);">Client reviews</h2><p class="lead" style="color: var(--muted-foreground);">Reserved for verified reviews from the clinic’s review profiles.</p></div></div>
+    <div class="cl-svc"><div class="cl-ph ui">Review slot 1 · connect a review feed</div><div class="cl-ph ui">Review slot 2 · connect a review feed</div><div class="cl-ph ui">Review slot 3 · connect a review feed</div></div>
+    <div class="cl-badges" aria-label="Accreditation placeholders"><x-import component-from-global-scope="Shad.Badge" variant="outline">Accreditation badge</x-import><x-import component-from-global-scope="Shad.Badge" variant="outline">Low-stress handling certification</x-import><x-import component-from-global-scope="Shad.Badge" variant="outline">Cat-friendly practice</x-import><x-import component-from-global-scope="Shad.Badge" variant="outline">Partner logo</x-import></div>
+  </section>
+
+  <div class="cl-end"></div>
+  <x-import component-from-global-scope="Custom.SiteFooter"></x-import>
+</div>
+</div><div id="bw-blank" class="{{blankCls}}"></div></div></div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 882}}'>
+class Component extends DCLogic {
+  __hdrAutoHide() {
+    // Site header hides on scroll down and comes back on scroll up (laptop prototypes).
+    if (this.__hdrOn) return; this.__hdrOn = true;
+    var tries = 0, self = this;
+    (function setup() {
+      var h = document.querySelector('[data-slot=site-header]');
+      if (!h) { if (tries++ < 50) setTimeout(setup, 120); return; }
+      function isBox(e) { return getComputedStyle(e).display !== 'contents'; }
+      function boxParent(e) { var p = e.parentElement; while (p && p !== document.body && !isBox(p)) p = p.parentElement; return p; }
+      var el = h, p = boxParent(h);
+      while (p && p !== document.body && p.offsetHeight < h.offsetHeight * 2 + 4) { el = p; p = boxParent(p); }
+      var lastY = null, hidden = false, mode = null, followers = [];
+      function setHidden(v) {
+        if (v === hidden) return; hidden = v;
+        if (mode === 'inner') el.style.marginTop = v ? (-el.offsetHeight) + 'px' : '0px';
+        else el.style.transform = v ? 'translateY(-100%)' : 'translateY(0)';
+        for (var k = 0; k < followers.length; k++) { var fo = followers[k]; fo.e.style.top = v ? (fo.top - fo.hh) + 'px' : ''; }
+      }
+      function prepWindow() {
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'sticky' && cs.position !== 'fixed') { el.style.position = 'sticky'; el.style.top = '0px'; }
+        if (cs.zIndex === 'auto') el.style.zIndex = '20';
+        for (var a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+          var o = getComputedStyle(a);
+          if (o.overflowY === 'hidden' || o.overflowX === 'hidden') { a.style.overflow = 'clip'; }
+        }
+        el.style.transition = 'transform .3s cubic-bezier(.22,1,.36,1)';
+        // Sticky bands (the chat) sit under the header: they slide up to the top when it hides and back down when it returns.
+        var hh = el.offsetHeight, all = document.body.querySelectorAll('*');
+        for (var q = 0; q < all.length; q++) {
+          var s = all[q]; if (s === el || el.contains(s) || s.contains(el)) continue;
+          var sc = getComputedStyle(s); if (sc.position !== 'sticky') continue;
+          var tp = parseFloat(sc.top); if (!(tp >= hh - 2)) continue;
+          var tr = sc.transition && sc.transition.indexOf('all 0s') !== 0 ? sc.transition + ', ' : '';
+          s.style.transition = tr + 'top .3s cubic-bezier(.22,1,.36,1)';
+          followers.push({ e: s, top: tp, hh: hh });
+        }
+      }
+      function onScroll(e) {
+        var t = e.target, y;
+        if (t === document || t === document.documentElement || t === document.body) {
+          if (!mode) { mode = 'window'; prepWindow(); }
+          if (mode !== 'window') return;
+          y = window.scrollY || document.documentElement.scrollTop || 0;
+        } else {
+          if (!t.nodeType || t === el || el.contains(t) || boxParent(t) !== boxParent(el)) return;
+          if (!mode) { mode = 'inner'; el.style.transition = 'margin-top .3s cubic-bezier(.22,1,.36,1)'; }
+          if (mode !== 'inner') return;
+          y = t.scrollTop;
+        }
+        if (lastY === null) { lastY = y; return; }
+        var d = y - lastY;
+        if (y <= el.offsetHeight) setHidden(false);
+        else if (d > 4) setHidden(true);
+        else if (d < -4) setHidden(false);
+        if (Math.abs(d) > 4 || y <= el.offsetHeight) lastY = y;
+      }
+      document.addEventListener('scroll', onScroll, { capture: true, passive: true });
+      self.__hdrOff = function () { document.removeEventListener('scroll', onScroll, { capture: true }); };
+    })();
+  }
+  
+  __ctorA(props) { this.state = { step: 0, from: 2, walking: false, flip: false, tick: 0, added: {}, removed: {} }; }
+  __didA() { 
+    var self = this; self.autoStep = self.state.step; self.autoT0 = Date.now();
+    var el = document.getElementById('vx-exp');
+    if (el && window.IntersectionObserver) {
+      self.io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting && !self.state.inView) { self.autoStep = 0; self.autoT0 = Date.now(); self.setState({ inView: true, step: 0, run: (self.state.run || 0) + 1 }); }
+          else if (!e.isIntersecting && self.state.inView) { self.setState({ inView: false }); }
+        });
+      }, { threshold: 0.4 });
+      self.io.observe(el);
+    } else { self.setState({ inView: true }); }
+    self.autoI = setInterval(function () {
+      var st = self.state.step;
+      if (!self.state.inView) { self.autoT0 = Date.now(); return; }
+      if (st !== self.autoStep) { self.autoStep = st; self.autoT0 = Date.now(); return; }
+      if (Date.now() - self.autoT0 >= 7000) { var n = (st + 1) % 6; self.autoStep = n; self.autoT0 = Date.now(); self.setState({ step: n }); }
+    }, 100);
+  }
+  __undidA() { clearTimeout(this.walkT); clearInterval(this.autoI); if (this.io) this.io.disconnect(); }
+  go(i) {
+    var self = this;
+    return function () {
+      var cur = self.state.step; if (i === cur) return;
+      var dist = Math.abs(i - cur), dur = 0.45 + dist * 0.22, gp = dur / Math.max(1, Math.round(dur / 0.46));
+      clearTimeout(self.walkT);
+      var flip = i < cur, delay = flip !== !!self.state.flip ? 0.3 : 0;
+      self.setState({ step: i, from: cur, walking: true, flip: flip, dur: dur, gp: gp, delay: delay, tick: (self.state.tick || 0) + 1 });
+      self.walkT = setTimeout(function () { self.setState({ walking: false }); }, (dur + delay) * 1000);
+    };
+  }
+  __valsA() {
+    var self = this, st = this.state, i = st.step;
+    var S = [
+      { icon: 'DoorOpen', time: '5:52 PM', title: 'Check in', who: 'Marcus', len: 'about 5 min', body: "Tap “I'm here” when you pull into the lot. We'll text you when her room is ready, so Waffles can wait in the car if the lobby is busy.", tips: [{ icon: 'Dog', text: 'Keep her on a short leash in the lobby' }, { icon: 'FileText', text: 'Have her breeder papers handy' }] },
+      { icon: 'Scale', time: '6:00 PM', title: 'Weigh-in and vitals', who: 'Marcus', len: 'about 5 min', body: 'Marcus weighs Waffles, then checks her temperature, heart rate and breathing, with plenty of treats to keep her still.', tips: [{ icon: 'Scale', text: 'Her last weight was 14.2 lb' }, { icon: 'Bone', text: 'Soft treats help her settle' }] },
+      { icon: 'Stethoscope', time: '6:10 PM', title: 'Nose-to-tail exam', who: 'Dr. Desai', len: 'about 10 min', body: 'Dr. Desai checks her eyes, ears, teeth, heart, skin and belly, and gently feels her hips and joints as a growing Golden.', tips: [{ icon: 'MessageCircle', text: 'Ask anything as she goes' }, { icon: 'Heart', text: 'You can stay with her the whole time' }], photo: true },
+      { icon: 'MessageCircleQuestion', time: '6:20 PM', title: 'Your questions', who: 'Dr. Desai', len: 'about 5 min', body: "Dr. Desai goes through the 2 questions we sent her, plus anything you add before Tuesday.", tips: [{ icon: 'CloudRain', text: 'Lepto vaccine and the rain' }, { icon: 'CalendarClock', text: 'When to plan her spay' }] },
+      { icon: 'Syringe', time: '6:25 PM', title: 'First shots', who: 'Marcus', len: 'a few minutes', body: 'Marcus gives her puppy vaccines. Most puppies barely notice with a treat in front of them. She may be a little sleepy tonight.', tips: [{ icon: 'Eye', text: 'Watch the spot for swelling for a day' }, { icon: 'Trees', text: 'Skip dog parks until her next round' }] },
+      { icon: 'CalendarCheck', time: '6:30 PM', title: 'Plan and checkout', who: 'the front desk', len: 'about 5 min', body: "We book her second shots for Tue, Dec 8 and send her care plan to the app tonight. Pay at the desk or right in the app.", tips: [{ icon: 'Receipt', text: 'About $150–$220 for this visit' }, { icon: 'Smartphone', text: 'Her plan arrives in the app tonight' }] }
+    ];
+    var IM = ["img/fdc86579fffa92c6664c09bf3af52f51.jpg", "img/c2f72f7237d267bc4fbbcb7fa2ff7910.jpg", "img/d6c206f3ac80e462e90b4b86166f9c8d.jpg", "img/494ffcb5e6865b54cd2936d2a08e71f3.jpg", "img/e48f0d6c8b32ea3fd29e5f570711b637.jpg", "img/7712c8d9fe99920ef0a5fb5f498c7acb.jpg"], AL = ["Marcus greets a golden retriever puppy and her owner in the clinic lobby", "A golden retriever puppy sits on the clinic scale while Marcus offers a treat", "Dr. Desai listens to a golden retriever puppy's chest during a nose-to-tail exam", "Dr. Desai chats with an owner holding her golden retriever puppy", "Marcus gives a golden retriever puppy her shot while her owner offers a treat", "An owner checks the care plan on her phone at the front desk, her puppy at her feet"];
+    var slides = S.map(function (x, k) { return { n: k + 1, img: IM[k], alt: AL[k], icon: x.icon, time: x.time, len: x.len, who: x.who, title: x.title, body: x.body, tips: x.tips, aria: 'Step ' + (k + 1) + ' of 6: ' + x.title, pv: k <= i ? 100 : 0, sel: k === i ? 'true' : 'false', cls: k === i ? 'on' : (k < i ? 'done' : ''), go: function () { if (self.state.step !== k) self.setState({ step: k }); } }; });
+    var maxX = 6 * 580 - 20 - 1184;
+    var car = { play: st.inView ? 'play r' + ((st.run || 0) % 2) : '', x: 'calc(' + (-i) + ' * (100% + 20px))', count: (i + 1) + ' / 6', atStart: i === 0, atEnd: i === 5, prev: function () { if (self.state.step > 0) self.setState({ step: self.state.step - 1 }); }, next: function () { if (self.state.step < 5) self.setState({ step: self.state.step + 1 }); } };
+    var steps = S.map(function (s, k) { return { icon: s.icon, time: s.time, title: s.title, aria: 'Step ' + (k + 1) + ', ' + s.time + ', ' + s.title, sel: k === i ? 'true' : 'false', cls: k === i ? 'on' : (k < i ? 'done' : ''), go: self.go(k) }; });
+    var d = S[i];
+    var pct = function (k) { return ((k + 0.5) / 6 * 100).toFixed(3) + '%'; };
+    var dur = (st.dur || 0.8) + 's';
+    var pup = { left: pct(i), prog: (i / 5 * 100).toFixed(3) + '%', dur: dur, delay: (st.delay || 0) + 's', gp: (st.gp || 0.5) + 's', cls: (st.walking ? 'walk' : 'rest') + (st.flip ? ' left' : '') };
+    var det = { n: i + 1, time: d.time, len: d.len, who: d.who, title: d.title, body: d.body, tips: d.tips, icon: d.icon, photo: !!d.photo, noPhoto: !d.photo, anim: (st.tick || 0) % 2 ? 'vxA' : 'vxB' };
+    var nav = { prev: i > 0 ? self.go(i - 1) : function () {}, next: i < 5 ? self.go(i + 1) : self.go(0), nextLabel: i < 5 ? 'Next step' : 'Start over' };
+    var added = st.added || {};
+    var SG = [
+      { id: 'a', text: 'When should we screen her hips and elbows?', icon: 'Bone' },
+      { id: 'b', text: 'How can I keep her floppy ears from getting infections?', icon: 'Dog' }
+    ];
+    var gone = st.dismissed || {};
+    var sugg = SG.filter(function (g) { return !gone[g.id]; }).map(function (g) { var on = !!added[g.id]; return Object.assign({}, g, { on: on ? 'true' : 'false', label: on ? 'Added. Tap to remove' : 'Add this question', toggle: function () { var n = Object.assign({}, self.state.added || {}); n[g.id] = !n[g.id]; self.setState({ added: n }); }, removeLabel: 'Delete suggestion: ' + g.text, remove: function () { var dd = Object.assign({}, self.state.dismissed || {}); dd[g.id] = true; var aa = Object.assign({}, self.state.added || {}); aa[g.id] = false; self.setState({ dismissed: dd, added: aa }); } }); });
+    var qs = [
+      { text: 'With all the rain in Fremont, should Waffles get the lepto vaccine?', icon: 'CloudRain', src: 'You asked in chat on Nov 12 · depends on her exam and local risk' },
+      { text: 'When should we plan her spay?', icon: 'CalendarClock', src: 'You asked in chat on Nov 12 · timing varies for large breeds' }
+    ];
+    var removed = st.removed || {};
+    qs = qs.map(function (q, k) { return Object.assign({}, q, { k: k }); }).filter(function (q) { return !removed[q.k]; }).map(function (q) { return Object.assign({}, q, { removeLabel: 'Delete question: ' + q.text, remove: function () { var n = Object.assign({}, self.state.removed || {}); n[q.k] = true; self.setState({ removed: n }); } }); });
+    var items = [
+      { icon: 'FileText', label: 'Adoption or breeder papers', note: 'So Dr. Desai can see which shots she has had.', on: false },
+      { icon: 'Dog', label: 'Leash and her lime collar', note: 'The lobby gets busy around 6.', on: true },
+      { icon: 'Bone', label: 'A few small, soft treats', note: 'I will use them during her shots.', on: false },
+      { icon: 'CloudRain', label: 'A towel', note: 'Rain is likely, and it smells like home.', on: false },
+      { icon: 'Camera', label: 'A photo of her food bowl', note: 'So we can check her portions.', on: false }
+    ];
+    var bring = st.bring || {};
+    items = items.map(function (it, k) { var on = bring[k] !== undefined ? bring[k] : it.on; return Object.assign({}, it, { chk: on, have: on ? 'true' : 'false', toggle: function () { var n = Object.assign({}, self.state.bring || {}); n[k] = !on; self.setState({ bring: n }); } }); });
+    return { slides: slides, car: car, steps: steps, pup: pup, det: det, nav: nav, sugg: sugg, qs: qs, items: items, yes: true, no: false, noSubmit: function (e) { e.preventDefault(); }, pickFile: function () { var f = document.getElementById('vs00b-q-file'); if (f) f.click(); }, s12: 12, s14: 14, s16: 16, s18: 18, s20: 20, s22: 22, s24: 24, s28: 28, s40: 40 };
+  }
+
+
+  __ctorB(props) { this.state = { cat: 'All', q: '', visitType: 'Wellness exam', firstVisit: false, bErr: '', bOk: '', rErr: '', rOk: '' }; }
+  __didB() {
+    
+    // in-page links scroll inside the frame
+    this.__click = function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+      var t = document.querySelector(a.getAttribute('href')); if (!t) return;
+      e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    document.addEventListener('click', this.__click);
+  }
+  __undidB() { document.removeEventListener('click', this.__click);  }
+  __valsB() {
+    var self = this, st = this.state;
+    var SVC = [
+      { c: 'Wellness', t: 'Wellness exams', d: 'Nose-to-tail checkups and a care plan tuned to age and lifestyle.', l: ['Puppy and kitten series', 'Adult and senior exams', 'Nutrition and weight counselling'] },
+      { c: 'Wellness', t: 'Vaccines and prevention', d: 'Core and lifestyle vaccines plus parasite protection.', l: ['Rabies, DHPP, FVRCP', 'Heartworm testing', 'Flea and tick plans'] },
+      { c: 'Diagnostics', t: 'Diagnostics', d: 'Fast answers from our in-house lab and imaging suite.', l: ['Same-day bloodwork', 'Digital X-ray', 'Ultrasound'] },
+      { c: 'Surgery', t: 'Surgery', d: 'Monitored anaesthesia and pain management for every procedure.', l: ['Spay and neuter', 'Soft-tissue surgery', 'Mass removals and biopsies'] },
+      { c: 'Surgery', t: 'Dental care', d: 'Cleanings and extractions under anaesthesia with dental X-rays.', l: ['Professional cleanings', 'Dental radiographs', 'Home-care coaching'] },
+      { c: 'Special', t: 'Pharmacy', d: 'In-house pharmacy plus online refills shipped to your door.', l: ['Prescription refills', 'Compounded medications', 'Prescription diets'] },
+      { c: 'Special', t: 'Behaviour and training', d: 'Help for anxiety, reactivity and house-training.', l: ['Behaviour consults', 'Puppy manners classes', 'Fear-free visit planning'] },
+      { c: 'Special', t: 'End-of-life care', d: 'Quality-of-life talks and gentle, unhurried goodbyes.', l: ['Hospice support', 'In-clinic euthanasia', 'Cremation arrangements'] },
+      { c: 'Hospitality', t: 'Boarding and daycare', d: 'Suites, play groups and a vet on site every day.', l: ['Dog suites and cat condos', 'Supervised play', 'Medication given free'] },
+      { c: 'Hospitality', t: 'Grooming and spa', d: 'Baths, trims and nail care during a stay or on their own.', l: ['Bath and brush', 'Full haircut', 'Nail trims'] }
+    ];
+    var CATS = ['All', 'Wellness', 'Diagnostics', 'Surgery', 'Special', 'Hospitality'];
+    var qv = (st.q || '').trim().toLowerCase();
+    var svc = SVC.filter(function (s) { return (st.cat === 'All' || s.c === st.cat) && (!qv || (s.t + ' ' + s.d + ' ' + s.l.join(' ') + ' ' + s.c).toLowerCase().indexOf(qv) >= 0); })
+      .map(function (s) { return { c: s.c, t: s.t, d: s.d, l: s.l.map(function (x) { return { t: x }; }) }; });
+    var cats = CATS.map(function (c) { return { label: c, on: st.cat === c, pick: function () { self.setState({ cat: c }); } }; });
+
+    // hours: [open, close] in minutes, index 0 = Sunday
+    var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    var HRS = [[540, 900], [450, 1140], [450, 1140], [450, 1140], [450, 1140], [450, 1140], [450, 990]];
+    function fmt(m) { var h = Math.floor(m / 60), mm = m % 60, ap = h >= 12 ? ' PM' : ' AM', h12 = h % 12 || 12; return h12 + (mm ? ':' + String(mm).padStart(2, '0') : '') + ap; }
+    var now = new Date(), dow = now.getDay(), mins = now.getHours() * 60 + now.getMinutes();
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    var key = pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+    var closed = { '11-26': 1, '12-25': 1, '01-01': 1 };
+    var oc = HRS[dow], isOpen = !closed[key] && mins >= oc[0] && mins < oc[1];
+    var openText = isOpen ? 'Open now · until ' + fmt(oc[1]) : (closed[key] ? 'Closed today for the holiday' : (mins < oc[0] ? 'Closed · opens ' + fmt(oc[0]) + ' today' : 'Closed · opens ' + fmt(HRS[(dow + 1) % 7][0]) + ' tomorrow'));
+    var hours = [1, 2, 3, 4, 5, 6, 0].map(function (i) { return { d: DAYS[i], t: fmt(HRS[i][0]) + ' – ' + fmt(HRS[i][1]), cls: i === dow ? 'cl-today' : '' }; });
+    var today = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+
+    function val(id) { var el = document.getElementById(id); if (!el) return ''; var f = el.matches('input,select,textarea') ? el : el.querySelector('input,select,textarea'); return f ? String(f.value || '').trim() : ''; }
+
+    return {
+      openText: openText, openVariant: isOpen ? 'confirmation' : 'attention',
+      cats: cats, svc: svc, hasSvc: svc.length > 0, noSvc: svc.length === 0, query: st.q,
+      onSearch: function (e) { self.setState({ q: e.target.value || '' }); },
+      prices: [['Dog suite, per night', '$58'], ['Suite with webcam, per night', '$78'], ['Cat condo, per night', '$38'], ['Daycare play, full day', '$36'], ['Extra walk or cuddle session', '$12'], ['Bath before going home', '$30']].map(function (p) { return { k: p[0], v: p[1] }; }),
+      pickHotel: function () { self.setState({ visitType: 'Pet hotel reservation' }); },
+      contact: [['Phone', 'Call', '(555) 010-0123'], ['MessageSquare', 'Text', '(555) 010-0123'], ['Printer', 'Fax', '(555) 010-0199'], ['Mail', 'Email', 'hello@acmevet.example']].map(function (c) { return { icon: c[0], k: c[1], v: c[2] }; }),
+      hours: hours,
+      holidays: [['Thu, Nov 26', 'Closed (Thanksgiving)'], ['Thu, Dec 24', '7:30 AM – 2 PM'], ['Fri, Dec 25', 'Closed'], ['Thu, Dec 31', '7:30 AM – 3 PM'], ['Fri, Jan 1', 'Closed']].map(function (h) { return { d: h[0], t: h[1] }; }),
+      team: [['Dr. Jordan Avery', 'Medical director · surgery'], ['Dr. Priya Raman', 'Internal medicine'], ['Dr. Marcus Lee', 'Dentistry'], ['Dr. Sofia Delgado', 'Feline medicine'], ['Dr. Ben Okafor', 'Behaviour'], ['Dr. Hannah Kim', 'Emergency and urgent care']].map(function (t) { return { n: t[0], r: t[1], ini: t[0].split(' ').slice(1).map(function (w) { return w[0]; }).join('') }; }),
+      types: ['Wellness exam', 'Sick visit', 'Vaccines', 'Dental consult', 'Surgery consult', 'Travel health certificate', 'Pet hotel reservation', 'Behaviour consult'].map(function (t) { return { t: t }; }),
+      visitType: st.visitType, onType: function (e) { self.setState({ visitType: e.target.value }); },
+      today: today,
+      firstVisit: st.firstVisit, toggleFirst: function (v) { self.setState({ firstVisit: !!v }); },
+      bErr: st.bErr, bOk: st.bOk, rErr: st.rErr, rOk: st.rOk,
+      submitBook: function () {
+        var miss = [['bName', 'Your name'], ['bPhone', 'Phone'], ['bPet', 'Pet’s name'], ['bDate', 'Preferred date']].filter(function (f) { return !val(f[0]); }).map(function (f) { return f[1]; });
+        if (miss.length) { self.setState({ bErr: 'Please fill in: ' + miss.join(', '), bOk: '' }); return; }
+        var dv = val('bDate'); if (dv < today) { self.setState({ bErr: 'Please choose today or a later date.', bOk: '' }); return; }
+        var d = new Date(dv + 'T12:00:00');
+        self.setState({ bErr: '', bOk: (val('bType') || self.state.visitType) + ' for ' + val('bPet') + ' on ' + d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) + '. Our team would text ' + val('bPhone') + ' to confirm a time.' + (self.state.firstVisit ? ' We would also send the new-patient form.' : '') });
+      },
+      submitRx: function () {
+        var miss = [['rPet', 'Pet’s name'], ['rMed', 'Medication']].filter(function (f) { return !val(f[0]); }).map(function (f) { return f[1]; });
+        if (miss.length) { self.setState({ rErr: 'Please fill in: ' + miss.join(', '), rOk: '' }); return; }
+        self.setState({ rErr: '', rOk: val('rMed') + ' for ' + val('rPet') + ': ' + (val('rHow') || 'pick up at clinic').toLowerCase() + '. You’d be notified once a doctor approves it, usually within 1 to 2 days.' });
+      },
+      yes: true, no: false, s12: 12, s16: 16, s20: 20
+    };
+  }
+
+  constructor(props) { super(props); this.__ctorA(props); var sa = this.state; this.__ctorB(props); this.state = Object.assign({}, sa, this.state, { bwPage: 'vf', bwOpen: false, bwHist: false }); }
+  componentDidMount() { if (super.componentDidMount) super.componentDidMount(); this.__didA(); this.__didB();
+    // header "Care team" opens Waffles' care team page
+    this.__ctGo = function (e) {
+      var a = e.target && e.target.closest && e.target.closest('[data-slot=site-header] a[href="#care-team"]'); if (!a) return;
+      e.preventDefault(); e.stopPropagation();
+      var g = document.getElementById('go-careteam'); if (g) g.click();
+    };
+    document.addEventListener('click', this.__ctGo, true);
+  }
+  componentWillUnmount() { document.removeEventListener('click', this.__ctGo, true); this.__undidA(); this.__undidB(); clearTimeout(this.__bwT); clearTimeout(this.__bwT2); if (super.componentWillUnmount) super.componentWillUnmount(); }
+  __bwEls() { return { vf: document.getElementById('bw-vf'), cl: document.getElementById('bw-cl'), blank: document.getElementById('bw-blank'), bar: document.querySelector('.bw-load'), addr: document.querySelector('.bw-addr') }; }
+  __bwBar(ms) {
+    var e = this.__bwEls(); if (!e.bar || !e.bar.animate) return;
+    e.bar.animate([{ width: '0%', opacity: 1 }, { width: '65%', opacity: 1, offset: .45 }, { width: '92%', opacity: 1, offset: .85 }, { width: '100%', opacity: 0 }], { duration: ms, easing: 'cubic-bezier(.3,.7,.2,1)' });
+  }
+  __bwSpin(tabId, on) {
+    var t = document.getElementById(tabId); if (!t) return;
+    var s = t.querySelector('.bw-spin'), i = t.querySelector('.bw-ic'); if (!s || !i) return;
+    if (this.__bwSpinA) { this.__bwSpinA.cancel(); this.__bwSpinA = null; }
+    s.style.display = on ? 'flex' : 'none'; i.style.display = on ? 'none' : 'flex';
+    if (on && s.animate) this.__bwSpinA = s.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: 650, iterations: Infinity });
+    else if (i.animate) i.animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+  __bwShow(page, fade) {
+    var e = this.__bwEls(), el = e[page];
+    if (el) { el.scrollTop = 0; if (fade && el.animate) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' }); }
+    if (e.addr && e.addr.animate) e.addr.animate([{ opacity: .4 }, { opacity: 1 }], { duration: 140 });
+  }
+
+  // new tab: the tab grows out of the + button and takes focus, the new page area starts blank, the spinner turns, then the page paints
+  __bwNewTab() {
+    var self = this; clearTimeout(this.__bwT); clearTimeout(this.__bwT2);
+    if (this.state.bwOpen) { this.setState({ bwPage: 'cl' }); return; }
+    this.setState({ bwOpen: true, bwPage: 'blank', bwLoading: true });
+    setTimeout(function () {
+      var t = document.getElementById('bw-t2');
+      if (t && t.animate) t.animate([{ width: '0px', opacity: 0 }, { width: '240px', opacity: 1 }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      self.__bwSpin('bw-t2', true); self.__bwBar(900);
+    }, 0);
+    this.__bwT = setTimeout(function () {
+      self.setState({ bwPage: 'cl' }); self.__bwShow('cl', true);
+      self.__bwT2 = setTimeout(function () { self.setState({ bwLoading: false }); self.__bwSpin('bw-t2', false); }, 260);
+    }, 480);
+  }
+  __bwClose() {
+    var self = this, t = document.getElementById('bw-t2');
+    clearTimeout(this.__bwT); clearTimeout(this.__bwT2);
+    function done() { self.setState({ bwOpen: false, bwPage: 'vf', bwLoading: false }); }
+    if (t && t.animate) t.animate([{ width: '240px', opacity: 1 }, { width: '0px', opacity: 0 }], { duration: 160, easing: 'ease-in' }).finished.then(done); else done();
+  }
+  __bwVals() {
+    var self = this, st = this.state, pg = st.bwPage, onT2 = pg === 'cl' || pg === 'blank';
+    var tabs = [{ id: 'bw-t1', sel: onT2 ? 'false' : 'true', icon: 'PawPrint', title: "Waffles' first visit · ACME", closable: false, pick: function () { self.setState({ bwPage: 'vf' }); }, close: function () {} }];
+    if (st.bwOpen) tabs.push({ id: 'bw-t2', sel: onT2 ? 'true' : 'false', icon: 'Stethoscope', title: st.bwLoading ? 'thorndalevet.example' : 'Thorndale Veterinary Clinic', closable: true,
+      pick: function () { if (self.state.bwPage !== 'blank') self.setState({ bwPage: 'cl' }); }, close: function (e) { if (e && e.stopPropagation) e.stopPropagation(); self.__bwClose(); } });
+    return {
+      bwTabs: tabs,
+      vfCls: pg === 'vf' ? 'bw-pg' : 'bw-pg off', clCls: pg === 'cl' ? 'bw-pg' : 'bw-pg off', blankCls: pg === 'blank' ? 'bw-blank on' : 'bw-blank',
+      bwHost: onT2 ? 'thorndalevet.example' : 'acme.com', bwPath: onT2 ? '/' : '/my-pet-care/visits/waffles-first-visit',
+      bwOpen: function () { self.__bwNewTab(); },
+      bwBack: function () {}, bwFwd: function () {}, bwNoBack: true, bwNoFwd: true
+    };
+  }
+
+  renderVals() { return Object.assign({}, this.__valsA(), this.__valsB(), this.__bwVals(), { s12: 12, s14: 14, s16: 16, yes: true, no: false }); }
+}
+</script>
+</body>
+</html>
