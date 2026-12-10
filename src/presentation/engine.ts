@@ -55,6 +55,8 @@ export function startPresentation(): () => void {
   Object.keys(ALIAS).forEach((a) => { FILE_BY_KEY[stem(a)] = ALIAS[a]; });
   /* The walkthrough file a link points at, or the key itself for a screen outside the walkthrough. */
   const canonical = (key: string) => FILE_BY_KEY[key] || key;
+  /* Screens that draw their own browser window (see .fr.bare). */
+  const BARE = new Set(STEPS.filter((s) => s.bare && s.file).map((s) => s.file!));
   /* Which screen a frame is showing right now, by its own location (null for about:blank or unreadable). */
   function frameKey(f: HTMLIFrameElement): string | null {
     try { return screenKey(f.contentWindow!.location.pathname); } catch (e) { return null; }
@@ -203,6 +205,7 @@ export function startPresentation(): () => void {
   /* Render `file` in `frame` and call `cb` once it has really rendered (root painted, fonts in).
      `alive()` says whether this render is still wanted. */
   function render(frame: HTMLIFrameElement, file: string, alive: () => boolean, cb: () => void) {
+    frame.classList.toggle('bare', BARE.has(file));
     frame.onload = function () {
       if (!alive()) return;
       attach(frame);
@@ -235,6 +238,7 @@ export function startPresentation(): () => void {
   const backFrame = (d: Dev) => (d.frames[0] === d.front ? d.frames[1] : d.frames[0]);
   function swap(d: Dev, back: HTMLIFrameElement, front: HTMLIFrameElement | null, done?: () => void) {
     back.classList.add('on'); if (front) front.classList.remove('on');
+    if (d.key === 'mac') body.classList.toggle('mac-bare', back.classList.contains('bare'));
     d.front = back; d.loading = null; d.swapAt = Date.now(); wake(d);
     if (front) later(() => { if (d.front !== front && !(d.pre && d.pre.frame === front)) front.src = 'about:blank'; }, 600);
     if (done) done();
@@ -370,9 +374,9 @@ export function startPresentation(): () => void {
     for (let i = 0; i < STEPS.length; i++) if (STEPS[i].file === file) { idx = i; break; }
     const s = STEPS[cur], here = s && s.kind === 'screen' ? s.device! : null;
     // A screen outside the story (EXTRA): open it in the device on show, without moving the walkthrough on.
-    if (idx < 0) { if (here && EXTRA.indexOf(file) >= 0) { if (here === 'mac') { body.classList.remove('mac-bare'); $('url').textContent = 'acme.com/my-pet-care/care-team'; } load(here, file, false); } else console.info('[presentation] link to a screen outside this walkthrough:', file); return; }
+    if (idx < 0) { if (here && EXTRA.indexOf(file) >= 0) { if (here === 'mac') $('url').textContent = 'acme.com/my-pet-care/care-team'; load(here, file, false); } else console.info('[presentation] link to a screen outside this walkthrough:', file); return; }
     // Back from such a screen to the step on show.
-    if (idx === cur) { if (here && DEV[here].file !== file) { if (here === 'mac') body.classList.toggle('mac-bare', !!s.bare); load(here, file, false); } return; }
+    if (idx === cur) { if (here && DEV[here].file !== file) load(here, file, false); return; }
     if (idx > cur) {
       for (let j = cur + 1; j < idx; j++) if (STEPS[j].kind !== 'screen') { go(j); return; }
     }
@@ -562,7 +566,6 @@ export function startPresentation(): () => void {
       const delay = others.some((k) => DEV[k].shown) ? 520 : (fromCard && dev === 'mac' ? (LIFT ? 200 : 420) : 0);
       others.forEach(devOut);
       if (dev === 'mac') { $('clock').textContent = s.clock || ''; $('url').textContent = s.url || 'acme.com'; }
-      body.classList.toggle('mac-bare', dev === 'mac' && !!s.bare);
       const d = DEV[dev];
       if (!d.shown) d.screen.classList.remove('awake');
       load(dev, s.file!, false);

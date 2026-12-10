@@ -394,6 +394,11 @@ body.notes-on .wrap{--nshift:1}
 #flowName.swap{opacity:0;transform:translateY(-4px)}
 @media (prefers-reduced-motion:reduce){#flowName{transition:none}}
 
-/* Steps whose screen draws its own browser window (BR01, BR02): no Safari bar, the screen fills below the menu bar. */
-body.mac-bare #macScreen .safari{display:none}
-body.mac-bare #macScreen .vp{top:30px;height:902px}
+/* Screens that draw their own browser window (BR01, BR02): the MacBook's viewport always runs from under the menu bar;
+   ordinary screens sit below the Safari bar, these fill it. Only the incoming screen and the Safari bar change, with the
+   cross-fade, so the screen on show never moves. */
+#macScreen .vp{top:30px;height:902px}
+#macScreen .fr{top:50px;height:852px}
+#macScreen .fr.bare{top:0;height:902px}
+#macScreen .safari{transition:opacity .5s ease}
+body.mac-bare #macScreen .safari{opacity:0;pointer-events:none}
