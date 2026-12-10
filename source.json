@@ -289,9 +289,25 @@
     "img/deck-cozy-recovery.jpg": "328a15dd887d4cf2359b6abed0a8fd8c22dcdf066cc368880e1b73c0ecfe2393",
     "canvas/GS01-Search-Typing-Mobile.dc.html": "1983d7c694a9c35eb52fec8ffc7cb15f7520010edf933931e0d37bf207b73030",
     "canvas/GS02-Search-Results-Mobile.dc.html": "104e08921b044a0122738dd70f6c18d6713db729fe0a800efa8ffa106acf7c74",
-    "canvas/BR01-Browser-Tab1-VetFinder.dc.html": "11ac244bcfbb72ddc78d42d4342a76500d14842d970d566c76573201957fc5db",
+    "canvas/BR01-Browser-Tab1-VetFinder.dc.html": "ce8399c17d5b2a1a53691d89660e18a25b3c04ab0d318d00e0557b205f953225",
     "canvas/BR02-Browser-Tab2-Clinic.dc.html": "0ed97f32c12c6e0ff56d843026e639c4fe65d957d9d731d8b521b258f4c92b15",
-    "canvas/CT01-Care-Team-Waffles.dc.html": "ad09d5739cd43fd80e18b1aee31b773c617b2fc63b17600a009096a22bc0ebcf"
+    "canvas/CT01-Care-Team-Waffles.dc.html": "ad09d5739cd43fd80e18b1aee31b773c617b2fc63b17600a009096a22bc0ebcf",
+    "canvas/VOL01-Home-Volunteer-Ask.dc.html": "d9c28ba48db706b4cfcba9a167f2ff45381d8f0518c45aac96e79d11ca1998f8",
+    "canvas/VOL02-Volunteer-Chat-Desktop.dc.html": "4b8fb6c741d3e5615b8596124e16ccb7d3a0b44d3f3d431f1ac170711dc1c3e4",
+    "canvas/VOL03-ACME-Corporate-Volunteer.dc.html": "3a0ab55942124bece3b2c20c54a6099e30193e81b5ce046644db95007b08dbfc",
+    "canvas/VOL04-Home-Prototype-Ends.dc.html": "d9c28ba48db706b4cfcba9a167f2ff45381d8f0518c45aac96e79d11ca1998f8",
+    "canvas/img/4ad5d7404bbd85b04f702a193e1c7ffa.jpg": "eb60d7767bf32875c3ac60851bcce025cb1cb82bbd0851e98f5fc12cd0c0ef98",
+    "canvas/img/4f2d40d95b2d8b8f9a76ba3d0fe69986.jpg": "200a126d42f0480d177c1cd24886b501a8091d801770e6301f2265b12936f4da",
+    "canvas/img/5aa7b4067db3ea205e11cd45cd4a2e9a.jpg": "20908dd91f9bf26a8eff53a11063f6266a7970c82ac63dd34271ad818ccd3d84",
+    "canvas/img/70a0c0e2b9f32483fafe7cdd6cd6b9f4.jpg": "11693dd960f77ed90777abca0679f3f808aa93d04cf8891fc3b2a6529081d1a8",
+    "mini/canvas/VOL01-Home-Volunteer-Ask.png": "4b5464a939f934119f15cd5726055778a1156b5e5d832a51c64dc7caa953ae12",
+    "mini/canvas/VOL01-Home-Volunteer-Ask_c.png": "537888802c46fbcb2177fd9dedb6163ac5f6f339c87efe2163501404c8546fc3",
+    "mini/canvas/VOL02-Volunteer-Chat-Desktop.png": "ad22ce39914c0b1e17327e2a6847dfbd78fc3d7c21ba449f78f171d37542ed9b",
+    "mini/canvas/VOL02-Volunteer-Chat-Desktop_c.png": "7428dd8dc7fad291ed5be024cd0cc08c8f54ade85a307a78db069979fa996403",
+    "mini/canvas/VOL03-ACME-Corporate-Volunteer.png": "bfb06db4dc104bb11aec5967164f5dbc75bea0dda998d0401a52be0c3cb14d40",
+    "mini/canvas/VOL03-ACME-Corporate-Volunteer_c.png": "7a0eacea6bad965321dd4dd218db7f0a0cbbb14dc5cd4b51ef765b7bfcef5fb5",
+    "mini/canvas/VOL04-Home-Prototype-Ends.png": "4b5464a939f934119f15cd5726055778a1156b5e5d832a51c64dc7caa953ae12",
+    "mini/canvas/VOL04-Home-Prototype-Ends_c.png": "511b1b9b833551643ce186395e46e7745ff0e3402a154053c474af6c0f7afc0b"
   },
   "updatedFromCanvas": {
     "IG02-Reading.dc.html": {
@@ -604,7 +620,7 @@
         "path": "project/BR01-Browser-Tab1-VetFinder-qq4v.dc.html",
         "canvasSha256": "27295c213c45861ea49b51680a282072126ae416fe17538f709ee12b230f4e7f",
         "canvasVersion": "1796895611-1016",
-        "note": "/_blob/<id> image references rewritten to img/<id>.<ext>"
+        "note": "/_blob/<id> image references rewritten to img/<id>.<ext>; \"What to expect\" arrows: atStart/atEnd changed from the strings 'true'/'false' to booleans so the arrows enable"
       },
       "canvas/BR02-Browser-Tab2-Clinic.dc.html": {
         "path": "project/BR02-Browser-Tab2-Clinic-xwhy.dc.html",
@@ -616,6 +632,30 @@
         "path": "project/CT01-Care-Team-Waffles.dc.html",
         "canvasSha256": "498b2c31569995907af964ed30730b07a99b55f29a324cbc6438f6588bc6cf63",
         "canvasVersion": "1796895611-1016",
+        "note": "/_blob/<id> image references rewritten to img/<id>.<ext>"
+      },
+      "canvas/VOL01-Home-Volunteer-Ask.dc.html": {
+        "path": "project/VOL01-Home-Volunteer-Ask-2ux8-6m5e.dc.html",
+        "canvasSha256": "8986ac9f6c83d228145f2714843c3148774522305d17fff9e101dfef6c216883",
+        "canvasVersion": "1796907442-059f",
+        "note": "/_blob/<id> image references rewritten to img/<id>.<ext>"
+      },
+      "canvas/VOL02-Volunteer-Chat-Desktop.dc.html": {
+        "path": "project/VOL02-Volunteer-Chat-Desktop-7nty-cc4i.dc.html",
+        "canvasSha256": "4b8fb6c741d3e5615b8596124e16ccb7d3a0b44d3f3d431f1ac170711dc1c3e4",
+        "canvasVersion": "1796907442-059f",
+        "note": "/_blob/<id> image references rewritten to img/<id>.<ext>"
+      },
+      "canvas/VOL03-ACME-Corporate-Volunteer.dc.html": {
+        "path": "project/VOL03-ACME-Corporate-Volunteer-ujm7-vj3j.dc.html",
+        "canvasSha256": "7ba0dbd077116649372ef902900bddd61931971925266d70f5efec28ba2744ce",
+        "canvasVersion": "1796907442-059f",
+        "note": "/_blob/<id> image references rewritten to img/<id>.<ext>"
+      },
+      "canvas/VOL04-Home-Prototype-Ends.dc.html": {
+        "path": "project/VOL01-Home-Volunteer-Ask-2ux8-6m5e-u8ei.dc.html",
+        "canvasSha256": "8986ac9f6c83d228145f2714843c3148774522305d17fff9e101dfef6c216883",
+        "canvasVersion": "1796907442-059f",
         "note": "/_blob/<id> image references rewritten to img/<id>.<ext>"
       }
     },

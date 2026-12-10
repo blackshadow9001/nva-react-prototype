@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Volunteer-3 · ACME corporate · Volunteer with ACME</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/shad/tokens.css">
+<link rel="stylesheet" href="ds/shad/components/bundle.css">
+<script src="ds/shad/components/bundle.js"></script>
+<script src="ds/shad/components/custom.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--background)}
+html{background:var(--surface-brand)}
+a:not([data-slot]){color:inherit;text-decoration:none}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty;margin:0}
+.cp{width:1440px;height:900px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;background:var(--background);color:var(--foreground);font-family:var(--font-ui);-webkit-font-smoothing:antialiased}
+.cp *{box-sizing:border-box}
+.cp-scroll{flex:1;min-height:0;overflow-y:auto}
+/* Full-page artboard: show the whole page, footer included, down to the bottom of the board */
+.cp{height:auto;min-height:100vh;overflow:visible}
+.cp-scroll{display:flex;flex-direction:column;overflow:visible}
+.cp-back{margin-top:auto}
+.cp-w{width:100%;max-width:1280px;margin:0 auto;padding:0 48px}
+/* Corporate site header: ACME wordmark, corporate nav, find a clinic */
+.cp-hd{flex-shrink:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;height:88px;padding:0 48px;background:var(--background);border-bottom:1px solid var(--border)}
+.cp-logo{display:flex;align-items:baseline;gap:10px;justify-self:start}
+.cp-logo b{font-size:22px;font-weight:600;letter-spacing:.16em;color:var(--color-brand-700)}
+.cp-logo span{color:var(--muted-foreground)}
+.cp-nav{display:flex;gap:4px}
+.cp-util{justify-self:end;display:flex;gap:12px}
+.cp-hero{background:var(--surface-brand);color:var(--surface-brand-foreground);border-radius:0 0 56px 56px;padding:64px 0 72px}
+.cp-hgrid{display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:56px;align-items:center}
+.cp-eye{display:flex;margin-bottom:16px}
+.cp-hero h1{margin:0;color:var(--surface-brand-foreground)}
+.cp-lead{margin-top:20px;max-width:600px;color:var(--surface-brand-muted)}
+.cp-acts{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.cp-acts [data-slot="button"].cp-inv,.cp-acts .cp-inv [data-slot="button"]{color:var(--surface-brand-foreground)}
+.cp-near[data-slot="card"]{border:0;border-radius:calc(var(--radius) * 2.6);box-shadow:0 28px 64px -30px color-mix(in oklch, var(--color-black) 55%, transparent)}
+.cp-loc{display:inline-flex;align-items:center;gap:6px;color:var(--muted-foreground)}
+.cp-roles{display:flex;flex-direction:column;gap:8px}
+.cp-roles [data-slot="item"]{border-radius:calc(var(--radius) * 1.8)}
+.cp-roles [data-slot="item-media"]{color:var(--primary)}
+.cp-roles [data-slot="item-title"]{display:flex;align-items:center;gap:8px}
+.cp-sec{padding:80px 0 0}
+.cp-band{margin-top:80px;padding:72px 0 80px;background:var(--secondary)}
+.cp-band .cp-steps{background:var(--card)}
+.cp-sh{display:flex;flex-direction:column;gap:10px;margin-bottom:32px}
+.cp-sh h2{margin:0}
+.cp-mut{color:var(--muted-foreground)}
+.cp-ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cp-way[data-slot="card"]{border:0;border-radius:calc(var(--radius) * 2.6);box-shadow:inset 0 0 0 1px var(--border)}
+.cp-img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:12px;border-radius:calc(var(--radius) * 1.8);background:var(--muted)}
+.cp-ic{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin-bottom:12px;border-radius:999px;background:var(--secondary);color:var(--primary)}
+.cp-meta{display:inline-flex;align-items:center;gap:6px;color:var(--secondary-foreground)}
+.cp-way[data-slot="card"]{display:flex;flex-direction:column;height:100%}
+.cp-way [data-slot="card-footer"]{margin-top:auto}
+.cp-apply{display:grid;grid-template-columns:480px minmax(0,1fr);align-items:center;gap:56px;margin-top:56px;padding:24px 56px 24px 24px;border-radius:calc(var(--radius) * 3.2);background:var(--secondary);color:var(--foreground)}
+.cp-apply-img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:calc(var(--radius) * 2.6);background:var(--muted)}
+.cp-apply h3{margin:0;color:var(--foreground)}
+.cp-apply p{margin-top:12px;max-width:520px;color:var(--secondary-foreground)}
+.cp-apply-acts{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px}
+.cp-apply-acts .small{color:var(--muted-foreground)}
+.cp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0;padding:32px;list-style:none;border-radius:calc(var(--radius) * 2.6);background:var(--sidebar)}
+.cp-step{display:flex;gap:16px;align-items:flex-start}
+.cp-step .h5{margin-bottom:4px}
+.cp-num{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:44px;height:44px;border-radius:999px;background:var(--surface-brand);color:var(--primary-foreground)}
+.cp-back a[href="#my-pet-care"]{cursor:pointer}
+.cp-faq{display:grid;grid-template-columns:380px minmax(0,1fr);gap:56px;padding-bottom:96px}
+</style>
+</helmet>
+<x-import component-from-global-scope="Shad.Root">
+<div class="cp">
+<header class="cp-hd"><a class="cp-logo" href="#acme-com" aria-label="ACME corporate home"><b>ACME</b><span class="small">Corporate</span></a><nav class="cp-nav" aria-label="ACME corporate"><x-import component-from-global-scope="Shad.Button" variant="ghost" href="#our-story">Our story</x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" href="#care-teams">Partners</x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" href="#careers">Careers</x-import><x-import component-from-global-scope="Shad.Button" variant="secondary" aria-current="page" href="#volunteer">Volunteer</x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" href="#research">Research</x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" href="#newsroom">Newsroom</x-import></nav><div class="cp-util"><x-import component-from-global-scope="Shad.Button" variant="outline" href="#find-a-clinic"><x-import component-from-global-scope="Shad.Icon" name="MapPin" size="{{s16}}"></x-import>Find a clinic</x-import></div></header>
+<div class="cp-scroll">
+<section class="cp-hero" aria-label="Volunteer with ACME"><div class="cp-w cp-hgrid">
+<div>
+<h1 class="h1">Volunteer with ACME</h1>
+<p class="lead cp-lead" style="color: var(--inverse, #ffffff)">Help pets and the people who love them at an ACME clinic near you. Give a few hours a month, get to know your local care team, and make visits a little easier for everyone.</p>
+<div class="cp-acts"><x-import component-from-global-scope="Shad.Button" size="lg" variant="secondary" href="#apply">Apply to volunteer<x-import component-from-global-scope="Shad.Icon" name="ArrowDown" size="{{s16}}"></x-import></x-import><x-import component-from-global-scope="Shad.Button" variant="link" size="lg" class="cp-inv" href="#how">How it works</x-import></div></div>
+<x-import component-from-global-scope="Shad.Card" class="cp-near" id="roles"><x-import component-from-global-scope="Shad.CardHeader"><x-import component-from-global-scope="Shad.CardTitle" class="h4">Open near you</x-import><x-import component-from-global-scope="Shad.CardDescription"><span class="cp-loc"><x-import component-from-global-scope="Shad.Icon" name="MapPin" size="{{s14}}"></x-import><span>Thorndale and nearby ACME clinics</span></span></x-import></x-import>
+<x-import component-from-global-scope="Shad.CardContent"><div class="cp-roles"><x-import component-from-global-scope="Shad.Item" variant="muted" size="sm"><x-import component-from-global-scope="Shad.ItemContent"><x-import component-from-global-scope="Shad.ItemTitle">Clinic helper<x-import component-from-global-scope="Shad.Badge" variant="confirmation">3 spots</x-import></x-import><x-import component-from-global-scope="Shad.ItemDescription">Thorndale clinic · Saturdays</x-import></x-import><x-import component-from-global-scope="Shad.ItemActions"><x-import component-from-global-scope="Shad.Button" variant="outline" href="#apply">Apply</x-import></x-import></x-import><x-import component-from-global-scope="Shad.Item" variant="muted" size="sm"><x-import component-from-global-scope="Shad.ItemContent"><x-import component-from-global-scope="Shad.ItemTitle">Foster for a rescue partner<x-import component-from-global-scope="Shad.Badge" variant="attention">New</x-import></x-import><x-import component-from-global-scope="Shad.ItemDescription">2 to 6 weeks at home</x-import></x-import><x-import component-from-global-scope="Shad.ItemActions"><x-import component-from-global-scope="Shad.Button" variant="outline" href="#apply">Apply</x-import></x-import></x-import><x-import component-from-global-scope="Shad.Item" variant="muted" size="sm"><x-import component-from-global-scope="Shad.ItemContent"><x-import component-from-global-scope="Shad.ItemTitle">Community pet day<x-import component-from-global-scope="Shad.Badge" variant="secondary">8 spots</x-import></x-import><x-import component-from-global-scope="Shad.ItemDescription">Sat, Jan 17 · 4 hours</x-import></x-import><x-import component-from-global-scope="Shad.ItemActions"><x-import component-from-global-scope="Shad.Button" variant="outline" href="#apply">Apply</x-import></x-import></x-import></div></x-import></x-import>
+</div></section>
+<section class="cp-sec" aria-labelledby="ways"><div class="cp-w"><div class="cp-sh"><h2 class="h2" id="ways">Ways to help</h2><p class="lead cp-mut">Pick what fits your week. You can try more than one.</p></div>
+<div class="cp-ways"><x-import component-from-global-scope="Shad.Card" class="cp-way" variant="secondary"><x-import component-from-global-scope="Shad.CardHeader"><img class="cp-img" src="img/4ad5d7404bbd85b04f702a193e1c7ffa.jpg" alt="A volunteer in a teal t-shirt kneels to greet a happy dog in a bright clinic waiting room"><x-import component-from-global-scope="Shad.CardTitle" class="h4">Clinic helper</x-import><x-import component-from-global-scope="Shad.CardDescription" class="body">Welcome pets and families, help at vaccine and microchip days, and keep waiting rooms calm.</x-import></x-import><x-import component-from-global-scope="Shad.CardFooter"><span class="cp-meta small"><x-import component-from-global-scope="Shad.Icon" name="Clock" size="{{s14}}"></x-import><span style="font-size: 14px; line-height: 1.43; font-weight: 600; letter-spacing: 0px; font-style: normal; font-family: &quot;Onest&quot;, ui-sans-serif, system-ui, sans-serif">About 4 hours a month</span></span></x-import></x-import><x-import component-from-global-scope="Shad.Card" class="cp-way" variant="secondary"><x-import component-from-global-scope="Shad.CardHeader"><img class="cp-img" src="img/70a0c0e2b9f32483fafe7cdd6cd6b9f4.jpg" alt="A foster volunteer sits on a living-room floor with a rescue cat wrapped in a soft blanket"><x-import component-from-global-scope="Shad.CardTitle" class="h4">Shelter and foster partners</x-import><x-import component-from-global-scope="Shad.CardDescription" class="body">Give a rescue pet a quiet place to land while they get ready for their new family.</x-import></x-import><x-import component-from-global-scope="Shad.CardFooter"><span class="cp-meta small" style="font-size: 14px; line-height: 1.43; font-weight: 600; letter-spacing: 0px; font-style: normal; font-family: &quot;Onest&quot;, ui-sans-serif, system-ui, sans-serif"><x-import component-from-global-scope="Shad.Icon" name="Clock" size="{{s14}}"></x-import>2 to 6 weeks at a time</span></x-import></x-import><x-import component-from-global-scope="Shad.Card" class="cp-way" size="default" variant="secondary"><x-import component-from-global-scope="Shad.CardHeader"><img class="cp-img" src="img/4f2d40d95b2d8b8f9a76ba3d0fe69986.jpg" alt="An older volunteer with a gray beard offers water to a golden retriever at an outdoor community pet day while a family looks on"><x-import component-from-global-scope="Shad.CardTitle" class="h4">Community pet days</x-import><x-import component-from-global-scope="Shad.CardDescription" class="body">Lend a hand at free check-ups, pet first-aid classes and adoption events.</x-import></x-import><x-import component-from-global-scope="Shad.CardFooter"><span class="cp-meta small" style="font-size: 14px; line-height: 1.43; font-weight: 600; letter-spacing: 0px; font-style: normal; font-family: &quot;Onest&quot;, ui-sans-serif, system-ui, sans-serif"><x-import component-from-global-scope="Shad.Icon" name="Clock" size="{{s14}}"></x-import>One-off events, 3 to 4 hours</span></x-import></x-import></div></div></section>
+<section class="cp-sec cp-band" id="how" aria-labelledby="how-h" style="background-color: var(--muted, #f1f3f3)"><div class="cp-w" style="width: 100%"><div class="cp-sh"><h2 class="h2" id="how-h">How it works</h2></div>
+<ol class="cp-steps" style="background-color: var(--muted, #f1f3f3); padding-top: 16px; padding-right: 0px; padding-bottom: 16px; padding-left: 0px"><li class="cp-step"><span class="cp-num h4">1</span><div><p class="h5" style="color: var(--primary, #044f59)">Apply online</p><p class="body cp-mut" style="color: var(--foreground, #090b0c)">Tell us which roles and clinics interest you. It takes about 10 minutes.</p></div></li><li class="cp-step"><span class="cp-num h4">2</span><div><p class="h5" style="color: var(--primary, #044f59)">Quick background check</p><p class="body cp-mut" style="color: var(--foreground, #090b0c)">We'll email you a secure link. Most checks clear within a week.</p></div></li><li class="cp-step"><span class="cp-num h4">3</span><div><p class="h5" style="color: var(--primary, #044f59)">Orientation at your clinic</p><p class="body cp-mut" style="color: var(--foreground, #090b0c)">A 1-hour visit to meet the team and learn the basics before your first shift.</p></div></li></ol><div class="cp-apply" id="apply" style="background-color: var(--surface-brand, #062932)"><img class="cp-apply-img" src="img/5aa7b4067db3ea205e11cd45cd4a2e9a.jpg" alt="A smiling man signs up to volunteer on his laptop at the kitchen table while his beagle rests its head on his knee"><div><h3 class="h3" style="color: var(--inverse, #ffffff)">Ready to lend a hand?</h3><p class="body" style="color: var(--inverse, #ffffff)">One application covers every ACME clinic near you. Pick your roles and clinics as you go, it takes about 10 minutes.</p><div class="cp-apply-acts"><x-import component-from-global-scope="Shad.Button" size="lg" href="#apply-start" variant="secondary">Start your application<x-import component-from-global-scope="Shad.Icon" name="ArrowRight" size="{{s16}}"></x-import></x-import><span class="small" style="color: var(--inverse, #ffffff)">Questions? Ask your local clinic</span></div></div></div></div></section>
+<section class="cp-sec" aria-labelledby="faq-h"><div class="cp-w cp-faq"><div class="cp-sh"><h2 class="h2" id="faq-h">Questions</h2><p class="body cp-mut">Can't find what you need? Ask your local clinic or email the volunteer team.</p></div>
+<x-import component-from-global-scope="Shad.Accordion"><x-import component-from-global-scope="Shad.AccordionItem" value="a"><x-import component-from-global-scope="Shad.AccordionTrigger" class="h5">Do I need any vet experience?</x-import><x-import component-from-global-scope="Shad.AccordionContent" class="body">No. We'll show you everything you need at orientation. Some roles, like foster care, include a short extra training.</x-import></x-import><x-import component-from-global-scope="Shad.AccordionItem" value="b"><x-import component-from-global-scope="Shad.AccordionTrigger" class="h5">How old do I need to be?</x-import><x-import component-from-global-scope="Shad.AccordionContent" class="body">Most roles are open from age 16. Foster care needs someone 18 or older in the home.</x-import></x-import><x-import component-from-global-scope="Shad.AccordionItem" value="c"><x-import component-from-global-scope="Shad.AccordionTrigger" class="h5">Can I bring my own pet?</x-import><x-import component-from-global-scope="Shad.AccordionContent" class="body">Not to clinic shifts, to keep patients calm. Pets are welcome at many community pet days.</x-import></x-import><x-import component-from-global-scope="Shad.AccordionItem" value="d"><x-import component-from-global-scope="Shad.AccordionTrigger" class="h5">Can I volunteer at more than one clinic?</x-import><x-import component-from-global-scope="Shad.AccordionContent" class="body">Yes. One application covers every ACME clinic, so you can pick shifts wherever suits you.</x-import></x-import></x-import></div></section>
+<div class="cp-back" onClick="{{goBack}}"><x-import component-from-global-scope="Custom.SiteFooter"></x-import><a class="cp-back-a" href="VOL01-Home-Volunteer-Ask-2ux8.dc.html" hidden="" aria-hidden="true" tabindex="-1"></a></div>
+</div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 900}}'>
+class Component extends DCLogic {
+  renderVals() { return { goBack: function (e) { var t = e.target && e.target.closest ? e.target.closest('a[href="#my-pet-care"]') : null; if (!t) return; e.preventDefault(); var a = document.querySelector('.cp-back-a'); if (a) a.click(); }, yes: true, no: false, s14: 14, s16: 16, s18: 18, s20: 20, s24: 24 }; }
+}
+</script>
+</body>
+</html>

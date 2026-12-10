@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Volunteer-2 · Chat · Volunteering goes through ACME corporate</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/shad/tokens.css">
+<link rel="stylesheet" href="ds/shad/components/bundle.css">
+<script src="ds/shad/components/bundle.js"></script>
+<script src="ds/shad/components/custom.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--background)}
+html{background:var(--surface-brand)}
+a:not([data-slot]){color:inherit;text-decoration:none}a:not([data-slot]):hover{color:inherit;text-decoration:none}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+.dk{width:1440px;height:900px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;background:var(--background);color:var(--foreground);font-family:var(--font-ui);-webkit-font-smoothing:antialiased}
+.dk *{box-sizing:border-box}
+.dk-scroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column}
+.dk-wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 48px;box-sizing:border-box}
+.dk-small{color:var(--muted-foreground)}.dk-small:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;font-weight:500}
+.pv-head{display:flex;align-items:center;gap:16px}
+.pv-who{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 6px;border-radius:999px;background:var(--secondary);color:var(--secondary-foreground)}.pv-who:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;font-weight:600}
+.pv-close{margin-left:auto}
+.pv-turn{display:flex;flex-direction:column;gap:20px;animation:pv-in .45s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes pv-in{from{opacity:0;transform:translateY(10px)}}
+.pv-umsg{align-self:flex-end;max-width:560px;padding:14px 22px;border-radius:calc(var(--radius) * 2.6) calc(var(--radius) * 2.6) calc(var(--radius) * 0.8) calc(var(--radius) * 2.6);background:var(--primary);color:var(--primary-foreground)}.pv-umsg:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px;line-height:26px}
+.pv-bot{display:flex;gap:16px}
+.pv-mark{display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0;border-radius:999px;background:var(--muted);color:var(--muted-foreground)}
+.pv-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.pv-say{margin:0;color:var(--foreground)}.pv-say:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:16px;line-height:28px}
+.pv-ask{margin:0;color:var(--foreground)}.pv-ask:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.01em}
+.pv-know{display:flex;align-items:center;gap:12px;align-self:flex-start;max-width:100%;padding:10px 16px 10px 10px;border-radius:calc(var(--radius) * 1.8)}
+.pv-know .pv-kic{display:flex;align-items:center;justify-content:center;width:32px;height:32px;flex-shrink:0;border-radius:999px;background:var(--card)}
+.pv-know p{margin:0}.pv-know p:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:14px;line-height:20px}.pv-know b:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-weight:600}
+.k-brand{background:var(--secondary);color:var(--foreground)}.k-brand .pv-kic{color:var(--primary)}
+.pv-acts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pv-prompt{display:flex;align-items:center;gap:12px;min-height:68px;padding:8px 8px 8px 24px;border-radius:36px;background:var(--muted)}
+.pv-prompt>span{display:flex;color:var(--primary)}
+.pv-prompt input{flex:1;min-width:0;height:48px;border:0;outline:none;background:transparent;color:var(--foreground)}.pv-prompt input:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font:inherit;font-size:16px}
+.pv-prompt input::placeholder{color:var(--muted-foreground)}
+.pv-send{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border:0;border-radius:999px;background:var(--primary);color:var(--primary-foreground);cursor:pointer}
+.cx-convo{animation:cx-grow .8s cubic-bezier(.65,0,.35,1) both}
+.dk{animation:pb-enter .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes pb-enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.dk{animation:none}}
+@keyframes cx-grow{from{clip-path:inset(0 0 calc(100% - 92px) 0 round 44px);opacity:.85}to{clip-path:inset(0 0 0 0 round 44px);opacity:1}}
+.cx-log>.pv-umsg{animation:cx-bub .5s cubic-bezier(.22,1,.36,1) .55s both}
+@keyframes cx-bub{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.cx-hero{background:var(--secondary);border-radius:0 0 56px 56px;padding:16px 0 56px}
+.cx-backrow{display:flex;margin-bottom:12px}
+.cx-convo{display:flex;flex-direction:column;gap:20px;height:720px;padding:26px 36px 30px;border-radius:44px;background:var(--card);box-shadow:0 28px 64px -34px color-mix(in oklch, var(--primary) 65%, transparent)}
+.cx-log{flex:1;min-height:0;display:flex;flex-direction:column;gap:26px;margin:0 -20px;padding:4px 20px 24px;overflow-y:auto;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--color-mist-300) transparent;-webkit-mask-image:linear-gradient(to bottom,transparent 0,var(--color-black) 18px,var(--color-black) calc(100% - 18px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,var(--color-black) 18px,var(--color-black) calc(100% - 18px),transparent 100%)}
+.cx-convo>.pv-head,.cx-convo>.pv-prompt{flex-shrink:0}
+@media (prefers-reduced-motion: reduce){.cx-log{scroll-behavior:auto}}
+.dk{height:auto;overflow:visible}
+.dk-scroll{flex:none;overflow:visible}
+.pv-prompt{min-height:72px;padding-top:12px;padding-bottom:12px}
+.pv-say[data-slot=bubble]{margin:0}
+.pv-say[data-slot=bubble]:not(.display,.h1,.h2,.h3,.h4,.h5,.lead,.body,.ui,.label,.small){font-size:18px;line-height:28px}
+.pv-umsg[data-slot=bubble]{align-self:flex-end;max-width:560px;padding:0;border-radius:0;background:none;color:inherit}
+.pv-mark{background:var(--secondary);color:var(--primary)}
+.vo-convo{height:676px;max-width:980px;margin:0 auto}
+.vo-hd{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 6px;border-radius:999px;background:var(--secondary);color:var(--secondary-foreground)}
+.vo-hd .ic{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;background:var(--card);color:var(--primary)}
+.vo-list{display:flex;flex-direction:column;gap:8px}
+.vo-list [data-slot="item"]{border-radius:calc(var(--radius) * 1.8)}
+.vo-list [data-slot="item-media"]{color:var(--primary)}
+.vo-sub{margin:4px 0 0;color:var(--foreground)}
+.vo-cta[data-slot="card"]{border:0;border-radius:calc(var(--radius) * 2.6);background:var(--secondary);box-shadow:none}
+.vo-cta [data-slot="card-description"]{color:var(--secondary-foreground)}
+.vo-url{display:inline-flex;align-items:center;gap:6px;color:var(--secondary-foreground)}
+.vo-acts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.vo-ask{flex-shrink:0}
+.vo-reveal{animation:pv-in .5s cubic-bezier(.22,1,.36,1) .9s backwards}
+@media (prefers-reduced-motion: reduce){.vo-reveal{animation:none}}
+</style>
+</helmet>
+<x-import component-from-global-scope="Shad.Root">
+<div class="dk">
+<x-import component-from-global-scope="Custom.SiteHeader" state="logged-in" page="home" initial="L" name="Lucy" style="flex-shrink: 0;"></x-import>
+<div class="dk-scroll">
+<section class="cx-hero" aria-label="Volunteering near you">
+<div class="dk-wrap cx-backrow"><x-import component-from-global-scope="Shad.Button" variant="ghost" href="VOL01-Home-Volunteer-Ask-2ux8.dc.html"><x-import component-from-global-scope="Shad.Icon" name="ArrowLeft" size="{{s16}}"></x-import>Back to home</x-import></div>
+<div class="dk-wrap">
+<div class="cx-convo vo-convo">
+<div class="pv-head"><span class="vo-hd label"><span class="ic"><x-import component-from-global-scope="Shad.Icon" name="HandHeart" size="{{s16}}"></x-import></span>Volunteering</span><span class="pv-close"><x-import component-from-global-scope="Shad.Button" variant="ghost" href="VOL01-Home-Volunteer-Ask-2ux8.dc.html"><x-import component-from-global-scope="Shad.Icon" name="X" size="{{s16}}"></x-import>Close</x-import></span></div>
+<div class="cx-log" role="log" aria-label="Conversation">
+<x-import component-from-global-scope="Shad.Bubble" align="end" variant="muted" class="pv-umsg"><x-import component-from-global-scope="Shad.BubbleContent">Are there ways to volunteer at a local ACME clinic?</x-import></x-import>
+<div class="pv-bot vo-reveal"><span class="pv-mark" aria-hidden="true"><svg width="18" height="21" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 2h22v13c0 6.5-4.8 10.8-11 13C6.8 25.8 2 21.5 2 15V2z"></path><path d="M6.5 16.5L13 5.5l6.5 11"></path><path d="M6.5 16.5v3M19.5 16.5v3"></path></svg></span><div class="pv-body">
+<x-import component-from-global-scope="Shad.Bubble" variant="ghost" class="pv-say"><x-import component-from-global-scope="Shad.BubbleContent">Yes, and it's a lovely way to give back. Volunteering at ACME clinics is run by ACME corporate, not by each clinic, so one sign-up covers every clinic near you, including Thorndale where Waffles is seen.</x-import></x-import>
+<p class="vo-sub h5">Roles that usually open near Thorndale</p>
+<div class="vo-list"><x-import component-from-global-scope="Shad.Item" variant="muted" size="sm"><x-import component-from-global-scope="Shad.ItemMedia" variant="icon"><x-import component-from-global-scope="Shad.Icon" name="HandHeart" size="{{s18}}"></x-import></x-import><x-import component-from-global-scope="Shad.ItemContent"><x-import component-from-global-scope="Shad.ItemTitle">Clinic helper</x-import><x-import component-from-global-scope="Shad.ItemDescription">Greet pets and families, help at vaccine and microchip days</x-import></x-import></x-import><x-import component-from-global-scope="Shad.Item" variant="muted" size="sm"><x-import component-from-global-scope="Shad.ItemMedia" variant="icon"><x-import component-from-global-scope="Shad.Icon" name="House" size="{{s18}}"></x-import></x-import><x-import component-from-global-scope="Shad.ItemContent"><x-import component-from-global-scope="Shad.ItemTitle">Shelter and foster partners</x-import><x-import component-from-global-scope="Shad.ItemDescription">Foster a pet for a few weeks for one of ACME's rescue partners</x-import></x-import></x-import><x-import component-from-global-scope="Shad.Item" variant="muted" size="sm"><x-import component-from-global-scope="Shad.ItemMedia" variant="icon"><x-import component-from-global-scope="Shad.Icon" name="CalendarHeart" size="{{s18}}"></x-import></x-import><x-import component-from-global-scope="Shad.ItemContent"><x-import component-from-global-scope="Shad.ItemTitle">Community pet days</x-import><x-import component-from-global-scope="Shad.ItemDescription">Lend a hand at free check-up and pet first-aid events</x-import></x-import></x-import></div>
+<div class="pv-know k-brand"><span class="pv-kic"><x-import component-from-global-scope="Shad.Icon" name="Info" size="{{s16}}"></x-import></span><p><b>Good to know</b> · You apply online, then there's a quick background check and a 1-hour orientation at your clinic.</p></div>
+<x-import component-from-global-scope="Shad.Card" class="vo-cta"><x-import component-from-global-scope="Shad.CardHeader"><x-import component-from-global-scope="Shad.CardTitle" class="h4">Volunteer with ACME</x-import><x-import component-from-global-scope="Shad.CardDescription">See open roles near you and apply on the ACME corporate site.</x-import></x-import><x-import component-from-global-scope="Shad.CardFooter"><div class="vo-acts"><x-import component-from-global-scope="Shad.Button" size="lg" href="VOL03-ACME-Corporate-Volunteer-ujm7.dc.html">Go to the ACME volunteer page<x-import component-from-global-scope="Shad.Icon" name="ArrowUpRight" size="{{s16}}"></x-import></x-import><span class="vo-url small"><x-import component-from-global-scope="Shad.Icon" name="ExternalLink" size="{{s14}}"></x-import>acme.com/volunteer · opens the ACME corporate site</span></div></x-import></x-import>
+</div></div>
+</div>
+<div class="vo-ask"><x-import component-from-global-scope="Custom.ChatInput" label="Ask a follow-up about volunteering" suggestion="Can I bring Waffles along when I volunteer?" href="#ask"></x-import></div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 900}}'>
+class Component extends DCLogic {
+  renderVals() { return { yes: true, no: false, s14: 14, s16: 16, s18: 18, s20: 20, noSubmit: function (e) { e.preventDefault(); } }; }
+}
+</script>
+</body>
+</html>

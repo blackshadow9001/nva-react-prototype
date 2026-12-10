@@ -278,6 +278,16 @@ Brought over from the updated artifact, keeping every interaction this build alr
 - **No double browser bar:** steps with `bare: true` hide the MacBook's Safari bar (`body.mac-bare`); the screen fills from the menu bar down.
 - **Care team, outside the story:** `canvas/CT01-Care-Team-Waffles.dc.html` opens from screen 9's header "Care team" or "Know more" without moving the walkthrough on (`EXTRA` in `steps.ts`); its links lead back to screens 9 and 10. It has no slide and no overview entry.
 - Hints can carry a `label` (screen 10: "Click the clinic header"). Overview miniatures rendered for BR01 and BR02.
+- **"What to expect" arrows enabled on screen 9:** the canvas copy set `atStart`/`atEnd` to the strings `'true'`/`'false'`, which left both arrows disabled; changed to booleans in our copy (the canvas itself is unchanged).
+
+## Volunteering: the walkthrough's new ending (Master Prototype "Extra: Corporate Website", canvas version `1796907442-059f`)
+
+- **After Spec/ER-15, before the closing card:** a story card ("Giving back") with the canvas narrative, then four MacBook screens, all under "Stage 2 · Spec/ER":
+  - `canvas/VOL01-Home-Volunteer-Ask.dc.html` (canvas `-2ux8-6m5e`): home; click Send.
+  - `canvas/VOL02-Volunteer-Chat-Desktop.dc.html` (`-7nty-cc4i`): chat; click "Go to the ACME volunteer page".
+  - `canvas/VOL03-ACME-Corporate-Volunteer.dc.html` (`-ujm7-vj3j`): the corporate volunteer page; no click, scroll and continue.
+  - `canvas/VOL04-Home-Prototype-Ends.dc.html` (`-2ux8-6m5e-u8ei`, "Prototype Ends"): the same home screen again, so the walkthrough ends where the branch began. A separate file because the engine finds steps by file.
+- Links back to earlier screens are inert on these steps. Four corporate-page photos copied in as `canvas/img/<id>.jpg`. Overview miniatures rendered for all four.
 
 ## Open questions
 
