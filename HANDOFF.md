@@ -308,6 +308,10 @@ Brought over from the updated artifact, keeping every interaction this build alr
 - **“See all articles”:** now a ghost button with an arrow in the articles heading on seven homes: Vet Finder-14, Pet Fit start and end, the Mochi home, post-surgery, Volunteer-1 and Prototype Ends. Before, it was an empty link.
 - **Prototype Ends home (VOL04):** the third article is now “Volunteer with ACME” (For you · 4 min read), replacing “Helping your dog get used to the cone”, as on the canvas. On this last screen the card does not move the story (inert).
 
+## Smooth header fold on the volunteer homes
+
+- **Screens 56 and 59 (VOL01, VOL04):** these use the same smooth header fold as the other homes (copied from the Mochi home). Before, the content shifted by up to 287 px while scrolling and the page jumped back; now the shift is 0 px.
+
 ## Open questions
 
 - Should the prototype screens later be rebuilt as native React screens? They currently run unchanged on the canvas runtime inside the device iframes, which is what keeps them identical.
