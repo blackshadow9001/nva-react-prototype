@@ -3,7 +3,7 @@
    device entrances, tap hints, keyboard shortcuts, overview, notes, full screen and device finish.
    startPresentation() runs once against the markup rendered by Presentation.tsx and returns a teardown. */
 
-import { ALIAS, CH, FLOWS, ICON, IMG, MINI, STEPS, type Device, type DraftChapter, type Flow, type ImgKey, type Step } from './steps';
+import { ALIAS, CH, EXTRA, FLOWS, ICON, IMG, MINI, STEPS, type Device, type DraftChapter, type Flow, type ImgKey, type Step } from './steps';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Dev = {
@@ -55,6 +55,8 @@ export function startPresentation(): () => void {
   Object.keys(ALIAS).forEach((a) => { FILE_BY_KEY[stem(a)] = ALIAS[a]; });
   /* The walkthrough file a link points at, or the key itself for a screen outside the walkthrough. */
   const canonical = (key: string) => FILE_BY_KEY[key] || key;
+  /* Screens that draw their own browser window (see .fr.bare). */
+  const BARE = new Set(STEPS.filter((s) => s.bare && s.file).map((s) => s.file!));
   /* Which screen a frame is showing right now, by its own location (null for about:blank or unreadable). */
   function frameKey(f: HTMLIFrameElement): string | null {
     try { return screenKey(f.contentWindow!.location.pathname); } catch (e) { return null; }
@@ -203,6 +205,7 @@ export function startPresentation(): () => void {
   /* Render `file` in `frame` and call `cb` once it has really rendered (root painted, fonts in).
      `alive()` says whether this render is still wanted. */
   function render(frame: HTMLIFrameElement, file: string, alive: () => boolean, cb: () => void) {
+    frame.classList.toggle('bare', BARE.has(file));
     frame.onload = function () {
       if (!alive()) return;
       attach(frame);
@@ -235,6 +238,7 @@ export function startPresentation(): () => void {
   const backFrame = (d: Dev) => (d.frames[0] === d.front ? d.frames[1] : d.frames[0]);
   function swap(d: Dev, back: HTMLIFrameElement, front: HTMLIFrameElement | null, done?: () => void) {
     back.classList.add('on'); if (front) front.classList.remove('on');
+    if (d.key === 'mac') body.classList.toggle('mac-bare', back.classList.contains('bare'));
     d.front = back; d.loading = null; d.swapAt = Date.now(); wake(d);
     if (front) later(() => { if (d.front !== front && !(d.pre && d.pre.frame === front)) front.src = 'about:blank'; }, 600);
     if (done) done();
@@ -368,8 +372,11 @@ export function startPresentation(): () => void {
     file = ALIAS[file] || file;
     let idx = -1;
     for (let i = 0; i < STEPS.length; i++) if (STEPS[i].file === file) { idx = i; break; }
-    if (idx < 0) { console.info('[presentation] link to a screen outside this walkthrough:', file); return; }
-    if (idx === cur) return;
+    const s = STEPS[cur], here = s && s.kind === 'screen' ? s.device! : null;
+    // A screen outside the story (EXTRA): open it in the device on show, without moving the walkthrough on.
+    if (idx < 0) { if (here && EXTRA.indexOf(file) >= 0) { if (here === 'mac') $('url').textContent = 'acme.com/my-pet-care/care-team'; load(here, file, false); } else console.info('[presentation] link to a screen outside this walkthrough:', file); return; }
+    // Back from such a screen to the step on show.
+    if (idx === cur) { if (here && DEV[here].file !== file) load(here, file, false); return; }
     if (idx > cur) {
       for (let j = cur + 1; j < idx; j++) if (STEPS[j].kind !== 'screen') { go(j); return; }
     }
@@ -431,16 +438,17 @@ export function startPresentation(): () => void {
       target = links[0] || null;
     }
     if (!target && s.adv) { const av = doc.querySelector(s.adv); if (usable(av, d)) target = av; }
+    let named = '';
     if (!target && s.hints) for (let i = s.hints.length - 1; i >= 0 && !target; i--) {
       const h = s.hints[i], el = h.sel ? doc.querySelector(h.sel) : findText(doc, h.text!);
-      if (usable(el, d)) target = el;
+      if (usable(el, d)) { target = el; named = h.label || ''; }
     }
     if (!target && s.tap !== 'anywhere') { const nf = doc.querySelector('.vp-notif'); if (usable(nf, d)) target = nf; }
 
     const nxEl = $('nx'), last = cur === lastScreen();
     if (target) {
-      const lbl = label(target), verb = s.device === 'mac' ? 'Click' : 'Tap';
-      $('nxT').innerHTML = 'Next: ' + verb + ' <b>' + (lbl === 'the notification' || lbl === 'her name' ? esc(lbl) : '“' + esc(lbl) + '”') + '</b>';
+      const lbl = named || label(target), verb = s.device === 'mac' ? 'Click' : 'Tap';
+      $('nxT').innerHTML = 'Next: ' + verb + ' <b>' + (named || lbl === 'the notification' || lbl === 'her name' ? esc(lbl) : '“' + esc(lbl) + '”') + '</b>';
       nxEl.classList.remove('stuck');
     } else if (!last) {
       $('nxT').innerHTML = s.next ? 'Next: <b>' + esc(s.next) + '</b>' : 'Explore the screen';

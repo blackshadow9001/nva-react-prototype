@@ -271,6 +271,14 @@ Brought over from the updated artifact, keeping every interaction this build alr
 - **Home page replaced** with the canvas copy `LPv3-F3-Home-Mobile-NoSignIn-o76i-4u5v`, which adds the Log in menu (Pet Parent login, DVM login). The menu opens and closes; its items do nothing, per the canvas note. Kept from the previous version: the header fold into the slim chat bar on scroll, and the 14 px heading-to-chat-bar spacing. The filename stays `canvas/LPv3-F3-Home-Mobile.dc.html`; `ALIAS` maps `LPv3-F3-Home-Mobile-NoSignIn-o76i.dc.html` (the results screen's link) to it.
 - The walkthrough now starts: title, chapter one, search, results, home.
 
+## Vet Finder-6: visit page in a browser, clinic website in a new tab (canvas version `1796895611-1016`)
+
+- **Screen 9 replaced:** "What to expect" (`VS00c`) gives way to the Master Prototype's `BR01-…-qq4v` (`canvas/BR01-Browser-Tab1-VetFinder.dc.html`): the visit page inside its own browser window, with "Your clinic" and **View clinic website**. Home · Visit booked's "See what to expect" now leads here (`ALIAS`).
+- **New screen 10:** `BR02-…-xwhy` (`canvas/BR02-Browser-Tab2-Clinic.dc.html`), the clinic's website in a second tab. "View clinic website" moves the story on (a `go` rule); clicking the clinic header continues to the day-before card. Closing the tab, or "My pet care" in its footer, returns to screen 9.
+- **No double browser bar:** steps with `bare: true` hide the MacBook's Safari bar (`body.mac-bare`); the screen fills from the menu bar down.
+- **Care team, outside the story:** `canvas/CT01-Care-Team-Waffles.dc.html` opens from screen 9's header "Care team" or "Know more" without moving the walkthrough on (`EXTRA` in `steps.ts`); its links lead back to screens 9 and 10. It has no slide and no overview entry.
+- Hints can carry a `label` (screen 10: "Click the clinic header"). Overview miniatures rendered for BR01 and BR02.
+
 ## Open questions
 
 - Should the prototype screens later be rebuilt as native React screens? They currently run unchanged on the canvas runtime inside the device iframes, which is what keeps them identical.

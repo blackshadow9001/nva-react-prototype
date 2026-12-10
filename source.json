@@ -288,7 +288,10 @@
     "img/waffles-awake-recovery.jpg": "c4834ec90ceaee51961ad31b37f6696df4d350d369a71fd5c8c15d438ae89b98",
     "img/deck-cozy-recovery.jpg": "328a15dd887d4cf2359b6abed0a8fd8c22dcdf066cc368880e1b73c0ecfe2393",
     "canvas/GS01-Search-Typing-Mobile.dc.html": "1983d7c694a9c35eb52fec8ffc7cb15f7520010edf933931e0d37bf207b73030",
-    "canvas/GS02-Search-Results-Mobile.dc.html": "104e08921b044a0122738dd70f6c18d6713db729fe0a800efa8ffa106acf7c74"
+    "canvas/GS02-Search-Results-Mobile.dc.html": "104e08921b044a0122738dd70f6c18d6713db729fe0a800efa8ffa106acf7c74",
+    "canvas/BR01-Browser-Tab1-VetFinder.dc.html": "11ac244bcfbb72ddc78d42d4342a76500d14842d970d566c76573201957fc5db",
+    "canvas/BR02-Browser-Tab2-Clinic.dc.html": "0ed97f32c12c6e0ff56d843026e639c4fe65d957d9d731d8b521b258f4c92b15",
+    "canvas/CT01-Care-Team-Waffles.dc.html": "ad09d5739cd43fd80e18b1aee31b773c617b2fc63b17600a009096a22bc0ebcf"
   },
   "updatedFromCanvas": {
     "IG02-Reading.dc.html": {
@@ -596,6 +599,24 @@
         "path": "project/GS02-Search-Results-Mobile-c383.dc.html",
         "canvasSha256": "104e08921b044a0122738dd70f6c18d6713db729fe0a800efa8ffa106acf7c74",
         "canvasVersion": "1796895611-1016"
+      },
+      "canvas/BR01-Browser-Tab1-VetFinder.dc.html": {
+        "path": "project/BR01-Browser-Tab1-VetFinder-qq4v.dc.html",
+        "canvasSha256": "27295c213c45861ea49b51680a282072126ae416fe17538f709ee12b230f4e7f",
+        "canvasVersion": "1796895611-1016",
+        "note": "/_blob/<id> image references rewritten to img/<id>.<ext>"
+      },
+      "canvas/BR02-Browser-Tab2-Clinic.dc.html": {
+        "path": "project/BR02-Browser-Tab2-Clinic-xwhy.dc.html",
+        "canvasSha256": "59ce4ad000621f7687563c25c01bc94a0109fc48e0b6c886446056903bad4ccc",
+        "canvasVersion": "1796895611-1016",
+        "note": "/_blob/<id> image references rewritten to img/<id>.<ext>"
+      },
+      "canvas/CT01-Care-Team-Waffles.dc.html": {
+        "path": "project/CT01-Care-Team-Waffles.dc.html",
+        "canvasSha256": "498b2c31569995907af964ed30730b07a99b55f29a324cbc6438f6588bc6cf63",
+        "canvasVersion": "1796895611-1016",
+        "note": "/_blob/<id> image references rewritten to img/<id>.<ext>"
       }
     },
     "flows": {
