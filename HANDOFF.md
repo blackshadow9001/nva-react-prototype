@@ -281,7 +281,7 @@ Brought over from the updated artifact, keeping every interaction this build alr
 - Hints can carry a `label` (screen 10: "Click the clinic header"). Overview miniatures rendered for BR01 and BR02.
 - **"What to expect" arrows enabled on screen 9:** the canvas copy set `atStart`/`atEnd` to the strings `'true'`/`'false'`, which left both arrows disabled; changed to booleans in our copy (the canvas itself is unchanged).
 
-- **Screen 11 (`canvas/BR03-Browser-Tab1-Return.dc.html`):** a byte-for-byte copy of BR01, shown after the clinic tab. Screen 10's ✕ (Close tab) and its header click both move forward to it (`adv` on BR02); "My pet care" in BR02's footer still goes back to screen 9. On BR03, "View clinic website" does nothing (new step field `block`); the next arrow continues.
+- **Screen 11 (`canvas/BR03-Browser-Tab1-Return.dc.html`):** a byte-for-byte copy of BR01, shown after the clinic tab. Screen 10's ✕ (Close tab), its header click and and the footer's "My care" link (`footer a[href="#care-team"]`) all move forward to it (`adv` on BR02); the footer's "My pet care" still goes back to screen 9. On BR03, "View clinic website" does nothing (new step field `block`); the next arrow continues.
 
 ## Volunteering: the walkthrough's new ending (Master Prototype "Extra: Corporate Website", canvas version `1796907442-059f`)
 
