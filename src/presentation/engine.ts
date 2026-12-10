@@ -311,6 +311,7 @@ export function startPresentation(): () => void {
     }
     if (!pressed) return;
     if (s.tap === 'anywhere') { prepare(n.device!, n.file!); return; }
+    if (s.tapIn && t.closest(s.tapIn)) { prepare(n.device!, n.file!); return; }
     // Actions that lead on after an in-screen step, e.g. IG02 "Confirm details" or a lock-screen notification.
     const el = t.closest('a,button,[role="button"],[data-slot="button"],.vp-notif'); if (!el) return;
     const text = (el.textContent || '').replace(/\s+/g, ' ').trim(), last = s.hints && s.hints[s.hints.length - 1];
@@ -336,6 +337,8 @@ export function startPresentation(): () => void {
         const rule = el && s.go.find((r) => text.indexOf(r.text) === 0 || label === r.text);
         if (rule && rule.to !== s.file) { e.preventDefault(); e.stopPropagation(); carry = { file: rule.to, y: win.scrollY || 0 }; route(rule.to); return; }
       }
+      // A part of the screen that carries the story forward when clicked anywhere (BR03's visit panel).
+      if (onShow && s.tapIn && t && t.closest && t.closest(s.tapIn)) { e.preventDefault(); e.stopPropagation(); const at = cur; later(() => { if (cur === at) next(); }, 60); return; }
       // Controls that would leave this step's place in the story do nothing here (BR03's "View clinic website").
       if (onShow && s.block && t && t.closest) {
         const el = t.closest('a,button,[role="button"],[data-slot="button"]');
