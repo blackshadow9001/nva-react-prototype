@@ -265,6 +265,12 @@ Brought over from the updated artifact, keeping every interaction this build alr
 - **Screen 31:** the Waffles avatar beside Mochi is the adult Waffles from her care hub, not the puppy photo.
 - **Screen 36:** the page frame is now phone height (it was 2,127 px, so the whole page scrolled away under the chat bar). It scrolls exactly like screen 1: the nav hides, the chat bar stays pinned to the end, and the nav returns on scroll-up.
 
+## Opening: how Lucy finds ACME (Master Prototype "Extra: Log in", canvas version `1796895611-1016`)
+
+- **Two new screens before the home page:** Google search, typing (`canvas/GS01-Search-Typing-Mobile.dc.html`; tap "search" or a suggestion) and the results (`canvas/GS02-Search-Results-Mobile.dc.html`; tap the ACME result). Both from the canvas copies `-avcq` and `-c383`. Overview miniatures rendered from them (`mini/canvas/GS01…`, `GS02…`).
+- **Home page replaced** with the canvas copy `LPv3-F3-Home-Mobile-NoSignIn-o76i-4u5v`, which adds the Log in menu (Pet Parent login, DVM login). The menu opens and closes; its items do nothing, per the canvas note. Kept from the previous version: the header fold into the slim chat bar on scroll, and the 14 px heading-to-chat-bar spacing. The filename stays `canvas/LPv3-F3-Home-Mobile.dc.html`; `ALIAS` maps `LPv3-F3-Home-Mobile-NoSignIn-o76i.dc.html` (the results screen's link) to it.
+- The walkthrough now starts: title, chapter one, search, results, home.
+
 ## Open questions
 
 - Should the prototype screens later be rebuilt as native React screens? They currently run unchanged on the canvas runtime inside the device iframes, which is what keeps them identical.
