@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme Veterinary Clinic · clinic header</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/shad/tokens.css">
+<link rel="stylesheet" href="ds/shad/components/bundle.css">
+<script src="ds/shad/components/bundle.js"></script>
+<script src="ds/shad/components/custom.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--background)}
+h1,h2,h3,p,dl,dd,ul,ol{margin:0}
+.cl{--spring:cubic-bezier(.34,1.3,.64,1);--soft:cubic-bezier(.22,1,.36,1);width:1440px;box-sizing:border-box;font-family:var(--font-ui);color:var(--foreground);background:var(--background);-webkit-font-smoothing:antialiased}
+.cl *{box-sizing:border-box}
+.cl a:not([data-slot]){color:inherit;text-decoration:none}
+.cl-hdr{position:sticky;top:0;z-index:20;background:var(--background);border-bottom:1px solid var(--border)}
+/* bands follow the other screens: secondary hero with rounded foot, 128px gutters */
+.cl-util{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--spacing) * 5);min-height:40px;padding:calc(var(--spacing) * 1.5) calc(var(--spacing) * 32);background:var(--surface-brand);color:var(--surface-brand-foreground)}
+.cl-util nav{display:flex;gap:calc(var(--spacing) * 5)}
+.cl .cl-util a{color:var(--surface-brand-foreground)}.cl .cl-util a:hover{text-decoration:underline;text-underline-offset:3px}.cl .cl-util a.cl-util-er{color:var(--surface-brand-muted);font-weight:700}
+.cl-hd{display:flex;align-items:center;gap:calc(var(--spacing) * 6);min-height:76px;padding:calc(var(--spacing) * 3) calc(var(--spacing) * 32)}
+.cl-logo{display:flex;align-items:center;gap:calc(var(--spacing) * 3)}
+.cl-logo-ic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--secondary);color:var(--primary)}
+.cl-nav{flex:1;display:flex;flex-wrap:nowrap;justify-content:center;gap:0}
+.cl-hsearch{width:220px;flex-shrink:0}
+.cl-band{background:var(--secondary);border-radius:0 0 calc(var(--radius) * 5.6) calc(var(--radius) * 5.6);padding:calc(var(--spacing) * 8) calc(var(--spacing) * 32) calc(var(--spacing) * 16)}
+.cl-sec{padding:calc(var(--spacing) * 16) calc(var(--spacing) * 32) 0}
+.cl-sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:calc(var(--spacing) * 6);margin-bottom:calc(var(--spacing) * 6)}
+.cl-sechead>div{display:flex;flex-direction:column;gap:calc(var(--spacing) * 2);max-width:720px}
+.cl-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:calc(var(--spacing) * 12);align-items:center;margin-top:calc(var(--spacing) * 6)}
+.cl-hero-tx{display:flex;flex-direction:column;gap:calc(var(--spacing) * 4)}
+/* Breadcrumbs sit on the dark hero, so use the inverse text color */
+#top [data-slot="breadcrumb-list"],#top [data-slot="breadcrumb-link"],#top [data-slot="breadcrumb-page"],#top [data-slot="breadcrumb-separator"]{color:var(--primary-foreground)}
+#top [data-slot="breadcrumb-link"]{opacity:.8}
+#top [data-slot="breadcrumb-link"]:hover{opacity:1;color:var(--primary-foreground)}
+.cl-acts{display:flex;flex-wrap:wrap;gap:calc(var(--spacing) * 3);margin-top:calc(var(--spacing) * 2)}
+.cl-photo{margin:0;border-radius:calc(var(--radius) * 2.6);overflow:hidden;aspect-ratio:4/3;background:var(--muted);box-shadow:var(--shadow-md)}
+.cl-photo img{display:block;width:100%;height:100%;object-fit:cover}
+/* quick actions: whole card is the link */
+.cl-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--spacing) * 5)}
+.cl-q{display:flex;flex-direction:column;gap:calc(var(--spacing) * 2);height:100%;padding:calc(var(--spacing) * 6);border-radius:calc(var(--radius) * 2.2);background:var(--card);box-shadow:inset 0 0 0 1px var(--border);transition:transform .4s var(--spring),box-shadow .25s var(--soft)}
+.cl-q:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--border),var(--shadow-md)}
+.cl-q.er{background:var(--color-coral-50);box-shadow:none}
+.cl-ic{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--secondary);color:var(--primary);margin-bottom:calc(var(--spacing) * 2)}
+.cl-q.er .cl-ic{background:var(--card);color:var(--destructive)}
+/* welcome */
+.cl-two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:calc(var(--spacing) * 14);align-items:center}
+.cl-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--spacing) * 4)}
+.cl-stat{display:flex;flex-direction:column;gap:calc(var(--spacing) * 1);padding:calc(var(--spacing) * 5);border-radius:calc(var(--radius) * 1.4);background:var(--muted)}
+/* services */
+.cl-tools{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--spacing) * 4);margin-bottom:calc(var(--spacing) * 6)}
+.cl-filters{display:flex;flex-wrap:wrap;gap:calc(var(--spacing) * 2)}
+.cl-search{width:320px}
+.cl-svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--spacing) * 5)}
+.cl-svc ul{padding-left:calc(var(--spacing) * 5);display:flex;flex-direction:column;gap:calc(var(--spacing) * 1)}
+/* visit */
+.cl-visit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:calc(var(--spacing) * 5)}
+.cl-map{position:relative;min-height:320px;border-radius:calc(var(--radius) * 1.4);overflow:hidden;background:var(--muted);box-shadow:inset 0 0 0 1px var(--border)}
+.cl-map svg{position:absolute;inset:0;width:100%;height:100%}
+.cl-map .land{fill:var(--color-leaf-50)}.cl-map .water{stroke:var(--info-subtle)}.cl-map .road{stroke:var(--card)}.cl-map .blk{fill:var(--color-leaf-100)}.cl-map .pin{fill:var(--primary)}.cl-map .pin-dot{fill:var(--card)}.cl-map .lbl{fill:var(--muted-foreground)}
+.cl-today td{font-weight:700;color:var(--primary)}
+/* team */
+.cl-team{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(var(--spacing) * 4)}
+.cl-vet{display:flex;flex-direction:column;align-items:center;text-align:center;gap:calc(var(--spacing) * 2);padding:calc(var(--spacing) * 6) calc(var(--spacing) * 4);border-radius:calc(var(--radius) * 1.4);background:var(--card);box-shadow:inset 0 0 0 1px var(--border)}
+.cl-vet [data-slot=avatar]{width:72px;height:72px;margin-bottom:calc(var(--spacing) * 2)}
+.cl-vet [data-slot=avatar-fallback]{background:var(--secondary);color:var(--secondary-foreground);font-weight:700;font-size:22px}
+/* forms */
+.cl-forms{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:calc(var(--spacing) * 6);align-items:start}
+.cl-row{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--spacing) * 4)}
+.cl-form{display:flex;flex-direction:column;gap:calc(var(--spacing) * 4)}
+.cl-steps{list-style:none;padding:0;display:flex;flex-direction:column;gap:calc(var(--spacing) * 3);counter-reset:s}
+.cl-steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:calc(var(--spacing) * 3);align-items:start}
+.cl-steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--secondary);color:var(--secondary-foreground);font-weight:700;font-size:14px}
+.cl-err{color:var(--destructive)}
+/* reviews */
+.cl-ph{display:flex;align-items:center;justify-content:center;text-align:center;min-height:140px;padding:calc(var(--spacing) * 6);border-radius:calc(var(--radius) * 1.4);border:1px dashed var(--border);background:var(--muted);color:var(--muted-foreground)}
+.cl-badges{display:flex;flex-wrap:wrap;gap:calc(var(--spacing) * 3);margin-top:calc(var(--spacing) * 6)}
+.cl-end{height:calc(var(--spacing) * 16)}
+@media (prefers-reduced-motion: reduce){.cl *{transition:none!important}}
+
+/* browser window chrome (prototype) */
+.brc{flex-shrink:0;position:sticky;top:0;z-index:60;font-family:var(--font-ui);background:var(--muted)}
+.brc-strip{display:flex;align-items:flex-end;gap:calc(var(--spacing) * 1);height:44px;padding:0 calc(var(--spacing) * 3)}
+.brc-dots{display:flex;align-items:center;gap:calc(var(--spacing) * 2);height:100%;padding:0 calc(var(--spacing) * 3) 0 calc(var(--spacing) * 1)}
+.brc-dots i{display:block;width:12px;height:12px;border-radius:50%}
+.brc-dots i:nth-child(1){background:var(--color-coral-400)}.brc-dots i:nth-child(2){background:var(--color-amber-300)}.brc-dots i:nth-child(3){background:var(--color-leaf-300)}
+.brc .brc-tab{position:relative;display:flex;align-items:center;gap:calc(var(--spacing) * 2);width:240px;height:36px;padding:0 calc(var(--spacing) * 1.5) 0 calc(var(--spacing) * 3);border-radius:var(--radius) var(--radius) 0 0;color:var(--muted-foreground);text-decoration:none;transition:background-color .2s}
+.brc a.brc-tab:hover{background:color-mix(in oklch, var(--background) 55%, transparent)}
+.brc .brc-tab[aria-selected="true"]{background:var(--background);color:var(--foreground)}
+.brc-tab .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brc-tab .fav{display:flex;color:var(--primary)}
+.brc-tab .x{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;color:var(--muted-foreground)}
+.brc-tab .x:hover{background:var(--muted);color:var(--foreground)}
+.brc-tab.new{animation:brctab .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes brctab{from{width:0;opacity:0}to{width:240px;opacity:1}}
+.brc-bar{display:flex;align-items:center;gap:calc(var(--spacing) * 1);height:48px;padding:0 calc(var(--spacing) * 3);background:var(--background);border-bottom:1px solid var(--border)}
+.brc-url{flex:1;display:flex;align-items:center;gap:calc(var(--spacing) * 2);height:34px;margin:0 calc(var(--spacing) * 2);padding:0 calc(var(--spacing) * 4);border-radius:9999px;background:var(--muted);color:var(--muted-foreground)}
+.brc-url b{font-weight:500;color:var(--foreground)}
+.brc-load{position:absolute;left:0;bottom:-1px;height:2px;background:var(--primary);pointer-events:none}
+@keyframes brcload{from{width:0;opacity:1}80%{opacity:1}to{width:100%;opacity:0}}
+@media (prefers-reduced-motion: reduce){.brc *{animation:none!important;transition:none!important}}
+.brc .fav-spin,.brc .t-load{display:none}
+.brc .fav-spin{color:var(--primary)}
+.brc .brc-tab.brc-new{overflow:hidden}
+</style>
+</helmet>
+<x-import component-from-global-scope="Shad.Root">
+<div class="cl"><a id="go-vf7" href="VS01-Reminder-78yx.dc.html" hidden=""></a><a id="go-tab1" href="BR01-Browser-Tab1-VetFinder-qq4v.dc.html" hidden=""></a><div class="brc"><div class="brc-strip" role="tablist" aria-label="Browser tabs"><span class="brc-dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="brc-tab" role="tab" aria-selected="false"><span class="fav"><x-import component-from-global-scope="Shad.Icon" name="PawPrint" size="{{s14}}"></x-import></span><span class="t small">Waffles' first visit · ACME</span></div><div class="brc-tab brc-new" role="tab" aria-selected="true"><span class="fav"><span class="fav-spin"><x-import component-from-global-scope="Shad.Icon" name="LoaderCircle" size="{{s14}}"></x-import></span><span class="fav-ic"><x-import component-from-global-scope="Shad.Icon" name="Stethoscope" size="{{s14}}"></x-import></span></span><span class="t small"><span class="t-load">thorndalevet.example</span><span class="t-done">Thorndale Veterinary Clinic</span></span><a class="x" href="BR01-Browser-Tab1-VetFinder-qq4v.dc.html" aria-label="Close tab"><x-import component-from-global-scope="Shad.Icon" name="X" size="{{s12}}"></x-import></a></div><span style="margin-bottom: 4px;"><x-import component-from-global-scope="Shad.Button" variant="ghost" size="icon-sm" aria-label="New tab"><x-import component-from-global-scope="Shad.Icon" name="Plus" size="{{s16}}"></x-import></x-import></span></div><div class="brc-bar" style="position: relative;"><x-import component-from-global-scope="Shad.Button" variant="ghost" size="icon-sm" aria-label="Back"><x-import component-from-global-scope="Shad.Icon" name="ArrowLeft" size="{{s16}}"></x-import></x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" size="icon-sm" aria-label="Forward" disabled="{{yes}}"><x-import component-from-global-scope="Shad.Icon" name="ArrowRight" size="{{s16}}"></x-import></x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" size="icon-sm" aria-label="Reload"><x-import component-from-global-scope="Shad.Icon" name="RotateCw" size="{{s16}}"></x-import></x-import><div class="brc-url ui" aria-label="Address"><x-import component-from-global-scope="Shad.Icon" name="Lock" size="{{s14}}"></x-import><span><span class="brc-addr"><b>thorndalevet.example</b>/</span></span></div><x-import component-from-global-scope="Shad.Button" variant="ghost" size="icon-sm" aria-label="Bookmark"><x-import component-from-global-scope="Shad.Icon" name="Star" size="{{s16}}"></x-import></x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" size="icon-sm" aria-label="Browser menu"><x-import component-from-global-scope="Shad.Icon" name="EllipsisVertical" size="{{s16}}"></x-import></x-import><span class="brc-load" aria-hidden="true" style="width: 0; opacity: 0;"></span></div></div>
+  <div class="cl-util"><span class="small">Acme Veterinary Clinic · prototype, all names, numbers and addresses are placeholders</span><nav aria-label="Quick links"><a class="small" href="#book">Book</a><a class="small" href="#refill">Refill a prescription</a><a class="small" href="#visit">Call (555) 010-0123</a><a class="small cl-util-er" href="#emergency">Emergency</a></nav></div>
+  <header class="cl-hdr"><div class="cl-hd"><a class="cl-logo" href="#top" aria-label="Acme Veterinary Clinic home"><span class="cl-logo-ic"><x-import component-from-global-scope="Shad.Icon" name="PawPrint" size="{{s20}}"></x-import></span><span style="display: flex; flex-direction: column; width: 239px"><b class="small" style="margin: 0; color: var(--primary); font-weight: 500; letter-spacing: 0px; font-size: 12px; line-height: 1.33; font-style: normal; font-family: &quot;Onest&quot;, ui-sans-serif, system-ui, sans-serif">ACME</b><span class="h5" style="margin: 0; color: var(--foreground);">Thorndale Veterinary Clinic</span></span></a><nav class="cl-nav" aria-label="Main"><x-import component-from-global-scope="Shad.Button" variant="ghost" href="#services">Services</x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" href="#hotel">Pet hotel</x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" href="#visit">Hours and location</x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" href="#team">Our team</x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" href="#new">New clients</x-import><x-import component-from-global-scope="Shad.Button" variant="ghost" href="#refill">Pharmacy</x-import></nav><div class="cl-hsearch" onInput="{{onSearch}}"><x-import component-from-global-scope="Shad.InputGroup"><x-import component-from-global-scope="Shad.InputGroupAddon"><x-import component-from-global-scope="Shad.Icon" name="Search" size="{{s16}}"></x-import></x-import><x-import component-from-global-scope="Shad.InputGroupInput" placeholder="Search services" aria-label="Search services"></x-import></x-import></div></div></header>
+
+  <!-- hero -->
+  <section class="cl-band" id="top" aria-label="Acme Veterinary Clinic" style="background-color: var(--primary, #044f59)">
+    <x-import component-from-global-scope="Shad.Breadcrumb"><x-import component-from-global-scope="Shad.BreadcrumbList"><x-import component-from-global-scope="Shad.BreadcrumbItem"><x-import component-from-global-scope="Shad.BreadcrumbLink" href="#top">Care team</x-import></x-import><x-import component-from-global-scope="Shad.BreadcrumbSeparator"></x-import><x-import component-from-global-scope="Shad.BreadcrumbItem"><x-import component-from-global-scope="Shad.BreadcrumbPage">Thorndale Veterinary Clinic</x-import></x-import></x-import></x-import>
+    <div class="cl-hero">
+      <div class="cl-hero-tx">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;"><x-import component-from-global-scope="Shad.Badge" variant="{{openVariant}}"><x-import component-from-global-scope="Shad.Icon" name="Clock" size="{{s12}}"></x-import>{{openText}}</x-import></div>
+        <h1 class="h1" style="margin: 0; color: var(--inverse, #ffffff)">Thorndale Veterinary Clinic</h1>
+        <p class="lead" style="color: var(--inverse, #ffffff)">Superior care for every whisker, paw and tail. Wellness exams, surgery, dentistry, an in-house pharmacy and a pet hotel, all under one roof. Same-day sick visits and walk-in urgent care during open hours.</p>
+        <div class="cl-acts">
+          <x-import component-from-global-scope="Shad.Button" size="lg" href="#book" variant="secondary"><x-import component-from-global-scope="Shad.Icon" name="CalendarPlus" size="{{s16}}"></x-import>Book an appointment</x-import>
+          <x-import component-from-global-scope="Shad.Button" variant="outline" size="lg" href="#visit"><x-import component-from-global-scope="Shad.Icon" name="Phone" size="{{s16}}"></x-import>Call or text us</x-import>
+        </div>
+        <span class="small" style="color: var(--inverse, #ffffff)">123 Example Avenue, Anytown, NJ 07000</span>
+      </div>
+      <figure class="cl-photo"><img src="img/c0e05899b4ca59673ef320a670bc431f.webp" alt="An orange and white cat resting on a rug at home, with a golden retriever relaxing on a dog bed behind him"></figure>
+    </div>
+  </section>
+
+  <!-- quick actions -->
+  <section class="cl-sec" aria-label="Quick actions">
+    <div class="cl-quick">
+      <a class="cl-q" href="#book"><span class="cl-ic"><x-import component-from-global-scope="Shad.Icon" name="CalendarDays" size="{{s20}}"></x-import></span><b class="h5" style="color: var(--foreground);">Book a visit</b><span class="ui" style="color: var(--muted-foreground);">Wellness, sick visits, vaccines and follow-ups.</span></a>
+      <a class="cl-q" href="#hotel"><span class="cl-ic"><x-import component-from-global-scope="Shad.Icon" name="House" size="{{s20}}"></x-import></span><b class="h5" style="color: var(--foreground);">Pet hotel and spa</b><span class="ui" style="color: var(--muted-foreground);">Boarding, daycare play and grooming.</span></a>
+      <a class="cl-q" href="#certs"><span class="cl-ic"><x-import component-from-global-scope="Shad.Icon" name="Globe" size="{{s20}}"></x-import></span><b class="h5" style="color: var(--foreground);">Travel certificates</b><span class="ui" style="color: var(--muted-foreground);">Domestic and international health papers.</span></a>
+      <a class="cl-q er" href="#emergency" style="background-color: var(--destructive-subtle, #fff3f3)"><span class="cl-ic"><x-import component-from-global-scope="Shad.Icon" name="Siren" size="{{s20}}"></x-import></span><b class="h5" style="color: var(--foreground);">Urgent care</b><span class="ui" style="color: var(--muted-foreground);">Walk-ins seen during open hours. Call ahead.</span></a>
+    </div>
+  </section>
+
+  <!-- welcome -->
+  <section class="cl-sec" aria-label="About the clinic">
+    <div class="cl-two" style="gap: 134px; grid-template-rows: repeat(1, minmax(0, 1fr))">
+      <div style="display: flex; flex-direction: column; gap: 12px; width: 671px">
+        <h2 class="h2" style="color: var(--foreground);">Welcome to Thorndale&nbsp;Veterinary Clinic</h2>
+        <p class="lead" style="color: var(--muted-foreground);">A full-service animal hospital caring for dogs, cats and their families since 1990.</p>
+        <p class="body" style="color: var(--foreground);">Our doctors and certified veterinary technicians practise low-stress handling: quiet exam rooms, separate cat and dog waiting areas, treats on hand and no rushing. We explain every option and estimate before we begin, so you can decide with confidence.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; width: 476px">
+        <dl class="cl-stats" aria-label="Clinic at a glance">
+          <div class="cl-stat"><dd class="h2" style="color: var(--primary);">7</dd><dt class="ui" style="color: var(--muted-foreground);">days a week open</dt></div>
+          <div class="cl-stat"><dd class="h2" style="color: var(--primary);">6</dd><dt class="ui" style="color: var(--muted-foreground);">veterinarians on staff</dt></div>
+          <div class="cl-stat"><dd class="h2" style="color: var(--primary);">On-site</dd><dt class="ui" style="color: var(--muted-foreground);">lab, X-ray and ultrasound</dt></div>
+          <div class="cl-stat"><dd class="h2" style="color: var(--primary);">24</dd><dt class="ui" style="color: var(--muted-foreground);">suite pet hotel</dt></div>
+        </dl>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- services -->
+  <section class="cl-sec" id="services" aria-label="Services">
+    <div class="cl-sechead"><div><h2 class="h2" style="color: var(--foreground);">Services for every stage of life</h2><p class="lead" style="color: var(--muted-foreground);">From first puppy shots to senior comfort care.</p></div></div>
+    <div class="cl-tools">
+      <div class="cl-filters" role="group" aria-label="Filter services"><sc-for list="{{cats}}" as="c" hint-placeholder-count="6"><x-import component-from-global-scope="Shad.Toggle" variant="outline" size="sm" pressed="{{c.on}}" on-pressed-change="{{c.pick}}">{{c.label}}</x-import></sc-for></div>
+      <div class="cl-search" onInput="{{onSearch}}"><x-import component-from-global-scope="Shad.InputGroup"><x-import component-from-global-scope="Shad.InputGroupAddon"><x-import component-from-global-scope="Shad.Icon" name="Search" size="{{s16}}"></x-import></x-import><x-import component-from-global-scope="Shad.InputGroupInput" placeholder="Search services" aria-label="Search services"></x-import></x-import></div>
+    </div>
+    <sc-if value="{{hasSvc}}" hint-placeholder-val="{{yes}}">
+      <div class="cl-svc"><sc-for list="{{svc}}" as="s" hint-placeholder-count="6">
+        <x-import component-from-global-scope="Shad.Card">
+          <x-import component-from-global-scope="Shad.CardHeader"><x-import component-from-global-scope="Shad.Badge" variant="secondary" style="align-self: flex-start;">{{s.c}}</x-import><x-import component-from-global-scope="Shad.CardTitle">{{s.t}}</x-import><x-import component-from-global-scope="Shad.CardDescription"><span data-content="vet-approved" title="[vet-approved content]">{{s.d}}</span></x-import></x-import>
+          <x-import component-from-global-scope="Shad.CardContent"><ul class="ui" style="color: var(--foreground);"><sc-for list="{{s.l}}" as="x" hint-placeholder-count="3"><li>{{x.t}}</li></sc-for></ul></x-import>
+        </x-import>
+      </sc-for></div>
+    </sc-if>
+    <sc-if value="{{noSvc}}" hint-placeholder-val="{{no}}">
+      <x-import component-from-global-scope="Shad.Empty"><x-import component-from-global-scope="Shad.EmptyHeader"><x-import component-from-global-scope="Shad.EmptyTitle">No services match “{{query}}”</x-import><x-import component-from-global-scope="Shad.EmptyDescription">Try another word, or call us and we’ll help.</x-import></x-import></x-import>
+    </sc-if>
+  </section>
+
+  <!-- hotel -->
+  <section class="cl-sec" id="hotel" aria-label="Pet hotel">
+    <div class="cl-two" style="align-items: start;">
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <h2 class="h2" style="color: var(--foreground);">Luxury pet spa and lodging</h2>
+        <p class="lead" style="color: var(--muted-foreground);">When you travel, your pet stays with people who know their medical history.</p>
+        <p class="body" style="color: var(--foreground);">Climate-controlled suites, supervised group play for social dogs, a quiet cat room away from barking, and a veterinarian on site every day. Our nursing team gives medications at no extra cost.</p>
+        <div id="certs" style="margin-top: 12px;"><x-import component-from-global-scope="Shad.Alert" variant="info"><x-import component-from-global-scope="Shad.Icon" name="Globe" size="{{s16}}"></x-import><x-import component-from-global-scope="Shad.AlertTitle">International and domestic health certificates</x-import><x-import component-from-global-scope="Shad.AlertDescription">A USDA-accredited veterinarian can examine your pet and prepare the paperwork. Requirements vary by destination, so book at least 30 days before you leave.</x-import></x-import></div>
+      </div>
+      <x-import component-from-global-scope="Shad.Card">
+        <x-import component-from-global-scope="Shad.CardHeader"><x-import component-from-global-scope="Shad.CardTitle">Lodging and activity packages</x-import><x-import component-from-global-scope="Shad.CardDescription">Sample pricing for the prototype.</x-import></x-import>
+        <x-import component-from-global-scope="Shad.CardContent"><x-import component-from-global-scope="Shad.Table"><x-import component-from-global-scope="Shad.TableBody"><sc-for list="{{prices}}" as="p" hint-placeholder-count="6"><x-import component-from-global-scope="Shad.TableRow"><x-import component-from-global-scope="Shad.TableCell">{{p.k}}</x-import><x-import component-from-global-scope="Shad.TableCell" style="text-align: right; font-weight: 700;">{{p.v}}</x-import></x-import></sc-for></x-import></x-import></x-import>
+        <x-import component-from-global-scope="Shad.CardFooter"><x-import component-from-global-scope="Shad.Button" variant="outline" size="lg" href="#book" on-click="{{pickHotel}}">Request a reservation</x-import></x-import>
+      </x-import>
+    </div>
+  </section>
+
+  <!-- visit -->
+  <section class="cl-sec" id="visit" aria-label="Hours and location">
+    <div class="cl-sechead"><div><h2 class="h2" style="color: var(--foreground);">Visit or give us a call</h2></div><x-import component-from-global-scope="Shad.Button" variant="ghost" href="#directions">Get directions<x-import component-from-global-scope="Shad.Icon" name="ArrowUpRight" size="{{s16}}"></x-import></x-import></div>
+    <div class="cl-visit">
+      <div class="cl-map" role="img" aria-label="Simplified map of the clinic location">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect class="land" width="400" height="300"></rect>
+          <path class="water" d="M0 210 Q140 170 400 230" stroke-width="26" fill="none"></path>
+          <g class="road" stroke-width="14" fill="none"><path d="M0 120 H400"></path><path d="M160 0 V300"></path><path d="M290 0 Q300 150 260 300"></path></g>
+          <g class="blk"><rect x="20" y="20" width="110" height="70" rx="8"></rect><rect x="190" y="20" width="70" height="70" rx="8"></rect><rect x="320" y="30" width="60" height="60" rx="8"></rect></g>
+          <text class="lbl" x="170" y="114" font-size="12" font-weight="700">Example Ave</text>
+          <g transform="translate(204 92)"><path class="pin" d="M0 30 C-22 4 -18 -16 0 -16 C18 -16 22 4 0 30Z"></path><circle class="pin-dot" cy="-2" r="7"></circle></g>
+        </svg>
+      </div>
+      <x-import component-from-global-scope="Shad.Card">
+        <x-import component-from-global-scope="Shad.CardHeader"><x-import component-from-global-scope="Shad.CardTitle">Contact</x-import><x-import component-from-global-scope="Shad.CardDescription">123 Example Avenue, Anytown, NJ 07000</x-import></x-import>
+        <x-import component-from-global-scope="Shad.CardContent">
+          <x-import component-from-global-scope="Shad.ItemGroup"><sc-for list="{{contact}}" as="c" hint-placeholder-count="4"><x-import component-from-global-scope="Shad.Item" size="sm"><x-import component-from-global-scope="Shad.ItemMedia" variant="icon"><x-import component-from-global-scope="Shad.Icon" name="{{c.icon}}" size="{{s16}}"></x-import></x-import><x-import component-from-global-scope="Shad.ItemContent"><x-import component-from-global-scope="Shad.ItemTitle">{{c.k}}</x-import><x-import component-from-global-scope="Shad.ItemDescription">{{c.v}}</x-import></x-import></x-import></sc-for></x-import>
+          <span class="small" style="display: block; margin-top: 8px; color: var(--muted-foreground);">Placeholder contact details.</span>
+        </x-import>
+      </x-import>
+      <x-import component-from-global-scope="Shad.Card">
+        <x-import component-from-global-scope="Shad.CardHeader"><x-import component-from-global-scope="Shad.CardTitle">Hours</x-import><x-import component-from-global-scope="Shad.CardDescription">Appointments and urgent care during these hours.</x-import></x-import>
+        <x-import component-from-global-scope="Shad.CardContent">
+          <x-import component-from-global-scope="Shad.Table"><x-import component-from-global-scope="Shad.TableBody"><sc-for list="{{hours}}" as="h" hint-placeholder-count="7"><x-import component-from-global-scope="Shad.TableRow" class="{{h.cls}}"><x-import component-from-global-scope="Shad.TableCell">{{h.d}}</x-import><x-import component-from-global-scope="Shad.TableCell" style="text-align: right;">{{h.t}}</x-import></x-import></sc-for></x-import></x-import>
+          <x-import component-from-global-scope="Shad.Accordion"><x-import component-from-global-scope="Shad.AccordionItem" value="holiday"><x-import component-from-global-scope="Shad.AccordionTrigger">Holiday hours</x-import><x-import component-from-global-scope="Shad.AccordionContent"><x-import component-from-global-scope="Shad.Table"><x-import component-from-global-scope="Shad.TableBody"><sc-for list="{{holidays}}" as="h" hint-placeholder-count="5"><x-import component-from-global-scope="Shad.TableRow"><x-import component-from-global-scope="Shad.TableCell">{{h.d}}</x-import><x-import component-from-global-scope="Shad.TableCell" style="text-align: right;">{{h.t}}</x-import></x-import></sc-for></x-import></x-import></x-import></x-import></x-import>
+        </x-import>
+      </x-import>
+    </div>
+  </section>
+
+  <!-- emergency -->
+  <section class="cl-sec" id="emergency" aria-label="Emergencies">
+    <x-import component-from-global-scope="Shad.Card" variant="emergency">
+      <x-import component-from-global-scope="Shad.CardHeader"><x-import component-from-global-scope="Shad.CardTitle" class="h3">Is it an emergency?</x-import><x-import component-from-global-scope="Shad.CardDescription"><span class="body" data-content="vet-approved" title="[vet-approved content]">Trouble breathing, collapse, bleeding that won’t stop, suspected poisoning, or straining to urinate: call us right away during open hours. After hours, go to your nearest 24-hour emergency animal hospital.</span></x-import><x-import component-from-global-scope="Shad.CardAction"><x-import component-from-global-scope="Shad.Button" variant="inverse" size="lg" href="#call"><x-import component-from-global-scope="Shad.Icon" name="PhoneCall" size="{{s16}}"></x-import>Call (555) 010-0123</x-import></x-import></x-import>
+    </x-import>
+  </section>
+
+  <!-- team -->
+  <section class="cl-sec" id="team" aria-label="Our doctors">
+    <div class="cl-sechead"><div><h2 class="h2" style="color: var(--foreground);">Meet our doctors</h2><p class="lead" style="color: var(--muted-foreground);">Placeholder profiles for the prototype.</p></div></div>
+    <div class="cl-team"><sc-for list="{{team}}" as="t" hint-placeholder-count="6"><div class="cl-vet"><x-import component-from-global-scope="Shad.Avatar" size="lg"><x-import component-from-global-scope="Shad.AvatarFallback">{{t.ini}}</x-import></x-import><b class="h5" style="color: var(--foreground);">{{t.n}}</b><span class="ui" style="color: var(--muted-foreground);">{{t.r}}</span></div></sc-for></div>
+  </section>
+
+  <!-- book + new clients + refill -->
+  <section class="cl-sec" id="book" aria-label="Book an appointment">
+    <div class="cl-forms">
+      <x-import component-from-global-scope="Shad.Card">
+        <x-import component-from-global-scope="Shad.CardHeader"><x-import component-from-global-scope="Shad.CardTitle" class="h3">Book an appointment</x-import><x-import component-from-global-scope="Shad.CardDescription">Prototype form: nothing is sent. Submitting shows the confirmation a client would see.</x-import></x-import>
+        <x-import component-from-global-scope="Shad.CardContent"><div class="cl-form">
+          <div class="cl-row">
+            <x-import component-from-global-scope="Shad.Field"><x-import component-from-global-scope="Shad.FieldLabel" for="bName">Your name</x-import><x-import component-from-global-scope="Shad.Input" id="bName" autocomplete="name"></x-import></x-import>
+            <x-import component-from-global-scope="Shad.Field"><x-import component-from-global-scope="Shad.FieldLabel" for="bPhone">Phone</x-import><x-import component-from-global-scope="Shad.Input" id="bPhone" type="tel" autocomplete="tel"></x-import></x-import>
+          </div>
+          <div class="cl-row">
+            <x-import component-from-global-scope="Shad.Field"><x-import component-from-global-scope="Shad.FieldLabel" for="bPet">Pet’s name</x-import><x-import component-from-global-scope="Shad.Input" id="bPet"></x-import></x-import>
+            <x-import component-from-global-scope="Shad.Field"><x-import component-from-global-scope="Shad.FieldLabel" for="bSpecies">Species</x-import><x-import component-from-global-scope="Shad.NativeSelect" id="bSpecies"><x-import component-from-global-scope="Shad.NativeSelectOption" value="Dog">Dog</x-import><x-import component-from-global-scope="Shad.NativeSelectOption" value="Cat">Cat</x-import><x-import component-from-global-scope="Shad.NativeSelectOption" value="Other">Other</x-import></x-import></x-import>
+          </div>
+          <div class="cl-row">
+            <x-import component-from-global-scope="Shad.Field"><x-import component-from-global-scope="Shad.FieldLabel" for="bType">Visit type</x-import><x-import component-from-global-scope="Shad.NativeSelect" id="bType" value="{{visitType}}" on-change="{{onType}}"><sc-for list="{{types}}" as="v" hint-placeholder-count="8"><x-import component-from-global-scope="Shad.NativeSelectOption" value="{{v.t}}">{{v.t}}</x-import></sc-for></x-import></x-import>
+            <x-import component-from-global-scope="Shad.Field"><x-import component-from-global-scope="Shad.FieldLabel" for="bDate">Preferred date</x-import><x-import component-from-global-scope="Shad.Input" id="bDate" type="date" min="{{today}}"></x-import></x-import>
+          </div>
+          <x-import component-from-global-scope="Shad.Field"><x-import component-from-global-scope="Shad.FieldLabel" for="bNote">What’s going on? (optional)</x-import><x-import component-from-global-scope="Shad.Textarea" id="bNote" rows="3"></x-import></x-import>
+          <label style="display: flex; align-items: center; gap: 10px;"><x-import component-from-global-scope="Shad.Checkbox" checked="{{firstVisit}}" on-checked-change="{{toggleFirst}}"></x-import><span class="ui" style="color: var(--foreground);">This is our first visit</span></label>
+          <sc-if value="{{bErr}}" hint-placeholder-val="{{no}}"><span class="ui cl-err" role="alert">{{bErr}}</span></sc-if>
+          <div><x-import component-from-global-scope="Shad.Button" size="lg" on-click="{{submitBook}}">Request appointment</x-import></div>
+          <sc-if value="{{bOk}}" hint-placeholder-val="{{no}}"><x-import component-from-global-scope="Shad.Alert" variant="success"><x-import component-from-global-scope="Shad.Icon" name="CircleCheck" size="{{s16}}"></x-import><x-import component-from-global-scope="Shad.AlertTitle">Request received (prototype)</x-import><x-import component-from-global-scope="Shad.AlertDescription">{{bOk}}</x-import></x-import></sc-if>
+        </div></x-import>
+      </x-import>
+      <div style="display: flex; flex-direction: column; gap: 24px;">
+        <x-import component-from-global-scope="Shad.Card" id="new">
+          <x-import component-from-global-scope="Shad.CardHeader"><x-import component-from-global-scope="Shad.CardTitle">New clients</x-import></x-import>
+          <x-import component-from-global-scope="Shad.CardContent"><ol class="cl-steps">
+            <li><span class="ui" style="color: var(--foreground);"><b>Request a visit</b> online or by phone. Same-week appointments are usually available.</span></li>
+            <li><span class="ui" style="color: var(--foreground);"><b>Send records</b> from your previous vet, including vaccine history.</span></li>
+            <li><span class="ui" style="color: var(--foreground);"><b>Fill in the new-patient form</b> before you arrive to skip the clipboard.</span></li>
+            <li><span class="ui" style="color: var(--foreground);"><b>Arrive 10 minutes early</b>, with dogs leashed and cats in a carrier.</span></li>
+          </ol></x-import>
+        </x-import>
+        <x-import component-from-global-scope="Shad.Card" id="refill">
+          <x-import component-from-global-scope="Shad.CardHeader"><x-import component-from-global-scope="Shad.CardTitle">Refill a prescription</x-import></x-import>
+          <x-import component-from-global-scope="Shad.CardContent"><div class="cl-form">
+            <x-import component-from-global-scope="Shad.Field"><x-import component-from-global-scope="Shad.FieldLabel" for="rPet">Pet’s name</x-import><x-import component-from-global-scope="Shad.Input" id="rPet"></x-import></x-import>
+            <x-import component-from-global-scope="Shad.Field"><x-import component-from-global-scope="Shad.FieldLabel" for="rMed">Medication</x-import><x-import component-from-global-scope="Shad.Input" id="rMed" placeholder="Name and strength"></x-import></x-import>
+            <x-import component-from-global-scope="Shad.Field"><x-import component-from-global-scope="Shad.FieldLabel" for="rHow">Pick up or ship</x-import><x-import component-from-global-scope="Shad.NativeSelect" id="rHow"><x-import component-from-global-scope="Shad.NativeSelectOption" value="Pick up at clinic">Pick up at clinic</x-import><x-import component-from-global-scope="Shad.NativeSelectOption" value="Ship to home">Ship to home</x-import></x-import></x-import>
+            <sc-if value="{{rErr}}" hint-placeholder-val="{{no}}"><span class="ui cl-err" role="alert">{{rErr}}</span></sc-if>
+            <div><x-import component-from-global-scope="Shad.Button" variant="outline" size="lg" on-click="{{submitRx}}">Request refill</x-import></div>
+            <sc-if value="{{rOk}}" hint-placeholder-val="{{no}}"><x-import component-from-global-scope="Shad.Alert" variant="success"><x-import component-from-global-scope="Shad.Icon" name="CircleCheck" size="{{s16}}"></x-import><x-import component-from-global-scope="Shad.AlertTitle">Refill requested (prototype)</x-import><x-import component-from-global-scope="Shad.AlertDescription">{{rOk}}</x-import></x-import></sc-if>
+          </div></x-import>
+        </x-import>
+      </div>
+    </div>
+  </section>
+
+  <!-- reviews -->
+  <section class="cl-sec" aria-label="Client reviews">
+    <div class="cl-sechead"><div><h2 class="h2" style="color: var(--foreground);">Client reviews</h2><p class="lead" style="color: var(--muted-foreground);">Reserved for verified reviews from the clinic’s review profiles.</p></div></div>
+    <div class="cl-svc"><div class="cl-ph ui">Review slot 1 · connect a review feed</div><div class="cl-ph ui">Review slot 2 · connect a review feed</div><div class="cl-ph ui">Review slot 3 · connect a review feed</div></div>
+    <div class="cl-badges" aria-label="Accreditation placeholders"><x-import component-from-global-scope="Shad.Badge" variant="outline">Accreditation badge</x-import><x-import component-from-global-scope="Shad.Badge" variant="outline">Low-stress handling certification</x-import><x-import component-from-global-scope="Shad.Badge" variant="outline">Cat-friendly practice</x-import><x-import component-from-global-scope="Shad.Badge" variant="outline">Partner logo</x-import></div>
+  </section>
+
+  <div class="cl-end"></div>
+  <x-import component-from-global-scope="Custom.SiteFooter"></x-import>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 5792}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { cat: 'All', q: '', visitType: 'Wellness exam', firstVisit: false, bErr: '', bOk: '', rErr: '', rOk: '' }; }
+  __brOpen() {
+    // a real browser: the tab pops out of the + button, the page area clears, a spinner turns while it loads, then the page paints
+    var tab = document.querySelector('.brc-new'); if (!tab || !tab.animate) return;
+    var spin = tab.querySelector('.fav-spin'), ic = tab.querySelector('.fav-ic'), tl = tab.querySelector('.t-load'), td = tab.querySelector('.t-done');
+    var bar = document.querySelector('.brc-load'), addr = document.querySelector('.brc-addr');
+    var page = [].slice.call(document.querySelectorAll('.cl > :not(.brc)'));
+    var E = 'cubic-bezier(.2,.8,.2,1)';
+    spin.style.display = 'flex'; ic.style.display = 'none'; tl.style.display = 'inline'; td.style.display = 'none';
+    tab.animate([{ width: '0px', opacity: 0, transform: 'translateY(6px)' }, { width: '240px', opacity: 1, transform: 'none' }], { duration: 240, easing: E });
+    var sp = spin.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: 700, iterations: Infinity });
+    if (addr) addr.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, delay: 80, fill: 'backwards' });
+    if (bar) bar.animate([{ width: '0%', opacity: 1, offset: 0 }, { width: '70%', opacity: 1, offset: .55 }, { width: '100%', opacity: 1, offset: .9 }, { width: '100%', opacity: 0, offset: 1 }], { duration: 1100, easing: 'ease-out' });
+    page.forEach(function (el) { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, delay: 420, easing: 'ease-out', fill: 'backwards' }); });
+    var self = this;
+    this.__brT = setTimeout(function () {
+      sp.cancel(); spin.style.display = 'none'; ic.style.display = 'flex';
+      tl.style.display = 'none'; td.style.display = 'inline';
+      td.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180 });
+      ic.animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: E });
+    }, 820);
+  }
+  componentDidMount() { this.__brOpen();
+    if (super.componentDidMount) super.componentDidMount();
+    // only three interactions on this screen: header background → Vet Finder-7; close tab → Tab 1; footer "My pet care" → Tab 1
+    var go = function (id) { var a = document.getElementById(id); if (a) a.click(); };
+    this.__click = function (e) {
+      var el = e.target; if (!el || !el.closest) return;
+      if (el.closest('#go-vf7, #go-tab1')) return;
+      e.preventDefault(); e.stopPropagation();
+      var x = el.closest('.brc-new .x');
+      if (x) {
+        var tab = x.closest('.brc-tab');
+        var anim = tab.animate([{ width: tab.offsetWidth + 'px', opacity: 1 }, { width: '0px', opacity: 0, paddingLeft: '0px', paddingRight: '0px' }], { duration: 180, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+        anim.onfinish = function () { go('go-tab1'); };
+        return;
+      }
+      if (el.closest('footer a[href="#my-pet-care"], a.foothead[href="#my-pet-care"]')) { go('go-tab1'); return; }
+      if (el.closest('.cl-util, .cl-hdr') && !el.closest('a, button, input, label, [role="button"]')) { go('go-vf7'); return; }
+    };
+    document.addEventListener('click', this.__click, true);
+  }
+  componentWillUnmount() { document.removeEventListener('click', this.__click, true); if (super.componentWillUnmount) super.componentWillUnmount(); }
+  renderVals() {
+    var self = this, st = this.state;
+    var SVC = [
+      { c: 'Wellness', t: 'Wellness exams', d: 'Nose-to-tail checkups and a care plan tuned to age and lifestyle.', l: ['Puppy and kitten series', 'Adult and senior exams', 'Nutrition and weight counselling'] },
+      { c: 'Wellness', t: 'Vaccines and prevention', d: 'Core and lifestyle vaccines plus parasite protection.', l: ['Rabies, DHPP, FVRCP', 'Heartworm testing', 'Flea and tick plans'] },
+      { c: 'Diagnostics', t: 'Diagnostics', d: 'Fast answers from our in-house lab and imaging suite.', l: ['Same-day bloodwork', 'Digital X-ray', 'Ultrasound'] },
+      { c: 'Surgery', t: 'Surgery', d: 'Monitored anaesthesia and pain management for every procedure.', l: ['Spay and neuter', 'Soft-tissue surgery', 'Mass removals and biopsies'] },
+      { c: 'Surgery', t: 'Dental care', d: 'Cleanings and extractions under anaesthesia with dental X-rays.', l: ['Professional cleanings', 'Dental radiographs', 'Home-care coaching'] },
+      { c: 'Special', t: 'Pharmacy', d: 'In-house pharmacy plus online refills shipped to your door.', l: ['Prescription refills', 'Compounded medications', 'Prescription diets'] },
+      { c: 'Special', t: 'Behaviour and training', d: 'Help for anxiety, reactivity and house-training.', l: ['Behaviour consults', 'Puppy manners classes', 'Fear-free visit planning'] },
+      { c: 'Special', t: 'End-of-life care', d: 'Quality-of-life talks and gentle, unhurried goodbyes.', l: ['Hospice support', 'In-clinic euthanasia', 'Cremation arrangements'] },
+      { c: 'Hospitality', t: 'Boarding and daycare', d: 'Suites, play groups and a vet on site every day.', l: ['Dog suites and cat condos', 'Supervised play', 'Medication given free'] },
+      { c: 'Hospitality', t: 'Grooming and spa', d: 'Baths, trims and nail care during a stay or on their own.', l: ['Bath and brush', 'Full haircut', 'Nail trims'] }
+    ];
+    var CATS = ['All', 'Wellness', 'Diagnostics', 'Surgery', 'Special', 'Hospitality'];
+    var qv = (st.q || '').trim().toLowerCase();
+    var svc = SVC.filter(function (s) { return (st.cat === 'All' || s.c === st.cat) && (!qv || (s.t + ' ' + s.d + ' ' + s.l.join(' ') + ' ' + s.c).toLowerCase().indexOf(qv) >= 0); })
+      .map(function (s) { return { c: s.c, t: s.t, d: s.d, l: s.l.map(function (x) { return { t: x }; }) }; });
+    var cats = CATS.map(function (c) { return { label: c, on: st.cat === c, pick: function () { self.setState({ cat: c }); } }; });
+
+    // hours: [open, close] in minutes, index 0 = Sunday
+    var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    var HRS = [[540, 900], [450, 1140], [450, 1140], [450, 1140], [450, 1140], [450, 1140], [450, 990]];
+    function fmt(m) { var h = Math.floor(m / 60), mm = m % 60, ap = h >= 12 ? ' PM' : ' AM', h12 = h % 12 || 12; return h12 + (mm ? ':' + String(mm).padStart(2, '0') : '') + ap; }
+    var now = new Date(), dow = now.getDay(), mins = now.getHours() * 60 + now.getMinutes();
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    var key = pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+    var closed = { '11-26': 1, '12-25': 1, '01-01': 1 };
+    var oc = HRS[dow], isOpen = !closed[key] && mins >= oc[0] && mins < oc[1];
+    var openText = isOpen ? 'Open now · until ' + fmt(oc[1]) : (closed[key] ? 'Closed today for the holiday' : (mins < oc[0] ? 'Closed · opens ' + fmt(oc[0]) + ' today' : 'Closed · opens ' + fmt(HRS[(dow + 1) % 7][0]) + ' tomorrow'));
+    var hours = [1, 2, 3, 4, 5, 6, 0].map(function (i) { return { d: DAYS[i], t: fmt(HRS[i][0]) + ' – ' + fmt(HRS[i][1]), cls: i === dow ? 'cl-today' : '' }; });
+    var today = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+
+    function val(id) { var el = document.getElementById(id); if (!el) return ''; var f = el.matches('input,select,textarea') ? el : el.querySelector('input,select,textarea'); return f ? String(f.value || '').trim() : ''; }
+
+    return {
+      openText: openText, openVariant: isOpen ? 'confirmation' : 'attention',
+      cats: cats, svc: svc, hasSvc: svc.length > 0, noSvc: svc.length === 0, query: st.q,
+      onSearch: function (e) { self.setState({ q: e.target.value || '' }); },
+      prices: [['Dog suite, per night', '$58'], ['Suite with webcam, per night', '$78'], ['Cat condo, per night', '$38'], ['Daycare play, full day', '$36'], ['Extra walk or cuddle session', '$12'], ['Bath before going home', '$30']].map(function (p) { return { k: p[0], v: p[1] }; }),
+      pickHotel: function () { self.setState({ visitType: 'Pet hotel reservation' }); },
+      contact: [['Phone', 'Call', '(555) 010-0123'], ['MessageSquare', 'Text', '(555) 010-0123'], ['Printer', 'Fax', '(555) 010-0199'], ['Mail', 'Email', 'hello@acmevet.example']].map(function (c) { return { icon: c[0], k: c[1], v: c[2] }; }),
+      hours: hours,
+      holidays: [['Thu, Nov 26', 'Closed (Thanksgiving)'], ['Thu, Dec 24', '7:30 AM – 2 PM'], ['Fri, Dec 25', 'Closed'], ['Thu, Dec 31', '7:30 AM – 3 PM'], ['Fri, Jan 1', 'Closed']].map(function (h) { return { d: h[0], t: h[1] }; }),
+      team: [['Dr. Jordan Avery', 'Medical director · surgery'], ['Dr. Priya Raman', 'Internal medicine'], ['Dr. Marcus Lee', 'Dentistry'], ['Dr. Sofia Delgado', 'Feline medicine'], ['Dr. Ben Okafor', 'Behaviour'], ['Dr. Hannah Kim', 'Emergency and urgent care']].map(function (t) { return { n: t[0], r: t[1], ini: t[0].split(' ').slice(1).map(function (w) { return w[0]; }).join('') }; }),
+      types: ['Wellness exam', 'Sick visit', 'Vaccines', 'Dental consult', 'Surgery consult', 'Travel health certificate', 'Pet hotel reservation', 'Behaviour consult'].map(function (t) { return { t: t }; }),
+      visitType: st.visitType, onType: function (e) { self.setState({ visitType: e.target.value }); },
+      today: today,
+      firstVisit: st.firstVisit, toggleFirst: function (v) { self.setState({ firstVisit: !!v }); },
+      bErr: st.bErr, bOk: st.bOk, rErr: st.rErr, rOk: st.rOk,
+      submitBook: function () {
+        var miss = [['bName', 'Your name'], ['bPhone', 'Phone'], ['bPet', 'Pet’s name'], ['bDate', 'Preferred date']].filter(function (f) { return !val(f[0]); }).map(function (f) { return f[1]; });
+        if (miss.length) { self.setState({ bErr: 'Please fill in: ' + miss.join(', '), bOk: '' }); return; }
+        var dv = val('bDate'); if (dv < today) { self.setState({ bErr: 'Please choose today or a later date.', bOk: '' }); return; }
+        var d = new Date(dv + 'T12:00:00');
+        self.setState({ bErr: '', bOk: (val('bType') || self.state.visitType) + ' for ' + val('bPet') + ' on ' + d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) + '. Our team would text ' + val('bPhone') + ' to confirm a time.' + (self.state.firstVisit ? ' We would also send the new-patient form.' : '') });
+      },
+      submitRx: function () {
+        var miss = [['rPet', 'Pet’s name'], ['rMed', 'Medication']].filter(function (f) { return !val(f[0]); }).map(function (f) { return f[1]; });
+        if (miss.length) { self.setState({ rErr: 'Please fill in: ' + miss.join(', '), rOk: '' }); return; }
+        self.setState({ rErr: '', rOk: val('rMed') + ' for ' + val('rPet') + ': ' + (val('rHow') || 'pick up at clinic').toLowerCase() + '. You’d be notified once a doctor approves it, usually within 1 to 2 days.' });
+      },
+      yes: true, no: false, s12: 12, s14: 14, s16: 16, s20: 20
+    };
+  }
+}
+</script>
+</body>
+</html>

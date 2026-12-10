@@ -84,10 +84,10 @@ export const FLOWS: Flow[] = [
 /* Miniature screens for the overview (pre-rendered in public/mini at 2x their on-screen size).
    d: p = iPhone, m = MacBook, t = iPad (landscape, one 1194x834 image). For a phone with a scrolling middle: t/h/b = top, scroll area and bottom heights,
    mh = full height of the scrolling part. For a MacBook: H = full page height. */
-export const MINI: Record<string, { d: 'p' | 'm' | 't'; t?: number; h?: number; b?: number; mh?: number; H?: number }> = {"canvas/GS01-Search-Typing-Mobile":{"d":"p"},"canvas/GS02-Search-Results-Mobile":{"d":"p"},"canvas/LPv3-F3-Home-Mobile":{"d":"p","t":44,"h":691,"b":109,"mh":5801},"IG01-Meet":{"d":"p"},"IG02-Reading":{"d":"p","t":320,"h":348,"b":176,"mh":727},"IG05-Chat":{"d":"p"},"IG06-Booked":{"d":"p","t":164,"h":509,"b":171,"mh":669},"canvas/VS01-Reminder":{"d":"p"},"canvas/VS02-DayOf":{"d":"p"},"canvas/VS03-Arrival":{"d":"p"},"canvas/VS04-Summary":{"d":"p"},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k":{"d":"m","H":2481},"canvas/VS05c-PostVisit-Desktop":{"d":"m","H":2485},"canvas/VS06-Concierge-Tablet":{"d":"m","H":852},"canvas/VS06b-Concierge-Benefits":{"d":"m","H":852},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr":{"d":"m","H":2217},"canvas/CH-T3-01-28rz":{"d":"m","H":3784},"canvas/CH-T3-02-kqbv":{"d":"m","H":3651},"canvas/CH-T2-02-sodq-iyhb-hm4k":{"d":"m","H":2612},"canvas/VS00c-Expect-Carousel":{"d":"m","H":2926},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge":{"d":"m","H":1945},"canvas/CH-T3-01-28rz-z1az":{"d":"m","H":3688},"canvas/CH-T3-01-28rz-z1az-res":{"d":"m","H":3023},"canvas/PB01-Drafted-Desktop-s2rd-ll3q":{"d":"m","H":1279},"canvas/PB02-Matching-Desktop-8rl7-ac89":{"d":"m","H":1251},"canvas/PB03-Matches-Desktop-b7rs-2s9f":{"d":"m","H":1565},"canvas/PB04-Requested-Desktop-7rss-mtx2":{"d":"m","H":1453},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-puo8-54gj":{"d":"m","H":2121},"canvas/CH-T3-01-quj0-1pet-srq7":{"d":"m","H":4086},"canvas/CH-T3-01-quj0-ap1-zh3z":{"d":"m","H":900},"canvas/CH-T3-01-quj0-ap2-q6hs":{"d":"m","H":900},"canvas/CH-T3-01-quj0-ap4-cf0p":{"d":"m","H":900},"canvas/CH-T3-01-quj0-ap5-iszi":{"d":"m","H":900},"canvas/CH-T3-01-quj0-mochi-swb-7kao":{"d":"m","H":3668},"canvas/CH-T3-01-quj0-mochi-resources-h9wh":{"d":"m","H":2898},"canvas/CH-T3-01-quj0-waffles-swb-ik1k":{"d":"m","H":4090},"canvas/LPv3-Home-Mochi-ipnu-swvk-q1j8-kcb9":{"d":"m","H":2533},"canvas/LPv3-Home-Mochi-Mobile-o528":{"d":"p"},"canvas/TX02-Symptoms-f8og":{"d":"p"},"canvas/TX03-Photo-v4gz":{"d":"p"},"canvas/TX03b-Confirm-xw54":{"d":"p"},"canvas/TX04-OnTheWay-r7je":{"d":"p"},"canvas/TX04b-AlmostThere-ztst":{"d":"p"},"canvas/DP01b-Treatment-Plan-Tablet-erhr-sxtm":{"d":"t"},"canvas/DP01c-Consent-Tablet-2wcl":{"d":"t"},"canvas/SU02b2-iOS-a961":{"d":"p"},"canvas/SU02b3-iOS-xux5":{"d":"p"},"canvas/SU02c-Surgery-Tracker-Web-q5xq":{"d":"p"},"canvas/SU02d-iOS-r3h7":{"d":"p"},"canvas/SU02d2-Recovery-Photo-cia9":{"d":"p"},"canvas/SU02e-iOS-jm5g":{"d":"p"},"canvas/LP-PostSurgery-Desktop-vyh9":{"d":"m","H":2918},"canvas/VS05d-Emergency-Detail-Desktop-c65a":{"d":"m","H":2744}};
+export const MINI: Record<string, { d: 'p' | 'm' | 't'; t?: number; h?: number; b?: number; mh?: number; H?: number }> = {"canvas/BR01-Browser-Tab1-VetFinder":{"d":"m","H":852},"canvas/BR02-Browser-Tab2-Clinic":{"d":"m","H":852},"canvas/GS01-Search-Typing-Mobile":{"d":"p"},"canvas/GS02-Search-Results-Mobile":{"d":"p"},"canvas/LPv3-F3-Home-Mobile":{"d":"p","t":44,"h":691,"b":109,"mh":5801},"IG01-Meet":{"d":"p"},"IG02-Reading":{"d":"p","t":320,"h":348,"b":176,"mh":727},"IG05-Chat":{"d":"p"},"IG06-Booked":{"d":"p","t":164,"h":509,"b":171,"mh":669},"canvas/VS01-Reminder":{"d":"p"},"canvas/VS02-DayOf":{"d":"p"},"canvas/VS03-Arrival":{"d":"p"},"canvas/VS04-Summary":{"d":"p"},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k":{"d":"m","H":2481},"canvas/VS05c-PostVisit-Desktop":{"d":"m","H":2485},"canvas/VS06-Concierge-Tablet":{"d":"m","H":852},"canvas/VS06b-Concierge-Benefits":{"d":"m","H":852},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr":{"d":"m","H":2217},"canvas/CH-T3-01-28rz":{"d":"m","H":3784},"canvas/CH-T3-02-kqbv":{"d":"m","H":3651},"canvas/CH-T2-02-sodq-iyhb-hm4k":{"d":"m","H":2612},"canvas/VS00c-Expect-Carousel":{"d":"m","H":2926},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-a1ge":{"d":"m","H":1945},"canvas/CH-T3-01-28rz-z1az":{"d":"m","H":3688},"canvas/CH-T3-01-28rz-z1az-res":{"d":"m","H":3023},"canvas/PB01-Drafted-Desktop-s2rd-ll3q":{"d":"m","H":1279},"canvas/PB02-Matching-Desktop-8rl7-ac89":{"d":"m","H":1251},"canvas/PB03-Matches-Desktop-b7rs-2s9f":{"d":"m","H":1565},"canvas/PB04-Requested-Desktop-7rss-mtx2":{"d":"m","H":1453},"canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-puo8-54gj":{"d":"m","H":2121},"canvas/CH-T3-01-quj0-1pet-srq7":{"d":"m","H":4086},"canvas/CH-T3-01-quj0-ap1-zh3z":{"d":"m","H":900},"canvas/CH-T3-01-quj0-ap2-q6hs":{"d":"m","H":900},"canvas/CH-T3-01-quj0-ap4-cf0p":{"d":"m","H":900},"canvas/CH-T3-01-quj0-ap5-iszi":{"d":"m","H":900},"canvas/CH-T3-01-quj0-mochi-swb-7kao":{"d":"m","H":3668},"canvas/CH-T3-01-quj0-mochi-resources-h9wh":{"d":"m","H":2898},"canvas/CH-T3-01-quj0-waffles-swb-ik1k":{"d":"m","H":4090},"canvas/LPv3-Home-Mochi-ipnu-swvk-q1j8-kcb9":{"d":"m","H":2533},"canvas/LPv3-Home-Mochi-Mobile-o528":{"d":"p"},"canvas/TX02-Symptoms-f8og":{"d":"p"},"canvas/TX03-Photo-v4gz":{"d":"p"},"canvas/TX03b-Confirm-xw54":{"d":"p"},"canvas/TX04-OnTheWay-r7je":{"d":"p"},"canvas/TX04b-AlmostThere-ztst":{"d":"p"},"canvas/DP01b-Treatment-Plan-Tablet-erhr-sxtm":{"d":"t"},"canvas/DP01c-Consent-Tablet-2wcl":{"d":"t"},"canvas/SU02b2-iOS-a961":{"d":"p"},"canvas/SU02b3-iOS-xux5":{"d":"p"},"canvas/SU02c-Surgery-Tracker-Web-q5xq":{"d":"p"},"canvas/SU02d-iOS-r3h7":{"d":"p"},"canvas/SU02d2-Recovery-Photo-cia9":{"d":"p"},"canvas/SU02e-iOS-jm5g":{"d":"p"},"canvas/LP-PostSurgery-Desktop-vyh9":{"d":"m","H":2918},"canvas/VS05d-Emergency-Detail-Desktop-c65a":{"d":"m","H":2744}};
 
 export type Device = 'phone' | 'mac' | 'tablet';
-export type Hint = { sel?: string; text?: string };
+export type Hint = { sel?: string; text?: string; label?: string };
 
 export interface Step {
   kind: 'title' | 'chapter' | 'screen' | 'cut' | 'scene' | 'end';
@@ -123,6 +123,8 @@ export interface Step {
   notes?: string[];
   /* From the canvas annotations ("Can click anywhere on this"): any click on the screen moves the story on. */
   tap?: 'anywhere';
+  /* The screen draws its own browser window: hide the MacBook's Safari bar on this step. */
+  bare?: boolean;
   /* From the canvas annotations: after pressing this action, move on once the screen's own animation has played. */
   after?: { text: string; delay: number };
   /* When this action appears inside a scrolling chat but is cut off, glide the chat so it is in view. */
@@ -182,10 +184,16 @@ export const STEPS: Step[] = [
     eye: 'Home, signed in', t: 'Everything for Waffles, in one place', p: 'The home page already knows what is coming: her first puppy visit, plus tips for the days before.',
     next: 'See what to expect', inert: ['CH-T3-01-28rz.dc.html'],
     notes: ['Personalised home: greeting, the Brooks family photo and the upcoming visit.', 'Scroll to “Coming up for Waffles” and choose “See what to expect”.'] },
-  { kind: 'screen', ch: 1, device: 'mac', file: 'canvas/VS00c-Expect-Carousel.dc.html', bg: IMG.sun, clock: 'Wed Nov 11  9:44 AM', url: 'acme.com/visits/waffles-first-visit',
-    eye: 'What to expect', t: 'No surprises on the day', p: 'Days left, her care team and a step-by-step look at the visit, from check-in to checkout.',
-    next: 'Add to calendar', pick: 'Add to calendar', inert: ['VS06-Concierge-Tablet-995j.dc.html'],
-    notes: ['Her profile is already shared with Dr. Desai.', 'The “What to expect” carousel walks through the visit.', 'Adding it to her calendar sets up the reminders that follow.'] },
+  { kind: 'screen', ch: 1, device: 'mac', file: 'canvas/BR01-Browser-Tab1-VetFinder.dc.html', bg: IMG.sun, clock: 'Wed Nov 11  9:44 AM', bare: true,
+    eye: 'Her first visit', t: 'The visit, and her clinic', p: 'When to leave, what it costs and who she’ll see, with a step-by-step look at the visit. One click opens the clinic’s own website.',
+    next: 'View clinic website', hints: [{ text: 'View clinic website' }],
+    go: [{ text: 'View clinic website', to: 'canvas/BR02-Browser-Tab2-Clinic.dc.html' }],
+    inert: ['VS06-Concierge-Tablet-995j.dc.html', 'VS01-Reminder-78yx.dc.html'],
+    notes: ['Her profile is already shared with Dr. Desai.', 'Your clinic: address, directions and a link to the clinic’s own website.', 'The “What to expect” carousel walks through the visit.', '“Care team” in the header, or “Know more”, opens Waffles’ care team. It sits outside the story.', 'Click “View clinic website”: it opens in a new tab.'] },
+  { kind: 'screen', ch: 1, device: 'mac', file: 'canvas/BR02-Browser-Tab2-Clinic.dc.html', bg: IMG.sun, clock: 'Wed Nov 11  9:45 AM', bare: true,
+    eye: 'Clinic website', t: 'Thorndale’s own site', p: 'The clinic’s website opens in a new tab beside ACME: services, hours, its team and booking.',
+    next: 'Click the header to continue', hints: [{ sel: '.cl-hdr', label: 'the clinic header' }],
+    notes: ['The clinic’s own website, in a second browser tab.', 'Closing the tab, or “My pet care” in the footer, returns to the ACME tab.', 'Click anywhere in the top section to continue the story.'] },
 
   { kind: 'cut', ch: 1, img: IMG.dayBefore, bg: IMG.dayBefore, k: 'The day before', from: 'mac', to: 'phone',
     lines: ['It’s the day before the appointment.', '|Lucy’s phone lights up with a reminder from ACME.'],
@@ -442,6 +450,9 @@ export const STEPS: Step[] = [
   { kind: 'end', ch: 7, bg: IMG.cozy, t: 'Waffles is in good hands',
     notes: ['Closing card: Waffles back home, recovering, with Mochi beside her.', 'End of the walkthrough.'] },
 ];
+/* Screens outside the story that a viewer can still open from a screen on show (they load in the same device
+   without moving the walkthrough on); their links back lead into the story again. */
+export const EXTRA: string[] = ['canvas/CT01-Care-Team-Waffles.dc.html'];
 /* Links in a screen that point at an older copy of a screen. */
 export const ALIAS: Record<string, string> = {
   'LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu.dc.html': 'canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.dc.html',
@@ -449,7 +460,10 @@ export const ALIAS: Record<string, string> = {
   'LPv3-F3-Home-Mobile-NoSignIn.dc.html': 'canvas/LPv3-F3-Home-Mobile.dc.html',
   'LPv3-F3-Home-Mobile-NoSignIn-o76i.dc.html': 'canvas/LPv3-F3-Home-Mobile.dc.html',
   'IG01-Meet-r3ju.dc.html': 'IG01-Meet.dc.html',
-  'VS00c-Expect-Carousel-z9wr.dc.html': 'canvas/VS00c-Expect-Carousel.dc.html',
+  'VS00c-Expect-Carousel-z9wr.dc.html': 'canvas/BR01-Browser-Tab1-VetFinder.dc.html',
+  'BR01-Browser-Tab1-VetFinder-qq4v.dc.html': 'canvas/BR01-Browser-Tab1-VetFinder.dc.html',
+  'BR02-Browser-Tab2-Clinic-xwhy.dc.html': 'canvas/BR02-Browser-Tab2-Clinic.dc.html',
+  'CT01-Care-Team-Waffles.dc.html': 'canvas/CT01-Care-Team-Waffles.dc.html',
   'VS01-Reminder-78yx.dc.html': 'canvas/VS01-Reminder.dc.html',
   'VS02-DayOf-2b3s.dc.html': 'canvas/VS02-DayOf.dc.html',
   'VS03-Arrival-t5yo.dc.html': 'canvas/VS03-Arrival.dc.html',

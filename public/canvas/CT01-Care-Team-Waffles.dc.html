@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ACME – Waffles' care team</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/shad/tokens.css">
+<link rel="stylesheet" href="ds/shad/components/bundle.css">
+<script src="ds/shad/components/bundle.js"></script>
+<script src="ds/shad/components/custom.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--background)}
+html{background:var(--surface-brand)}
+a:not([data-slot]){color:inherit;text-decoration:none}
+h1,h2,h3,h4{text-wrap:balance}p{text-wrap:pretty}
+.ct{font-family:var(--font-ui);color:var(--foreground);-webkit-font-smoothing:antialiased}
+.ct *{box-sizing:border-box}
+.ct p,.ct h1,.ct h2,.ct h3,.ct ul{margin:0}
+.ct .ct-band{background:var(--secondary);border-radius:0 0 56px 56px;padding:calc(var(--spacing) * 8) 128px calc(var(--spacing) * 16)}
+.ct .ct-hero{display:flex;align-items:center;gap:calc(var(--spacing) * 6);margin-top:calc(var(--spacing) * 5)}
+.ct .ct-hero img{width:96px;height:96px;border-radius:999px;object-fit:cover;object-position:50% 28%;box-shadow:0 0 0 6px var(--background)}
+.ct .ct-hero .sub{color:var(--muted-foreground);margin-top:calc(var(--spacing) * 2)}
+.ct .ct-sec{padding:calc(var(--spacing) * 14) 128px 0}
+.ct .ct-sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:calc(var(--spacing) * 6);margin-bottom:calc(var(--spacing) * 6)}
+.ct .ct-sechead .small{color:var(--muted-foreground);margin-top:calc(var(--spacing) * 1)}
+.ct .ct-clinic{display:grid;grid-template-columns:420px minmax(0,1fr);overflow:hidden;padding:0;gap:0}
+.ct .ct-clinic-img{position:relative;min-height:100%}
+.ct .ct-clinic-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ct .ct-clinic-body{display:flex;flex-direction:column;gap:calc(var(--spacing) * 6);padding:calc(var(--spacing) * 8)}
+.ct .ct-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--spacing) * 6);align-items:start;width:100%;padding:calc(var(--spacing) * 5) 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ct .ct-meta-l{display:flex;flex-direction:column;gap:calc(var(--spacing) * 5)}
+.ct .ct-meta .lab{display:flex;align-items:center;gap:calc(var(--spacing) * 2);color:var(--muted-foreground);margin:0 0 calc(var(--spacing) * 1.5)}
+.ct .ct-hours{display:grid;grid-template-columns:auto auto;gap:calc(var(--spacing) * 1) calc(var(--spacing) * 4);justify-content:start}
+.ct .ct-hours .d{color:var(--muted-foreground)}
+.ct .ct-tags{display:flex;flex-wrap:wrap;gap:calc(var(--spacing) * 2)}
+.ct .ct-acts{display:flex;flex-wrap:wrap;gap:calc(var(--spacing) * 3);padding-top:calc(var(--spacing) * 6);border-top:1px solid var(--border)}
+.ct .ct-people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--spacing) * 6);align-items:stretch}
+.ct .ct-person{display:flex;flex-direction:column;gap:calc(var(--spacing) * 6);padding:calc(var(--spacing) * 8)}
+.ct .ct-who{display:flex;align-items:center;gap:calc(var(--spacing) * 5)}
+.ct .ct-who img{width:112px;height:112px;border-radius:999px;object-fit:cover;flex-shrink:0}
+.ct .ct-who .role{color:var(--muted-foreground);margin-top:calc(var(--spacing) * 1)}
+.ct .ct-who .ct-tags{margin-top:calc(var(--spacing) * 3)}
+.ct .ct-block{display:flex;flex-direction:column;gap:calc(var(--spacing) * 2)}
+.ct .ct-block .lab{color:var(--muted-foreground)}
+.ct .ct-quals{display:flex;flex-direction:column;gap:calc(var(--spacing) * 2);padding:0;list-style:none}
+.ct .ct-quals li{display:flex;gap:calc(var(--spacing) * 2.5);align-items:flex-start}
+.ct .ct-quals li svg{color:var(--primary);flex-shrink:0;margin-top:3px}
+.ct .ct-exp{display:flex;flex-direction:column;gap:calc(var(--spacing) * 3);padding:0;list-style:none}
+.ct .ct-exp li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:calc(var(--spacing) * 3)}
+.ct .ct-exp .yr{color:var(--muted-foreground)}
+.ct .ct-fun{display:flex;flex-direction:column;gap:calc(var(--spacing) * 2.5);padding:calc(var(--spacing) * 5);border-radius:calc(var(--radius) * 2)}
+.ct .ct-fun .hd{display:flex;align-items:center;gap:calc(var(--spacing) * 2)}
+.ct .ct-fun ul{display:flex;flex-direction:column;gap:calc(var(--spacing) * 1.5);padding-left:calc(var(--spacing) * 5)}
+.ct .ct-person .ct-acts{margin-top:auto}
+.ct .ct-people{align-items:start}
+.ct .ct-person{gap:0}
+.ct .ct-tog{width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:calc(var(--radius) * 2)}
+.ct .ct-tog:focus-visible{outline:2px solid var(--ring);outline-offset:4px}
+.ct .ct-tog>div{flex:1;min-width:0}
+.ct .ct-chev{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;background:var(--secondary);color:var(--secondary-foreground);flex-shrink:0;transition:transform .25s ease}
+.ct .ct-person[data-open="true"] .ct-chev{transform:rotate(180deg)}
+.ct .ct-more{display:flex;flex-direction:column;gap:calc(var(--spacing) * 6);padding-top:calc(var(--spacing) * 6)}
+.ct .ct-more>.ct-tags{margin-top:calc(var(--spacing) * -2)}
+
+/* Collapsing chat band, as on Vet Finder-5: title and quick starts fold away on scroll, the chat stays under the header */
+.ct .ct-band.hero{--p:0;position:sticky;top:88px;z-index:6;padding:calc(36px - 22px*var(--p)) 128px calc(40px - 26px*var(--p));border-radius:0 0 calc(56px - 28px*var(--p)) calc(56px - 28px*var(--p));box-shadow:0 16px 30px -22px color-mix(in oklch, var(--surface-brand) calc(var(--p)*70%), transparent)}
+.ct .h-top{max-height:calc((1 - var(--p))*200px);opacity:calc(1 - var(--p)*1.8);transform:translateY(calc(var(--p)*-14px));overflow:hidden;padding-bottom:calc((1 - var(--p))*28px)}
+.ct .hero .ct-hero{margin-top:0}
+.ct .h-row{display:flex;align-items:center}
+.ct .h-chips{max-height:calc((1 - var(--p))*140px);opacity:calc(1 - var(--p)*2.5);margin-top:calc((1 - var(--p))*20px);overflow:hidden;padding:2px}
+.ct .chips{display:flex;flex-wrap:wrap;gap:calc(var(--spacing) * 2.5)}
+.ct .hero.rm,.ct .hero.rm *{transition:opacity .2s ease,max-height .2s ease,padding .2s ease}
+.ct-sug-a{animation:ctSugA 4.4s ease forwards}.ct-sug-b{animation:ctSugB 4.4s ease forwards}
+@keyframes ctSugA{0%{opacity:0;transform:translateY(8px)}10%,86%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
+@keyframes ctSugB{0%{opacity:0;transform:translateY(8px)}10%,86%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
+</style>
+</helmet>
+<x-import component-from-global-scope="Shad.Root">
+<div class="ct" style="width: 1440px; box-sizing: border-box; background: var(--background)">
+  <div class="nav" style="position: sticky; top: 0; z-index: 30; background: var(--background); border-bottom: 1px solid var(--border);">
+    <x-import component-from-global-scope="Custom.SiteHeader" state="logged-in" page="care-team"></x-import>
+  </div>
+  <a id="go-tab1" href="BR01-Browser-Tab1-VetFinder-qq4v.dc.html" hidden=""></a><a id="go-clinic" href="BR02-Browser-Tab2-Clinic-xwhy.dc.html" hidden=""></a>
+  <main>
+    <section class="ct-band hero" aria-labelledby="ct-title">
+      <div class="h-top">
+        <div class="ct-hero">
+          <img src="img/ebe71e8ed7a8651fc9f975773ebc04bd.jpg" alt="Waffles, a Golden Retriever puppy">
+          <div>
+            <h1 id="ct-title" class="h1">Waffles' care team</h1>
+            <p class="lead sub">The clinic and the people looking after Waffles. They already have her pre-filled profile.</p>
+          </div>
+        </div>
+      </div>
+      <div class="h-row">
+        <div class="ci-host" style="flex: 1; min-width: 0; width: 100%" onKeyDown="{{ask.onKey}}" onInput="{{ask.onInput}}"><x-import component-from-global-scope="Custom.ChatInput" label="Ask anything about Waffles' care team" suggestion="{{ask.text}}" href="#ask"></x-import></div>
+      </div>
+      <div class="h-chips"><div class="chips" role="group" aria-label="Quick starts"><x-import component-from-global-scope="Shad.Button" variant="outline" href="#ask-dr-desai">Ask Dr. Desai a question</x-import><x-import component-from-global-scope="Shad.Button" variant="outline" href="#text-marcus">Text Marcus before the visit</x-import><x-import component-from-global-scope="Shad.Button" variant="outline" href="#parking">Check parking at Thorndale</x-import></div></div>
+    </section>
+
+    <section class="ct-sec" aria-labelledby="ct-clinic-h">
+      <div class="ct-sechead"><div><h2 id="ct-clinic-h" class="h3">Her clinic</h2></div></div>
+      <x-import component-from-global-scope="Shad.Card" class="ct-clinic">
+        <div class="ct-clinic-img"><img src="img/c0e05899b4ca59673ef320a670bc431f.webp" alt="An orange and white cat resting on a rug, with a golden retriever relaxing on a dog bed behind him"></div>
+        <div class="ct-clinic-body">
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <x-import component-from-global-scope="Shad.Badge" emphasis="subtle" style="align-self: flex-start;" variant="neutral"><x-import component-from-global-scope="Shad.Icon" name="PawPrint" size="{{s12}}"></x-import>Part of the ACME network</x-import>
+            <h3 class="h2">Thorndale Veterinary Clinic</h3>
+            <p class="body" style="color: var(--muted-foreground);">A full-service animal hospital in Fremont with low-stress handling, separate cat and dog waiting areas, and an on-site lab.</p>
+          </div>
+          <div class="ct-meta">
+            <div class="ct-meta-l"><div><p class="label lab"><x-import component-from-global-scope="Shad.Icon" name="MapPin" size="{{s16}}"></x-import>Address</p><p class="ui">3512 Fremont Ave N Seattle, WA 98103</p></div>
+            <div><p class="label lab"><x-import component-from-global-scope="Shad.Icon" name="Phone" size="{{s16}}"></x-import>Contact</p><p class="ui">(555) 010-0123</p></div></div>
+            <div><p class="label lab"><x-import component-from-global-scope="Shad.Icon" name="Clock" size="{{s16}}"></x-import>Hours</p>
+              <div class="ct-hours ui"><span class="d">Mon – Fri</span><span>7:30 AM – 7 PM</span><span class="d">Sat</span><span>7:30 AM – 4:30 PM</span><span class="d">Sun</span><span>9 AM – 3 PM</span></div></div>
+          </div>
+          <div class="ct-block">
+            <p class="label lab">Specialties</p>
+            <div class="ct-tags" data-content="vet-approved" title="[vet-approved content]">
+              <x-import component-from-global-scope="Shad.Badge" variant="secondary">Puppy and kitten care</x-import>
+              <x-import component-from-global-scope="Shad.Badge" variant="secondary">Wellness and vaccines</x-import>
+              <x-import component-from-global-scope="Shad.Badge" variant="secondary">Dentistry</x-import>
+              <x-import component-from-global-scope="Shad.Badge" variant="secondary">Surgery</x-import>
+              <x-import component-from-global-scope="Shad.Badge" variant="secondary">In-house lab and X-ray</x-import>
+              <x-import component-from-global-scope="Shad.Badge" variant="secondary">Behaviour</x-import>
+              <x-import component-from-global-scope="Shad.Badge" variant="secondary">Pharmacy</x-import>
+              <x-import component-from-global-scope="Shad.Badge" variant="secondary">Pet hotel</x-import>
+            </div>
+          </div>
+          <div class="ct-acts">
+            <x-import component-from-global-scope="Shad.Button" variant="default" size="lg" href="BR02-Browser-Tab2-Clinic-xwhy.dc.html">View clinic website<x-import component-from-global-scope="Shad.Icon" name="ArrowRight" size="{{s16}}"></x-import></x-import>
+          </div>
+        </div>
+      </x-import>
+    </section>
+
+    <section class="ct-sec" aria-labelledby="ct-docs-h">
+      <div class="ct-sechead"><div><h2 id="ct-docs-h" class="h3">Her doctors</h2><p class="small">Assigned to Waffles, so she sees the same faces at every visit</p></div></div>
+      <div class="ct-people">
+        <x-import component-from-global-scope="Shad.Card" class="ct-person" data-open="{{openD}}">
+          <button type="button" class="ct-who ct-tog" on-click="{{togD}}" aria-expanded="{{openD}}">
+            <img src="img/4ff92b4d07da987fe3d49c95cb45e236.jpg" alt="Dr. Anjali Desai" style="object-position: 50% 20%;">
+            <div>
+              <h3 class="h4">Dr. Anjali Desai</h3>
+              <p class="ui role">GP Veterinarian · Waffles' primary vet</p>
+            </div>
+            <span class="ct-chev" aria-hidden="true"><x-import component-from-global-scope="Shad.Icon" name="ChevronDown" size="{{s20}}"></x-import></span>
+          </button>
+          <sc-if value="{{isD}}" hint-placeholder-val="{{no}}">
+          <div class="ct-more">
+            <div class="ct-tags"><x-import component-from-global-scope="Shad.Badge" variant="secondary">9 years in practice</x-import><x-import component-from-global-scope="Shad.Badge" variant="secondary">Speaks English, Hindi</x-import></div>
+          <div class="ct-block">
+            <p class="label lab">Qualifications</p>
+            <ul class="ct-quals body">
+              <li><x-import component-from-global-scope="Shad.Icon" name="GraduationCap" size="{{s16}}"></x-import>Doctor of Veterinary Medicine (DVM)</li>
+              <li><x-import component-from-global-scope="Shad.Icon" name="BadgeCheck" size="{{s16}}"></x-import>Fear Free Certified Professional</li>
+              <li><x-import component-from-global-scope="Shad.Icon" name="BadgeCheck" size="{{s16}}"></x-import>Special interest in puppy development and preventive care</li>
+            </ul>
+          </div>
+          <div class="ct-block">
+            <p class="label lab">About</p>
+            <p class="body">Dr. Desai sees most of Thorndale's new puppies. She likes to take first visits slowly, with plenty of treats, so puppies learn the clinic is a good place to be.</p>
+            <ul class="ct-exp body">
+              <li><span class="yr small">2021 – now</span><span>GP Veterinarian, Thorndale Veterinary Clinic</span></li>
+              <li><span class="yr small">2017 – 2021</span><span>Associate Veterinarian, a busy family practice in Tacoma</span></li>
+              <li><span class="yr small">2016 – 2017</span><span>Rotating intern, a 24-hour emergency hospital</span></li>
+            </ul>
+          </div>
+          <x-import component-from-global-scope="Shad.Card" variant="wellness" class="ct-fun">
+            <p class="ui hd"><x-import component-from-global-scope="Shad.Icon" name="Sparkles" size="{{s16}}"></x-import><b>Fun facts</b></p>
+            <ul class="body">
+              <li>Has a 7-year-old golden retriever named Chai</li>
+              <li>Runs the Seattle Half Marathon most years</li>
+              <li>Keeps a jar of peanut butter in every exam room</li>
+            </ul>
+          </x-import>
+          </div>
+          </sc-if>
+        </x-import>
+
+        <x-import component-from-global-scope="Shad.Card" class="ct-person" data-open="{{openM}}">
+          <button type="button" class="ct-who ct-tog" on-click="{{togM}}" aria-expanded="{{openM}}">
+            <img src="img/0635eab8efccf052198ca392ab27d3df.jpg" alt="Marcus Lee" style="object-position: 50% 30%;">
+            <div>
+              <h3 class="h4">Marcus Lee</h3>
+              <p class="ui role">Veterinary Technician · Waffles' care tech</p>
+            </div>
+            <span class="ct-chev" aria-hidden="true"><x-import component-from-global-scope="Shad.Icon" name="ChevronDown" size="{{s20}}"></x-import></span>
+          </button>
+          <sc-if value="{{isM}}" hint-placeholder-val="{{no}}">
+          <div class="ct-more">
+            <div class="ct-tags"><x-import component-from-global-scope="Shad.Badge" variant="secondary">6 years in practice</x-import><x-import component-from-global-scope="Shad.Badge" variant="secondary">Speaks English, Korean</x-import></div>
+          <div class="ct-block">
+            <p class="label lab">Qualifications</p>
+            <ul class="ct-quals body">
+              <li><x-import component-from-global-scope="Shad.Icon" name="GraduationCap" size="{{s16}}"></x-import>Licensed Veterinary Technician (LVT)</li>
+              <li><x-import component-from-global-scope="Shad.Icon" name="BadgeCheck" size="{{s16}}"></x-import>Low-stress handling certified</li>
+              <li><x-import component-from-global-scope="Shad.Icon" name="BadgeCheck" size="{{s16}}"></x-import>Trained in dental care and anaesthesia monitoring</li>
+            </ul>
+          </div>
+          <div class="ct-block">
+            <p class="label lab">About</p>
+            <p class="body">Marcus is the first person Waffles meets at each visit. He checks her weight and vitals, gives vaccines, and is the one to text if you have a question between visits.</p>
+            <ul class="ct-exp body">
+              <li><span class="yr small">2022 – now</span><span>Veterinary Technician, Thorndale Veterinary Clinic</span></li>
+              <li><span class="yr small">2019 – 2022</span><span>Surgical Technician, a specialty hospital in Bellevue</span></li>
+              <li><span class="yr small">2018 – 2019</span><span>Kennel lead, a local animal shelter</span></li>
+            </ul>
+          </div>
+          <x-import component-from-global-scope="Shad.Card" variant="wellness" class="ct-fun">
+            <p class="ui hd"><x-import component-from-global-scope="Shad.Icon" name="Sparkles" size="{{s16}}"></x-import><b>Fun facts</b></p>
+            <ul class="body">
+              <li>Fosters puppies for the shelter where he started</li>
+              <li>Can trim a nervous dog's nails in under a minute</li>
+              <li>Bakes dog-safe birthday cakes for clinic regulars</li>
+            </ul>
+          </x-import>
+          </div>
+          </sc-if>
+        </x-import>
+      </div>
+    </section>
+
+    <div style="margin-top: 120px;"><x-import component-from-global-scope="Custom.SiteFooter"></x-import></div>
+  </main>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 835}}'>
+class Component extends DCLogic {
+  __hdrAutoHide() {
+    // Site header hides on scroll down and comes back on scroll up (laptop prototypes).
+    if (this.__hdrOn) return; this.__hdrOn = true;
+    var tries = 0, self = this;
+    (function setup() {
+      var h = document.querySelector('[data-slot=site-header]');
+      if (!h) { if (tries++ < 50) setTimeout(setup, 120); return; }
+      function isBox(e) { return getComputedStyle(e).display !== 'contents'; }
+      function boxParent(e) { var p = e.parentElement; while (p && p !== document.body && !isBox(p)) p = p.parentElement; return p; }
+      var el = h, p = boxParent(h);
+      while (p && p !== document.body && p.offsetHeight < h.offsetHeight * 2 + 4) { el = p; p = boxParent(p); }
+      var lastY = null, hidden = false, mode = null, followers = [];
+      function setHidden(v) {
+        if (v === hidden) return; hidden = v;
+        if (mode === 'inner') el.style.marginTop = v ? (-el.offsetHeight) + 'px' : '0px';
+        else el.style.transform = v ? 'translateY(-100%)' : 'translateY(0)';
+        for (var k = 0; k < followers.length; k++) { var fo = followers[k]; fo.e.style.top = v ? (fo.top - fo.hh) + 'px' : ''; }
+      }
+      function prepWindow() {
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'sticky' && cs.position !== 'fixed') { el.style.position = 'sticky'; el.style.top = '0px'; }
+        if (cs.zIndex === 'auto') el.style.zIndex = '20';
+        for (var a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+          var o = getComputedStyle(a);
+          if (o.overflowY === 'hidden' || o.overflowX === 'hidden') { a.style.overflow = 'clip'; }
+        }
+        el.style.transition = 'transform .3s cubic-bezier(.22,1,.36,1)';
+        // Sticky bands (the chat) sit under the header: they slide up to the top when it hides and back down when it returns.
+        var hh = el.offsetHeight, all = document.body.querySelectorAll('*');
+        for (var q = 0; q < all.length; q++) {
+          var s = all[q]; if (s === el || el.contains(s) || s.contains(el)) continue;
+          var sc = getComputedStyle(s); if (sc.position !== 'sticky') continue;
+          var tp = parseFloat(sc.top); if (!(tp >= hh - 2)) continue;
+          var tr = sc.transition && sc.transition.indexOf('all 0s') !== 0 ? sc.transition + ', ' : '';
+          s.style.transition = tr + 'top .3s cubic-bezier(.22,1,.36,1)';
+          followers.push({ e: s, top: tp, hh: hh });
+        }
+      }
+      function onScroll(e) {
+        var t = e.target, y;
+        if (t === document || t === document.documentElement || t === document.body) {
+          if (!mode) { mode = 'window'; prepWindow(); }
+          if (mode !== 'window') return;
+          y = window.scrollY || document.documentElement.scrollTop || 0;
+        } else {
+          if (!t.nodeType || t === el || el.contains(t) || boxParent(t) !== boxParent(el)) return;
+          if (!mode) { mode = 'inner'; el.style.transition = 'margin-top .3s cubic-bezier(.22,1,.36,1)'; }
+          if (mode !== 'inner') return;
+          y = t.scrollTop;
+        }
+        if (lastY === null) { lastY = y; return; }
+        var d = y - lastY;
+        if (y <= el.offsetHeight) setHidden(false);
+        else if (d > 4) setHidden(true);
+        else if (d < -4) setHidden(false);
+        if (Math.abs(d) > 4 || y <= el.offsetHeight) lastY = y;
+      }
+      document.addEventListener('scroll', onScroll, { capture: true, passive: true });
+      self.__hdrOff = function () { document.removeEventListener('scroll', onScroll, { capture: true }); };
+    })();
+  }
+  
+  reduce() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+  // The chat band collapses with the page's scroll: 0 at the top, fully slim after 320px.
+  initCollapse() {
+    var self = this;
+    this.cTick = function () { if (self.cRaf) return; self.cRaf = requestAnimationFrame(function () { self.cRaf = 0; self.applyCollapse(); }); };
+    try { window.addEventListener('scroll', this.cTick, { passive: true }); } catch (e) {}
+    this.applyCollapse();
+  }
+  killCollapse() { try { window.removeEventListener('scroll', this.cTick); } catch (e) {} try { cancelAnimationFrame(this.cRaf); } catch (e) {} this.cRaf = 0; }
+  applyCollapse() {
+    var self = this, hero = document.querySelector('.hero'); if (!hero) return;
+    var y = window.scrollY || (document.documentElement && document.documentElement.scrollTop) || 0;
+    var rm = this.reduce(), t = Math.min(1, Math.max(0, y / 320));
+    var target = rm ? (y > 80 ? 1 : 0) : t * t * (3 - 2 * t);
+    if (rm) { hero.classList.add('rm'); this.cP = target; hero.style.setProperty('--p', target.toFixed(4)); return; }
+    hero.classList.remove('rm');
+    var cur = typeof this.cP === 'number' ? this.cP : target, next = cur + (target - cur) * 0.16;
+    if (Math.abs(target - next) < 0.002) next = target;
+    this.cP = next; hero.style.setProperty('--p', next.toFixed(4));
+    if (next !== target && !this.cRaf) this.cRaf = requestAnimationFrame(function () { self.cRaf = 0; self.applyCollapse(); });
+  }
+  ask(list) {
+    var self = this, st = this.state, tick = st.sug || 0, text = list[tick % list.length];
+    return {
+      text: text,
+      onKey: function (e) {
+        if (e.key !== 'Tab' || e.shiftKey) return;
+        var el = e.target; if (!el || el.tagName !== 'INPUT' || el.value) return;
+        e.preventDefault();
+        var set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(el, text);
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        self.setState({ typed: true });
+      },
+      onInput: function (e) { var v = (e.target && e.target.value) || ''; self.setState({ typed: v !== '' }); }
+    };
+  }
+  componentDidMount() {
+    if (super.componentDidMount) super.componentDidMount();
+    var me = this; this.__hdrAutoHide(); this.initCollapse();
+    this.sugTimer = setInterval(function () { me.setState({ sug: (me.state.sug || 0) + 1 }); }, 4400);
+    // header "My pet care" goes back to Waffles' first visit
+    this.__ctClick = function (e) {
+      if (!e.target || !e.target.closest || e.target.closest('#go-tab1, #go-clinic')) return;
+      // "View clinic website" opens the clinic site tab
+      if (e.target.closest('.ct-acts [data-slot=button], .ct-acts a, .ct-acts button')) {
+        e.preventDefault(); e.stopPropagation();
+        var gc = document.getElementById('go-clinic'); if (gc) gc.click(); return;
+      }
+      var a = e.target.closest('[data-slot=site-header] a[href="#my-pet-care"]');
+      if (!a) return;
+      e.preventDefault(); e.stopPropagation();
+      var go = document.getElementById('go-tab1'); if (go) go.click();
+    };
+    document.addEventListener('click', this.__ctClick, true);
+  }
+  componentWillUnmount() { clearInterval(this.sugTimer); this.killCollapse(); if (this.__hdrOff) this.__hdrOff(); document.removeEventListener('click', this.__ctClick, true); if (super.componentWillUnmount) super.componentWillUnmount(); }
+  constructor(props) { super(props); this.state = { D: false, M: false, sug: 0, typed: false }; }
+  renderVals() {
+    var self = this, st = this.state || {};
+    return { s12: 12, s16: 16, s18: 18, s20: 20, no: false,
+      isD: !!st.D, isM: !!st.M, openD: st.D ? 'true' : 'false', openM: st.M ? 'true' : 'false',
+      togD: function () { self.setState({ D: !self.state.D }); },
+      togM: function () { self.setState({ M: !self.state.M }); },
+      ask: this.ask(["What should I ask Dr. Desai at her first visit?", "Can I text Marcus before Tuesday?", "Is Thorndale open on Sundays?", "Does Thorndale run puppy classes?"]) };
+  }
+}
+</script>
+</body>
+</html>

@@ -393,3 +393,7 @@ body.notes-on .wrap{--nshift:1}
 #flowName{display:inline-block;transition:opacity .26s ease,transform .26s ease}
 #flowName.swap{opacity:0;transform:translateY(-4px)}
 @media (prefers-reduced-motion:reduce){#flowName{transition:none}}
+
+/* Steps whose screen draws its own browser window (BR01, BR02): no Safari bar, the screen fills below the menu bar. */
+body.mac-bare #macScreen .safari{display:none}
+body.mac-bare #macScreen .vp{top:30px;height:902px}

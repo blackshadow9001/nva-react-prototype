@@ -3,7 +3,7 @@
    device entrances, tap hints, keyboard shortcuts, overview, notes, full screen and device finish.
    startPresentation() runs once against the markup rendered by Presentation.tsx and returns a teardown. */
 
-import { ALIAS, CH, FLOWS, ICON, IMG, MINI, STEPS, type Device, type DraftChapter, type Flow, type ImgKey, type Step } from './steps';
+import { ALIAS, CH, EXTRA, FLOWS, ICON, IMG, MINI, STEPS, type Device, type DraftChapter, type Flow, type ImgKey, type Step } from './steps';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Dev = {
@@ -368,8 +368,11 @@ export function startPresentation(): () => void {
     file = ALIAS[file] || file;
     let idx = -1;
     for (let i = 0; i < STEPS.length; i++) if (STEPS[i].file === file) { idx = i; break; }
-    if (idx < 0) { console.info('[presentation] link to a screen outside this walkthrough:', file); return; }
-    if (idx === cur) return;
+    const s = STEPS[cur], here = s && s.kind === 'screen' ? s.device! : null;
+    // A screen outside the story (EXTRA): open it in the device on show, without moving the walkthrough on.
+    if (idx < 0) { if (here && EXTRA.indexOf(file) >= 0) { if (here === 'mac') { body.classList.remove('mac-bare'); $('url').textContent = 'acme.com/my-pet-care/care-team'; } load(here, file, false); } else console.info('[presentation] link to a screen outside this walkthrough:', file); return; }
+    // Back from such a screen to the step on show.
+    if (idx === cur) { if (here && DEV[here].file !== file) { if (here === 'mac') body.classList.toggle('mac-bare', !!s.bare); load(here, file, false); } return; }
     if (idx > cur) {
       for (let j = cur + 1; j < idx; j++) if (STEPS[j].kind !== 'screen') { go(j); return; }
     }
@@ -431,16 +434,17 @@ export function startPresentation(): () => void {
       target = links[0] || null;
     }
     if (!target && s.adv) { const av = doc.querySelector(s.adv); if (usable(av, d)) target = av; }
+    let named = '';
     if (!target && s.hints) for (let i = s.hints.length - 1; i >= 0 && !target; i--) {
       const h = s.hints[i], el = h.sel ? doc.querySelector(h.sel) : findText(doc, h.text!);
-      if (usable(el, d)) target = el;
+      if (usable(el, d)) { target = el; named = h.label || ''; }
     }
     if (!target && s.tap !== 'anywhere') { const nf = doc.querySelector('.vp-notif'); if (usable(nf, d)) target = nf; }
 
     const nxEl = $('nx'), last = cur === lastScreen();
     if (target) {
-      const lbl = label(target), verb = s.device === 'mac' ? 'Click' : 'Tap';
-      $('nxT').innerHTML = 'Next: ' + verb + ' <b>' + (lbl === 'the notification' || lbl === 'her name' ? esc(lbl) : '“' + esc(lbl) + '”') + '</b>';
+      const lbl = named || label(target), verb = s.device === 'mac' ? 'Click' : 'Tap';
+      $('nxT').innerHTML = 'Next: ' + verb + ' <b>' + (named || lbl === 'the notification' || lbl === 'her name' ? esc(lbl) : '“' + esc(lbl) + '”') + '</b>';
       nxEl.classList.remove('stuck');
     } else if (!last) {
       $('nxT').innerHTML = s.next ? 'Next: <b>' + esc(s.next) + '</b>' : 'Explore the screen';
@@ -558,6 +562,7 @@ export function startPresentation(): () => void {
       const delay = others.some((k) => DEV[k].shown) ? 520 : (fromCard && dev === 'mac' ? (LIFT ? 200 : 420) : 0);
       others.forEach(devOut);
       if (dev === 'mac') { $('clock').textContent = s.clock || ''; $('url').textContent = s.url || 'acme.com'; }
+      body.classList.toggle('mac-bare', dev === 'mac' && !!s.bare);
       const d = DEV[dev];
       if (!d.shown) d.screen.classList.remove('awake');
       load(dev, s.file!, false);
