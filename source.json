@@ -32,7 +32,7 @@
     "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-90uf-puo8-54gj.dc.html": "f4f59cfd5f4b423c3dcfda2ebafde891cd8c887deb8be239c131ef442f1bf61c",
     "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k-34lu-56qp-70m7-wnw2-f5lc-hz0x-imgr.dc.html": "3bbd6e50e5255fc620fc894dd0779461c9406c24e84c3670480c446a81364f82",
     "canvas/LPv3-F1-Home-Desktop-nfp2-aglr-i53k.dc.html": "3f0d2c910ba73d5486d5530e8affc3ff8dd96e9ddf53a320047fcbc4668e91d9",
-    "canvas/LPv3-F3-Home-Mobile.dc.html": "8fc018cfac68a79d5ee64dafc21f449dcbb4a0584cbafa462a0ff6fa623a4272",
+    "canvas/LPv3-F3-Home-Mobile.dc.html": "59e62495b705ba2047264b15fc0aa7007adeb23bca0af6d609205e563f2e136e",
     "canvas/LPv3-Home-Mochi-Mobile-o528.dc.html": "b0e97d1912798dc963cc2090f3dbbdf824e1545d72ec833e96b6d1d764ef8fc2",
     "canvas/LPv3-Home-Mochi-ipnu-swvk-q1j8-kcb9.dc.html": "803855fb8990e4196c369035f7eebc15f962466c9eec92f8321c1689785b2e30",
     "canvas/PB01-Drafted-Desktop-s2rd-ll3q.dc.html": "26d1dced16014af11d9b5985f3a6a3db6c7f7a97bde710f27ce8a49829c1d4a8",
@@ -286,7 +286,9 @@
     "img/deck-lucy-worried.jpg": "00e86969a8a95fb724415816e6cc2a411021a4f2d67976cb5a286001c4ce933f",
     "img/waffles-sleeping-recovery.jpg": "7f0c9a51445b1f330b5af0a6b72976373fcbc5ba06a07ab5ec8c21ccf8b300d1",
     "img/waffles-awake-recovery.jpg": "c4834ec90ceaee51961ad31b37f6696df4d350d369a71fd5c8c15d438ae89b98",
-    "img/deck-cozy-recovery.jpg": "328a15dd887d4cf2359b6abed0a8fd8c22dcdf066cc368880e1b73c0ecfe2393"
+    "img/deck-cozy-recovery.jpg": "328a15dd887d4cf2359b6abed0a8fd8c22dcdf066cc368880e1b73c0ecfe2393",
+    "canvas/GS01-Search-Typing-Mobile.dc.html": "1983d7c694a9c35eb52fec8ffc7cb15f7520010edf933931e0d37bf207b73030",
+    "canvas/GS02-Search-Results-Mobile.dc.html": "104e08921b044a0122738dd70f6c18d6713db729fe0a800efa8ffa106acf7c74"
   },
   "updatedFromCanvas": {
     "IG02-Reading.dc.html": {
@@ -442,8 +444,10 @@
         "canvasSha256": "e28d603797f3725c05dcf5652f730833683ab37ba04cff827027a8600858fd01"
       },
       "canvas/LPv3-F3-Home-Mobile.dc.html": {
-        "path": "project/LPv3-F3-Home-Mobile-NoSignIn.dc.html",
-        "canvasSha256": "f251c84f7962854a2574c53800e0c668a07b05db2af68cfa41f8c63cf818e438"
+        "path": "project/LPv3-F3-Home-Mobile-NoSignIn-o76i-4u5v.dc.html",
+        "canvasSha256": "a38e471298c834817d401ec9c9038d25c1e7833d0935ed00d98d1f6167fc91a6",
+        "canvasVersion": "1796895611-1016",
+        "note": "/_blob/<id> image references rewritten to img/<id>.webp; the presentation header fold (slim chat bar on scroll) and 14 px heading-to-chat-bar spacing kept from the previous version"
       },
       "canvas/LPv3-Home-Mochi-Mobile-o528.dc.html": {
         "path": "project/LPv3-Home-Mochi-Mobile-o528.dc.html",
@@ -582,6 +586,16 @@
         "path": "project/img/waffles-sleeping-recovery.jpg",
         "canvasSha256": "7f0c9a51445b1f330b5af0a6b72976373fcbc5ba06a07ab5ec8c21ccf8b300d1",
         "canvasVersion": "1796691483-121f"
+      },
+      "canvas/GS01-Search-Typing-Mobile.dc.html": {
+        "path": "project/GS01-Search-Typing-Mobile-avcq.dc.html",
+        "canvasSha256": "1983d7c694a9c35eb52fec8ffc7cb15f7520010edf933931e0d37bf207b73030",
+        "canvasVersion": "1796895611-1016"
+      },
+      "canvas/GS02-Search-Results-Mobile.dc.html": {
+        "path": "project/GS02-Search-Results-Mobile-c383.dc.html",
+        "canvasSha256": "104e08921b044a0122738dd70f6c18d6713db729fe0a800efa8ffa106acf7c74",
+        "canvasVersion": "1796895611-1016"
       }
     },
     "flows": {

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Google search · typing</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#fff}
+a{color:inherit;text-decoration:none}
+.gs{position:relative;width:390px;height:844px;overflow:hidden;background:#fff;color:#202124;font-family:Roboto,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.gs *{box-sizing:border-box}
+.gs p{margin:0}
+/* status bar */
+.sb{display:flex;align-items:center;justify-content:space-between;height:47px;padding:14px 30px 0 36px;font-size:16px;font-weight:600;font-family:-apple-system,system-ui,sans-serif;color:#000}
+.sb-r{display:flex;align-items:center;gap:6px}
+.sb-sig{display:flex;align-items:flex-end;gap:2px;height:11px}.sb-sig i{display:block;width:3px;background:#000;border-radius:1px}
+.sb-bat{position:relative;width:25px;height:12px;border:1px solid rgba(0,0,0,.4);border-radius:4px;padding:1.5px}.sb-bat i{display:block;width:80%;height:100%;background:#000;border-radius:2px}.sb-bat::after{content:"";position:absolute;right:-3px;top:3.5px;width:1.5px;height:4px;background:rgba(0,0,0,.4);border-radius:0 1px 1px 0}
+/* wordmark */
+.gl{font-family:"Product Sans",Roboto,-apple-system,system-ui,sans-serif;font-weight:500;letter-spacing:-.04em;line-height:1;user-select:none}
+.gl .b{color:#4285f4}.gl .r{color:#ea4335}.gl .y{color:#fbbc05}.gl .g{color:#34a853}
+
+.t-logo{display:flex;justify-content:center;padding-top:118px}.t-logo .gl{font-size:64px}
+.t-field{display:flex;align-items:center;margin:36px 16px 0;height:48px;padding:0 20px;border-radius:24px;background:#fff;box-shadow:0 1px 6px rgba(32,33,36,.28);font-size:16px;color:#202124;white-space:nowrap;overflow:hidden}
+.t-caret{display:inline-block;width:1.5px;height:20px;margin-left:1px;background:#1a73e8;vertical-align:middle;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.t-sug{margin:8px 16px 0;padding:4px 0;list-style:none;border-radius:16px;background:#fff;box-shadow:0 4px 12px rgba(32,33,36,.16);animation:sugin .3s cubic-bezier(.22,1,.36,1) both}
+.t-sug li a{display:block;padding:12px 20px;font-size:16px;color:#202124}
+.t-sug b{font-weight:500}
+@keyframes sugin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+/* keyboard */
+.kb{position:absolute;left:0;right:0;bottom:0;height:291px;padding:8px 3px 0;background:#d1d3d9;font-family:-apple-system,system-ui,sans-serif}
+.kb-r{display:flex;justify-content:center;gap:6px;margin-bottom:12px}
+.kb-k{display:flex;align-items:center;justify-content:center;width:33px;height:42px;border-radius:5px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.3);font-size:22px;color:#000}
+.kb-k.f{background:#abb0bc;font-size:16px}
+.kb-k.w{width:43px}.kb-k.sp{flex:1;max-width:190px;font-size:16px}.kb-k.go{width:92px;background:#1a73e8;color:#fff;font-size:16px}
+.kb-r.r2{padding:0 19px}
+.kb-bar{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#000}
+@media (prefers-reduced-motion: reduce){.t-caret,.t-sug{animation:none}}
+
+</style>
+</helmet>
+<div class="gs"><div class="sb" aria-hidden="true"><span>9:41</span><span class="sb-r"><span class="sb-sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="sb-bat"><i></i></span></span></div><div class="t-logo"><span class="gl" aria-label="Google"><span class="b">G</span><span class="r">o</span><span class="y">o</span><span class="b">g</span><span class="g">l</span><span class="r">e</span></span></div><a class="t-field" href="GS02-Search-Results-Mobile.dc.html" aria-label="Search: I need to find a vet in my area"><span>{{typed}}</span><span class="t-caret" aria-hidden="true"></span></a><sc-if value="{{showSug}}" hint-placeholder-val="{{yes}}"><ul class="t-sug" aria-label="Suggestions"><li><a href="GS02-Search-Results-Mobile.dc.html">vet <b>near me</b></a></li><li><a href="GS02-Search-Results-Mobile.dc.html"><b>emergency</b> vet <b>near me</b></a></li><li><a href="GS02-Search-Results-Mobile.dc.html">vet <b>open now</b></a></li><li><a href="GS02-Search-Results-Mobile.dc.html">vet <b>clinics in my area</b></a></li></ul></sc-if><div class="kb" aria-label="Keyboard"><div class="kb-r"><span class="kb-k">q</span><span class="kb-k">w</span><span class="kb-k">e</span><span class="kb-k">r</span><span class="kb-k">t</span><span class="kb-k">y</span><span class="kb-k">u</span><span class="kb-k">i</span><span class="kb-k">o</span><span class="kb-k">p</span></div><div class="kb-r r2"><span class="kb-k">a</span><span class="kb-k">s</span><span class="kb-k">d</span><span class="kb-k">f</span><span class="kb-k">g</span><span class="kb-k">h</span><span class="kb-k">j</span><span class="kb-k">k</span><span class="kb-k">l</span></div><div class="kb-r"><span class="kb-k f w">⇧</span><span class="kb-k">z</span><span class="kb-k">x</span><span class="kb-k">c</span><span class="kb-k">v</span><span class="kb-k">b</span><span class="kb-k">n</span><span class="kb-k">m</span><span class="kb-k f w">⌫</span></div><div class="kb-r"><span class="kb-k f w">123</span><span class="kb-k sp">space</span><a class="kb-k go" href="GS02-Search-Results-Mobile.dc.html" aria-label="Search">search</a></div><span class="kb-bar" aria-hidden="true"></span></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { n: 0 }; }
+  componentDidMount() {
+    var self = this, Q = 'I need to find a vet in my area';
+    var rm = false; try { rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (rm) { this.setState({ n: Q.length }); return; }
+    // Types one character at a time, then holds on the full query.
+    this.t0 = setTimeout(function () {
+      self.iv = setInterval(function () { var n = self.state.n + 1; self.setState({ n: n }); if (n >= Q.length) clearInterval(self.iv); }, 85);
+    }, 600);
+  }
+  componentWillUnmount() { clearTimeout(this.t0); clearInterval(this.iv); }
+  renderVals() {
+    var Q = 'I need to find a vet in my area', n = this.state.n;
+    return { typed: Q.slice(0, n), showSug: n >= 10, yes: true };
+  }
+}
+</script>
+</body>
+</html>
